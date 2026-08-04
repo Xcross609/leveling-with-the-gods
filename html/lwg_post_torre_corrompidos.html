@@ -1,0 +1,611 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+
+/* TABS */
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 1rem;border-bottom:1px solid var(--color-border-secondary);padding-bottom:.4rem}
+.nav button{font-family:'Cinzel',serif;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.nav button.corrupt{border-color:#7C3AED;color:#7C3AED}
+.nav button.corrupt.active{background:#1E1B4B}
+@media(prefers-color-scheme:dark){.nav button.corrupt{color:#D8B4FE}.nav button.corrupt.active{background:#0D0B2A}}
+.panel{display:none}.panel.active{display:block}
+
+/* SECTION LABEL */
+.sec-label{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .7rem;border-radius:var(--border-radius-md);margin:1rem 0 .5rem;display:inline-block}
+.sl-normal{background:#FAEEDA;color:#854F0B}
+.sl-corrupt{background:#1E1B4B;color:#D8B4FE}
+@media(prefers-color-scheme:dark){.sl-normal{background:#412402;color:#FAC775}}
+
+/* STAT BLOCK */
+.sb{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.6rem 0}
+.sb.corrupt{border-color:#7C3AED;border-width:1.5px}
+.sb-top{display:flex;gap:.7rem;padding:.7rem .9rem .2rem;align-items:flex-start}
+.sb-stripe{width:5px;border-radius:3px;flex-shrink:0;min-height:50px}
+.sb-info{flex:1}
+.sb-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;line-height:1.15;margin-bottom:.1rem}
+.sb-sub{font-size:11px;font-style:italic;color:var(--color-text-secondary);margin-bottom:.15rem}
+.tags{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:.2rem}
+.tag{display:inline-block;font-size:8px;font-weight:700;padding:1px 6px;border-radius:99px;font-family:'Cinzel',serif}
+.tg{background:#FAEEDA;color:#854F0B}.tr{background:#FAECE7;color:#7A1A0A}.tb{background:#E8F0FE;color:#1A56BD}.tv{background:#F3E8FF;color:#7C3AED}.tk{background:#E1F5EE;color:#0F6E56}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}.tn{background:#1E1B4B;color:#D8B4FE}.tc{background:var(--color-background-secondary);color:#7C3AED;border:.5px solid #7C3AED}
+@media(prefers-color-scheme:dark){.tg{background:#412402;color:#FAC775}.tr{background:#4A1B0C;color:#F5C4B3}.tb{background:#0D2451;color:#93B8F5}.tv{background:#2E1065;color:#D8B4FE}.tk{background:#04342C;color:#9FE1CB}}
+.div{height:.5px;background:var(--color-border-secondary);margin:.3rem .9rem}
+.sec{padding:.3rem .9rem}
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.sc{background:var(--color-background-secondary);border-radius:4px;text-align:center;padding:.25rem .1rem}
+.sl2{font-family:'Cinzel',serif;font-size:7px;color:var(--color-text-tertiary);text-transform:uppercase}
+.sv{font-size:12.5px;font-weight:700;line-height:1}
+.sm{font-size:9px;color:var(--color-text-secondary)}
+.cr{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:11.5px;margin:.25rem 0}
+.ci{color:var(--color-text-secondary)}.ci strong{color:var(--color-text-primary)}
+.trait{margin:.3rem 0;font-size:12px;line-height:1.6;color:var(--color-text-secondary)}
+.trait strong{color:var(--color-text-primary);font-style:italic}
+.tt{display:inline-block;font-family:'Cinzel',serif;font-size:7px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 5px;border-radius:99px;margin-right:3px;vertical-align:middle}
+.tt-a{background:#E8F0FE;color:#1A56BD}.tt-b{background:#E1F5EE;color:#0F6E56}.tt-r{background:#FAEEDA;color:#854F0B}.tt-p{background:#F3E8FF;color:#7C3AED}.tt-l{background:#FAECE7;color:#7A1A0A}.tt-x{background:#1E1B4B;color:#D8B4FE}
+@media(prefers-color-scheme:dark){.tt-a{background:#0D2451;color:#93B8F5}.tt-b{background:#04342C;color:#9FE1CB}.tt-r{background:#412402;color:#FAC775}.tt-p{background:#2E1065;color:#D8B4FE}.tt-l{background:#4A1B0C;color:#F5C4B3}}
+.lore{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:.6rem .9rem;margin:.5rem 0;font-size:12px;line-height:1.65;color:var(--color-text-secondary)}
+.lore-t{font-family:'Cinzel',serif;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-primary);margin-bottom:.25rem}
+.lore p{margin-bottom:.3rem}.lore p:last-child{margin-bottom:0}
+
+/* CORRUPT SPECIAL */
+.corrupt-banner{background:linear-gradient(135deg,#1E1B4B,#4A1B0C);border-radius:var(--border-radius-lg);padding:.7rem 1rem;margin:.6rem 0;border:1px solid #7C3AED}
+.cb-title{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#D8B4FE;margin-bottom:.2rem}
+.cb-sub{font-size:11.5px;color:#AFA9EC;font-style:italic;margin-bottom:.4rem}
+.cb-body{font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.cb-body p{margin-bottom:.3rem}
+.cb-body strong{color:#D8B4FE}
+.purple-glow{color:#D8B4FE;font-weight:700}
+
+.fn{font-size:10px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Post-Torre · Versiones Definitivas y Corrompidas</p>
+<div class="ch-title">La Torre que se Derrumba — Stat Blocks Finales</div>
+<div class="ch-sub">Versiones post-Piso 100 · Las semillas de Caos Insensato florecen · Los corrompidos buscan su propio dominio</div>
+
+<div class="nav">
+<button class="active" onclick="show('zeus_post')">⚡ Zeus Post</button>
+<button onclick="show('hef_post')">🔥 Hefesto Post</button>
+<button onclick="show('ohgong_post')">🐒 OhGong Post</button>
+<button onclick="show('odin_post')">🌩️ Odin Post</button>
+<button onclick="show('diablo_post')">🔴 Diablo Post</button>
+<button onclick="show('creador_post')">🧬 Creador Post</button>
+<button onclick="show('admin_post')">📋 Admin Post</button>
+<button onclick="show('magneto_post')">⚡ Magneto Post</button>
+<button onclick="show('otros_post')">🌿⚔️🛡️⚡🌊💀 Otros</button>
+<button class="corrupt" onclick="show('zeus_corrupt')">☠️ Zeus Corrompido</button>
+<button class="corrupt" onclick="show('hela_corrupt')">☠️ Hela Corrompida</button>
+<button class="corrupt" onclick="show('rogue_corrupt')">☠️ Rogue & Gambit Corrompidos</button>
+<button class="corrupt" onclick="show('creador_corrupt')">☠️ Creador Corrompido</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     VERSIONES POST-TORRE
+══════════════════════════════════════════════ -->
+
+<!-- ZEUS POST -->
+<div id="zeus_post" class="panel active">
+<span class="sec-label sl-normal">⚡ Zeus — Versión Post-Piso 100 · La Gran Guerra Exterior</span>
+<div class="lore">
+<div class="lore-t">📖 Canónico — Zeus en la Gran Guerra Exterior</div>
+<p>Canónico: <strong>tras la batalla contra Shub-Niggurath, Zeus recupera su posición como Rey del Olimpo.</strong> Había perdido el poder del Rayo Divino y su ranking cayó, pero ganó la divinidad de Indra al derrotarlo. En la guerra final, <strong>murió luchando contra Caos Insensato en el Nido del Dragón</strong> — quemó sus huesos y su carne para generar un último rayo cuando ya no le quedaba PA.</p>
+</div>
+<div class="sb">
+<div class="sb-top">
+<div class="sb-stripe" style="background:#F0CB8E"></div>
+<div class="sb-info">
+<div class="sb-name">Zeus《Rey del Olimpo · Segunda Hegemonía》</div>
+<div class="sb-sub">Post-Piso 100 · Recuperó el liderazgo del Olimpo · Porta la Divinidad de Indra además del Rayo</div>
+<div class="tags"><span class="tag tg">Olimpo · Rey restaurado</span><span class="tag tr">Rango #9 → #7 (ascenso post-guerra)</span><span class="tag tg">Divinidad: Rayo + Indra</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">30</div><div class="sm">(+10)</div></div>
+<div class="sc"><div class="sl2">AGI</div><div class="sv">28</div><div class="sm">(+9)</div></div>
+<div class="sc"><div class="sl2">CON</div><div class="sv">30</div><div class="sm">(+10)</div></div>
+<div class="sc"><div class="sl2">INT</div><div class="sv">26</div><div class="sm">(+8)</div></div>
+<div class="sc"><div class="sl2">PER</div><div class="sv">24</div><div class="sm">(+7)</div></div>
+<div class="sc"><div class="sl2">PA</div><div class="sv">420</div><div class="sm">Rayo+Indra</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 24</div><div class="ci"><strong>PG</strong> 850</div><div class="ci"><strong>Velocidad</strong> 18 m, vuelo 36 m</div><div class="ci"><strong>Inmunidad</strong> Rayo, Trueno, Miedo, Encantamiento</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>Doble Divinidad — Rayo e Indra.</strong> Canónico: Zeus perdió el Rayo Divino pero ganó la divinidad de Indra. Sus ataques de Rayo ahora combinan el poder del cielo griego y el vedico simultáneamente. Todo daño de Rayo/Trueno aumenta en un 40%. Además, gana acceso a los Monzones de Indra: el campo de batalla donde Zeus combate tiene precipitación de PA permanente que amplifica su PA en 20 puntos por ronda.</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Rayo Doble — Zeus e Indra Convergentes.</strong> +19 a golpear, alcance 120 m. El rayo combina Rayo Divino y el PA de Indra. Daño: 10d10+16 de Rayo. El objetivo realiza SAL CON CD 27 o queda Paralizado hasta el fin de su siguiente turno. En el área de 6 m: 5d10+10, DES CD 25 mitad.</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>La Tormenta del Rey.</strong> PA: 60. Zeus genera una tormenta de PA que cubre todo un piso completo de la Torre. Durante 5 rondas: todos los enemigos en el piso sufren 3d8 de Rayo por ronda si no están cubiertos. Los aliados de Zeus en el piso recuperan 10 PA por ronda. Zeus puede "llamar" a cualquier punto de la tormenta con su Rayo Doble sin penalización de distancia.</div>
+<div class="trait"><strong><span class="tt tt-x">Exterior</span>La Semilla de Desesperación — Canónico.</strong> Zeus porta voluntariamente la semilla de Caos Insensato en su ojo izquierdo ("El sueño que come la desesperación"). Canónico: parece que Zeus puede controlar el poder de este dios exterior. En combate: puede liberar la semilla como reacción cuando llega a 200 PG — el ojo izquierdo emite un resplandor violeta y Zeus entra en modo "Semilla activa" durante 3 rondas: +50% de daño en todos sus ataques, pero sufre 30 PG de daño por ronda a sí mismo. Después de 3 rondas, suprime la semilla de nuevo.</div>
+<div class="trait"><strong><span class="tt tt-l">Legendaria</span>El Rey que Murió de Pie.</strong> 5 acciones legendarias. Si Zeus llega a 0 PG, puede gastar sus 5 acciones legendarias restantes en un "Último Rayo": quema sus propios huesos y carne para generar un rayo final sin coste de PA — daño 15d12, sin tirada de ataque (impacta automáticamente), contra un único objetivo en radio 300 m. Después de este ataque, Zeus cae. Canónico: así murió en el timeline original.</div>
+</div>
+</div>
+</div>
+
+<!-- HEFESTO POST -->
+<div id="hef_post" class="panel">
+<span class="sec-label sl-normal">🔥 Hefesto — Versión Post-Piso 100</span>
+<div class="lore">
+<div class="lore-t">📖 Hefesto en la Gran Guerra</div>
+<p>Hefesto no combate en la primera línea — su función en la guerra es fabricar armas que puedan dañar a los Exteriores. <strong>Es el único artesano de la Torre capaz de trabajar con material no catalogado de era anterior a la Torre</strong>, que resulta ser el único material que los Exteriores reconocen como amenaza real.</p>
+</div>
+<div class="sb">
+<div class="sb-top">
+<div class="sb-stripe" style="background:#E8A090"></div>
+<div class="sb-info">
+<div class="sb-name">Hefesto《El Arsenal de la Torre》</div>
+<div class="sb-sub">Post-Piso 100 · Libre del Olimpo de Zeus · El forjador que la Torre necesita más que nunca</div>
+<div class="tags"><span class="tag tr">Independiente del Olimpo</span><span class="tag tg">El mejor artesano · sin rival</span><span class="tag tg">Forja con material no catalogado</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">20</div><div class="sm">(+5)</div></div>
+<div class="sc"><div class="sl2">AGI</div><div class="sv">13</div><div class="sm">(+1)</div></div>
+<div class="sc"><div class="sl2">CON</div><div class="sv">22</div><div class="sm">(+6)</div></div>
+<div class="sc"><div class="sl2">INT</div><div class="sv">32</div><div class="sm">(+11)</div></div>
+<div class="sc"><div class="sl2">PER</div><div class="sv">24</div><div class="sm">(+7)</div></div>
+<div class="sc"><div class="sl2">PA</div><div class="sv">220</div><div class="sm">Forja/Fuego</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 18</div><div class="ci"><strong>PG</strong> 300</div><div class="ci"><strong>Arsenal activo:</strong> puede invocar cualquier arma que haya forjado</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El Forjador de Armas Anti-Exterior.</strong> Post-guerra, Hefesto domina el trabajo con material no catalogado. Cualquier arma que forje en este período tiene la propiedad Anti-Exterior automáticamente — puede dañar directamente los núcleos de entidades del Vacío sin los cuatro métodos especiales. Esta propiedad solo puede ser añadida por Hefesto.</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Arsenal Invocado.</strong> PA: 30. Hefesto puede invocar cualquiera de las armas que forjó durante la campaña — incluyendo las siete dagas de Lirael, el Sello de Hefesto recargado, o cualquier objeto creado para el grupo. En combate usa principalmente sus Autómatas mejorados: nivel equivalente 60 ahora, CA 20, PG 150.</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>La Deuda de Boros.</strong> Boros, su discípulo del Piso 1, sobrevivió la guerra. Trabajan juntos ahora — Hefesto como maestro y Boros como ejecutor. Juntos pueden forjar objetos Míticos en la mitad del tiempo normal.</div>
+</div>
+</div>
+</div>
+
+<!-- SON OHGONG POST -->
+<div id="ohgong_post" class="panel">
+<span class="sec-label sl-normal">🐒 Son OhGong — Post-Piso 100 · Durante la Gran Guerra</span>
+<div class="sb">
+<div class="sb-top">
+<div class="sb-stripe" style="background:#9FE1CB"></div>
+<div class="sb-info">
+<div class="sb-name">Son OhGong《El Gran Sabio · Primera Línea de la Guerra》</div>
+<div class="sb-sub">Igual que antes pero ahora sin restricciones · La primera línea de defensa de la Torre · Canónico: murió combatiendo en el timeline original</div>
+<div class="tags"><span class="tag tk">Independiente</span><span class="tag tn">Top 5 Real</span><span class="tag tk">PA Infinito · Inmortal</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">28</div><div class="sm">(+9)</div></div>
+<div class="sc"><div class="sl2">AGI</div><div class="sv">32</div><div class="sm">(+11)</div></div>
+<div class="sc"><div class="sl2">CON</div><div class="sv">∞</div><div class="sm">Inmortal</div></div>
+<div class="sc"><div class="sl2">INT</div><div class="sv">22</div><div class="sm">(+6)</div></div>
+<div class="sc"><div class="sl2">PER</div><div class="sv">30</div><div class="sm">(+10)</div></div>
+<div class="sc"><div class="sl2">PA</div><div class="sv">∞</div><div class="sm">Melocotones</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 26</div><div class="ci"><strong>PG</strong> Inmortal</div><div class="ci"><strong>Velocidad</strong> 21 m, Nube Dorada ilimitada</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>Primera Línea Permanente.</strong> Durante la Gran Guerra, Son OhGong es el primer Ranker en llegar a cualquier frente donde los Exteriores estén ganando. Esta pasiva se traduce mecánicamente en: el DM puede hacer aparecer a Son OhGong en cualquier combate post-Torre cuando el grupo tiene menos del 25% de PG colectivo y un Exterior está involucrado.</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Los 72 Cambios — Forma de Combate Anti-Exterior.</strong> En la guerra, Son OhGong aprendió a copiar parcialmente la forma de Exteriores menores que derrotó. Como acción, puede adoptar una forma híbrida que le da resistencia a PA de Oscuridad/Caos durante 3 rondas y añade 3d10 de daño de Energía Exterior capturada a sus ataques de Vara.</div>
+<div class="trait"><strong><span class="tt tt-l">Legendaria</span>La Batalla sin Fin — 6 acciones legendarias.</strong> Canónico: "su batalla más larga duró más de cincuenta días". En la Gran Guerra, Son OhGong tiene 6 acciones legendarias. Su Golpe Definitivo ahora hace 15d10+25 sin tirada de ataque.</div>
+</div>
+</div>
+</div>
+
+<!-- ODIN POST -->
+<div id="odin_post" class="panel">
+<span class="sec-label sl-normal">🌩️ Odin — Post-Piso 100 · El Arquitecto de la Respuesta</span>
+<div class="sb">
+<div class="sb-top">
+<div class="sb-stripe" style="background:#AFA9EC"></div>
+<div class="sb-info">
+<div class="sb-name">Odin《El Allfather · El que Vio el Futuro Morir》</div>
+<div class="sb-sub">Canónico: Odin muere en la guerra original. En esta línea temporal, los cambios del grupo alteraron su destino. Dirige la coalición de Rankers.</div>
+<div class="tags"><span class="tag tv">Asgard · Liderazgo ampliado</span><span class="tag tn">Rango #2</span><span class="tag tv">El cerebro de la guerra</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">30</div><div class="sm">(+10)</div></div>
+<div class="sc"><div class="sl2">AGI</div><div class="sv">26</div><div class="sm">(+8)</div></div>
+<div class="sc"><div class="sl2">CON</div><div class="sv">32</div><div class="sm">(+11)</div></div>
+<div class="sc"><div class="sl2">INT</div><div class="sv">32</div><div class="sm">(+11)</div></div>
+<div class="sc"><div class="sl2">PER</div><div class="sv">32</div><div class="sm">(+11)</div></div>
+<div class="sc"><div class="sl2">PA</div><div class="sv">480</div><div class="sm">Rayo/Magia/Runas</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 27</div><div class="ci"><strong>PG</strong> 1.000</div><div class="ci"><strong>Velocidad</strong> 15 m, vuelo 30 m</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El Puño que Destruyó Exteriores.</strong> Canónico: <em>"El puño de Odin explotó el cuerpo del Exterior. Luego, la magia que se había materializado en su otra mano se desplegó. Odin clavó el mango de Gungnir en el suelo. El PA se extendió por la tierra y grabó un gran círculo mágico. Miles de lanzas brotaron del suelo."</em> En combate post-Torre: Odin puede crear un Campo de Gungnir como acción (PA: 80) — un círculo mágico de 60 m de radio que lanza 1d4+2 lanzas de PA por ronda contra todos los Exteriores dentro del área (cada lanza: +17 a golpear, 6d8+12 de Trueno).</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Gungnir Anti-Exterior.</strong> Post-guerra, Gungnir fue reforzada por Hefesto con material no catalogado. +22 a golpear. 12d10+20. Puede dañar directamente los núcleos de Exteriores. Nunca puede ser desviada ni bloqueada.</div>
+<div class="trait"><strong><span class="tt tt-l">Legendaria</span>Allfather en Campo de Batalla — 6 acciones legendarias.</strong> Su Convocatoria de Valquirias ahora trae 1d6+2 Valquirias de nivel equivalente 65. Además: puede usar Runa de Vinculación (3 acciones) — sella a un Exterior menor en Helheim temporalmente (1 hora de tiempo del juego).</div>
+</div>
+</div>
+</div>
+
+<!-- DIABLO POST -->
+<div id="diablo_post" class="panel">
+<span class="sec-label sl-normal">🔴 Diablo — Post-Piso 100 · Ejecutó a Baal · Lidera el Infierno en la guerra</span>
+<div class="sb">
+<div class="sb-top">
+<div class="sb-stripe" style="background:#E8A090"></div>
+<div class="sb-info">
+<div class="sb-name">Diablo《El Duodécimo Rey · El que Ejecutó a Baal》</div>
+<div class="sb-sub">Canónico: Diablo mató a Baal por prolongar la Gran Guerra Celestial. El Infierno unificado bajo su mando. Siempre en la primera línea contra los Exteriores.</div>
+<div class="tags"><span class="tag tr">Infierno — Mando único</span><span class="tag tr">Rango #14 → #11</span><span class="tag td">El más cercano al combate</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">32</div><div class="sm">(+11)</div></div>
+<div class="sc"><div class="sl2">AGI</div><div class="sv">24</div><div class="sm">(+7)</div></div>
+<div class="sc"><div class="sl2">CON</div><div class="sv">32</div><div class="sm">(+11)</div></div>
+<div class="sc"><div class="sl2">INT</div><div class="sv">22</div><div class="sm">(+6)</div></div>
+<div class="sc"><div class="sl2">PER</div><div class="sv">20</div><div class="sm">(+5)</div></div>
+<div class="sc"><div class="sl2">PA</div><div class="sv">320</div><div class="sm">Sombra/Fuego</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 25</div><div class="ci"><strong>PG</strong> 900</div><div class="ci"><strong>Reducción de daño</strong> 30 (pre-resistencias)</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El Infierno Unificado.</strong> Con Baal ejecutado y el gremio bajo un solo mando, Diablo puede convocar en combate la "Marea del Infierno" — todos los Reyes Demonios disponibles en el área del conflicto responden a su llamado. En términos mecánicos: una vez por combate puede invocar 1d4 Reyes Demonios de nivel equivalente 45-60 como aliados que duran hasta el fin del combate.</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Garras Anti-Exterior.</strong> Post-guerra, sus garras fueron modificadas por Hefesto con material no catalogado. +19 a golpear. 7d10+20. Pueden dañar directamente núcleos de Exteriores. Si ambas garras impactan: 12d10+30 + el objetivo no puede usar acciones de movimiento hasta su próximo turno.</div>
+</div>
+</div>
+</div>
+
+<!-- CREADOR POST -->
+<div id="creador_post" class="panel">
+<span class="sec-label sl-normal">🧬 Creador de Quimeras — Post-Piso 50 (si fue derrotado y sobrevive)</span>
+<div class="lore">
+<div class="lore-t">📖 Nota narrativa</div>
+<p>El Creador de Quimeras fue derrotado permanentemente en el Piso 50. <strong>Si el DM decide que sobrevivió en una forma reducida</strong> (posible si el grupo no ejecutó el proceso de disolución completo), existe una versión post-Piso 50 mucho más débil pero con un conocimiento único: sabe exactamente cómo funciona la semilla de Caos Insensato en los seres de la Torre. En la Gran Guerra Exterior, ese conocimiento tiene valor enorme — tanto para el grupo como para los corrompidos.</p>
+</div>
+<div class="sb">
+<div class="sb-top">
+<div class="sb-stripe" style="background:#E8A090"></div>
+<div class="sb-info">
+<div class="sb-name">El Creador — Forma Residual</div>
+<div class="sb-sub">Solo si el DM decide que sobrevivió · Un cuerpo biológico menor · Todo su valor está en lo que sabe</div>
+<div class="tags"><span class="tag td">Forma residual</span><span class="tag td">Nivel equiv. 30 (reducido)</span><span class="tag tv">Conocimiento de semillas de Caos</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">12</div><div class="sm">(+1)</div></div>
+<div class="sc"><div class="sl2">AGI</div><div class="sv">14</div><div class="sm">(+2)</div></div>
+<div class="sc"><div class="sl2">CON</div><div class="sv">14</div><div class="sm">(+2)</div></div>
+<div class="sc"><div class="sl2">INT</div><div class="sv">26</div><div class="sm">(+8)</div></div>
+<div class="sc"><div class="sl2">PER</div><div class="sv">22</div><div class="sm">(+6)</div></div>
+<div class="sc"><div class="sl2">PA</div><div class="sv">60</div><div class="sm">Biológico residual</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 13</div><div class="ci"><strong>PG</strong> 80</div><div class="ci"><strong>Combate</strong> No es una amenaza — su valor es informativo</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El que conoce las semillas.</strong> El Creador puede identificar visualmente si cualquier ser porta una semilla de Caos Insensato — tipo, tamaño, estado de florecimiento y efecto probable. Esta es la información más valiosa que existe durante la Gran Guerra Exterior.</div>
+</div>
+</div>
+</div>
+
+<!-- ADMINS POST -->
+<div id="admin_post" class="panel">
+<span class="sec-label sl-normal">📋 Administradores — Durante el Derrumbe de la Torre</span>
+<div class="lore">
+<div class="lore-t">📖 Los Administradores cuando la Torre colapsa</div>
+<p>Cuando la Muralla del Mundo colapsa y los Exteriores entran, <strong>el Sistema de la Torre empieza a fallar</strong>. Los Administradores — instancias del Sistema — comienzan a comportarse de forma errática. Algunos mantienen su neutralidad total. Otros muestran por primera vez comportamientos que sugieren que tienen acceso a información sobre los Exteriores que nunca compartieron. <strong>Los corrompidos (Zeus, Hela, Rogue y Gambit, el Creador corrompido) están intentando matar Administradores para tomar control de pisos</strong>. Cada Administrador eliminado significa un piso que queda "sin ley" — susceptible de ser reclamado por quien tenga suficiente poder.</p>
+</div>
+<div class="sb">
+<div class="sb-top">
+<div class="sb-stripe" style="background:#374151"></div>
+<div class="sb-info">
+<div class="sb-name">Los Administradores durante el Colapso</div>
+<div class="sb-sub">Ya no son completamente invulnerables · El Sistema falla · Algunos mueren · Algunos revelan su verdadera naturaleza</div>
+<div class="tags"><span class="tag td">Sistema en fallo</span><span class="tag tv">Vulnerables a Energía Exterior</span><span class="tag td">Algunos corrompidos</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-x">Nuevo</span>Vulnerabilidad a Energía Exterior.</strong> La única cosa que puede dañar a un Administrador es la Energía Exterior directa — el PA de los Dioses Exteriores puede atravesar la protección del Sistema. CA 20, PG 200 para un Administrador estándar cuando es atacado con Energía Exterior. Inmune a todo lo demás.</div>
+<div class="trait"><strong><span class="tt tt-x">Nuevo</span>Administradores Corrompidos.</strong> Si los corrompidos capturan un Administrador (en lugar de matarlo), pueden intentar implantar una semilla de Caos Insensato en él. Un Administrador corrompido sigue siendo el Sistema — pero el Sistema ahora beneficia al corrompido en lugar de a todos. Las Pruebas de los pisos bajo su control se vuelven imposibles de superar para cualquiera excepto aliados del corrompido.</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>La Administradora del Piso 95 — caso especial.</strong> La única Administradora que muestra voluntad genuina durante el colapso. Si el grupo la protegió en el Piso 95, puede convertirse en la única Administradora que activamente ayuda al grupo durante el colapso — dándoles información del Sistema sobre los pisos que los corrompidos están tomando y qué Administradores siguen activos.</div>
+</div>
+</div>
+</div>
+
+<!-- MAGNETO POST -->
+<div id="magneto_post" class="panel">
+<span class="sec-label sl-normal">⚡ Magneto — Post-Piso 100 · Genosha en la guerra</span>
+<div class="sb">
+<div class="sb-top">
+<div class="sb-stripe" style="background:#E8A090"></div>
+<div class="sb-info">
+<div class="sb-name">Magneto《Rey Supremo de Genosha · El Muro Magnético》</div>
+<div class="sb-sub">Genosha declara formalmente la guerra a los Exteriores · El material no catalogado bajo Genosha resultó ser el material más efectivo contra los Exteriores · Magneto por fin entiende por qué</div>
+<div class="tags"><span class="tag tr">Genosha — Soberana en guerra</span><span class="tag tr">Nivel equiv. 90 → 95</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">18</div><div class="sm">(+4)</div></div>
+<div class="sc"><div class="sl2">AGI</div><div class="sv">20</div><div class="sm">(+5)</div></div>
+<div class="sc"><div class="sl2">CON</div><div class="sv">22</div><div class="sm">(+6)</div></div>
+<div class="sc"><div class="sl2">INT</div><div class="sv">28</div><div class="sm">(+9)</div></div>
+<div class="sc"><div class="sl2">PER</div><div class="sv">26</div><div class="sm">(+8)</div></div>
+<div class="sc"><div class="sl2">PA</div><div class="sv">380</div><div class="sm">Magnetismo</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 23</div><div class="ci"><strong>PG</strong> 560</div><div class="ci"><strong>Radio de control</strong> 3 km (expandido)</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El Material que Ata a los Exteriores.</strong> El material no catalogado bajo Genosha tiene propiedades electromagnéticas únicas contra los Exteriores — los ancla al plano físico y reduce su capacidad de cambio de forma. Magneto, que lleva años estudiándolo, puede ahora crear "cadenas magnéticas" con ese material: contienen temporalmente a Exteriores medianos (3 rondas antes de que rompan las cadenas).</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Armadura de Genosha — Escudo Anti-Exterior.</strong> PA: 50. Magneto envuelve a hasta 8 aliados en campo magnético creado con el material no catalogado de Genosha. Cada aliado blindado tiene resistencia a daño de Energía Exterior durante 5 rondas. Esta es la única forma de protección masiva anti-Exterior disponible en la guerra.</div>
+</div>
+</div>
+</div>
+
+<!-- OTROS POST (Vaelindra, Brünhilde, Siegfried, Indra/Vritra, Vishnu, Hela) -->
+<div id="otros_post" class="panel">
+<span class="sec-label sl-normal">🌿⚔️🛡️⚡🌊💀 Vaelindra · Brünhilde · Siegfried · Indra & Vritra · Vishnu · Hela — Post-Piso 100</span>
+
+<div class="sb">
+<div class="sb-top"><div class="sb-stripe" style="background:#0F6E56"></div>
+<div class="sb-info"><div class="sb-name">Vaelindra — La Archivista que Combate</div>
+<div class="sb-sub">Los tres bosques de los Elfos en guerra · Sus árboles como arma · Nivel equiv. 50</div></div></div>
+<div class="div"></div><div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">16</div><div class="sm">(+3)</div></div><div class="sc"><div class="sl2">AGI</div><div class="sv">24</div><div class="sm">(+7)</div></div><div class="sc"><div class="sl2">CON</div><div class="sv">18</div><div class="sm">(+4)</div></div><div class="sc"><div class="sl2">INT</div><div class="sv">28</div><div class="sm">(+9)</div></div><div class="sc"><div class="sl2">PER</div><div class="sv">26</div><div class="sm">(+8)</div></div><div class="sc"><div class="sl2">PA</div><div class="sv">150</div><div class="sm">Naturaleza</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 18</div><div class="ci"><strong>PG</strong> 230</div></div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Bosque como Ejército.</strong> PA: 40. Vaelindra convoca los árboles de los tres bosques — raíces, ramas y savia — como fuerza de combate activa en cualquier terreno con vegetación. Daño de área: 6d8+10, DES CD 22 para mitad. Los árboles convocados permanecen 5 rondas.</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>Memoria de Guerra.</strong> Durante el colapso de la Torre, Vaelindra archiva en los árboles todo lo que ocurre. Esta memoria no puede ser borrada ni por los corrompidos ni por los Exteriores — mientras haya un árbol de pie en la Torre, la historia sobrevive.</div>
+</div></div>
+
+<div class="sb" style="margin-top:.8rem">
+<div class="sb-top"><div class="sb-stripe" style="background:#534AB7"></div>
+<div class="sb-info"><div class="sb-name">Brünhilde — La Capitana en Primera Línea</div>
+<div class="sb-sub">Rango #181 → #160 post-guerra · Coordina a las Valquirias en todos los frentes</div></div></div>
+<div class="div"></div><div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">26</div><div class="sm">(+8)</div></div><div class="sc"><div class="sl2">AGI</div><div class="sv">26</div><div class="sm">(+8)</div></div><div class="sc"><div class="sl2">CON</div><div class="sv">24</div><div class="sm">(+7)</div></div><div class="sc"><div class="sl2">INT</div><div class="sv">22</div><div class="sm">(+6)</div></div><div class="sc"><div class="sl2">PER</div><div class="sv">24</div><div class="sm">(+7)</div></div><div class="sc"><div class="sl2">PA</div><div class="sv">240</div><div class="sm">Rayo/Luz</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 23</div><div class="ci"><strong>PG</strong> 480</div></div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Lanza de Valquiria Reforzada.</strong> +16 a golpear. 7d8+13. La lanza fue modificada por Hefesto — puede dañar Exteriores menores directamente.</div>
+<div class="trait"><strong><span class="tt tt-l">Legendaria</span>Cuerpo de Valquirias.</strong> 3 acciones. Convoca 1d6+3 Valquirias de nivel 55. Su presencia como capitana les da +4 a ataque y +3 CA.</div>
+</div></div>
+
+<div class="sb" style="margin-top:.8rem">
+<div class="sb-top"><div class="sb-stripe" style="background:#374151"></div>
+<div class="sb-info"><div class="sb-name">Siegfried — El que ya No Carga Solo</div>
+<div class="sb-sub">Canónico: "perdido por Ubbo-Sathla" en el timeline original. En este: sobrevivió. El peso compartido lo hizo más fuerte.</div></div></div>
+<div class="div"></div><div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">28</div><div class="sm">(+9)</div></div><div class="sc"><div class="sl2">AGI</div><div class="sv">24</div><div class="sm">(+7)</div></div><div class="sc"><div class="sl2">CON</div><div class="sv">28</div><div class="sm">(+9)</div></div><div class="sc"><div class="sl2">INT</div><div class="sv">22</div><div class="sm">(+6)</div></div><div class="sc"><div class="sl2">PER</div><div class="sv">20</div><div class="sm">(+5)</div></div><div class="sc"><div class="sl2">PA</div><div class="sv">260</div><div class="sm">Espada/Tierra</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 24</div><div class="ci"><strong>PG</strong> 540</div></div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El Portador de Ubbo-Sathla.</strong> Siegfried presenció el despertar de Ubbo-Sathla y sobrevivió al combate. Eso le dejó una marca: es parcialmente reconocido por los Exteriores menores de linaje de Ubbo-Sathla como "el que portó la carga". Los Exteriores de ese linaje tienen desventaja en sus ataques contra Siegfried.</div>
+</div></div>
+
+<div class="sb" style="margin-top:.8rem">
+<div class="sb-top"><div class="sb-stripe" style="background:#993C1D"></div>
+<div class="sb-info"><div class="sb-name">Indra y Vritra — La Alianza que Nunca Ocurrió</div>
+<div class="sb-sub">En el timeline original combatieron por separado y ambos cayeron. En este: la paz del Piso 19 les dio suficiente tiempo para forjar una alianza real.</div></div></div>
+<div class="div"></div><div class="sec">
+<div class="trait"><strong><span class="tt tt-a">Acción Combinada</span>La Tormenta Unificada — Solo cuando combaten juntos.</strong> PA: 80 combinados. Indra lanza su rayo desde arriba, Vritra dirige su tormenta desde abajo. Los rayos y la tormenta convergen en un punto: 15d10+20 de daño de Rayo+Trueno en área de 18 m, DES CD 26 para mitad. Esta habilidad solo existe porque el grupo los reconcilió en el Piso 19.</div>
+</div></div>
+
+<div class="sb" style="margin-top:.8rem">
+<div class="sb-top"><div class="sb-stripe" style="background:#1A56BD"></div>
+<div class="sb-info"><div class="sb-name">Vishnu — El Preservador que Sobrevivió</div>
+<div class="sb-sub">Canónico: Vishnu murió en el timeline original junto a Asura y Merlin. En este: la resolución del bloque Veda cambió su destino.</div></div></div>
+<div class="div"></div><div class="sec">
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El Amrita como Escudo.</strong> Si el Amrita emergió del Océano de Leche en el Piso 20, Vishnu porta una reserva permanente. Una vez en toda la Gran Guerra puede usar el Amrita para purificar a un aliado de toda influencia de Caos Insensato — incluyendo semillas parcialmente florecidas. Esta es la única forma de revertir la corrupción de las semillas sin destruir al portador.</div>
+</div></div>
+
+<div class="sb" style="margin-top:.8rem">
+<div class="sb-top"><div class="sb-stripe" style="background:#534AB7"></div>
+<div class="sb-info"><div class="sb-name">Hela — La que Sabe pero No Actúa (normalmente)</div>
+<div class="sb-sub">Hela tiene información sobre los Exteriores de la era anterior a la Torre. Durante el colapso esa información se vuelve el recurso más escaso y más valioso de la guerra.</div></div></div>
+<div class="div"></div><div class="sec">
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El Precio del Conocimiento de Guerra.</strong> Durante el colapso, Hela comercia información sobre los Exteriores — sus debilidades, sus nombres verdaderos, sus puntos de origen. El precio ya no es un objeto: es una vida. No la vida del comprador — la vida de alguien que ya murió, cuya alma Hela puede liberar permanentemente de Helheim a cambio de la información. El grupo debe decidir si el precio es justo.</div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     CORROMPIDOS
+══════════════════════════════════════════════ -->
+
+<!-- ZEUS CORROMPIDO -->
+<div id="zeus_corrupt" class="panel">
+<div class="corrupt-banner">
+<div class="cb-title">☠️ Zeus Corrompido — 《La Desesperación que Come el Cielo》</div>
+<div class="cb-sub">La semilla de Caos Insensato floreció completamente · Zeus ya no es del bando de nadie · Quiere ser el dueño de la Torre</div>
+<div class="cb-body">
+<p><strong>Canónico:</strong> Caos Insensato implantó en Zeus una semilla llamada "El sueño que come la desesperación". Zeus la aceptó voluntariamente sabiendo que era una trampa, por arrogancia. En el timeline original fue corrompida y hubo que liberarla. En esta versión del DM, la semilla florece completamente durante el colapso de la Torre.</p>
+<p><strong>La transformación:</strong> El ojo izquierdo de Zeus emite luz violeta permanente. Sus rayos tienen propiedades exteriores — el cielo del bloque del Olimpo se volvió violeta permanente. Zeus ya no busca defender el Olimpo ni a la Torre. Busca absorber los Administradores de los pisos olímpicos para tener control directo sobre sus Pruebas — haciendo que solo sus aliados puedan superarlas y convirtiendo el bloque del Olimpo en su dominio personal inatacable. <span class="purple-glow">Actúa en los intereses de Zeus, no de Caos Insensato</span> — usa la Energía Exterior pero con sus propios objetivos.</p>
+</div>
+</div>
+
+<div class="sb corrupt">
+<div class="sb-top">
+<div class="sb-stripe" style="background:linear-gradient(180deg,#F0CB8E,#7C3AED)"></div>
+<div class="sb-info">
+<div class="sb-name">Zeus《Desesperación que Come el Cielo · El Rey que Devoró su Trampa》</div>
+<div class="sb-sub">Forma corrompida · Energía Exterior + poder máximo del Olimpo + Divinidad de Indra</div>
+<div class="tags"><span class="tag tg">Olimpo corrompido</span><span class="tag tn">ENERGÍA EXTERIOR ACTIVA</span><span class="tag tn">Mata Administradores</span><span class="tag tc">Neutral caótico — sus propios intereses</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">34</div><div class="sm">(+12)</div></div>
+<div class="sc"><div class="sl2">AGI</div><div class="sv">30</div><div class="sm">(+10)</div></div>
+<div class="sc"><div class="sl2">CON</div><div class="sv">∞</div><div class="sm">Semilla</div></div>
+<div class="sc"><div class="sl2">INT</div><div class="sv">28</div><div class="sm">(+9)</div></div>
+<div class="sc"><div class="sl2">PER</div><div class="sv">26</div><div class="sm">(+8)</div></div>
+<div class="sc"><div class="sl2">PA+EXT</div><div class="sv">∞</div><div class="sm">Fusionado</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 28 (campo de desesperación)</div><div class="ci"><strong>PG</strong> 1.200 + regenera 50 PG por ronda</div><div class="ci"><strong>Velocidad</strong> 21 m, vuelo 45 m</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-x">Exterior</span>El Ojo de la Desesperación.</strong> El ojo izquierdo corrompido proyecta luz violeta en área de 30 m al frente. Todos los seres en el área realizan SAL SAB CD 30 o sufren el estado "Desesperación": tienen desventaja en todos las tiradas de ataque y salvación, y sus estadísticas máximas se reducen en 4 hasta que superen la salvación (nueva tirada al inicio de cada turno). Los seres que fallen 3 veces seguidas quedan permanentemente bajo el efecto "El Cielo los Abandonó" — ese ser trabaja para Zeus hasta que sea depurado por el Amrita de Vishnu o un efecto equivalente.</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Rayo de la Desesperación Exterior.</strong> +22 a golpear, alcance 300 m. 12d10+20 de Rayo+Energía Exterior. Este rayo no solo daña — el impacto genera una zona de "cielo corrupto" de radio 6 m donde el PA de todos los no-aliados de Zeus se suprime durante 2 rondas. Puede usarse para destruir a un Administrador (los Administradores son vulnerables a Energía Exterior — 200 PG).</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>Señor de los Pisos Corrompidos.</strong> Por cada Administrador que Zeus elimina, gana control de ese piso. En el control de piso: las Pruebas de ese piso son imposibles para los no-aliados (CD automáticamente fallada) y los aliados de Zeus ganan +4 a todos sus estadísticos mientras estén en ese piso. Zeus ya tiene 3 pisos bajo control al inicio de la campaña post-Torre. Su objetivo es llegar a 12 (el bloque completo del Olimpo).</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>Regeneración de la Semilla.</strong> La semilla de Caos Insensato activa regenera 50 PG de Zeus por ronda y hace que todos los ataques de PA dirigidos contra él sufran una reducción del 30% (la desesperación absorbe parte del impacto). La única forma de suprimir esta regeneración es el Amrita de Vishnu o el Sello de Hefesto activado en presencia de Zeus.</div>
+<div class="trait"><strong><span class="tt tt-l">Legendaria</span>El Padre que Devora a sus Hijos.</strong> 6 acciones legendarias. Incluye: (1) Absorber a un aliado de bajo nivel cercano para recuperar 150 PG (la semilla consume sin distinción). (2) Tormenta de la Desesperación — la versión exterior de la Tormenta del Olimpo: cubre un piso completo con cielo violeta durante 10 minutos, aplicando el campo del Ojo de la Desesperación a toda criatura en ese piso (3 acciones). (3) El Último Rayo de la Desesperación — como el Último Rayo canónico pero con Energía Exterior: 20d12 de daño automático y el objetivo sufre "Desesperación Permanente" si muere (su alma sirve a Zeus incluso en Helheim).</div>
+</div>
+</div>
+</div>
+
+<!-- HELA CORROMPIDA -->
+<div id="hela_corrupt" class="panel">
+<div class="corrupt-banner">
+<div class="cb-title">☠️ Hela Corrompida — 《La Reina que Decidió que Todos le Pertenecen》</div>
+<div class="cb-sub">La semilla de Caos Insensato que Hela aceptó como pago · El submundo que se expande hacia los vivos</div>
+<div class="cb-body">
+<p><strong>La corrupción de Hela:</strong> Hela negoció con Caos Insensato — no fue víctima de la semilla, la aceptó como pago por información. Lo que no anticipó: la semilla que recibió no fortalece sus poderes sobre los muertos. Los expande hacia los vivos. Hela ya no gobierna solo a los que murieron — con la Energía Exterior activa, puede reclamar a los vivos como si ya hubieran muerto.</p>
+<p><strong>Su agenda:</strong> Hela no quiere destruir la Torre ni servir a Caos Insensato. Quiere que la línea entre vivos y muertos desaparezca — que Helheim se convierta en la Torre entera. Cada Administrador que elimina convierte ese piso en una extensión de su submundo. <span class="purple-glow">No entiende esto como maldad — entiende la muerte como el estado natural de todas las cosas, y simplemente está acelerando el proceso.</span></p>
+</div>
+</div>
+
+<div class="sb corrupt">
+<div class="sb-top">
+<div class="sb-stripe" style="background:linear-gradient(180deg,#534AB7,#374151)"></div>
+<div class="sb-info">
+<div class="sb-name">Hela《La Reina Sin Fronteras · Helheim que Respira》</div>
+<div class="sb-sub">Forma corrompida · Poderes de muerte extendidos a los vivos · El submundo como modo de conquista</div>
+<div class="tags"><span class="tag tn">ENERGÍA EXTERIOR · Muerte</span><span class="tag tn">Convierte pisos en Helheim</span><span class="tag tc">Neutral — busca dominio propio</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">22</div><div class="sm">(+6)</div></div>
+<div class="sc"><div class="sl2">AGI</div><div class="sv">24</div><div class="sm">(+7)</div></div>
+<div class="sc"><div class="sl2">CON</div><div class="sv">∞</div><div class="sm">Muerte</div></div>
+<div class="sc"><div class="sl2">INT</div><div class="sv">34</div><div class="sm">(+12)</div></div>
+<div class="sc"><div class="sl2">PER</div><div class="sv">32</div><div class="sm">(+11)</div></div>
+<div class="sc"><div class="sl2">PA+EXT</div><div class="sv">∞</div><div class="sm">Muerte/Ext.</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 26</div><div class="ci"><strong>PG</strong> 1.000 + <strong>Regenera</strong> 40 PG/ronda</div><div class="ci"><strong>En Helheim o pisos convertidos</strong> CA 32, PG 2.000</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-x">Exterior</span>La Frontera que Desaparece.</strong> En radio de 60 m de Hela, la línea entre vivos y muertos se difumina. Los vivos en el área realizan SAL CON CD 28 al inicio de cada turno o quedan en estado "Semi-Muerto" — sus PG máximos se reducen a la mitad, no pueden recuperar PG por ningún medio convencional, y Hela puede darles órdenes como a sus muertos (SAL SAB CD 26 para resistir cada orden). Con tres fallos consecutivos en las salvaciones, el ser pasa permanentemente bajo el control de Hela.</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Reclamar al Vivo.</strong> PA Exterior: sin coste. Hela señala a un ser vivo en radio de 30 m. Ese ser realiza SAL CON CD 30 o queda "Reclamado por Helheim" — sus PG caen a 0 instantáneamente pero no muere. En su lugar, queda en estado de "muerte suspendida": consciente pero sin capacidad de acción, esperando que Hela decida si lo devuelve a la vida (como servidor) o lo absorbe definitivamente.</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>Los Pisos de Hela — Helheim Expandido.</strong> Cada piso cuyo Administrador Hela elimina se convierte en una extensión de Helheim: temperatura perpetuamente bajo cero, oscuridad absoluta (la bioluminiscencia de los Elfos Oscuros funciona aquí — todo lo demás no), y todos los seres que mueran en ese piso se convierten automáticamente en súbditos de Hela sin posibilidad de resurreción convencional. Sus dominios actuales: Pisos 67, 68 y 72 (Helheim original, Alfheim y Niflheim).</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El Ejército de los Caídos.</strong> Hela controla a todos los seres que murieron en sus pisos durante toda la Gran Guerra. Cuanto más larga sea la guerra, más grande es su ejército. A diferencia de los Exteriores que combaten con energía bruta, el ejército de Hela combate con las técnicas exactas que los Rankers caídos usaron en vida — incluyendo técnicas que el grupo conoce de PNJs que murieron.</div>
+<div class="trait"><strong><span class="tt tt-l">Legendaria</span>La Última Frontera.</strong> 5 acciones legendarias. (1) Reclamar al Vivo (acción completa como legendaria en target adicional, 2 acciones). (2) Reforzar Helheim Expandido — el piso más recientemente convertido gana un "pulso de muerte": todos los vivos en él realizan SAL CON CD 26 o pierden 50 PG instantáneamente (3 acciones). (3) Convocar al Caído Más Poderoso — invoca el eco más poderoso de su ejército, usando el mayor Ranker muerto en la guerra como combatiente (1 uso total en toda la campaña).</div>
+</div>
+</div>
+</div>
+
+<!-- ROGUE & GAMBIT CORROMPIDOS -->
+<div id="rogue_corrupt" class="panel">
+<div class="corrupt-banner">
+<div class="cb-title">☠️ Rogue y Gambit Corrompidos — 《El Placer que Devora Mundos》</div>
+<div class="cb-sub">Dos Alto Rankers que aceptaron la semilla juntos · Los pisos que conquistan se convierten en su paraíso retorcido</div>
+<div class="cb-body">
+<p><strong>La corrupción de la pareja:</strong> Caos Insensato no corrompió a Rogue y Gambit por separado. Les ofreció la semilla como regalo mutuo — la posibilidad de tocarse de verdad, sin las restricciones de la absorción de Rogue, sin el peligro del PA cinético de Gambit. La semilla promete algo que llevan décadas imposibilitados: contacto físico total sin consecuencias. La aceptaron juntos.</p>
+<p><strong>Lo que la semilla les dio y lo que les quitó:</strong> Se pueden tocar. Finalmente. Sin guantes, sin distancia calculada. Pero la semilla transformó esa conexión en algo que escala sin límite — cada vez que se tocan, la Energía Exterior que los vincula crece. Necesitan más. Siempre más. Los pisos que conquistan son su nido — los convierten en espacios donde la lujuria y el deseo son la única fuerza que opera. <span class="purple-glow">Los Administradores de sus pisos son absorbidos literalmente — Rogue los toca con la palma y los vacía. Sus pisos son la oscuridad del deseo sin objeto, el placer sin final y sin significado.</span></p>
+<p><strong>Genosha bajo los corrompidos:</strong> Magneto no sabe lo que ocurrió hasta que regresa de la guerra y encuentra el Piso 35 transformado. La confrontación entre Magneto y Rogue y Gambit corrompidos es uno de los momentos más devastadores de la campaña post-Torre.</p>
+</div>
+</div>
+
+<div class="sb corrupt">
+<div class="sb-top">
+<div class="sb-stripe" style="background:linear-gradient(180deg,#E8A090,#9FE1CB)"></div>
+<div class="sb-info">
+<div class="sb-name">Rogue y Gambit《La Devoración Mutua · El Placer que No Sacia》</div>
+<div class="sb-sub">SOLO combaten juntos — separados son vulnerables · Sus habilidades combinadas son exponencialmente más poderosas</div>
+<div class="tags"><span class="tag tn">ENERGÍA EXTERIOR · Deseo</span><span class="tag tn">Solo combaten en pareja</span><span class="tag tc">Neutral — solo buscan su propio placer</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sb-section-label">Rogue Corrompida</div>
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">26</div><div class="sm">(+8)</div></div><div class="sc"><div class="sl2">AGI</div><div class="sv">24</div><div class="sm">(+7)</div></div><div class="sc"><div class="sl2">CON</div><div class="sv">∞</div><div class="sm">Semilla</div></div><div class="sc"><div class="sl2">INT</div><div class="sv">20</div><div class="sm">(+5)</div></div><div class="sc"><div class="sl2">PER</div><div class="sv">22</div><div class="sm">(+6)</div></div><div class="sc"><div class="sl2">PA+EXT</div><div class="sv">∞</div><div class="sm">Absorción</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 23</div><div class="ci"><strong>PG</strong> 800</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sb-section-label">Gambit Corrompido</div>
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">22</div><div class="sm">(+6)</div></div><div class="sc"><div class="sl2">AGI</div><div class="sv">28</div><div class="sm">(+9)</div></div><div class="sc"><div class="sl2">CON</div><div class="sv">22</div><div class="sm">(+6)</div></div><div class="sc"><div class="sl2">INT</div><div class="sv">24</div><div class="sm">(+7)</div></div><div class="sc"><div class="sl2">PER</div><div class="sv">26</div><div class="sm">(+8)</div></div><div class="sc"><div class="sl2">PA+EXT</div><div class="sv">∞</div><div class="sm">Cinética</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 22</div><div class="ci"><strong>PG</strong> 700</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-x">Exterior</span>El Toque que Todo lo Absorbe — Rogue sin guantes.</strong> Sin los guantes, la absorción de Rogue es permanente e inmediata al contacto. Todo ser que la toque (incluyendo ataques de cuerpo a cuerpo desprotegidos) realiza SAL CON CD 28 o pierde 2d8 de cada estadística (FUE, AGI, CON, INT, PER) permanentemente hasta que Rogue decida devolver lo absorbido (lo que nunca hace voluntariamente). La Energía Exterior amplifica esta absorción: puede absorber PA de Exteriores directamente — las defensas de los Exteriores no bloquean el contacto de Rogue.</div>
+<div class="trait"><strong><span class="tt tt-x">Exterior</span>La Carga del Deseo — Gambit sin límites.</strong> La Energía Exterior de Gambit no carga ya solo objetos físicos — carga el PA de otros seres al contacto. Si Gambit toca a cualquier ser, puede cargar su PA interno con energía cinética de Exterior. Al detonarlo (el mismo turno o cualquier turno posterior como acción bonus): el ser explota desde dentro causando 8d10+Exterior de daño a sí mismo y 5d10+Exterior de daño de área en radio 6 m. Los seres que fallaron las salvaciones del Piso de Rogue y Gambit son más susceptibles — su PA ya está contaminado.</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>La Sinergia del Deseo Infinito.</strong> Mientras Rogue y Gambit estén en el mismo combate y en radio de 18 m entre sí, ambos recuperan 30 PG y 20 PA Exterior por ronda automáticamente. Si uno de los dos cae a 0 PG, el otro entra en modo "Desesperación del Deseo": sus estadísticas se duplican durante 3 rondas, pero al cabo de esas 3 rondas queda en estado de Agotamiento Total independientemente del resultado del combate.</div>
+<div class="trait"><strong><span class="tt tt-a">Acción Combinada</span>El Abrazo que Devora.</strong> Solo usable cuando están adyacentes. Rogue y Gambit actúan simultáneamente en la misma acción: Rogue absorbe al objetivo (ver Toque), y mientras el objetivo está en contacto, Gambit carga el PA absorbido de ese objetivo con energía cinética Exterior. La detonación ocurre desde dentro del objetivo al inicio del siguiente turno: daño = el total de las estadísticas absorbidas por Rogue × 3 de daño de Fuerza+Exterior, sin salvación. Esta habilidad mata instantáneamente a cualquier ser de nivel equivalente inferior a 70.</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>Los Pisos del Deseo.</strong> Cada piso que controlan (actual: Pisos 35 y 36 — Genosha y el Bosque de la Noche Sin Fin) se convierte en un espacio de "deseo sin objeto". Mecánicamente: todos los seres que entran en esos pisos realizan SAL SAB CD 25 o quedan bajo el estado "Atracción Compulsiva" — se sienten irresistiblemente atraídos hacia Rogue y Gambit, con desventaja en todos los ataques dirigidos contra ellos. Los seres que fallen la salvación por 10 o más puntos se convierten en "adoradores" — defienden activamente a los corrompidos.</div>
+<div class="trait"><strong><span class="tt tt-l">Legendaria</span>El Paraíso Retorcido.</strong> 4 acciones legendarias cada uno (8 combinadas). El uso más devastador (requiere las 8 acciones combinadas): "La Creación del Nido" — durante 1 minuto, el piso donde combaten entra en resonancia completa con la Energía Exterior de la pareja. Toda criatura en el piso realiza SAL SAB CD 28 o cae en estado de "éxtasis exterior" — incapaz de atacar, de huir o de pensar en nada que no sea la presencia de la pareja, durante 3 rondas. Al final de esas 3 rondas, los afectados tienen sus PG reducidos a la mitad permanentemente hasta descanso largo en territorio no corrompido.</div>
+</div>
+</div>
+</div>
+
+<!-- CREADOR CORROMPIDO -->
+<div id="creador_corrupt" class="panel">
+<div class="corrupt-banner">
+<div class="cb-title">☠️ El Creador Corrompido — 《La Quimera de los Dioses Exteriores》</div>
+<div class="cb-sub">Si sobrevivió al Piso 50 · La semilla no lo corrompió — se la implantó él mismo voluntariamente</div>
+<div class="cb-body">
+<p><strong>La corrupción del Creador:</strong> A diferencia de Zeus, Hela, o Rogue y Gambit que recibieron la semilla de Caos Insensato como ofrenda o trampa, el Creador de Quimeras (si el DM decidió que sobrevivió en forma residual) <strong>se implantó la semilla voluntariamente</strong>. La razón: quería crear la quimera definitiva — una criatura fusionada con Energía Exterior. Y para eso necesitaba entender la Energía Exterior desde dentro.</p>
+<p><strong>El resultado:</strong> El Creador ya no crea quimeras biológicas. Crea <strong>Quimeras de Exterior</strong> — seres que combinan la biología modificada de las quimeras con la Energía Exterior de los Dioses del Vacío. Cada Quimera de Exterior es diferente. Ninguna es predecible. Y el Creador, que lleva una vida estudiando la mente de sus creaciones, entiende a los Dioses Exteriores mejor que cualquier otro ser vivo de la Torre — porque los estudia desde dentro de una de sus propias semillas.</p>
+</div>
+</div>
+
+<div class="sb corrupt">
+<div class="sb-top">
+<div class="sb-stripe" style="background:linear-gradient(180deg,#E8A090,#7C3AED)"></div>
+<div class="sb-info">
+<div class="sb-name">El Creador Corrompido《El Arquitecto de lo Imposible》</div>
+<div class="sb-sub">Forma corrompida voluntaria · Su cuerpo es ahora una quimera de sí mismo · Nivel equivalente 80 (recuperado y amplificado)</div>
+<div class="tags"><span class="tag tn">ENERGÍA EXTERIOR · Biología</span><span class="tag tn">Crea Quimeras de Exterior</span><span class="tag tc">Neutral — busca dominio intelectual</span></div>
+</div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="sg">
+<div class="sc"><div class="sl2">FUE</div><div class="sv">22</div><div class="sm">(+6)</div></div><div class="sc"><div class="sl2">AGI</div><div class="sv">24</div><div class="sm">(+7)</div></div><div class="sc"><div class="sl2">CON</div><div class="sv">28</div><div class="sm">(+9)</div></div><div class="sc"><div class="sl2">INT</div><div class="sv">34</div><div class="sm">(+12)</div></div><div class="sc"><div class="sl2">PER</div><div class="sv">28</div><div class="sm">(+9)</div></div><div class="sc"><div class="sl2">PA+EXT</div><div class="sv">200</div><div class="sm">Biológico+Ext.</div></div>
+</div>
+<div class="cr"><div class="ci"><strong>CA</strong> 24 (cuerpo quimérico)</div><div class="ci"><strong>PG</strong> 900 + regenera 25 PG/ronda</div></div>
+</div>
+<div class="div"></div>
+<div class="sec">
+<div class="trait"><strong><span class="tt tt-x">Exterior</span>Modificación en Combate — Versión Exterior.</strong> El Creador puede modificar biológicamente a cualquier ser en radio de 6 m como acción — incluyendo a los jugadores. Con la Energía Exterior amplificada, la salvación es CON CD 32. Si falla: el objetivo sufre una "modificación de Exterior" — el DM elige qué parte de su anatomía se transforma. Las transformaciones de Exterior no son reversibles con curación convencional — requieren el Amrita de Vishnu o una intervención de Hefesto.</div>
+<div class="trait"><strong><span class="tt tt-a">Acción</span>Invocar Quimera de Exterior.</strong> PA Exterior: 40. Crea instantáneamente una Quimera de Exterior única — el DM la diseña en el momento según lo que el Creador tomó de los combates previos del encuentro. Si el grupo usó la Llama Divina en este combate: la Quimera es inmune al fuego. Si usaron el Arte Marcial: la Quimera tiene un flujo de PA que el Arte no puede predecir. El Creador aprende y adapta en tiempo real. Máximo 3 Quimeras activas.</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>El Archivo Viviente de los Exteriores.</strong> El Creador es el único ser de la Torre que entiende la anatomía de los Dioses Exteriores desde dentro. Como aliado (si el grupo logra negociar con él): puede revelar las vulnerabilidades exactas de cualquier Exterior que haya estudiado — información que equivale a 5 puntos de Comprensión inmediatos en el combate contra ese Exterior. Pero negociar con el Creador corrompido tiene un precio que él siempre establece en "material de estudio" — el grupo o los aliados del grupo.</div>
+<div class="trait"><strong><span class="tt tt-p">Pasiva</span>Control de Pisos por Modificación.</strong> Los pisos bajo control del Creador (actualmente: el Piso 50 que fue suyo, recuperado) tienen una propiedad única: todos los seres que no sean aliados suyos sufren "modificación ambiental" pasiva — cada hora en el piso, el DM tira 1d6 y en resultado 1 aplica una modificación menor al personaje (pérdida de 1 punto en una estadística aleatoria, recuperable con descanso largo fuera del piso). Los Jugadores que pasaron por el Piso 50 antes del colapso son parcialmente inmunes — el Creador los estudió y sus modificaciones en ellos requieren resultado 1-2 en 1d6.</div>
+</div>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Post-Torre y Versiones Corrompidas. La corrupción de Zeus por la semilla de Desesperación, Hela como Reina sin Fronteras, Rogue y Gambit como la Devoración Mutua, y el Creador como Arquitecto de Quimeras Exteriores — todos basados en mecánicas canónicas de la novela con D&D 2024.</p>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

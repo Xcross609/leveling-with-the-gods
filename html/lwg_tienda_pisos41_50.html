@@ -1,0 +1,448 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#1A56BD;margin:.4rem 0;letter-spacing:.4em}
+
+/* TABS PRINCIPALES — dos bloques */
+.nav-main{display:flex;gap:3px;margin:.6rem 0 .4rem;border-bottom:2px solid var(--color-border-secondary);padding-bottom:.4rem;flex-wrap:wrap}
+.nav-main button{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;border:.5px solid var(--color-border-secondary);border-bottom:none;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav-main button.active{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-main button.btn-a.active{border-color:#1A56BD;color:#1A56BD}
+.nav-main button.btn-b.active{border-color:#7C3AED;color:#7C3AED}
+@media(prefers-color-scheme:dark){.nav-main button.btn-a.active{color:#93B8F5}.nav-main button.btn-b.active{color:#D8B4FE}}
+.block{display:none}.block.active{display:block}
+
+/* TABS SECUNDARIOS */
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:.5px solid var(--color-border-secondary)}
+.nav button{font-family:'Cinzel',serif;font-size:7.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.panel{display:none}.panel.active{display:block}
+
+/* BANNER */
+.shop-banner{border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0 .9rem}
+.sb-a{background:var(--color-background-secondary);border-left:4px solid #1A56BD}
+.sb-b{background:var(--color-background-secondary);border-left:4px solid #7C3AED}
+.sb-title-a{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#1A56BD;margin-bottom:.2rem}
+.sb-title-b{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#7C3AED;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.sb-title-a{color:#93B8F5}.sb-title-b{color:#D8B4FE}}
+.sb-body{font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+
+/* TABLA */
+.t{width:100%;border-collapse:collapse;font-size:11px;margin:.4rem 0 .9rem}
+.t th{font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:.09em;text-transform:uppercase;padding:4px 6px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:5px 6px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{opacity:.88}
+.n{font-weight:700;color:var(--color-text-primary);font-size:11.5px}
+.d{color:var(--color-text-secondary);font-size:10px;margin-top:2px;line-height:1.4}
+.pr-a{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#1A56BD}
+.pr-b{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#7C3AED}
+@media(prefers-color-scheme:dark){.pr-a{color:#93B8F5}.pr-b{color:#D8B4FE}}
+.cp{font-size:9px;font-style:italic;color:var(--color-text-tertiary)}
+
+/* rangos */
+.tag{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.tc{background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-secondary)}
+.ts{background:#E5E7EB;color:#374151}
+.to{background:#FAEEDA;color:#854F0B}
+.tr2{background:#E8F0FE;color:#1A56BD}
+.trr{background:#F3E8FF;color:#7C3AED}
+.tep{background:#FDF2F8;color:#9D174D}
+@media(prefers-color-scheme:dark){.tc{background:#1F2937;color:#9CA3AF}.ts{background:#374151;color:#D1D5DB}.to{background:#412402;color:#FAC775}.tr2{background:#0D2451;color:#93B8F5}.trr{background:#2E1065;color:#D8B4FE}.tep{background:#500724;color:#F9A8D4}}
+.canon{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}}
+.excl{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#E8F0FE;color:#1A56BD;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.restri{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FEF3C7;color:#92400E;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.excl{background:#0D2451;color:#93B8F5}.restri{background:#422006;color:#FCD34D}}
+
+/* sección interna */
+.sec{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .3rem;padding-bottom:2px;border-bottom:.5px solid}
+.sec-a{color:#1A56BD;border-color:#93B8F5}
+.sec-b{color:#7C3AED;border-color:#D8B4FE}
+@media(prefers-color-scheme:dark){.sec-a{color:#93B8F5;border-color:#0D2451}.sec-b{color:#D8B4FE;border-color:#2E1065}}
+
+.nota{font-size:10px;color:var(--color-text-tertiary);font-style:italic;margin:.2rem 0 .5rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.4rem .7rem;font-size:10.5px;color:var(--color-text-secondary);margin:.3rem 0 .6rem;line-height:1.5}
+.alerta strong{color:var(--color-text-primary)}
+.alerta ul{padding-left:1.1rem;margin-top:.2rem}
+.alerta li{font-size:10px;margin-bottom:.15rem}
+
+/* AUDIENCIA */
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;margin:.5rem 0}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.25rem 0;font-size:11px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary);flex:1;font-size:10.5px}
+.aud-val-a{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#1A56BD;white-space:nowrap}
+.aud-val-b{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#7C3AED;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val-a{color:#93B8F5}.aud-val-b{color:#D8B4FE}}
+
+.fn{font-size:9.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tiendas de los Pisos 41 al 50</div>
+<div class="ch-sub">Dos bloques · Acceso al Cielo (41-48) · La Prueba del Cementerio (49-50)</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav-main">
+<button class="btn-a active" onclick="showBlock('bl_a')">☁️ Puertas del Cielo — Pisos 41-48</button>
+<button class="btn-b" onclick="showBlock('bl_b')">🌑 El Cementerio del Cielo — Pisos 49-50</button>
+</div>
+
+<!-- ═══════════ BLOQUE A: PISOS 41-48 ═══════════ -->
+<div id="bl_a" class="block active">
+<div class="nav">
+<button class="active" onclick="showPanel('a_info','bl_a')">📋 Info</button>
+<button onclick="showPanel('a_consumibles','bl_a')">🧪 Consumibles</button>
+<button onclick="showPanel('a_armas','bl_a')">🗡️ Armas</button>
+<button onclick="showPanel('a_armaduras','bl_a')">🛡️ Armaduras</button>
+<button onclick="showPanel('a_accesorios','bl_a')">💍 Accesorios</button>
+<button onclick="showPanel('a_habilidades','bl_a')">⚡ Habilidades</button>
+<button onclick="showPanel('a_huevos','bl_a')">🥚 Huevos</button>
+<button onclick="showPanel('a_materiales','bl_a')">⚒️ Materiales</button>
+<button onclick="showPanel('a_audiencia','bl_a')">📞 Audiencia</button>
+</div>
+
+<!-- A INFO -->
+<div id="a_info" class="panel active">
+<div class="shop-banner sb-a">
+<div class="sb-title-a">☁️ Tienda del Reino Celestial — Pisos 41 al 48</div>
+<div class="sb-body">
+<p><strong>El bloque más opresivamente bello de toda la Torre:</strong> El Reino Celestial es un gremio que usa la perfección estética como herramienta de control. Sus tiendas son impecables — bien iluminadas, bien organizadas, con Emisarios en bata celestial que sonríen con una amabilidad que el grupo ya habrá aprendido a no tomarse en serio. Los objetos son extraordinarios. Los precios también.</p>
+<p><strong>Inicio del Tramo Ranker:</strong> A partir del Piso 41 los precios escalan en el multiplicador ×4 respecto al Tutorial. Las restricciones de protocolo del Reino Celestial se aplican al sistema de tienda: el grupo con "falta grave de protocolo" acumulada en el Kit tiene un 20% de recargo sobre todos los precios. Los Jugadores con "Reconocido por el Cielo" en el Kit tienen un 10% de descuento.</p>
+<p><strong>Estructura del bloque:</strong> Los Pisos 41 (Frontera Neutral), 42-43 (Entrada y Jardín), 44 (los Tres Niños Preciosos), 45-47 (Li Jing, Generales, Lago del Dragón), 48 (Antesala) comparten una única tienda gestionada por los Emisarios del Canciller Li Jing. El catálogo cambia ligeramente entre los sub-bloques internos, pero el Lackey del Piso 41 tiene acceso a casi todo el catálogo desde el primer día.</p>
+<p><strong>Objetos de los Tres Niños Preciosos:</strong> Los Tres Tesoros Sagrados (Kusanagi no Tsurugi, Magatama Jewel, Yata no Kagami) NO están en tienda. Fueron recompensas de Prueba para los propios Tres Niños Preciosos y el Sistema bloquea su venta. Lo que sí está disponible son réplicas menores inspiradas en ellos.</p>
+<p><strong>PT esperados:</strong> 300.000 – 800.000 PT. El tramo más caro de la Torre en términos absolutos hasta este punto. Primer bloque donde los objetos de rango Divino aparecen en el catálogo como objetos teóricos (el Lackey los lista pero admite que no tiene stock y que "obtenerlos requiere una conversación diferente").</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricción narrativa absoluta:</strong> Los Melocotones de Inmortalidad del Jardín Celestial (Piso 43) no se venden. Nunca. En ninguna condición. El Sistema los bloquea como "recompensa de evento especial irrepetible" vinculada a Son OhGong. Si el grupo pregunta al Lackey, este mira hacia otro lado. Si insisten, el Kit muestra "objeto no catalogado en el sistema comercial de la Torre".</div>
+</div>
+
+<!-- A CONSUMIBLES -->
+<div id="a_consumibles" class="panel">
+<div class="sec sec-a">🧪 Consumibles — Reino Celestial (Pisos 41-48)</div>
+<p class="nota">Los consumibles del Reino Celestial son los más refinados de la Torre. No tienen olor, no tienen sabor, y sus efectos son tan precisos que apenas se sienten. El Reino Celestial llama a esta cualidad "elegancia". Cualquier médico lo llamaría "eficiencia pura".</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Elixir de las Nubes Celestiales</div><div class="d">Líquido blanco opaco servido en frasco de jade. Inodoro, insaboro. El estándar de curación del bloque.</div></td><td><span class="tag tr2">Raro</span></td><td>Recupera todos los PG y 80 PA. Elimina todos los estados de rango Raro o inferior. Durante 30 minutos: el portador regenera 5 PG y 3 PA por ronda. No puede usarse más de 1 vez por combate</td><td class="pr-a">40.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Píldora Celestial de Concentración de PA</div><div class="d">Una píldora dorada del tamaño de un garbanzo. Los Jugadores la llaman "la píldora que hace que todo funcione mejor".</div></td><td><span class="tag tr2">Raro</span></td><td>Durante 1 hora: el PA máximo del portador sube en +60 temporales, el coste de todas las Habilidades se reduce en 8 PA, y la regeneración de PA se duplica. Al expirar: sin Agotamiento si el portador no superó el doble de su PA máximo normal durante la hora. Acumulable con otras fuentes de PA</td><td class="pr-a">50.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Néctar Celestial — Grado Ranker <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el néctar del Reino Celestial en su versión no diluida. No el néctar de los Dioses del Olimpo — el del Cielo, con propiedades de PA de Divinidad precursora. El Lackey lo vende con un documento de responsabilidad firmado.</div></td><td><span class="tag trr">Épico</span></td><td>Recupera todos los PG, todos los PA y elimina TODOS los estados alterados incluyendo Maldición de nivel Épico. Durante 24 horas: el portador tiene +10 a todas las estadísticas y sus ataques tienen +3d10 de PA de Luz Celestial adicional. El Kit registra el consumo como "contacto con PA de Divinidad precursora". 1 por grupo por bloque</td><td class="pr-a">150.000 PT</td><td class="cp">Excelente o superior · 1 por grupo</td></tr>
+<tr><td><div class="n">Pergamino de Protocolo Celestial — Versión Avanzada <span class="excl">EXCLUSIVO</span></div><div class="d">Una versión expandida del protocolo oficial. Incluye las 13 reglas, la decimotercera no escrita incluida. Solo este Lackey lo vende — porque fue él quien redactó la decimotercera.</div></td><td><span class="tag tr2">Raro</span></td><td>No es un consumible tradicional. Al estudiarlo (30 minutos): el portador tiene ventaja en todas las tiradas sociales con NPCs del Reino Celestial durante todo el bloque. Además: el portador no puede cometer errores de protocolo involuntarios (el Kit avisa antes de que ocurran). Inmunidad a los recargos de precio por faltas de protocolo. Uso único</td><td class="pr-a">20.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Fruto Carmesí del Jardín Celestial <span class="excl">EXCLUSIVO</span></div><div class="d">No es el Melocotón de la Inmortalidad. Es un fruto de las ramas bajas del jardín — los que la Guardiana permite que caigan. Aun así, tiene PA residual del jardín.</div></td><td><span class="tag tr2">Raro</span></td><td>Recupera 5d10+15 PG y 50 PA al instante. Efecto permanente menor: +2 a CON. Si el portador ya consumió uno anteriormente en esta campaña: los efectos permanentes no se acumulan (solo el primer fruto otorga el +2 permanente). El Lackey vende máximo 2 por grupo</td><td class="pr-a">60.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Incienso del Templo Celestial</div><div class="d">El incienso que se quema en los templos del Cielo. El PA de Luz que libera tiene propiedades de purificación y de concentración simultáneas.</div></td><td><span class="tag tr2">Raro</span></td><td>Quemado durante un descanso largo: todos los miembros del grupo recuperan el doble de PA y PG de lo normal durante ese descanso. También purifica entornos — el área de 30 m donde se quema queda libre de ilusiones y efectos de PA de Oscuridad durante 8 horas. 5 unidades por set</td><td class="pr-a">25.000 PT por set</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Antídoto Absoluto del Canciller</div><div class="d">Li Jing tiene acceso a los mejores alquimistas del Reino Celestial. Este antídoto fue desarrollado para los generales del ejército celestial.</div></td><td><span class="tag trr">Épico</span></td><td>Elimina CUALQUIER veneno, maldición, enfermedad o alteración de estado de cualquier nivel — incluyendo efectos de PA no clasificado (Genosha), PA dual (Piso 32) y semillas de corrupción de nivel básico. No afecta a semillas de Caos Insensato de nivel avanzado. 1 uso</td><td class="pr-a">80.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A ARMAS -->
+<div id="a_armas" class="panel">
+<div class="sec sec-a">🗡️ Armas — Reino Celestial</div>
+<p class="nota">Las armas del Reino Celestial son de PA de Luz y de PA de Trueno Celestial — el tipo de PA que los Tres Niños Preciosos amplificaron durante su ascenso. Ninguna tiene PA de Oscuridad (el protoloco lo prohíbe en el catálogo). Primer bloque con objetos de rango Épico en el catálogo estándar.</p>
+<div class="sec sec-a">Raro — Catálogo General</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Lanza de Luz Celestial</div><div class="d">El arma estándar de los generales del Ejército Celestial. Diseño de Li Jing, forja de los artesanos del Piso 46.</div></td><td><span class="tag tr2">Raro</span></td><td>+8 a golpear. 5d8+14 perforante + 3d8 de PA de Luz Celestial. La lanza regresa a la mano como acción bonus (PA: 5). Los objetivos impactados realizan SAL AGI CD 22 o quedan Marcados: el próximo ataque de cualquier aliado contra ese objetivo tiene ventaja. 3 usos de Marcado por combate</td><td class="pr-a">180.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Bastón del Conocimiento Celestial</div><div class="d">El tipo de bastón que usan los funcionarios de alto rango del Reino Celestial — los que saben más de lo que dicen.</div></td><td><span class="tag tr2">Raro</span></td><td>+8 a golpear con habilidades. 4d8+INT de PA de Luz. Reduce coste de PA en 12 para todas las habilidades. Pasiva de conocimiento: el portador detecta automáticamente cuando alguien en radio de 6 m está mintiendo (el flujo de PA fluctúa al mentir, el bastón lo amplifica para que sea detectable). Los Archivistas Élficos y Li Jing reconocen este bastón como símbolo de autoridad burocrática</td><td class="pr-a">200.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Espada de Tormenta de Susanoo — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Susanoo es maestro de la espada y uno de los mejores espadachines conocidos en la Torre. Su estilo de Tormenta es devastador. Esta réplica captura el 25% del original — pero ese 25% ya es extraordinario.</div></td><td><span class="tag tr2">Raro</span></td><td>+9 a golpear. 5d10+15 córtante + 3d10 de PA de Tormenta. Propiedades: (1) Estilo de Tormenta: después de cada ataque exitoso, el portador puede realizar un movimiento de hasta 3 m como bonus sin provocar oportunidades. (2) Furia de Tormenta: 1/combate, realiza 4 ataques en lugar de 1 con el bono de daño completo. El PA de Tormenta ignora armaduras de PA de nivel Raro o inferior</td><td class="pr-a">350.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Arco de Luz de Amaterasu — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Amaterasu tiene propiedades de luz solar que cauteriza. Su arco en la novela dispara rayos de luz que no pueden ser detenidos. La réplica tiene el 20% de esas propiedades.</div></td><td><span class="tag tr2">Raro</span></td><td>+9 a golpear a distancia. 5d8+AGI de PA de Luz Solar. Alcance 90/360 m. Las flechas de Luz Solar no pueden ser desviadas ni bloqueadas por escudos de PA de nivel Raro o inferior (atraviesan). Propiedades: (1) Cauterización: las heridas infligidas no se curan por métodos convencionales durante 3 rondas. (2) Flecha Solar Cargada (PA: 60, 1/combate): daño ×3 y el objetivo queda Cegado (SAL AGI CD 24, sin éxito = ceguera permanente hasta curación específica)</td><td class="pr-a">380.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+<div class="sec sec-a">Épico — CP Shop</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Pagoda de Li Jing — Réplica Funcional <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Li Jing el Rey Celestial Portador de Pagoda. La Pagoda es el símbolo de su autoridad y tiene propiedades de supresión de PA. La réplica funcional fue autorizada por Li Jing mismo — una de sus decisiones más controvertidas.</div></td><td><span class="tag tep">Épico</span></td><td>Arma/Accesorio: +6 CA pasivo. Activo (PA: 50): la Pagoda crea un campo de supresión de PA de 12 m de radio durante 3 rondas. En ese campo: todos los seres (aliados y enemigos) tienen sus costes de PA aumentados en ×2. El portador es inmune a este efecto. El campo bloquea teleportación, invisibilidad de PA y cualquier efecto de desplazamiento de PA dentro del área. 1 uso por combate. El Kit registra al portador como "portador de autoridad celestial"</td><td class="pr-a">600.000 PT</td><td class="cp">Solo Excelente o Mítico</td></tr>
+<tr><td><div class="n">Magatama Jewel — Réplica Menor <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Magatama Jewel es uno de los Tres Tesoros Sagrados de los Tres Niños Preciosos. Elimina el miedo y drena el poder de los oponentes. La réplica menor tiene el 15% del poder del original — pero ese 15% del Magatama sigue siendo extraordinario.</div></td><td><span class="tag tep">Épico</span></td><td>Accesorio: el portador es inmune al Miedo y al Charme de cualquier nivel. Pasiva activa: todos los aliados en radio 12 m del portador tienen inmunidad al Miedo. Activo (PA: 60, 1/combate): drena el poder de los adversarios — todos los enemigos en radio 12 m realizan SAL CON CD 26 o pierden el 30% de su PA actual y lo transfieren al portador (máximo 100 PA transferido). Lo que drena un enemigo lo gana el portador</td><td class="pr-a">700.000 PT</td><td class="cp">Solo Mítico en alguna Prueba del bloque</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A ARMADURAS -->
+<div id="a_armaduras" class="panel">
+<div class="sec sec-a">🛡️ Armaduras — Reino Celestial</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura del General Celestial</div><div class="d">La armadura estándar de los generales del Ejército Celestial. Dorada con reflejos de PA de Luz. Imponente.</div></td><td><span class="tag tr2">Raro</span></td><td>+12 CA. Resistencia a daño físico (reduce 12) y PA de Oscuridad (reduce 14). El portador no puede ser Aterrado ni Charmado. Aura de Autoridad: criaturas de nivel equivalente inferior al portador en radio 9 m realizan SAL SAB CD 22 o no atacan primero. En el territorio del Reino Celestial: los guardias del bloque reconocen la armadura y no intervienen en combates del portador sin orden directa</td><td class="pr-a">300.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Manto de Tsukuyomi — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Tsukuyomi es el dios lunar, el más silencioso de los Tres. Su manto tiene propiedades de luz lunar que confunden y atraen. La réplica tiene el 20% del original.</div></td><td><span class="tag tr2">Raro</span></td><td>+5 CA. Pasiva de Luz Lunar: el portador emite un campo de luz lunar suave que hace que los ataques de PA de enemigos que fallen tengan un 30% de redirigirse hacia otros enemigos (el Lackey dice "confusión gravitacional lunar"). Activo (PA: 45): Ilusión Lunar — el portador crea 3 duplicados de PA de Luz Lunar durante 4 rondas. Los ataques que fallen contra el portador pueden impactar en un duplicado (el duplicado absorbe el ataque y desaparece)</td><td class="pr-a">320.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Armadura del Ritual Celestial <span class="excl">EXCLUSIVO</span></div><div class="d">La armadura que los participantes del Ritual del Piso 42 (la primera Prueba del bloque) usan. Funcional para el protocolo y para el combate simultáneamente. El Lackey la vende a quienes superaron el Piso 42 con Notable o superior.</div></td><td><span class="tag tr2">Raro</span></td><td>+10 CA. Sin penalización de movimiento ni Sigilo. Las tiradas sociales del portador con NPCs del Reino Celestial tienen +4. Resistencia a daño de PA de cualquier tipo de nivel Raro (reduce 8). El protocolo integrado en la armadura alerta al portador antes de que cometa una falta de protocolo (el Kit vibra discretamente)</td><td class="pr-a">250.000 PT</td><td class="cp">Notable en Piso 42 o superior</td></tr>
+<tr><td><div class="n">Casco de Amaterasu — El Resplandor Solar <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Amaterasu es la diosa del sol, la más poderosa de los Tres en términos de autoridad celestial. Su casco emite la luz del amanecer. La réplica lo hace durante periodos limitados.</div></td><td><span class="tag tep">Épico</span></td><td>+6 CA. Pasiva: el portador emite una luz solar que hace que las criaturas de PA de Oscuridad tengan desventaja en todos los ataques contra el portador. Activo (PA: 70, 1/combate): el casco emite el "Amanecer de Amaterasu" — un pulso de Luz Solar en radio 18 m: 10d10 de Luz Solar a todos los enemigos en el área (SAL AGI CD 26 para mitad), los que fallen quedan Cegados 5 rondas. Las criaturas de PA de Oscuridad no tienen tirada de salvación contra este efecto</td><td class="pr-a">550.000 PT</td><td class="cp">Solo Excelente o Mítico</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A ACCESORIOS -->
+<div id="a_accesorios" class="panel">
+<div class="sec sec-a">💍 Accesorios — Reino Celestial</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Tablilla de Jade del Canciller <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los funcionarios celestiales llevan tablillas de jade que identifican su rango. Esta es la versión para "visitantes de alto nivel" — aprobada por Li Jing personalmente.</div></td><td><span class="tag tr2">Raro</span></td><td>+4 PA. El portador es reconocido como "visitante de nivel distinguido" por todos los NPCs del Reino Celestial — sin necesidad de protocolo adicional. Acceso automático a los Pisos 42-48 sin Prueba de registro (la Prueba sigue existiendo para los demás). En negociaciones con el Canciller o sus representantes: +6 a tiradas sociales. El Jade Emperador nota quién lleva esta tablilla — lo registra como "persona de interés"</td><td class="pr-a">80.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Escama del Dragón del Lago Celestial <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Dragón del Lago Celestial del Piso 47 tiene una escama suelta que se puede recoger en la única ronda en que está en superficie. Si el grupo la obtuvo como recompensa de Prueba, el Lackey la puede mejorar en accesorio. Si no la tiene, el Lackey no la tiene en stock — solo puede comprar la versión menor.</div></td><td><span class="tag tep">Épico</span></td><td>La versión mejorada por el Lackey de la escama de Prueba. +5 CA permanente. Resistencia permanente a PA de Luz y PA de Agua (reduce 12 cada uno). El portador tiene respiración acuática y visión perfecta bajo el agua. En el bloque del Reino Celestial: el Dragón del Lago reconoce al portador y no atacará salvo que sea atacado primero. Versión menor en tienda (sin ser mejorada por el Lackey): +3 CA, sin resistencias · 120.000 PT</td><td class="pr-a">200.000 PT (versión mejorada) · 120.000 PT (versión menor)</td><td class="cp">La versión mejorada requiere tener la escama de Prueba</td></tr>
+<tr><td><div class="n">Anillo del Reconocimiento del Cielo</div><div class="d">El anillo que el Reino Celestial entrega a aliados formales. Más que un símbolo — un canal de comunicación.</div></td><td><span class="tag tr2">Raro</span></td><td>+5 PA máximo. El Reino Celestial puede contactar al portador a través del Kit (el anillo actúa como canal). Los guardianes del bloque tratan al portador como aliado menor. En negociaciones con el Jade Emperador: la presencia del anillo hace que el Jade Emperador reconozca al portador como "inversión del Reino" — lo que limita su capacidad de actuar en contra del portador directamente sin violar protocolo</td><td class="pr-a">100.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Moneda del Pago Celestial <span class="excl">EXCLUSIVO</span></div><div class="d">Una moneda de jade que el Reino Celestial emite como "deuda de favor". Cuando el portador la presenta a cualquier NPC del bloque, ese NPC debe proporcionar un favor de nivel proporcional a su rango.</div></td><td><span class="tag trr">Épico</span></td><td>Uso único. Puede ser presentada a cualquier NPC del Reino Celestial de rango Notable o superior (incluyendo los Tres Niños Preciosos, Li Jing o el Jade Emperador). El NPC proporciona UN favor que no viole sus principios — pero el favor puede ser información clasificada, acceso a áreas restringidas, o un objeto de su posesión personal. El favor es vinculante por el protocolo del Cielo. Li Jing tiene 3 de estas en reserva para "casos excepcionales"</td><td class="pr-a">400.000 PT</td><td class="cp">Solo Mítico</td></tr>
+<tr><td><div class="n">Inventario del Funcionario Celestial</div><div class="d">El inventario que usan los altos funcionarios del Reino Celestial. Protocolo garantizado incluido.</div></td><td><span class="tag tr2">Raro</span></td><td>Capacidad 2.000 kg sin peso. El inventario tiene un módulo de "protocolo automático": cuando el portador está en el Reino Celestial, el Kit sugiere la respuesta de protocolo correcta antes de que el portador la necesite. Sistema de alerta: el Kit avisa 30 segundos antes de cualquier potencial violación de protocolo. 10 ranuras rápidas. La apariencia externa del inventario es la de una tablilla de jade (no detectable como inventario dimensional)</td><td class="pr-a">150.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A HABILIDADES -->
+<div id="a_habilidades" class="panel">
+<div class="sec sec-a">⚡ Habilidades — Reino Celestial (Pisos 41-48)</div>
+<p class="nota">Las habilidades del Reino Celestial se dividen en tres categorías: las de PA de Luz Celestial (las más accesibles), las de PA de Tormenta Solar (de los Tres Niños Preciosos), y las habilidades de protocolo y conocimiento (únicas del bloque). El Arte Marcial de los Cinco Puntos Nivel IV ya no está disponible aquí — el Consejo de Dragones lo tenía porque su origen es el Culto del Dragón.</p>
+<div class="sec sec-a">Raro — PA de Luz Celestial</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Torrente de Luz Celestial</div><div class="d">La habilidad de PA de Luz estándar del Ejército Celestial. Devastadora en entornos abiertos.</div></td><td><span class="tag tr2">Raro</span></td><td>Activo (PA: 55): el portador libera un torrente de Luz Celestial en cono de 15 m. 8d12+INT de PA de Luz Celestial. SAL AGI CD 24 para mitad. Los que fallen quedan Cegados 3 rondas. Los de PA de Oscuridad no tienen tirada de salvación. En el territorio del Reino Celestial: el daño aumenta a 10d12</td><td class="pr-a">250.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Barrera del Cielo — Escudo Celestial</div><div class="d">La primera habilidad de barrera que puede reflejar además de absorber. El estándar defensivo del bloque.</div></td><td><span class="tag tr2">Raro</span></td><td>Activo (PA: 40): barrera de PA de Luz Celestial. Absorbe hasta 200 puntos de daño de cualquier fuente. Si la barrera absorbe 100 o más puntos en un solo impacto: contrarresta automáticamente con 3d10+INT de Luz Celestial al atacante (sin tirada de ataque — es el exceso de PA que rebota). 2 usos por combate. Los ataques de PA de Oscuridad que impacten la barrera se neutralizan sin daño absorbido</td><td class="pr-a">220.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Llamada del Ejército Celestial <span class="excl">EXCLUSIVO</span></div><div class="d">No invoca al ejército real — invoca constructos de PA con la forma de soldados celestiales. El protocolo del bloque la clasifica como "habilidad de apoyo de nivel medio".</div></td><td><span class="tag tr2">Raro</span></td><td>Activo (PA: 70, 1/combate): invoca 1d4+2 Soldados Celestiales de PA (CA 18, PG 80 cada uno, Lanza de Luz +9, 3d8+7 de Luz). Los soldados actúan en el turno del portador como bonus. Duran 5 rondas. En el territorio del Reino Celestial: los soldados reales del bloque no atacarán a los constructos (los reconocen como aliados de facto)</td><td class="pr-a">300.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+<div class="sec sec-a">Épico — Habilidades de los Tres Niños Preciosos</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Tormenta de Susanoo — Versión Básica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Susanoo lidera la vanguardia y su PA de Tormenta es el más destructivo de área de los Tres. La versión básica de tienda captura el principio sin la divindad.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 80): invoca una tormenta de PA en área de 24 m de radio durante 5 rondas. Cada ronda: 2d6 rayos de PA de Tormenta caen en puntos dentro del área (cada uno +10 a golpear, 5d10+INT). Los aliados en el área son inmunes. El portador tiene ventaja en todos sus ataques mientras la tormenta esté activa. 1 uso por combate</td><td class="pr-a">550.000 PT</td><td class="cp">Solo Excelente o Mítico</td></tr>
+<tr><td><div class="n">Visión Lunar de Tsukuyomi <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Tsukuyomi tiene ojos que pueden ver todo. Su habilidad de análisis es la más avanzada de los Tres. La versión de tienda es una fracción de esa capacidad.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva permanente: el portador ve el PA de todos los seres en radio ilimitado en el mismo piso. Las mentiras son visibles como distorsiones de PA. Las trampas de PA son detectadas automáticamente. Activo (PA: 50): durante 5 rondas, puede ver 1 turno al futuro para todos los seres en radio de 30 m — sabe exactamente qué harán antes de que lo hagan. Durante esas rondas, el portador no puede ser sorprendido ni recibir Críticos</td><td class="pr-a">700.000 PT</td><td class="cp">Solo Mítico en alguna Prueba del bloque</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A HUEVOS -->
+<div id="a_huevos" class="panel">
+<div class="sec sec-a">🥚 Huevos — Reino Celestial</div>
+<p class="nota">Las criaturas del Reino Celestial son las más disciplinadas de la Torre — el bloque de procedencia las forma. Sus huevos incuban con protocolos específicos que el Lackey explica en detalle. Primer bloque con criaturas de PA de Divinidad precursora disponibles en tienda.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo de Fénix Celestial — Linaje del Cielo <span class="excl">EXCLUSIVO</span></div><div class="d">El fénix del bloque Celestial. Su fuego es blanco-dorado, no naranja. El Lackey lo llama "el ave que nunca debería morir". Incubación: 28 días bajo luz solar directa constante.</div></td><td><span class="tag tr2">Raro</span></td><td>Fénix Celestial: CA 23, PG 300. Garra de Fuego Celestial +15 (5d10+13 + 3d10 de Fuego Celestial). Vuelo 54 m. Resurrección Perfecta: renace con todos sus PG instantáneamente (sin delay, sin límite de veces por combate — pero solo 1 vez por turno). Aura de Luz Celestial: radio 9 m, las criaturas de PA de Oscuridad en el aura tienen −4 a golpear. Escala al 80% hasta nivel equiv. 100</td><td class="pr-a">400.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Huevo del Dragón del Lago Celestial — Cría <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Dragón del Lago Celestial del Piso 47 es guardián soberano. Este huevo es de una cría que el Dragón permitió que el Consejo pusiera en tienda — una en décadas. Incubación: 42 días en agua celestial (el Lackey provee el agua a un precio adicional de 20.000 PT).</div></td><td><span class="tag tep">Épico</span></td><td>Cría del Dragón del Lago Celestial: CA 25, PG 500. Zarpazo +18 (6d12+16). Soplo de Agua Celestial (línea 27 m, 10d10 de Agua + 5d10 de Luz, SAL CON CD 27 para mitad). Vuelo 45 m, nado ilimitado. PA de Agua y Luz dual. El Dragón del Lago del Piso 47 reconocerá a la cría como descendiente y al portador como "custodio del linaje". Escala al 80% hasta nivel equiv. 110</td><td class="pr-a">700.000 PT</td><td class="cp">Solo Mítico en Piso 47 · 1 por campaña</td></tr>
+<tr><td><div class="n">Huevo de Grulla Celestial</div><div class="d">El ave mensajera del Reino Celestial. Más inteligente que cualquier animal convencional — puede transmitir mensajes completos con matices emocionales. Incubación: 14 días en silencio absoluto.</div></td><td><span class="tag tr2">Raro</span></td><td>Grulla Celestial: CA 20, PG 200. Ala +13 (3d8+10). Vuelo 60 m. Mensajera perfecta: puede llevar mensajes a cualquier ser en la Torre que el portador haya conocido, independientemente de la distancia (dentro del sistema de la Torre). Los mensajes incluyen la entonación y las emociones del portador. En el Reino Celestial: los guardias no interceptan sus mensajes. Escala al 80% hasta nivel equiv. 85</td><td class="pr-a">250.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Huevo del Guardián Celestial — Forma Menor</div><div class="d">Los guardianes del bloque en su versión de compañero. No tienen la misma escala que los guardianes reales del Ejército — pero la filosofía de PA es idéntica. Incubación: 21 días con entrenamiento marcial diario del futuro propietario.</div></td><td><span class="tag trr">Épico</span></td><td>Guardián Celestial Menor: CA 24, PG 400. Puño de Luz +17 (6d10+14 + 3d8 de PA de Luz Celestial). No tiene forma fija — adopta la forma de un guerrero de PA de Luz sin rasgos definidos. Pasiva: el Guardián intercede automáticamente cuando el portador recibiría un golpe fatal (reduce el daño en 4d10+CON como reacción, sin límite de veces por combate). Escala al 80% hasta nivel equiv. 105</td><td class="pr-a">500.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A MATERIALES -->
+<div id="a_materiales" class="panel">
+<div class="sec sec-a">⚒️ Materiales — Reino Celestial</div>
+<p class="nota">Los materiales del Reino Celestial son los más refinados de la Torre — no los más duros ni los que mejor conducen PA bruto, sino los que producen objetos de mayor precisión y control. El metal celestial permite a Hefesto crear objetos con propiedades que ningún otro material permite. Primer tramo con material de rango Divino listado (pero no en stock).</p>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Metal de Luz Celestial — Lingote (1 kg)</div><div class="d">El metal estándar de las forjas del Ejército Celestial. Blanco-dorado, emite una luz tenue permanente.</div></td><td><span class="tag tr2">Raro</span></td><td>Material para objetos de rango Épico. Los objetos fabricados con él tienen PA de Luz Celestial integrado: +3d8 de Luz Celestial por ataque (armas) o inmunidad a PA de Oscuridad de nivel Raro (armaduras). Conducción de PA ×2.0 (supera al Adamantium en conducción de PA de Luz). Herrero nivel Alto Ranker requerido. En Hefesto: puede combinarse con Adamantium para crear un material que conduce cualquier tipo de PA sin interferencia</td><td class="pr-a">200.000 PT por lingote</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Nube Compacta del Piso 42 — Frasco <span class="excl">EXCLUSIVO</span></div><div class="d">El material que constituye el suelo y las estructuras del bloque celestial. Compactada en frasco. Al aplicarla en cualquier objeto, el objeto adquiere propiedades de flotación y conductividad de PA de Luz.</div></td><td><span class="tag tr2">Raro</span></td><td>Aplicada sobre cualquier objeto: el objeto puede flotar indefinidamente a 1 m del suelo por defecto (el portador puede desactivarlo). Las habilidades de PA usadas con el objeto tienen +1d10 de Luz adicional. Si se aplica a botas o armaduras completas: el portador puede caminar sobre nubes y superficies aéreas como si fueran sólidas. 3 aplicaciones por frasco</td><td class="pr-a">60.000 PT por frasco</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Jade del Canciller — Gema</div><div class="d">El jade que Li Jing usa en su Pagoda. Un fragmento de la original — sin llegar a ser la Pagoda, pero con propiedades de supresión de PA detectables.</div></td><td><span class="tag tep">Épico</span></td><td>Incrustado en cualquier objeto de rango Raro o superior: añade la propiedad "Supresión Menor" — los ataques de PA del portador tienen un campo de supresión de 1 m de radio en el impacto. Los objetivos en ese radio no pueden usar habilidades de PA durante 1 turno (SAL CON CD 24 para ignorar). No acumulable. En la Pagoda de Li Jing (si el grupo la tiene como réplica): el jade amplifica el campo de supresión al doble de radio</td><td class="pr-a">300.000 PT por gema</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Pluma de Amaterasu — Fragmento <span class="excl">EXCLUSIVO</span></div><div class="d">Una pluma del cabello de Amaterasu, que cayó durante el combate con el grupo en el Piso 44 (si el grupo llegó a ese combate). Si el grupo no entró al Piso 44 con combate, el Lackey no tiene esta pluma en stock.</div></td><td><span class="tag tep">Épico</span></td><td>Solo disponible si el grupo llegó al combate con Susanoo en el Piso 44. La pluma de Amaterasu incrustada en cualquier arma de rango Raro o superior: añade PA de Luz Solar permanente — el arma no puede ser empuñada por criaturas de PA de Oscuridad sin recibir daño (2d10 de Luz Solar por turno). En manos de portador con PA de Luz: el arma tiene +4d10 de Luz Solar adicional en cada ataque. En Hefesto con Metal de Luz Celestial: resultado garantizado de rango Divino</td><td class="pr-a">500.000 PT</td><td class="cp">Solo si el grupo tiene la pluma de Prueba</td></tr>
+<tr><td><div class="n">Adamantium — Grado Celestial (5g) <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Adamantium es el material de los sueños de los herreros. Esta es la versión de grado Celestial — el más puro disponible hasta este punto, superando incluso el grado Medio del Piso 11.</div></td><td><span class="tag tep">Épico</span></td><td>El Adamantium más puro disponible en tienda. Auto-amplifica PA ×2.5 (Hefesto: ×5). Puede conducir simultáneamente los tres Cristales Divinos Y el PA de Divinidad precursora. En Hefesto con Metal de Luz Celestial: resultado garantizado de rango Divino. La Lista de Espera del Lackey tiene 47 nombres — el grupo que llega aquí pasa directamente al principio de la lista si tiene calificación Excelente o superior</td><td class="pr-a">800.000 PT por 5g</td><td class="cp">Solo Excelente o Mítico</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A AUDIENCIA -->
+<div id="a_audiencia" class="panel">
+<div class="sec sec-a">📞 Audiencia — Administrador Pisos 41-48</div>
+<p class="nota">El Administrador del bloque del Reino Celestial tiene más poder político que cualquier Administrador de los bloques anteriores — y también más restricciones. El Jade Emperador lleva décadas intentando influir en las decisiones de los Administradores a través de canales protocolares. El Administrador los acepta formalmente y actúa de forma independiente en privado.</p>
+<div class="aud-card">
+<div class="aud-title" style="color:#1A56BD">📋 Coste de Audiencia — Administrador Pisos 41-48</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-a">1.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 3+ Pruebas del bloque</span><span class="aud-val-a">700.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en 2+ Pruebas</span><span class="aud-val-a">400.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico en alguna Prueba del bloque</span><span class="aud-val-a">150.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene el Medallón del Piso 36 + el del Piso 32 vinculados</span><span class="aud-val-a">−200.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo obtuvo la Moneda del Pago Celestial y la presenta</span><span class="aud-val-a">0 PT — el Administrador los convoca</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-a">7-21 días · Urgencia posible con 500.000 PT adicionales</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador de los Pisos 41-48:</strong>
+<ul>
+<li>Información sobre la conexión entre el Jade Emperador y el Creador de Quimeras: cuándo empezó, quién lo sabe dentro del Reino Celestial (Odin lleva tiempo investigando esto) y qué pruebas existen en los registros del Administrador.</li>
+<li>Acceso al Piso 49-50 sin la restricción de los "tres candidatos" del Pabellón — el Administrador puede autorizar el paso completo del grupo sin necesidad de que uno compita por el tercer puesto.</li>
+<li>Información sobre el sello de la Montaña de los Cinco Elementos: cómo se activa, cuántos puntos de PA necesita y de qué Atributos. El Administrador tiene esa información pero no la compartirá gratuitamente — forma parte de los "asuntos internos del bloque".</li>
+<li>Revisión del registro de Pruebas fallidas del Piso 50: los nombres de todos los Jugadores que murieron en la historia del piso. El Administrador puede confirmar cuántos fueron resultado del Creador de Quimeras y cuántos de causas naturales de la Prueba. La diferencia es significativa.</li>
+<li><strong>Solo Mítico:</strong> El Administrador entrega al grupo una clave — literalmente, un fragmento de PA en forma de llave — que puede ser usada en el sello de la Montaña de los Cinco Elementos para reducir en 3 rondas el tiempo de activación. La llave no revela que el Administrador la dio — aparece como "objeto de PA de origen desconocido" en el Kit.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ═══════════ BLOQUE B: PISOS 49-50 ═══════════ -->
+<div id="bl_b" class="block">
+<div class="nav">
+<button class="active" onclick="showPanel('b_info','bl_b')">📋 Info</button>
+<button onclick="showPanel('b_consumibles','bl_b')">🧪 Consumibles</button>
+<button onclick="showPanel('b_armas','bl_b')">🗡️ Armas</button>
+<button onclick="showPanel('b_armaduras','bl_b')">🛡️ Armaduras</button>
+<button onclick="showPanel('b_accesorios','bl_b')">💍 Accesorios</button>
+<button onclick="showPanel('b_habilidades','bl_b')">⚡ Habilidades</button>
+<button onclick="showPanel('b_huevos','bl_b')">🥚 Huevos</button>
+<button onclick="showPanel('b_materiales','bl_b')">⚒️ Materiales</button>
+<button onclick="showPanel('b_audiencia','bl_b')">📞 Audiencia</button>
+</div>
+
+<!-- B INFO -->
+<div id="b_info" class="panel active">
+<div class="shop-banner sb-b">
+<div class="sb-title-b">🌑 La Tienda del Umbral — Pisos 49 y 50</div>
+<div class="sb-body">
+<p><strong>Canónico — El Piso 50:</strong> Fue construido como un mundo exclusivamente para el Reino Celestial — el piso donde sus raíces son más profundas. Desde tiempos inmemoriales fue el cementerio de Jugadores prometedores. Aunque después se descubrió que fue el Creador de Quimeras quien lo hizo — transformando a los Jugadores talentosos en Quimeras mientras actuaba como Supervisor de Pruebas bajo las órdenes del Jade Emperador. Y bajo la Montaña de los Cinco Elementos del Piso 50, sellado y esperando: Son OhGong, el Gran Sabio, Igual al Cielo.</p>
+<p><strong>La tienda del Piso 49:</strong> Solo existe una tienda aquí y es extraña. El Lackey del Piso 49 es diferente a cualquier otro Emisario del bloque — más callado, más serio, con ojeras que no deberían existir en un Emisario. Lleva aquí mucho tiempo. Ha visto a demasiados grupos que nunca regresaron del Piso 50. La tienda es pequeña. El catálogo es limitado. Y cada objeto tiene un nombre en lugar de un número de referencia — el Lackey los nombró él mismo, con nombres de los Jugadores que los dejaron aquí antes de entrar al Piso 50 y nunca salieron.</p>
+<p><strong>PT esperados:</strong> 500.000 – 1.000.000 PT. Los objetos de este sub-bloque son los más poderosos disponibles en tienda en toda la Torre hasta el bloque de Asgard. El Lackey no negocia precios — los fijó el Administrador y ningún Emisario tiene autoridad para modificarlos.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricción absoluta:</strong> Nada relacionado con el sello de Son OhGong se vende en esta tienda. El Lackey conoce su existencia — lleva décadas viéndolo desde el Piso 49. No lo menciona a menos que el grupo lo pregunte. Si el grupo pregunta sobre Son OhGong, el Lackey hace una pausa muy larga y luego dice: <em>"Está ahí. Ha estado ahí desde que llegué. Lo escucho reír a veces cuando duerme, aunque las rocas deberían bloquear el sonido."</em></div>
+</div>
+
+<!-- B CONSUMIBLES -->
+<div id="b_consumibles" class="panel">
+<div class="sec sec-b">🧪 Consumibles — El Umbral del Piso 49</div>
+<p class="nota">Los consumibles del Piso 49 son los más potentes disponibles en tienda en la Torre hasta este punto. Muchos de ellos tienen nombres propios — los del Lackey. El Lackey los nombró en honor a Jugadores que los compraron y nunca regresaron.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Elixir "El Último Viaje" <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">Nombre del Lackey. La poción de curación más potente disponible en tienda. "El que la compra sabe para qué es", dice el Lackey.</div></td><td><span class="tag tep">Épico</span></td><td>Recupera todos los PG y todos los PA. Elimina todos los estados alterados de cualquier nivel incluyendo efectos de PA de Exterior básico. Durante 3 rondas tras consumirla: el portador no puede morir (si cae a 0 PG, queda en 1 PG con escudo de 50 PG temporal). Al expirar el escudo: sin efectos secundarios. 1 uso. El Lackey solo vende 1 por persona</td><td class="pr-b">200.000 PT</td><td class="cp">Abierta a todos · 1 por persona</td></tr>
+<tr><td><div class="n">Tintura "La Promesa" <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">Nombre del Lackey. Una tintura que refuerza el PA interno durante un tiempo. "La mayoría la toma justo antes de entrar al Piso 50", explica el Lackey, sin más contexto.</div></td><td><span class="tag tep">Épico</span></td><td>Durante 10 rondas de combate: el PA máximo del portador sube en +100 temporales, el coste de todas las habilidades se reduce en 15 PA, y la regeneración de PA es de 10 por ronda. Al expirar: Agotamiento 2 durante 1 hora. Si el portador tiene Arte Marcial de los Cinco Puntos Nivel III o superior: el Agotamiento se reduce a 1. 1 uso por persona por bloque</td><td class="pr-b">180.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Antídoto "Sin Vuelta Atrás" <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">Nombre del Lackey. "El que puede disipar lo que el Creador de Quimeras dejó en los Jugadores que sobrevivieron sus experimentos", dice el Lackey con precisión clínica.</div></td><td><span class="tag tep">Épico</span></td><td>Elimina CUALQUIER modificación biológica de PA, experimento de Quimera, o alteración del PA interno de cualquier nivel — incluyendo efectos del Creador de Quimeras. Si el portador fue afectado por el Creador de Quimeras en algún punto de la campaña: el antídoto revierte todos esos efectos permanentemente. Si no fue afectado: actúa como el Antídoto Absoluto del bloque anterior pero a máxima potencia</td><td class="pr-b">250.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Fragancia del Jardín Celestial <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">No es el fruto ni la savia de los melocotones. Es el aroma concentrado del jardín — recogido en los límites, sin tocar los árboles. El Lackey lo prepara él mismo.</div></td><td><span class="tag tep">Épico</span></td><td>Aplicado sobre el portador (acción de bonus fuera de combate): durante 24 horas, el PA del portador regenera 8 puntos por ronda pasivamente. Los NPC del bloque Celestial reaccionan al olor con familiaridad — tratan al portador como "alguien que conoce el jardín". El Jade Emperador, si detecta el aroma, lo reconoce inmediatamente y el encuentro con él cambia de tenor. El Creador de Quimeras también lo reconoce — y es el único estímulo que le da pausa</td><td class="pr-b">120.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- B ARMAS -->
+<div id="b_armas" class="panel">
+<div class="sec sec-b">🗡️ Armas — El Umbral del Piso 49</div>
+<p class="nota">El Lackey tiene un catálogo de armas específico del Piso 49 — armas que fueron dejadas aquí por Jugadores que no regresaron o vendidas al Lackey para pagar los últimos consumibles antes de entrar al Piso 50. El Lackey las compró, las limpió y las puso en catálogo.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Espada "Yeong-ha" — El Que Nunca Regresó <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">El Lackey la nombró así. El propietario anterior entró al Piso 50 hace trescientos años. El Lackey la ha guardado desde entonces. La ha tenido más tiempo que su dueño.</div></td><td><span class="tag tep">Épico</span></td><td>+10 a golpear. 6d10+18 córtante + 4d8 de PA de Legado (el PA del propietario anterior persiste en la espada — se amplifica con las emociones del portador actual). Propiedades: (1) Memoria de Batalla: la espada recuerda las técnicas de su propietario anterior — puede usar una habilidad del combatiente anterior 1/combate como bonus (el DM elige cuál según el contexto). (2) El Legado Persiste: en el Piso 50, los constructos del Creador de Quimeras reconocen la espada y tienen un 20% de pausa antes de atacar al portador</td><td class="pr-b">500.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Bastón "Sori" — La Que Rió Hasta el Final <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">El Lackey la nombró así. Una usuaria de PA que entró al Piso 50 hace ciento cincuenta años riendo. No regresó. El bastón tiene el eco de su PA.</div></td><td><span class="tag tep">Épico</span></td><td>+10 a golpear con habilidades. 5d8+INT de PA — tipo no registrado por el Sistema (el PA de la propietaria anterior era inclasificable). Reduce coste de PA en 15 para todas las habilidades. Pasiva del Eco: el bastón amplifica el PA del portador actual — si el portador siente una emoción genuina fuerte durante el combate, el PA de esa habilidad tiene +3d10 adicional automáticamente (el Sistema registra la amplificación pero no puede explicarla)</td><td class="pr-b">480.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Arco "Hwan-song" — El Último Disparo <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">El Lackey lo recibió de un arquero que le pidió guardarlo "por si acaso". El arquero no regresó. "Por si acaso" se volvió permanente.</div></td><td><span class="tag tep">Épico</span></td><td>+11 a golpear a distancia. 6d8+AGI de PA de Precisión Absoluta. Alcance ilimitado (dentro del mismo piso). Las flechas no pueden ser desviadas ni bloqueadas por ningún medio de nivel Épico o inferior — el PA de Precisión Absoluta encuentra el camino. 1/combate: puede disparar una flecha que ignora completamente todas las resistencias, armaduras y escudos de cualquier nivel — simplemente impacta. El Lackey dice que el arquero llamaba a esa flecha "la promesa"</td><td class="pr-b">600.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- B ARMADURAS -->
+<div id="b_armaduras" class="panel">
+<div class="sec sec-b">🛡️ Armaduras — El Umbral del Piso 49</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura "Do-yeon" — La Que Aguantó Más <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">Su propietaria sobrevivió 7 rondas más que nadie en el Piso 50 antes de que el Creador de Quimeras la alcanzara. El Lackey la recibió después de que los guardias limpiaran el Piso 50. La conservó.</div></td><td><span class="tag tep">Épico</span></td><td>+14 CA. Resistencia a daño físico (reduce 15), PA de cualquier tipo de nivel Épico (reduce 12), y PA de Quimera (reduce 18 — propiedad específica del enfrentamiento de su propietaria anterior). Pasiva de Resistencia: cuando el portador cae por debajo del 30% de PG, todos los daños recibidos se reducen en un 25% adicional. En el Piso 50: la armadura "recuerda" los ataques del Creador de Quimeras y tiene resistencia específica a ellos</td><td class="pr-b">550.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Capa "Il-oh" — El Que Nunca Fue Visto <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">Un sigilo especialista que entró al Piso 50 y nunca fue detectado por el Creador de Quimeras — sobrevivió escondido hasta que la Prueba venció por tiempo. Sobrevivió. Le dio la capa al Lackey como pago. El Lackey la vende "con respeto".</div></td><td><span class="tag tep">Épico</span></td><td>+6 CA. Pasiva: el portador es completamente indetectable por sistemas de PA de detección de cualquier nivel (incluyendo los del Creador de Quimeras, los del Jade Emperador y el Análisis de Primera Vista). Activo (PA: 40): invisibilidad perfecta durante 10 rondas o hasta atacar. Durante la invisibilidad: el portador puede atacar sin romper la invisibilidad si supera AGI CD 22. El Kit del portador también se oculta — el Sistema del Reino Celestial no puede rastrear sus movimientos</td><td class="pr-b">700.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- B ACCESORIOS -->
+<div id="b_accesorios" class="panel">
+<div class="sec sec-b">💍 Accesorios — El Umbral del Piso 49</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Pulsera "Chan-ha" — La Que Jamás Se Rindió <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">El Lackey dice que Chan-ha llevaba esta pulsera desde el Tutorial. La compró con sus primeros PT. Llegó al Piso 49 y la dejó aquí "para que alguien que pudiera continuar la tuviera".</div></td><td><span class="tag tep">Épico</span></td><td>+8 PA máximo permanente. Pasiva de Determinación: cuando el portador cae a 0 PG por primera vez en un combate, la pulsera activa una reserva de PA — el portador recupera 60 PA instantáneamente y puede usar una habilidad de cualquier nivel como reacción sin coste de PA. Solo una vez por combate, pero no tiene límite de veces por campaña. El Lackey incluye una nota: "Chan-ha dijo que la pulsera sabe cuándo alguien realmente lo necesita"</td><td class="pr-b">400.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Amuleto del Testigo — "Yo Estuve Aquí" <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">El Lackey lo fabricó él mismo con fragmentos de objetos que los Jugadores dejaron al entrar al Piso 50. No tiene propiedades de PA extraordinarias. Pero tiene algo que ningún otro objeto tiene.</div></td><td><span class="tag tep">Épico</span></td><td>+3 CA. Pasiva: el portador siente una conexión difusa con todos los Jugadores que intentaron el Piso 50 y fallaron — el Kit muestra sus nombres si el portador los busca activamente (lista de 847 nombres). Más importante: el portador siente cuando el Creador de Quimeras está presente en el mismo espacio (incluso si es invisible o disfrazado) — el amuleto vibra. En combate contra el Creador: el portador tiene +4 a todas las tiradas (los espíritus de los 847 Jugadores no serán ignorados)</td><td class="pr-b">300.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Llave del Pasaje Subterráneo — Susanoo <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">Si el grupo activó la conversación privada con Susanoo en el Piso 44, esta llave llegó al Lackey del Piso 49 antes que el grupo. No está en el catálogo estándar — el Lackey la saca si reconoce el nombre de Susanoo o si el grupo la busca específicamente.</div></td><td><span class="tag tep">Épico</span></td><td>Solo disponible si el grupo activó la conversación con Susanoo (condición canónica del Piso 44). La llave abre el pasaje subterráneo de Susanoo que va del Piso 48 al Piso 49. Con el código de Jinhurak (si el grupo lo obtuvo del Piso 46): el pasaje está completamente seguro. Sin el código: el pasaje tiene una trampa en el tercer giro (DES CD 24, 8d12 de Tormenta si falla). La llave no agota su uso — puede usarse en viajes de regreso también</td><td class="pr-b">No tiene precio — el Lackey la entrega gratuitamente (pero señala que "nada es gratis en la Torre")</td><td class="cp">Solo si el grupo tiene el contexto de Susanoo</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- B HABILIDADES -->
+<div id="b_habilidades" class="panel">
+<div class="sec sec-b">⚡ Habilidades — El Umbral del Piso 49</div>
+<p class="nota">El catálogo de habilidades del Piso 49 es el más pequeño de toda la Torre. El Lackey tiene cinco habilidades. Solo cinco. Cada una fue desarrollada o dejada por alguien que pasó por aquí. El Lackey no sabe si sus propietarios anteriores usaron estas habilidades en el Piso 50 y fallaron de todas formas — o si nunca llegaron a usarlas.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Análisis de Primera Vista — Versión Completa <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Análisis de Primera Vista es la habilidad definitoria del Creador de Quimeras. La versión de tienda del Piso 1-10 era una fracción. Esta es la versión completa — la que el Creador de Quimeras usa contra los Jugadores del Piso 50. No fue el Creador quien la puso en tienda.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva permanente: al ver a cualquier ser por primera vez, el portador obtiene información completa — nivel exacto, todos los Atributos de PA, todas las habilidades activas, todos los puntos débiles físicos y de PA, historial de PA reciente. En combate: el portador puede usar esa información para declarar un "punto de quiebre" — el próximo ataque contra ese objetivo es Crítico automático. El Creador de Quimeras no puede usar su propio Análisis contra alguien que también lo posea (empate de análisis — ninguno obtiene ventaja sobre el otro)</td><td class="pr-b">500.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Sello de Emergencia — "Para Cuando Todo Falle" <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">Una habilidad de sello de PA de emergencia. Desarrollada específicamente para el contexto del Piso 50 por un grupo que entró hace doscientos años y del que solo uno regresó.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 0 — sin coste, reacción): cuando el portador o un aliado caería a 0 PG por un daño que supera su PA actual, puede activar el Sello de Emergencia. El objetivo en cuestión queda en 1 PG y un escudo de PA de 100 puntos se despliega alrededor de ellos durante 2 rondas. Al expirar: el escudo desaparece pero el objetivo puede continuar. El portador solo puede activar el Sello 1 vez por combate y no puede activarlo sobre sí mismo en el mismo turno en que lo usa sobre un aliado</td><td class="pr-b">350.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Regeneración Absoluta — "El Cuerpo No Se Rinde" <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">La habilidad de regeneración más potente disponible en tienda en toda la Torre. El Lackey dice que quien la desarrolló la llamaba "la razón por la que seguía vivo cuando nadie más lo hacía".</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva permanente: el portador recupera 8 PG y 5 PA por ronda, incluso en combate activo. En descanso corto: recupera todos los PG y el doble de PA de lo normal. Activo (PA: 60, 1/combate): durante 5 rondas, la regeneración se multiplica ×5 — 40 PG y 25 PA por ronda. Las heridas de la Cauterización de Amaterasu o efectos similares que bloquean la curación no pueden bloquear esta regeneración (el PA interno la sostiene directamente)</td><td class="pr-b">600.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Gigantificación — Versión Completa <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la habilidad de Son OhGong en versión completa. Kim YuWon obtuvo una versión del Tutorial. La versión del Piso 49 es diferente — no es de Son OhGong, sino de alguien que la desarrolló de forma independiente estudiando su principio. "El Lackey la encontró grabada en la pared del Piso 49. Alguien la dejó ahí para quien pudiera necesitarla."</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 80): durante 5 rondas, el portador crece hasta 9 m de altura. FUE +15, CON +12, alcance de ataques físicos +3 m, PG temporales +150, los ataques físicos tienen +6d10 de daño de PA puro adicional. Al expirar: Agotamiento 3 durante 1 hora. A diferencia de la versión del Tutorial: el portador mantiene toda su velocidad y precisión durante la gigantificación. 1 uso por combate</td><td class="pr-b">700.000 PT</td><td class="cp">Solo Excelente o Mítico</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- B HUEVOS -->
+<div id="b_huevos" class="panel">
+<div class="sec sec-b">🥚 Huevos — El Umbral del Piso 49</div>
+<p class="nota">El Lackey del Piso 49 tiene exactamente tres huevos. Los tres tienen historia. Los tres tienen nombre. El Lackey los cuida como si fueran lo más importante del mundo — porque para él, lo son.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo "Min-jun" — El Que Quiso Seguir <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">El propietario anterior dejó este huevo al Lackey "para que se criara con alguien que pudiera cuidarlo". Lleva 80 años en el Piso 49. El Lackey lo ha incubado él mismo todo este tiempo. Solo falta el propietario definitivo.</div></td><td><span class="tag tep">Épico</span></td><td>Ya está a punto de eclosionar — el Lackey indica que si el grupo se lo lleva, eclosionará en 1d4 días. La criatura dentro: un ser de PA mixto (el propietario anterior tenía PA inclasificable similar a Genosha). CA 26, PG 600. Forma no determinada hasta eclosionar. El Kit del portador cuando eclosione mostrará "criatura de PA: herencia múltiple, clasificación en proceso". Escala al 80% hasta nivel equiv. 120. El Lackey incluye una nota del propietario anterior: "Sé bueno con él. O buena. No lo sé tampoco."</td><td class="pr-b">No tiene precio fijo — el Lackey lo da "al precio que el comprador considere justo, pero al menos 100 PT, porque nada es gratis en la Torre"</td><td class="cp">Solo para el grupo que llegó al Piso 49</td></tr>
+<tr><td><div class="n">Huevo de Quimera No Corrupta <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Creador de Quimeras crea criaturas biológicas de PA. Pero no todas están corrompidas — algunas son simplemente criaturas de diseño excepcional sin la influencia de Caos Insensato. Este huevo fue capturado antes de que el Creador lo corrompiera. El Lackey lo obtuvo "de una fuente que prefiere no mencionar".</div></td><td><span class="tag tep">Épico</span></td><td>Quimera No Corrupta: CA 25, PG 550. Combinación única de ataques según el diseño del Creador (3 formas de ataque distintas, el DM elige la combinación). PA de múltiples tipos simultáneos. Análisis Biológico: la criatura puede analizar cualquier ser a 9 m y el Kit del portador muestra toda su información biológica de PA. Inmune a corrupción de Caos Insensato. El Creador de Quimeras la reconocerá — y su reacción no es predecible. Escala al 80% hasta nivel equiv. 115</td><td class="pr-b">800.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- B MATERIALES -->
+<div id="b_materiales" class="panel">
+<div class="sec sec-b">⚒️ Materiales — El Umbral del Piso 49</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Fragmento de Roca de la Montaña de los Cinco Elementos <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la Montaña de los Cinco Elementos sella a Son OhGong. Su roca tiene propiedades de PA de los cinco elementos simultáneamente — Tierra, Fuego, Agua, Metal, Madera. El Lackey recogió este fragmento de una roca que rodó hasta el Piso 49 hace décadas.</div></td><td><span class="tag tep">Épico</span></td><td>Material de crafting: incrustado en cualquier objeto de rango Épico, añade la propiedad de PA de los Cinco Elementos — el objeto puede infligir daño de cualquiera de los cinco tipos según el objetivo (elige el tipo más efectivo automáticamente). En el sello de la Montaña (si el grupo activa el sello para liberar a Son OhGong): este fragmento puede ser el catalizador que inicia el proceso, reduciendo en 2 rondas el tiempo necesario. En Hefesto con Adamantium Celestial: el resultado tiene PA de los Cinco Elementos permanente — la obra más compleja que Hefesto haya intentado</td><td class="pr-b">600.000 PT por fragmento</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Adamantium — Grado Divino Precursor (3g) <span class="excl">EXCLUSIVO PISO 49</span></div><div class="d">El Lackey lo describe como "el Adamantium que consiguió alguien que llegó aquí sabiendo exactamente qué necesitaba y nunca regresó a recoger lo que encargó a Hefesto". Lo tiene guardado en la trastienda desde hace ciento veinte años.</div></td><td><span class="tag tep">Épico</span></td><td>El Adamantium más puro que existe en la Torre en tienda. Auto-amplifica PA ×3.0 (Hefesto: ×7). Puede conducir simultáneamente los tres Cristales Divinos, el PA de Divinidad precursora Y el PA de los Cinco Elementos sin interferencia. En Hefesto: cualquier objeto que se forje con este Adamantium es, sin discusión, el objeto más poderoso que Hefesto haya creado en su historia. El resultado depende del material complementario — pero el Adamantium garantiza que Hefesto pueda hacerlo posible. Solo 3 gramos. No hay más</td><td class="pr-b">1.500.000 PT los 3g</td><td class="cp">Solo Mítico en el Piso 50 · 1 disponible en toda la campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- B AUDIENCIA -->
+<div id="b_audiencia" class="panel">
+<div class="sec sec-b">📞 Audiencia — Administrador Piso 50</div>
+<p class="nota">La audiencia con el Administrador del Piso 50 es diferente a todas las anteriores. Este Administrador no gestiona una tienda — gestiona la Prueba más importante del bloque. Convocarlo no es una compra de servicio. Es una declaración de intenciones.</p>
+<div class="aud-card">
+<div class="aud-title" style="color:#7C3AED">📋 Coste de Audiencia — Administrador Piso 50</div>
+<div class="aud-row"><span class="aud-label">Coste estándar</span><span class="aud-val-b">No existe coste estándar — el Administrador del Piso 50 solo se convoca en contexto de Prueba activa</span></div>
+<div class="aud-row"><span class="aud-label">Audiencia formal de pre-Prueba</span><span class="aud-val-b">500.000 PT · Solo disponible si el grupo tiene autorización del Piso 48 o del Administrador de los Pisos 41-48</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene la llave de Susanoo</span><span class="aud-val-b">−200.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo superó el Piso 48 con Mítico</span><span class="aud-val-b">200.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene el fragmento de la Montaña de los Cinco Elementos</span><span class="aud-val-b">El Administrador los convoca sin coste — necesita saber qué tienen</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-b">Inmediato — el Piso 50 no tiene demoras protocolares</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador del Piso 50:</strong>
+<ul>
+<li>Confirmación oficial de lo que el Lackey del Piso 49 insinuó: Son OhGong está sellado bajo la Montaña de los Cinco Elementos. El Administrador no puede impedir que el grupo intente liberar el sello — las Leyes de la Torre no lo prohíben. Lo que sí puede hacer es registrar oficialmente la intención del grupo, lo que implica que el Reino Celestial lo sabrá antes de que lo hagan.</li>
+<li>Información sobre la Prueba del Piso 50: qué estructura tiene, qué generó el Sistema para este grupo específico, y cuál de los tres frentes (la Prueba oficial, el sello, el Creador de Quimeras) tiene más probabilidades de activarse primero según el historial del grupo.</li>
+<li>El Administrador puede "pausar" la detección del Creador de Quimeras durante 3 rondas si el grupo activa el sello — esta es su única intervención directa permitida. La pausa le costará al Administrador una amonestación del Jade Emperador, pero es técnicamente legal. El Administrador lo hará si el grupo demuestra que entiende la diferencia entre liberar a Son OhGong y destruir el control del Jade Emperador sobre el bloque.</li>
+<li><strong>Solo con calificación Mítico en el Piso 50 (al regresar):</strong> El Administrador entrega al grupo el "Registro del Piso 50" — la lista completa de los 847 Jugadores que el Creador de Quimeras convirtió en Quimeras. Con la firma del Administrador, este documento puede ser presentado ante cualquier estructura de poder de la Torre como prueba de los crímenes del Creador y del Jade Emperador.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tiendas Pisos 41-50. Dos bloques: Puertas del Cielo (41-48) con catálogo completo del Reino Celestial, y El Umbral del Piso 49 con el catálogo más personal de toda la Torre. Próxima tienda: Pisos 51-62 — el colapso del Reino Celestial y el bloque del Infierno.</p>
+</div>
+
+<script>
+function showBlock(id){
+  document.querySelectorAll('.block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-main button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelectorAll('#'+id+' .panel').forEach(p=>p.classList.remove('active'));
+  const first=document.querySelector('#'+id+' .panel');
+  if(first)first.classList.add('active');
+  document.querySelectorAll('#'+id+' .nav button').forEach(b=>b.classList.remove('active'));
+  const firstBtn=document.querySelector('#'+id+' .nav button');
+  if(firstBtn)firstBtn.classList.add('active');
+}
+function showPanel(id,block){
+  document.querySelectorAll('#'+block+' .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+block+' .nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

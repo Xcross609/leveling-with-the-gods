@@ -1,0 +1,391 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7F77DD;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#7F77DD;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#3C3489;border-bottom:1px solid #AFA9EC;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.ch-num,.orn{color:#AFA9EC}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#7F77DD}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#AFA9EC}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* flujo sesión */
+.flujo{display:flex;flex-direction:column;gap:0;margin:.8rem 0}
+.flujo-item{display:flex;gap:.8rem;position:relative}
+.flujo-item:not(:last-child)::after{content:'';position:absolute;left:17px;top:44px;width:2px;height:calc(100% - 8px);background:var(--color-border-tertiary)}
+.flujo-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:13px;font-weight:700;flex-shrink:0;margin-top:.4rem;position:relative;z-index:1}
+.flujo-body{flex:1;padding:.4rem 0 1rem}
+.flujo-title{font-family:'Cinzel',serif;font-size:12.5px;font-weight:700;letter-spacing:.05em;margin-bottom:.2rem}
+.flujo-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.flujo-desc strong{color:var(--color-text-primary)}
+
+/* combate flow */
+.combat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:.8rem 0}
+.combat-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem .9rem;background:var(--color-background-primary)}
+.combat-phase{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:.25rem}
+.combat-title{font-family:'Cinzel',serif;font-size:12.5px;font-weight:700;margin-bottom:.3rem}
+.combat-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.55}
+
+/* turno acciones */
+.accion-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:.8rem 0}
+@media(max-width:500px){.accion-grid{grid-template-columns:1fr 1fr}}
+.accion-card{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.55rem .75rem;background:var(--color-background-primary);text-align:center}
+.accion-icon{font-size:18px;margin-bottom:.2rem}
+.accion-name{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.06em;margin-bottom:.15rem}
+.accion-desc{font-size:11.5px;color:var(--color-text-secondary);line-height:1.45}
+
+/* prueba calificaciones */
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin:.8rem 0}
+.cal-card{border-radius:var(--border-radius-md);padding:.6rem .8rem;border:.5px solid var(--color-border-tertiary)}
+.cal-name{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.2rem}
+.cal-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.cal-reward{font-size:11px;color:var(--color-text-tertiary);margin-top:.2rem;font-style:italic}
+
+/* checks y tiradas */
+.check-list{display:flex;flex-direction:column;gap:6px;margin:.7rem 0}
+.check-item{display:flex;align-items:flex-start;gap:.7rem;padding:.55rem .8rem;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary)}
+.check-stat{font-family:'Cinzel',serif;font-size:11px;font-weight:700;min-width:34px;color:#7F77DD;flex-shrink:0;margin-top:.1rem}
+@media(prefers-color-scheme:dark){.check-stat{color:#AFA9EC}}
+.check-body{}
+.check-title{font-size:13px;font-weight:500;margin-bottom:.1rem}
+.check-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.5}
+
+/* descansos */
+.rest-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:.8rem 0}
+@media(max-width:500px){.rest-grid{grid-template-columns:1fr}}
+.rest-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden}
+.rest-header{padding:.5rem .9rem;font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rest-header.corto{background:#EAF5EE;color:#0F6E56}
+.rest-header.largo{background:#EEEDFE;color:#3C3489}
+@media(prefers-color-scheme:dark){.rest-header.corto{background:#04342C;color:#9FE1CB}.rest-header.largo{background:#26215C;color:#CECBF6}}
+.rest-body{padding:.6rem .9rem;font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.rest-body ul{padding-left:.9rem}
+.rest-body li{margin-bottom:.2rem}
+
+/* penalizaciones */
+.pen-card{border-left:3px solid #993C1D;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;background:var(--color-background-secondary);padding:.7rem 1rem;margin:.5rem 0;font-size:13.5px;line-height:1.6;color:var(--color-text-secondary)}
+.pen-card strong{color:var(--color-text-primary)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#EEEDFE;color:#3C3489;padding:5px 8px;text-align:left;border-bottom:1px solid #AFA9EC}
+@media(prefers-color-scheme:dark){.tbl th{background:#26215C;color:#CECBF6;border-bottom-color:#534AB7}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+.cierre-box{border:1px solid #7F77DD;border-radius:var(--border-radius-lg);padding:1rem 1.2rem;margin:2rem 0;text-align:center;background:var(--color-background-secondary)}
+.cierre-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#3C3489;margin-bottom:.4rem}
+@media(prefers-color-scheme:dark){.cierre-title{color:#CECBF6}}
+.cierre-text{font-size:13.5px;color:var(--color-text-secondary);line-height:1.7}
+</style>
+
+<div class="root">
+<p class="eyebrow">Manual del Jugador · Libro I</p>
+<p class="ch-num">Capítulo IX</p>
+<div class="ch-title">Cómo se Juega</div>
+<p class="ch-sub">El flujo de sesión, el combate, las Pruebas y las normas fundamentales de la Torre</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"La Torre no tiene un manual de instrucciones. Tiene leyes. Y las leyes no explican nada — solo castigan a quien las rompe."<br><br>— Kim YuWon</p>
+
+<!-- I. EL CONTRATO DE JUEGO -->
+<div class="h1">I. El Contrato de Juego</div>
+<div class="prose">
+<p>Este sistema está construido sobre las reglas de D&D 2024 con modificaciones específicas para la Torre. Antes de empezar, el grupo debe entender tres principios que distinguen este juego de una partida estándar de D&D: el poder escala de forma radical, el mundo tiene consecuencias reales, y el Sistema de la Torre es un participante activo en la narrativa.</p>
+</div>
+<div class="rule-box">
+<p class="rb-title">Los tres principios fundamentales</p>
+<p><strong>1. El poder es exponencial.</strong> Un personaje de nivel 60 no es tres veces más poderoso que uno de nivel 20: es un orden de magnitud diferente. El DM debe diseñar los encuentros con esto en mente. Un Ranker encontrado en un piso bajo no es un enemigo — es un evento climático.</p>
+<p><strong>2. Las decisiones tienen peso político.</strong> La Torre es una sociedad compleja con facciones, deudas y memorias largas. Atacar a un agente del Olimpo en el Piso 15 tendrá consecuencias en el Piso 50. El Kit de Jugador registra todo. Los Gremios tienen informadores en cada piso.</p>
+<p><strong>3. El Sistema de la Torre es justo pero inflexible.</strong> Las Leyes de la Torre (Capítulo I) no se negocian. Un Administrador que aparece en escena no viene a dialogar. El grupo debe trabajar dentro del sistema, no contra él — al menos hasta que tengan poder suficiente para reescribir las reglas.</p>
+</div>
+
+<!-- II. FLUJO DE SESION -->
+<div class="h1">II. El Flujo de una Sesión</div>
+<div class="prose"><p>Una sesión típica de este sistema tiene una estructura reconocible que el DM puede adaptar según el ritmo del grupo. No todas las sesiones incluirán combate: algunas giran en torno a la exploración de un piso, la política entre Gremios, o la preparación para una Prueba inminente. Lo que nunca cambia es el marco de la Torre como escenario vivo.</p></div>
+
+<div class="flujo">
+<div class="flujo-item">
+<div class="flujo-circle" style="background:#EEEDFE;color:#3C3489">1</div>
+<div class="flujo-body">
+<div class="flujo-title">Apertura — El piso se presenta</div>
+<div class="flujo-desc">El DM describe el piso actual: su ambiente, sus facciones activas, y cualquier novedad que el Kit de Jugador haya notificado desde la última sesión. <strong>Las misiones del Kit</strong> se actualizan en este momento — el DM comunica qué misiones están disponibles y cuáles han caducado. Esta fase establece el tono y da a los jugadores información para tomar decisiones.</div>
+</div>
+</div>
+<div class="flujo-item">
+<div class="flujo-circle" style="background:#E1F5EE;color:#0F6E56">2</div>
+<div class="flujo-body">
+<div class="flujo-title">Exploración y decisión</div>
+<div class="flujo-desc">Los jugadores deciden cómo actuar: explorar zonas del piso, contactar facciones, buscar entrenadores de Habilidades, comerciar objetos, o preparar la aproximación a la Prueba del piso. <strong>Las tiradas de habilidad</strong> (PER para detectar peligros, INT para descifrar información, AGI para maniobrar) ocurren aquí. No todo requiere combate — muchos pisos pueden avanzarse sin una sola tirada de ataque.</div>
+</div>
+</div>
+<div class="flujo-item">
+<div class="flujo-circle" style="background:#FAEEDA;color:#854F0B">3</div>
+<div class="flujo-body">
+<div class="flujo-title">Encuentro o conflicto</div>
+<div class="flujo-desc">El piso presenta su desafío central: puede ser un combate, una negociación de alto riesgo, un acertijo de la Torre, o una situación donde las Leyes de la Torre están en juego. <strong>El combate sigue las reglas de D&D 2024</strong> con las modificaciones del sistema descritas en esta sección. Los encuentros no son obligatoriamente violentos: el Kit de Jugador puede ofrecer misiones alternativas que evitan el conflicto directo a cambio de más tiempo.</div>
+</div>
+</div>
+<div class="flujo-item">
+<div class="flujo-circle" style="background:#EEEDFE;color:#534AB7">4</div>
+<div class="flujo-body">
+<div class="flujo-title">La Prueba del piso</div>
+<div class="flujo-desc">No ocurre en cada sesión — solo cuando el grupo decide intentar avanzar al siguiente piso. <strong>La Prueba es el momento más importante del piso</strong>: tiene condición de victoria pública, condiciones ocultas opcionales, y una calificación que determina las recompensas. Ver Sección V de este capítulo para las mecánicas completas.</div>
+</div>
+</div>
+<div class="flujo-item">
+<div class="flujo-circle" style="background:#EAF5EE;color:#0F6E56">5</div>
+<div class="flujo-body">
+<div class="flujo-title">Cierre — Consecuencias y subida de nivel</div>
+<div class="flujo-desc">El DM comunica las consecuencias políticas de las acciones del grupo (cambios de Reputación, reacciones de Gremios), otorga la PX correspondiente y verifica si algún personaje sube de nivel. <strong>Subir de nivel ocurre al final de la sesión</strong>, no en mitad de un combate, salvo que el DM quiera un momento narrativo especial. Los Puntos Flotantes no asignados quedan registrados en el Kit.</div>
+</div>
+</div>
+</div>
+
+<!-- III. TIRADAS Y ESTADÍSTICAS -->
+<div class="h1">III. Tiradas de Habilidad y Estadísticas</div>
+<div class="prose"><p>Las tiradas de habilidad funcionan igual que en D&D 2024: 1d20 + modificador de estadística + bonus de competencia (si aplica) contra una Clase de Dificultad establecida por el DM. Lo que cambia es qué estadística gobierna cada tipo de acción, adaptado al sistema de la Torre.</p></div>
+
+<div class="check-list">
+<div class="check-item">
+<div class="check-stat">FUE</div>
+<div class="check-body">
+<div class="check-title">Fuerza bruta, carga, atletismo</div>
+<div class="check-desc">Derribar puertas, escalar muros, resistir ser empujado, levantar objetos pesados, nadar contra corrientes. También gobierna los ataques físicos cuerpo a cuerpo sin infusión de PA.</div>
+</div>
+</div>
+<div class="check-item">
+<div class="check-stat">AGI</div>
+<div class="check-body">
+<div class="check-title">Velocidad, sigilo, acrobacias, ataques de precisión</div>
+<div class="check-desc">Escabullirse sin ser visto, esquivar trampas, actuar primero en iniciativa, realizar acrobacias en combate, usar armas de fineza o a distancia. La estadística más versátil en los pisos bajos.</div>
+</div>
+</div>
+<div class="check-item">
+<div class="check-stat">CON</div>
+<div class="check-body">
+<div class="check-title">Resistencia física, venenos, agotamiento</div>
+<div class="check-desc">Resistir venenos y enfermedades, soportar condiciones ambientales extremas (calor, frío, falta de aire), mantener concentración en una Habilidad de Canal mientras recibe daño. Gobierna los PG máximos.</div>
+</div>
+</div>
+<div class="check-item">
+<div class="check-stat">PER</div>
+<div class="check-body">
+<div class="check-title">Detección, intuición, perspicacia, combate sensorial</div>
+<div class="check-desc">Detectar emboscadas, percibir mentiras, analizar el estado emocional de un PNJ, sentir la presencia de PA activo en el entorno. En combate, gobierna la iniciativa y las reacciones defensivas.</div>
+</div>
+</div>
+<div class="check-item">
+<div class="check-stat">INT</div>
+<div class="check-body">
+<div class="check-title">Conocimiento, resolución de Pruebas, identificación de Habilidades</div>
+<div class="check-desc">Recordar información sobre la historia de la Torre, identificar Habilidades y objetos, resolver acertijos de las Pruebas de piso, comprender el funcionamiento del PA de un enemigo. La estadística clave para los Magos.</div>
+</div>
+</div>
+<div class="check-item">
+<div class="check-stat">PA</div>
+<div class="check-body">
+<div class="check-title">Lanzamiento de Habilidades, resistencia mágica, intimidación por aura</div>
+<div class="check-desc">El PA no se tira directamente como estadística en la mayoría de situaciones. Gobierna la CD de las Habilidades activas del personaje (CD = 8 + bonus de competencia + modificador de INT o PER según la Habilidad). También determina la fuerza del Aura de Poder pasiva.</div>
+</div>
+</div>
+</div>
+
+<!-- IV. COMBATE -->
+<div class="h1">IV. El Combate en la Torre</div>
+<div class="prose"><p>El combate en este sistema usa la estructura de D&D 2024 —iniciativa, turnos, acciones— con las siguientes modificaciones específicas del Sistema de la Torre. Los jugadores que ya conocen D&D encontrarán el combate familiar pero más explosivo: el PA añade una capa de gestión de recursos que no existe en el juego base.</p></div>
+
+<div class="combat-grid">
+<div class="combat-card">
+<div class="combat-phase">Fase 1</div>
+<div class="combat-title">Iniciativa</div>
+<div class="combat-desc">Todos tiran 1d20 + modificador de AGI + modificador de PER (mitad). El orden se establece de mayor a menor. Los personajes con Battle Instinct (Raro) pueden tirar con ventaja.</div>
+</div>
+<div class="combat-card">
+<div class="combat-phase">Fase 2</div>
+<div class="combat-title">Ronda de combate</div>
+<div class="combat-desc">Cada participante actúa en orden de iniciativa. Una ronda completa equivale aproximadamente a 6 segundos de tiempo en el mundo del juego.</div>
+</div>
+<div class="combat-card">
+<div class="combat-phase">Fase 3</div>
+<div class="combat-title">Resolución</div>
+<div class="combat-desc">El combate termina cuando todos los enemigos están a 0 PG, huyen, o se rinden; o cuando todos los PJs están incapacitados o eligen retirarse.</div>
+</div>
+</div>
+
+<div class="h2">Acciones disponibles en el turno</div>
+<div class="accion-grid">
+<div class="accion-card">
+<div class="accion-icon">⚔️</div>
+<div class="accion-name">Acción</div>
+<div class="accion-desc">Atacar, usar una Habilidad activa, correr, ayudar, buscar, usar un objeto, o cualquier acción compleja.</div>
+</div>
+<div class="accion-card">
+<div class="accion-icon">⚡</div>
+<div class="accion-name">Acción Bonus</div>
+<div class="accion-desc">Acciones rápidas: Marca del Cazador, Canal de PA del Portador, transformaciones raciales, activar Habilidades que lo especifiquen.</div>
+</div>
+<div class="accion-card">
+<div class="accion-icon">🔄</div>
+<div class="accion-name">Reacción</div>
+<div class="accion-desc">Ocurre fuera del turno: Barrera de PA, Soul Shield, Amplificación de Aliado, ataques de oportunidad.</div>
+</div>
+<div class="accion-card">
+<div class="accion-icon">🏃</div>
+<div class="accion-name">Movimiento</div>
+<div class="accion-desc">Hasta la velocidad completa del personaje, dividible antes y después de otras acciones.</div>
+</div>
+<div class="accion-card">
+<div class="accion-icon">🗣️</div>
+<div class="accion-name">Comunicación libre</div>
+<div class="accion-desc">Palabras breves a aliados, declarar una Habilidad activa, amenazar. No consume acción.</div>
+</div>
+<div class="accion-card">
+<div class="accion-icon">🎯</div>
+<div class="accion-name">Interacción</div>
+<div class="accion-desc">Sacar un objeto del Kit, abrir una puerta, activar o desactivar un mecanismo simple. Una vez por turno sin coste.</div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Modificaciones al combate estándar de D&D</p>
+<p><strong>PA en combate:</strong> Usar una Habilidad activa requiere la Acción (o Acción Bonus si la Habilidad lo indica) y consume PA de la reserva del personaje. Si el personaje no tiene PA suficiente, no puede usar la Habilidad ese turno — debe atacar físicamente o usar otras opciones.</p>
+<p><strong>Ataques físicos vs. ataques de PA:</strong> Un personaje puede hacer ataques físicos convencionales (usando FUE o AGI) sin coste de PA. Los ataques que incorporan PA (PA en el Puño, Habilidades activas) consumen PA. Esta distinción es importante: un Jugador con la reserva de PA agotada sigue siendo peligroso con sus estadísticas físicas.</p>
+<p><strong>Concentración:</strong> Las Habilidades de Canal requieren concentración. Un personaje solo puede mantener una Habilidad de Canal a la vez. Si recibe daño mientras canaliza, debe realizar una tirada de CON (CD = 10 o la mitad del daño recibido, el que sea más alto) para mantener la concentración.</p>
+<p><strong>Muerte e incapacitación:</strong> Cuando un Jugador cae a 0 PG realiza tiradas de salvación de muerte como en D&D estándar (tres éxitos = estabilización, tres fallos = muerte). En la Torre, la muerte no es permanente salvo en circunstancias especiales: un Jugador muerto es expulsado al piso anterior y pierde todo lo ganado en el piso actual, pero no sus estadísticas ni sus Habilidades permanentes.</p>
+</div>
+
+<!-- V. PRUEBAS DE PISO -->
+<div class="h1">V. Las Pruebas de Piso</div>
+<div class="prose"><p>Las Pruebas son el corazón de este sistema. Son los momentos en que la Torre mide al Jugador y decide si merece continuar su ascenso. Cada Prueba tiene una condición de victoria que el DM comunica al grupo al entrar al piso, y puede tener condiciones ocultas que solo se revelan a quienes las buscan activamente.</p></div>
+
+<div class="read-aloud">"La Torre no explica sus Pruebas. Las presenta. Si no entiendes lo que te pide, eso también es parte de la Prueba."<br>— Registros del Administrador del Piso 1</div>
+
+<div class="h2">Calificaciones de Prueba</div>
+<div class="cal-grid">
+<div class="cal-card" style="background:var(--color-background-secondary)">
+<div class="cal-name">⬜ Suficiente</div>
+<div class="cal-desc">La condición de victoria se cumple por los mínimos. El grupo avanza al siguiente piso.</div>
+<div class="cal-reward">Recompensa: PX base · objeto Común o Plata</div>
+</div>
+<div class="cal-card" style="background:#EAF5EE">
+<div class="cal-name" style="color:#0F6E56">🟩 Notable</div>
+<div class="cal-desc">La condición de victoria se cumple con eficiencia o elegancia. Al menos una condición oculta descubierta.</div>
+<div class="cal-reward">Recompensa: PX ×1,5 · objeto Plata u Oro · +1 PA posible</div>
+</div>
+<div class="cal-card" style="background:#E8F0FE">
+<div class="cal-name" style="color:#1A56BD">🟦 Excelente</div>
+<div class="cal-desc">La condición se cumple de forma destacada. Varias condiciones ocultas descubiertas o un logro extra no previsto.</div>
+<div class="cal-reward">Recompensa: PX ×2 · objeto Oro o Épico · posible contacto de Gremio</div>
+</div>
+<div class="cal-card" style="background:#FAEEDA">
+<div class="cal-name" style="color:#854F0B">🟧 Mítico</div>
+<div class="cal-desc">La Prueba se supera de una forma que la Torre no había visto antes. Todas las condiciones ocultas resueltas o una solución completamente original.</div>
+<div class="cal-reward">Recompensa: PX ×3 · objeto Épico o Mítico · atención garantizada de Alto Rankers</div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Normas de las Pruebas de piso</p>
+<p><strong>Entrada voluntaria:</strong> Los personajes no son forzados a iniciar la Prueba. Pueden permanecer en el piso actual indefinidamente para entrenar, comerciar o completar misiones del Kit. La Prueba comienza cuando el grupo declara al Administrador del piso su intención de avanzar.</p>
+<p><strong>Fallo de Prueba:</strong> Si el grupo no cumple la condición de victoria, es expulsado al piso anterior. Pierden los objetos obtenidos durante la Prueba pero conservan estadísticas, Habilidades y PX acumulados. Los Puntos Flotantes no se pierden.</p>
+<p><strong>Tres fallos consecutivos en un piso décimo:</strong> Si el grupo falla la Prueba de un piso décimo (10, 20, 30…) tres veces seguidas sin intentar ningún otro piso entre medias, el Sistema aplica la Ley de Penalización menor: el grupo no puede intentar esa Prueba durante 30 días en el tiempo del mundo del juego.</p>
+<p><strong>Condiciones ocultas:</strong> Cada Prueba puede tener entre 0 y 3 condiciones ocultas que el DM prepara en secreto. Estas condiciones suelen ser requisitos de estilo: "no matar ningún enemigo", "completar la Prueba sin usar PA", o "descubrir el secreto del guardián antes de derrotarlo". El DM solo revela su existencia cuando el grupo las activa o las cumple.</p>
+</div>
+
+<!-- VI. PENALIZACIONES -->
+<div class="h1">VI. Las Penalizaciones de la Torre</div>
+<div class="prose"><p>Las Leyes de la Torre no son sugerencias. Cuando un Jugador las viola, el Sistema responde de forma automática y proporcional. Las Penalizaciones son uno de los mecanismos más importantes del juego: recuerdan a los personajes que la Torre tiene sus propias reglas, y que ni siquiera los Rankers más poderosos están por encima de ellas.</p></div>
+
+<div class="pen-card"><strong>Penalización Menor:</strong> Restricción temporal de una Habilidad activa específica (1d4 días). Ocurre cuando un Ranker usa poder excesivo en un piso inferior de forma leve o por primera vez.</div>
+<div class="pen-card"><strong>Penalización Moderada:</strong> Reducción temporal de estadísticas (−2 a FUE, AGI y CON durante 1d6 días). Ocurre ante violaciones repetidas o cuando se ataca a Jugadores sin provocación en un piso ajeno.</div>
+<div class="pen-card"><strong>Penalización Mayor:</strong> Bloqueo completo del PA durante 1d4 semanas. Intervención activa de un Administrador que puede interrogar al personaje. Ocurre ante violaciones graves de la Ley de Rango o de la Ley de Protección de Pisos Inferiores.</div>
+<div class="pen-card"><strong>Penalización Suprema:</strong> Expulsión permanente de la Torre o muerte registrada por el Sistema. Solo ocurre ante crímenes de escala catastrófica: destruir un piso entero, atacar a un Administrador, o intentar manipular el Sistema. Nunca se ha aplicado dos veces al mismo ser.</div>
+
+<!-- VII. DESCANSOS -->
+<div class="h1">VII. Descansos — Recuperación en la Torre</div>
+<div class="prose"><p>En la Torre, descansar no es un acto pasivo. Es una decisión táctica: cuánto tiempo llevan parados, en qué zona del piso están, y si el piso es seguro influyen en la calidad y los efectos del descanso.</p></div>
+
+<div class="rest-grid">
+<div class="rest-card">
+<div class="rest-header corto">⚡ Descanso Corto — 1 hora</div>
+<div class="rest-body">
+<ul>
+<li>Recupera PG: lanza los Dados de Golpe que desees + mod. CON por cada uno</li>
+<li>Recupera la mitad de la Reserva de PA del Mago</li>
+<li>Recarga habilidades marcadas "una vez por descanso corto"</li>
+<li>Los Vasallos del Invocador caídos NO reaparecen</li>
+</ul>
+</div>
+</div>
+<div class="rest-card">
+<div class="rest-header largo">🌙 Descanso Largo — 8 horas</div>
+<div class="rest-body">
+<ul>
+<li>Recupera todos los PG máximos</li>
+<li>Recupera todos los Dados de Golpe gastados (mitad redondeada arriba)</li>
+<li>Recupera la Reserva de PA completa del Mago</li>
+<li>Recarga todas las habilidades "una vez por descanso largo"</li>
+<li>Los Vasallos caídos del Invocador reaparecen</li>
+<li>Los Puntos Flotantes pueden asignarse durante el descanso</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Descanso en zona peligrosa</p>
+<p>Si el grupo intenta un Descanso Largo en un área activa del piso (no en una posada, campamento seguro o sede de Gremio), el DM tira en secreto 1d6. Con resultado 1 o 2, un encuentro interrumpe el descanso antes de completarse: el grupo solo obtiene los beneficios de un Descanso Corto y debe resolver el encuentro antes de intentar descansar de nuevo.</p>
+</div>
+
+<!-- VIII. EL KIT EN JUEGO -->
+<div class="h1">VIII. El Kit de Jugador en Juego</div>
+<div class="prose"><p>El Kit de Jugador no es solo una ficha de personaje integrada en el mundo. Es una herramienta activa que el DM puede usar para comunicar información, crear tensión y enriquecer la narrativa. Aquí se recogen sus usos mecánicos más importantes en mesa.</p></div>
+
+<table class="tbl"><thead><tr><th>Función</th><th>Mecánica</th><th>Limitaciones</th></tr></thead><tbody>
+<tr><td><strong>Estadísticas</strong></td><td>Muestra FUE, AGI, CON, PER, INT, PA y Divinidad en tiempo real</td><td>La Divinidad aparece bloqueada hasta superar el Piso 100</td></tr>
+<tr><td><strong>Misiones</strong></td><td>El Sistema genera misiones activas según el contexto del piso. El DM las comunica al inicio de sesión</td><td>Solo activas en el piso actual. Caducan al avanzar de piso sin completarlas</td></tr>
+<tr><td><strong>Comunicación</strong></td><td>Mensajes a otros Jugadores del mismo piso usando su número de registro</td><td>Solo funciona dentro del mismo piso. No traspasa pisos</td></tr>
+<tr><td><strong>Inventario</strong></td><td>Almacena objetos en el espacio dimensional. Capacidad según rango</td><td>Objetos Míticos de gran tamaño no pueden almacenarse</td></tr>
+<tr><td><strong>Alertas del Sistema</strong></td><td>El DM puede enviar notificaciones narrativas: avisos de Penalización inminente, convocatorias de Prueba, mensajes de Gremio</td><td>El DM decide cuándo el Sistema comunica algo y cuándo guarda silencio</td></tr>
+<tr><td><strong>Registro de PX</strong></td><td>El Kit lleva el contador de PX acumulados y notifica cuando se alcanza el umbral de nivel</td><td>No puede manipularse. Los Administradores tienen acceso de lectura permanente</td></tr>
+</tbody></table>
+
+<!-- IX. PRIMER GRUPO -->
+<div class="h1">IX. Consejos para la Primera Sesión</div>
+<div class="prose"><p>La primera sesión de este sistema debería ser siempre el Tutorial del Piso 1. Es el momento donde los personajes se convierten en Jugadores, desbloquean su PA y eligen su Clase. El DM no debería saltear el Tutorial aunque el grupo tenga experiencia en D&D: es la sesión que establece las reglas de la Torre como realidad vivida, no como texto leído.</p></div>
+
+<div class="rule-box">
+<p class="rb-title">Estructura recomendada para la primera sesión</p>
+<ol>
+<li><strong>El momento de convocación:</strong> Cada jugador describe brevemente dónde estaba su personaje cuando la Torre apareció (si es Foráneo) o cómo fue su primer Tutorial (si es Nativo). Esta descripción puede ser tan corta como una frase.</li>
+<li><strong>El Registro:</strong> El Administrador del Piso 1 aparece. Es el primer contacto con el Sistema. El DM lo interpreta como una voz neutra, sin emoción — explica las cuatro Leyes de la Torre de forma mecánica y entrega los Kits de Jugador. Los jugadores ven sus estadísticas por primera vez.</li>
+<li><strong>La primera Prueba:</strong> Sencilla y diseñada para enseñar las mecánicas básicas: combate sin PA (el PA aún está bloqueado), uso del Kit, toma de decisiones grupales. Al superarla, el PA se desbloquea y cada jugador elige su Atributo y Clase en un pequeño momento personal.</li>
+<li><strong>El primer encuentro con la política:</strong> Al salir de la Prueba, el grupo se encuentra con el primer gancho narrativo del piso: un mensajero de un Gremio, un Ranker que los observó durante la Prueba, o una misión del Kit que los lleva hacia el siguiente conflicto.</li>
+</ol>
+</div>
+
+<!-- CIERRE DEL MANUAL -->
+<div class="cierre-box">
+<div class="cierre-title">✦ Fin del Manual del Jugador — Libro I ✦</div>
+<div class="cierre-text">Este libro contiene todo lo necesario para crear un personaje y comenzar a ascender la Torre. Las normas avanzadas de construcción de pisos, la Guía del Dungeon Master, el Manual de Monstruos y las Campañas Oficiales se desarrollan en los libros siguientes de esta colección.<br><br>La Torre os espera. El Piso 1 está abierto.<br>Lo que hagáis con esa oportunidad depende únicamente de vosotros.</div>
+</div>
+
+<div class="orn">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Manual del Jugador, Libro I · Capítulo IX: Cómo se Juega. Fin del Libro I. El Libro II (Guía del Dungeon Master) desarrolla la construcción de pisos, los encuentros con Administradores, y las mecánicas avanzadas de política entre Gremios.</p>
+</div>

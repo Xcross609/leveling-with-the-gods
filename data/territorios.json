@@ -1,0 +1,197 @@
+{
+  "mapa_oficial": [
+    { "id": "tutorial", "nombre": "Tutorial", "pisos": "T" },
+    { "id": "olimpo_inicial", "nombre": "Olimpo (dominio inicial)", "pisos": "1–12" },
+    { "id": "frontera_13", "nombre": "Frontera Neutral", "pisos": "13" },
+    { "id": "egipto", "nombre": "Egipto", "pisos": "14–17" },
+    { "id": "frontera_18", "nombre": "Frontera Neutral", "pisos": "18" },
+    { "id": "veda", "nombre": "Veda", "pisos": "19–21" },
+    { "id": "frontera_22", "nombre": "Frontera Neutral", "pisos": "22" },
+    { "id": "murim", "nombre": "Murim", "pisos": "23–32" },
+    { "id": "frontera_33", "nombre": "Frontera Neutral", "pisos": "33" },
+    { "id": "elfos", "nombre": "Elfos (Bosque del Amanecer)", "pisos": "34" },
+    { "id": "genosha", "nombre": "Genosha", "pisos": "35" },
+    { "id": "elfos_oscuros", "nombre": "Elfos Oscuros (Noche Sin Fin)", "pisos": "36" },
+    { "id": "frontera_37", "nombre": "Frontera Neutral", "pisos": "37" },
+    { "id": "dragones", "nombre": "Dragones", "pisos": "38–40" },
+    { "id": "frontera_41", "nombre": "Frontera Neutral", "pisos": "41" },
+    { "id": "reino_celestial", "nombre": "Reino Celestial", "pisos": "42–55" },
+    { "id": "frontera_56", "nombre": "Frontera Neutral", "pisos": "56" },
+    { "id": "infierno", "nombre": "Infierno", "pisos": "57–62" },
+    { "id": "frontera_63", "nombre": "Frontera Neutral", "pisos": "63" },
+    { "id": "asgard", "nombre": "Asgard", "pisos": "64–75" },
+    { "id": "frontera_76", "nombre": "Frontera Neutral", "pisos": "76" },
+    { "id": "olimpo_alto", "nombre": "Olimpo (dominio alto)", "pisos": "77–89" },
+    { "id": "frontera_90", "nombre": "Frontera Neutral", "pisos": "90" },
+    { "id": "tierra_de_nadie", "nombre": "Tierra de Nadie", "pisos": "91–99 (deshabitada)" },
+    { "id": "techo", "nombre": "Techo", "pisos": "100" }
+  ],
+
+  "grupos_dm": [
+    {
+      "territorio": "tutorial",
+      "nombre": "Tutorial",
+      "archivos": [
+        { "file": "lwg_torre2_tutorial.html", "titulo": "Pisos del Tutorial", "tipo": "torre" },
+        { "file": "lwg_tienda_tutorial.html", "titulo": "Tienda — Tutorial", "tipo": "tienda" }
+      ]
+    },
+    {
+      "territorio": "olimpo_inicial",
+      "nombre": "Olimpo (dominio inicial, pisos 1–12)",
+      "archivos": [
+        { "file": "lwg_torre2_pisos1_12.html", "titulo": "Pisos 1–12", "tipo": "torre" },
+        { "file": "lwg_tienda_pisos1_10.html", "titulo": "Tienda — Pisos 1–10", "tipo": "tienda" },
+        { "file": "lwg_npc_olimpo.html", "titulo": "Compendio NPC — Olimpo", "tipo": "npc" }
+      ]
+    },
+    {
+      "territorio": "egipto",
+      "nombre": "Egipto (pisos 14–17)",
+      "archivos": [
+        { "file": "lwg_tienda_pisos11_20.html", "titulo": "Tienda — Pisos 11–20 (Frontera Olimpo→Veda)", "tipo": "tienda" },
+        { "file": "lwg_npc_egipto.html", "titulo": "Compendio NPC — Egipto", "tipo": "npc" }
+      ]
+    },
+    {
+      "territorio": "veda",
+      "nombre": "Veda (pisos 19–21)",
+      "archivos": [
+        { "file": "lwg_torre2_pisos18_24.html", "titulo": "Pisos 18–24 (Veda → Murim)", "tipo": "torre" },
+        { "file": "lwg_tienda_pisos21_30.html", "titulo": "Tienda — Pisos 21–30 (Veda → Murim)", "tipo": "tienda" },
+        { "file": "lwg_npc_veda.html", "titulo": "Compendio NPC — Veda", "tipo": "npc" }
+      ]
+    },
+    {
+      "territorio": "murim",
+      "nombre": "Murim (pisos 23–32)",
+      "archivos": [
+        { "file": "lwg_torre2_pisos24_32.html", "titulo": "Pisos 24–32", "tipo": "torre" },
+        { "file": "lwg_npc_murim.html", "titulo": "Compendio NPC — Murim", "tipo": "npc" },
+        { "file": "lwg_murim_clanes_cultos_sistema.html", "titulo": "Sistema de Clanes y Cultos", "tipo": "otros" },
+        { "file": "lwg_murim_gran_maestros.html", "titulo": "Grandes Maestros de las Escuelas", "tipo": "otros" }
+      ]
+    },
+    {
+      "territorio": "elfos",
+      "nombre": "Elfos / Genosha / Elfos Oscuros / Dragones (pisos 33–40)",
+      "archivos": [
+        { "file": "lwg_torre2_pisos33_40.html", "titulo": "Pisos 33–40", "tipo": "torre" },
+        { "file": "lwg_tienda_pisos31_40.html", "titulo": "Tienda — Pisos 31–40", "tipo": "tienda" },
+        { "file": "lwg_npc_elfos.html", "titulo": "Compendio NPC — Elfos", "tipo": "npc" },
+        { "file": "lwg_npc_genosha.html", "titulo": "Compendio NPC — Genosha", "tipo": "npc" },
+        { "file": "lwg_npc_dragones.html", "titulo": "Compendio NPC — Dragones", "tipo": "npc" }
+      ]
+    },
+    {
+      "territorio": "reino_celestial",
+      "nombre": "Reino Celestial (pisos 42–55)",
+      "archivos": [
+        { "file": "lwg_torre2_pisos41_55.html", "titulo": "Pisos 41–55", "tipo": "torre" },
+        { "file": "lwg_tienda_pisos41_50.html", "titulo": "Tienda — Pisos 41–50", "tipo": "tienda" },
+        { "file": "lwg_tienda_pisos51_60.html", "titulo": "Tienda — Pisos 51–60 (Celestial → Infierno)", "tipo": "tienda" },
+        { "file": "lwg_npc_reino_celestial.html", "titulo": "Compendio NPC — Reino Celestial", "tipo": "npc" }
+      ]
+    },
+    {
+      "territorio": "infierno",
+      "nombre": "Infierno (pisos 57–62)",
+      "archivos": [
+        { "file": "lwg_npc_demonios.html", "titulo": "Compendio NPC — Demonios", "tipo": "npc" }
+      ]
+    },
+    {
+      "territorio": "asgard",
+      "nombre": "Asgard (pisos 64–75)",
+      "archivos": [
+        { "file": "lwg_tienda_pisos61_70.html", "titulo": "Tienda — Pisos 61–70 (Infierno → Asgard)", "tipo": "tienda" },
+        { "file": "lwg_tienda_pisos71_80.html", "titulo": "Tienda — Pisos 71–80 (Asgard → Olimpo alto)", "tipo": "tienda" },
+        { "file": "lwg_npc_asgard.html", "titulo": "Compendio NPC — Asgard", "tipo": "npc" }
+      ]
+    },
+    {
+      "territorio": "olimpo_alto",
+      "nombre": "Olimpo (dominio alto, pisos 77–89)",
+      "archivos": [
+        { "file": "lwg_tienda_pisos81_90.html", "titulo": "Tienda — Pisos 81–90", "tipo": "tienda" }
+      ]
+    },
+    {
+      "territorio": "tierra_de_nadie",
+      "nombre": "Tierra de Nadie (pisos 91–99) y Techo (100)",
+      "archivos": [
+        { "file": "lwg_tienda_pisos91_99.html", "titulo": "Tienda — Pisos 91–99", "tipo": "tienda" },
+        { "file": "lwg_torre2_pisos56_100.html", "titulo": "Pisos 56–100 (Infierno → Techo)", "tipo": "torre" }
+      ]
+    },
+    {
+      "territorio": "sin_gremio",
+      "nombre": "Titanes y Personajes sin Gremio",
+      "archivos": [
+        { "file": "lwg_npc_titanes_sin_gremio.html", "titulo": "Compendio NPC — Titanes sin Gremio", "tipo": "npc" }
+      ]
+    }
+  ],
+
+  "buro_clasificacion": [
+    { "file": "ranking_100_95.html", "titulo": "Puestos 100–95" },
+    { "file": "lwg_ranking_94_90.html", "titulo": "Puestos 94–90" },
+    { "file": "lwg_ranking_89_85.html", "titulo": "Puestos 89–85" },
+    { "file": "lwg_ranking_84_80.html", "titulo": "Puestos 84–80" },
+    { "file": "lwg_ranking_79_75.html", "titulo": "Puestos 79–75" },
+    { "file": "lwg_ranking_74_70.html", "titulo": "Puestos 74–70" },
+    { "file": "lwg_ranking_69_65.html", "titulo": "Puestos 69–65" },
+    { "file": "lwg_ranking_64_60.html", "titulo": "Puestos 64–60" },
+    { "file": "lwg_ranking_59_55.html", "titulo": "Puestos 59–55" },
+    { "file": "lwg_ranking_54_50.html", "titulo": "Puestos 54–50" },
+    { "file": "lwg_ranking_49_45.html", "titulo": "Puestos 49–45" },
+    { "file": "lwg_ranking_44_40.html", "titulo": "Puestos 44–40" },
+    { "file": "lwg_ranking_39_35.html", "titulo": "Puestos 39–35" },
+    { "file": "lwg_ranking_34_30.html", "titulo": "Puestos 34–30" },
+    { "file": "lwg_ranking_29_25.html", "titulo": "Puestos 29–25" },
+    { "file": "lwg_ranking_24_20.html", "titulo": "Puestos 24–20" },
+    { "file": "lwg_ranking_19_15.html", "titulo": "Puestos 19–15" },
+    { "file": "lwg_ranking_14_10.html", "titulo": "Puestos 14–10" },
+    { "file": "lwg_ranking_9_5.html", "titulo": "Puestos 9–5" },
+    { "file": "lwg_ranking_4_1.html", "titulo": "Puestos 4–1" }
+  ],
+
+  "guia_general_dm": [
+    { "file": "lwg_dm_cap1_construir_piso.html", "titulo": "Cap. 1 — Cómo construir un piso" },
+    { "file": "lwg_dm_cap2_administradores.html", "titulo": "Cap. 2 — Administradores de la Torre" },
+    { "file": "lwg_dm_cap3_politica_gremios.html", "titulo": "Cap. 3 — Política de gremios" },
+    { "file": "lwg_dm_cap4_encuentros_guardianes.html", "titulo": "Cap. 4 — Encuentros y guardianes" },
+    { "file": "lwg_dm_cap5_pruebas_piso.html", "titulo": "Cap. 5 — Pruebas de piso" },
+    { "file": "lwg_dm_cap6_vacio_exterior.html", "titulo": "Cap. 6 — El Vacío Exterior" },
+    { "file": "lwg_dm_cap7_economia_recompensas.html", "titulo": "Cap. 7 — Economía y recompensas" },
+    { "file": "lwg_dm_cap8_narracion_tono.html", "titulo": "Cap. 8 — Narración y tono" }
+  ],
+
+  "manual_del_jugador": [
+    { "file": "lwg_capitulo1_cosmos_torre.html", "titulo": "Cap. 1 — El Cosmos y la Torre" },
+    { "file": "lwg_capitulo2_addendum.html", "titulo": "Cap. 2 — Addendum" },
+    { "file": "lwg_capitulo3_razas_v2.html", "titulo": "Cap. 3 — Razas" },
+    { "file": "lwg_cap4_clases_subclases.html", "titulo": "Cap. 4 — Clases y Subclases" },
+    { "file": "lwg_cap5_habilidades.html", "titulo": "Cap. 5 — Habilidades" },
+    { "file": "lwg_cap6_facciones_gremios.html", "titulo": "Cap. 6 — Facciones y Gremios" },
+    { "file": "lwg_cap7_objetos_artefactos.html", "titulo": "Cap. 7 — Objetos y Artefactos" },
+    { "file": "lwg_cap8_creacion_personaje.html", "titulo": "Cap. 8 — Creación de Personaje" },
+    { "file": "lwg_cap9_como_se_juega.html", "titulo": "Cap. 9 — Cómo se juega" },
+    { "file": "lwg_arbol_habilidades_completo.html", "titulo": "Árbol de Habilidades Completo" }
+  ],
+
+  "otros_documentos": [
+    { "file": "lwg_libro2_estructura.html", "titulo": "Libro 2 — Estructura" },
+    { "file": "lwg_torre2_mapa_territorial.html", "titulo": "Mapa Territorial de la Torre" },
+    { "file": "lwg_torre_canonica_1_50.html", "titulo": "Torre Canónica (Pisos 1–50)" },
+    { "file": "lwg_torre_resumen_actualizado.html", "titulo": "Resumen Actualizado de la Torre" },
+    { "file": "lwg_sistema_tiendas_completo.html", "titulo": "Sistema de Tiendas Completo" },
+    { "file": "lwg_post_torre_corrompidos.html", "titulo": "Post-Torre: Corrompidos" },
+    { "file": "lwg_yuna_runcandel.html", "titulo": "Yuna Runcandel (personaje original)" }
+  ],
+
+  "interfaz_jugador": {
+    "file": "lwg_kit_jugador_interfaz.html",
+    "titulo": "Kit de Jugador — Interfaz Interactiva"
+  }
+}

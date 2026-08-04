@@ -1,0 +1,222 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#854F0B;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#854F0B;border-bottom:1px solid #FAEEDA;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#FAC775;border-bottom-color:#412402}.ch-num,.orn{color:#FAC775}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#854F0B}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#FAC775}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #854F0B;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#FAC775}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* jerarquia visual */
+.jerarquia{display:flex;flex-direction:column;gap:6px;margin:1rem 0}
+.jq-row{display:flex;align-items:center;gap:10px;padding:.6rem .9rem;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.jq-pip{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.jq-label{font-family:'Cinzel',serif;font-size:11.5px;font-weight:600;min-width:140px}
+.jq-desc{font-size:12px;color:var(--color-text-secondary);flex:1}
+
+/* stat block administrador */
+.statblock{border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:1rem 0}
+.sb-header{background:#FAEEDA;padding:.7rem 1rem}
+@media(prefers-color-scheme:dark){.sb-header{background:#412402}}
+.sb-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#854F0B}
+@media(prefers-color-scheme:dark){.sb-name{color:#FAC775}}
+.sb-type{font-size:12px;font-style:italic;color:var(--color-text-secondary);margin-top:.1rem}
+.sb-body{padding:.8rem 1rem}
+.sb-divider{height:.5px;background:var(--color-border-tertiary);margin:.6rem 0}
+.sb-row{display:flex;justify-content:space-between;font-size:13px;padding:.15rem 0}
+.sb-row strong{color:var(--color-text-primary)}
+.sb-row span{color:var(--color-text-secondary)}
+.sb-stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:.6rem 0;text-align:center}
+.sb-stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.4rem .2rem}
+.sb-stat-label{font-family:'Cinzel',serif;font-size:9px;color:var(--color-text-tertiary);text-transform:uppercase}
+.sb-stat-val{font-size:13px;font-weight:600;color:var(--color-text-primary)}
+.sb-trait{margin-bottom:.5rem;font-size:13.5px;line-height:1.6;color:var(--color-text-secondary)}
+.sb-trait strong{color:var(--color-text-primary);font-style:italic}
+
+/* nivel de respuesta cards */
+.respuesta-grid{display:flex;flex-direction:column;gap:7px;margin:.8rem 0}
+.resp-card{display:flex;gap:.8rem;padding:.65rem .9rem;border-radius:var(--border-radius-lg);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);align-items:flex-start}
+.resp-icon{font-size:18px;flex-shrink:0;margin-top:.1rem}
+.resp-title{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.2rem}
+.resp-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.55}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#FAEEDA;color:#854F0B;padding:5px 8px;text-align:left;border-bottom:1px solid #F0CB8E}
+@media(prefers-color-scheme:dark){.tbl th{background:#412402;color:#FAC775;border-bottom-color:#5C3502}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Guía del Dungeon Master · Libro II</p>
+<p class="ch-num">Capítulo II</p>
+<div class="ch-title">Los Administradores</div>
+<p class="ch-sub">Naturaleza, límites e intervención de los guardianes neutrales de la Torre</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"No le importa lo que hagas, mientras no rompas la ley. Puedes ser un héroe o un monstruo. Puedes salvar un piso o destruirlo con tus propias manos. El Administrador no parpadeará. Hasta que rompas la ley. Entonces, todo cambia."<br><br>— Registro de un Reserva-Ranker, Piso 23</p>
+
+<!-- I. NATURALEZA -->
+<div class="h1">I. Qué es un Administrador</div>
+<div class="prose">
+<p>Los Administradores son los gobernantes superpuestos de la Torre — entidades que existían como dioses de este mundo incluso antes de que llegara el primer Jugador. Hay exactamente uno por piso: cien Administradores en total, cada uno absoluto dentro de su propio dominio. Su poder rivaliza con el de los Altos Rankers de mayor nivel, y nadie conoce su verdadera naturaleza. Casi todos se parecen entre sí —hombres corpulentos de aspecto ligeramente desaliñado, con el mismo tono de piel y solo pequeñas diferencias de estilo o color de cabello— con la notable excepción de la Administradora del Piso 95, que es mujer.</p>
+<p>Aunque son ellos quienes gestionan oficialmente la Torre, en la práctica el mundo está gobernado por los Grandes Gremios y sus Altos Rankers. Los Administradores no compiten por ese poder — su función no es gobernar la política de la Torre, sino garantizar que el juego se desarrolle dentro de sus reglas, sin importar quién gane o pierda dentro de ellas.</p>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El principio fundamental — Neutralidad absoluta</p>
+<p>Un Administrador prioriza dos cosas por encima de cualquier otra consideración: <strong>mantener el orden dentro de la Torre</strong> y <strong>supervisar el progreso de las Pruebas</strong>. Mientras algo no rompa sus leyes, no le importa lo que ocurra — sin importar cuán inmoral o absurdo sea. Una dificultad razonable con una recompensa razonable es todo lo que un Administrador exige de una Prueba. Si se cumple esa condición, el Administrador estará del lado de cualquiera, porque, sin importar qué, el Administrador siempre es neutral.</p>
+<p>Un Administrador nunca actúa a menos que se rompa la ley. <strong>Ni siquiera si eso conduce a la destrucción de un piso inferior.</strong> Esta es la regla más importante de este capítulo, y la que más confunde a los jugadores nuevos: los Administradores no son guardianes morales. Son árbitros de un juego cuyas reglas son las únicas cosas sagradas para ellos.</p>
+</div>
+
+<!-- II. JERARQUIA -->
+<div class="h1">II. Jerarquía bajo el Administrador</div>
+<div class="prose"><p>Ningún Administrador gestiona personalmente cada Prueba, cada disputa o cada infracción menor de su piso. Existe una cadena de mando que el DM puede usar para escalar la tensión narrativa antes de involucrar al propio Administrador.</p></div>
+
+<div class="jerarquia">
+<div class="jq-row"><div class="jq-pip" style="background:#534AB7"></div><div class="jq-label">Sistema de Jugador</div><div class="jq-desc">Omnisciente y omnipotente. Por encima incluso de los Administradores. No tiene forma ni voz — es la Torre misma. No interviene; simplemente registra y ejecuta.</div></div>
+<div class="jq-row"><div class="jq-pip" style="background:#854F0B"></div><div class="jq-label">Administrador (×1 por piso)</div><div class="jq-desc">Poder equivalente al de un Alto Ranker top. Absoluto dentro de su piso. Interviene solo ante violación de ley.</div></div>
+<div class="jq-row"><div class="jq-pip" style="background:#993C1D"></div><div class="jq-label">Lacayo (Errand Boy)</div><div class="jq-desc">Sirviente directo del Administrador, con poder cercano al de un Ranker. Todos los participantes de un Tutorial juntos no podrían derrotar a un solo Lacayo.</div></div>
+<div class="jq-row"><div class="jq-pip" style="background:#0F6E56"></div><div class="jq-label">Administrador de Prueba</div><div class="jq-desc">A partir del Piso 11, cada piso es gestionado por un Administrador de Prueba: un Ranker al que se le ha delegado la responsabilidad de supervisar la Prueba en nombre del Administrador.</div></div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Norma de mesa — Cuándo usar cada nivel</p>
+<p>El DM debería reservar la aparición directa de un Administrador para momentos de gran peso narrativo: una violación grave de la ley, el final de un arco de campaña, o una revelación importante. Para el día a día —explicar reglas de una Prueba, resolver disputas menores, vigilar el comportamiento del grupo— un Administrador de Prueba o un Lacayo son suficientes y mantienen la sensación de que el Administrador en sí es una fuerza reservada, casi mítica.</p>
+</div>
+
+<!-- III. LEYES Y PENALIZACION -->
+<div class="h1">III. Las Leyes y la Penalización en la Práctica</div>
+<div class="prose"><p>El Manual del Jugador (Capítulo I) ya estableció las cuatro Leyes Fundamentales de la Torre. Este apartado profundiza en cómo el DM debe aplicar la Penalización en mesa, incluyendo un matiz importante del canon que cambia las cosas en el contexto de una Prueba.</p></div>
+
+<div class="rule-box">
+<p class="rb-title">El matiz de las Pruebas — Dilución de la Penalización</p>
+<p>La Ley de Penalización existe para evitar que un Jugador de piso superior use su poder de forma indiscriminada y destruya el ecosistema de los pisos inferiores. <strong>Sin embargo, en el caso de una Prueba reconocida oficialmente por la Torre, el alcance de la Penalización se diluye según el contexto de esa Prueba.</strong></p>
+<p>Esto significa, en términos de juego: si un Ranker de alto nivel participa como mentor, juez o examinador en una Prueba oficial de un piso bajo, puede usar más poder del que la Ley de Penalización permitiría normalmente sin sufrir consecuencias — siempre que ese poder se use dentro del marco de la Prueba y no para destruir indiscriminadamente el piso. Esta excepción es la que permite, narrativamente, que Altos Rankers actúen como examinadores ocasionales en pisos bajos sin que el Sistema los detenga.</p>
+</div>
+
+<table class="tbl"><thead><tr><th>Situación</th><th>¿Aplica Penalización?</th><th>Nota para el DM</th></tr></thead><tbody>
+<tr><td>Ranker usa una Habilidad de alto nivel en combate normal en un piso bajo</td><td>Sí, completa</td><td>Aplica la tabla de Penalizaciones del Manual del Jugador, Cap. IX</td></tr>
+<tr><td>Ranker usa el mismo poder como examinador de una Prueba oficial</td><td>Diluida o nula</td><td>El DM puede declarar la Prueba como "reconocida" para activar esta excepción</td></tr>
+<tr><td>Jugador ataca a otro Jugador sin provocación</td><td>Sí, completa</td><td>Penalización automática independientemente del contexto</td></tr>
+<tr><td>Jugador destruye estructura del piso durante una Prueba activa</td><td>Diluida si es necesario para la Prueba</td><td>A discreción del Administrador — y por tanto, del DM</td></tr>
+</tbody></table>
+
+<!-- IV. PERCEPCION -->
+<div class="h1">IV. Lo que un Administrador puede percibir</div>
+<div class="prose"><p>Dentro de su piso, un Administrador tiene una percepción que ningún Jugador puede ocultar con facilidad. Puede ver a través de la verdad y la mentira de todas las palabras pronunciadas dentro de su área de gestión. Esto tiene consecuencias directas en cómo el DM debe interpretar interrogatorios, negociaciones y juicios que involucren a un Administrador.</p></div>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Detección de mentiras del Administrador</p>
+<p>Cuando un Administrador (no un Lacayo, no un Administrador de Prueba) interroga directamente a un personaje dentro de su piso, ninguna mentira pasa inadvertida. No es necesario hacer una tirada de Engaño: el Administrador siempre sabe si una afirmación es falsa. Esto no significa que el Administrador actúe en consecuencia — recuerda el principio de neutralidad: si la mentira no rompe una ley de la Torre, al Administrador no le importa que se haya dicho.</p>
+<p>Esta capacidad no se extiende automáticamente fuera del piso del Administrador, ni a los Lacayos o Administradores de Prueba, que son poderosos pero no omniscientes dentro del dominio.</p>
+</div>
+
+<!-- V. ESTADISTICAS -->
+<div class="h1">V. Estadísticas de Juego — El Administrador como Encuentro</div>
+<div class="prose"><p>Un Administrador no debería usarse jamás como un encuentro de combate convencional. Su poder está deliberadamente fuera de la escala de cualquier grupo de Jugadores, incluso de Alto Rango. Las siguientes estadísticas existen solo como referencia narrativa y para los rarísimos escenarios de campaña donde un grupo de Alto Ranker llega a desafiar directamente a un Administrador — un evento que debería ser, en sí mismo, el clímax de una campaña completa.</p></div>
+
+<div class="statblock">
+<div class="sb-header">
+<div class="sb-name">Administrador de Piso</div>
+<div class="sb-type">Entidad cósmica neutral · Nivel de amenaza: incalculable</div>
+</div>
+<div class="sb-body">
+<div class="sb-row"><strong>Clase de Armadura</strong><span>30 (ignora la mayoría de efectos de penetración)</span></div>
+<div class="sb-row"><strong>Puntos de Golpe</strong><span>900 (no puede ser reducido a 0 PG fuera de su propio piso)</span></div>
+<div class="sb-row"><strong>Velocidad</strong><span>Ilimitada dentro de su piso · No puede salir de él</span></div>
+<div class="sb-divider"></div>
+<div class="sb-stats-grid">
+<div class="sb-stat"><div class="sb-stat-label">FUE</div><div class="sb-stat-val">30 (+10)</div></div>
+<div class="sb-stat"><div class="sb-stat-label">AGI</div><div class="sb-stat-val">30 (+10)</div></div>
+<div class="sb-stat"><div class="sb-stat-label">CON</div><div class="sb-stat-val">30 (+10)</div></div>
+<div class="sb-stat"><div class="sb-stat-label">PER</div><div class="sb-stat-val">30 (+10)</div></div>
+<div class="sb-stat"><div class="sb-stat-label">INT</div><div class="sb-stat-val">30 (+10)</div></div>
+<div class="sb-stat"><div class="sb-stat-label">PA</div><div class="sb-stat-val">200+</div></div>
+</div>
+<div class="sb-divider"></div>
+<div class="sb-trait"><strong>Autoridad Absoluta.</strong> Dentro de su piso, el Administrador puede manipular el terreno, el clima, la gravedad y las leyes físicas locales como una acción libre, sin coste ni tirada.</div>
+<div class="sb-trait"><strong>Confinamiento.</strong> Puede sellar a cualquier criatura dentro de un área de su elección (radio ilimitado dentro del piso). Solo otro Administrador o un Dios Exterior puede romper este confinamiento.</div>
+<div class="sb-trait"><strong>Manipulación de Ley.</strong> Puede declarar una regla local temporal para su piso ("nadie puede usar Habilidades de Oscuridad durante una hora", por ejemplo). Quien la rompa sufre Existencia Erradicada: desaparece del piso (no muere — es transportado de vuelta al piso anterior, despojado de todo lo ganado en el actual).</div>
+<div class="sb-trait"><strong>Verdad Absoluta.</strong> Percibe automáticamente cualquier mentira dicha dentro de su piso (ver Sección IV).</div>
+<div class="sb-trait"><strong>Inamovible.</strong> Un Administrador no puede salir de su piso bajo ninguna circunstancia, ni ser forzado a actuar fuera del marco de sus propias leyes.</div>
+<div class="sb-trait"><strong>Limitación crítica.</strong> Un Administrador solo actúa si su ley es rota. No inicia combates, no juzga moralmente, no protege a nadie por compasión. Esto lo hace, paradójicamente, predecible: un grupo que entiende las leyes de un piso puede operar con total libertad dentro de ellas sin temor a la intervención.</div>
+</div>
+</div>
+
+<!-- VI. NIVELES DE RESPUESTA -->
+<div class="h1">VI. Niveles de Respuesta ante una Violación</div>
+<div class="prose"><p>Cuando una ley se rompe, la respuesta de la Torre escala según la gravedad. El DM no debería saltar directamente a la intervención de un Administrador salvo en violaciones de máxima gravedad — la progresión narrativa de la respuesta es, en sí misma, una fuente de tensión dramática.</p></div>
+
+<div class="respuesta-grid">
+<div class="resp-card">
+<div class="resp-icon">⚠️</div>
+<div><div class="resp-title">Nivel 1 — Advertencia del Sistema</div><div class="resp-desc">El Kit de Jugador emite una notificación. Sin consecuencia mecánica inmediata. Es la última oportunidad de corregir el rumbo antes de que algo más severo ocurra.</div></div>
+</div>
+<div class="resp-card">
+<div class="resp-icon">📉</div>
+<div><div class="resp-title">Nivel 2 — Penalización automática</div><div class="resp-desc">Se aplica la tabla de Penalizaciones (Manual del Jugador, Cap. IX) sin intervención visible de ningún ser. El Sistema actúa directamente sobre las estadísticas o Habilidades del infractor.</div></div>
+</div>
+<div class="resp-card">
+<div class="resp-icon">🤝</div>
+<div><div class="resp-title">Nivel 3 — Aparición de un Lacayo</div><div class="resp-desc">Si la violación persiste o escala, un Lacayo aparece para contener la situación directamente. Tiene poder cercano a un Ranker — suficiente para detener a la mayoría de grupos sin esfuerzo visible.</div></div>
+</div>
+<div class="resp-card">
+<div class="resp-icon">⚖️</div>
+<div><div class="resp-title">Nivel 4 — Administrador de Prueba</div><div class="resp-desc">Para violaciones relacionadas específicamente con una Prueba en curso, el Administrador de Prueba interviene para suspenderla, repetirla o descalificar a los responsables.</div></div>
+</div>
+<div class="resp-card">
+<div class="resp-icon">🌑</div>
+<div><div class="resp-title">Nivel 5 — Intervención directa del Administrador</div><div class="resp-desc">Reservado para violaciones graves: destrucción deliberada de un piso, ataque a gran escala sin provocación, manipulación del Sistema. El Administrador aparece en persona. Su presencia debería sentirse como un evento sísmico en la narrativa de la sesión.</div></div>
+</div>
+</div>
+
+<!-- VII. INTERPRETACION -->
+<div class="h1">VII. Cómo Interpretar a un Administrador en Mesa</div>
+<div class="prose"><p>El tono con el que un DM interpreta a un Administrador es tan importante como sus estadísticas. Un Administrador no es un villano, no es un mentor, y no es un obstáculo emocional — es una fuerza de la naturaleza con forma humana que ha visto miles de Jugadores subir y caer, y a quien ninguno de esos dramas le resulta nuevo.</p></div>
+
+<div class="read-aloud">"El hombre que aparece no parece sorprendido por nada de lo que ve. No parece interesado tampoco. Os mira como quien mira el clima — algo que simplemente ocurre, y que él se limita a registrar."<br>— Sugerencia de texto descriptivo para la primera aparición de un Administrador</div>
+
+<div class="rule-box">
+<p class="rb-title">Guía de interpretación</p>
+<p><strong>Tono de voz:</strong> Plano, sin urgencia, sin emoción audible incluso al anunciar consecuencias graves. Nunca grita. Nunca amenaza — simplemente declara hechos.</p>
+<p><strong>Vocabulario:</strong> Preciso y burocrático. Habla de "la ley", "la prueba", "el registro" — nunca de "lo correcto" o "lo justo". No usa metáforas ni adornos retóricos.</p>
+<p><strong>Reacciones:</strong> No reacciona con sorpresa, miedo o admiración ante el poder de un Jugador, sin importar cuán impresionante sea. Su neutralidad es absoluta incluso frente al espectáculo.</p>
+<p><strong>Lo que nunca hace:</strong> Negociar el contenido de la ley. Mostrar favoritismo. Explicar el "por qué" de una regla. Disculparse por una consecuencia, incluso si es severa.</p>
+<p><strong>Lo que sí puede hacer:</strong> Confirmar hechos objetivos cuando se le pregunta directamente. Aceptar un trato si está dentro de sus reglas (una Prueba directa a cambio de velocidad de ascenso, por ejemplo). Mostrar algo parecido al interés —nunca emoción— ante un comportamiento verdaderamente anómalo.</p>
+</div>
+
+<!-- VIII. PRUEBAS DIRECTAS -->
+<div class="h1">VIII. Pruebas Directas del Administrador</div>
+<div class="prose"><p>Un Jugador puede solicitar una Prueba directa de un Administrador, en lugar de seguir el cronograma estándar de Pruebas del piso. Esta opción acelera enormemente el ritmo de ascenso, pero tiene un coste proporcional al beneficio.</p></div>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Solicitar una Prueba Directa</p>
+<p>Un Jugador (o grupo) puede declarar ante un Administrador de Prueba o un Administrador su intención de realizar una Prueba Directa. El Administrador la concede si la solicitud es razonable —no necesita justificación moral, solo viabilidad dentro de sus reglas.</p>
+<p><strong>Ventaja:</strong> El grupo no necesita esperar el cronograma estándar del piso ni cumplir requisitos previos de exploración. La Prueba ocurre de inmediato, en términos que el Administrador define.</p>
+<p><strong>Coste:</strong> Las Pruebas Directas son notablemente más difíciles que las Pruebas estándar del mismo piso — el DM debería aumentar la CD efectiva en +3 a +5 respecto al estándar del Tramo. Además, fallar una Prueba Directa cuenta como dos fallos estándar a efectos de la norma de "tres fallos consecutivos" del Manual del Jugador.</p>
+<p>Esta opción es ideal para grupos que buscan deliberadamente acelerar su ascenso asumiendo mayor riesgo — un patrón de juego legítimo dentro del sistema, no una forma de "hacer trampa" al ritmo normal de la Torre.</p>
+</div>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Guía del Dungeon Master, Libro II · Capítulo II: Los Administradores. El Capítulo III desarrolla las mecánicas avanzadas de política entre Gremios: guerras frías, espionaje, torneos oficiales y las consecuencias de largo plazo de las decisiones del grupo.</p>
+</div>

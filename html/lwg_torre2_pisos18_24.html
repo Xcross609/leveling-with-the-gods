@@ -1,0 +1,417 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.2rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:11px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1rem}
+.orn{text-align:center;font-size:14px;color:#993C1D;margin:.6rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#993C1D;border-bottom:1px solid #FAECE7;padding-bottom:3px;margin:1.8rem 0 .7rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-secondary);margin:1.2rem 0 .4rem}
+@media(prefers-color-scheme:dark){.h1{color:#F5C4B3;border-bottom-color:#4A1B0C}.orn{color:#F5C4B3}}
+
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #993C1D;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.85rem 1.1rem;margin:1rem 0;font-style:italic;font-size:13.5px;color:var(--color-text-secondary);line-height:1.8}
+.read-aloud .label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#993C1D;margin-bottom:.4rem;display:block;font-style:normal}
+@media(prefers-color-scheme:dark){.read-aloud .label{color:#F5C4B3}}
+
+.read-aloud.murim{border-left-color:#0F6E56}
+.read-aloud.murim .label{color:#0F6E56}
+
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#993C1D;margin-bottom:.5rem}
+.rule-box p,.rule-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+
+.rule-box.murim .rb-title{color:#0F6E56}
+
+.dm-box{border:1px dashed #534AB7;border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-secondary)}
+.dm-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.dm-title{color:#AFA9EC}}
+.dm-box p,.dm-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.dm-box ul{padding-left:1.1rem}
+.dm-box strong{color:var(--color-text-primary)}
+
+.boss-box{border:1.5px solid #993C1D;border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.boss-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#993C1D;margin-bottom:.5rem}
+.boss-box p,.boss-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.boss-box ul{padding-left:1.1rem}
+.boss-box strong{color:var(--color-text-primary)}
+
+.oculta-box{border-left:3px solid #0F6E56;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.7rem 1rem;margin:.6rem 0}
+.oculta-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F6E56;margin-bottom:.3rem;display:block}
+.oculta-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.3rem}
+.oculta-box p:last-child{margin-bottom:0}
+.oculta-box strong{color:var(--color-text-primary)}
+
+.oculta-box.mitico{border-left-color:#854F0B}
+.oculta-box.mitico .oculta-label{color:#854F0B}
+
+.stat-block{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.sb-head{background:#FAECE7;padding:.5rem .9rem}
+@media(prefers-color-scheme:dark){.sb-head{background:#4A1B0C}}
+.sb-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#993C1D}
+@media(prefers-color-scheme:dark){.sb-name{color:#F5C4B3}}
+.sb-head.verde{background:#E1F5EE}
+@media(prefers-color-scheme:dark){.sb-head.verde{background:#04342C}}
+.sb-name.verde{color:#0F6E56}
+@media(prefers-color-scheme:dark){.sb-name.verde{color:#9FE1CB}}
+.sb-type{font-size:11.5px;font-style:italic;color:var(--color-text-secondary)}
+.sb-body{padding:.7rem .9rem}
+.sb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:.4rem 0}
+.sb-stat{text-align:center;background:var(--color-background-secondary);border-radius:4px;padding:.3rem .2rem}
+.sb-stat-l{font-family:'Cinzel',serif;font-size:8.5px;color:var(--color-text-tertiary);text-transform:uppercase}
+.sb-stat-v{font-size:12.5px;font-weight:700}
+.sb-row{font-size:12.5px;padding:.15rem 0;border-bottom:.5px solid var(--color-border-tertiary);line-height:1.5;color:var(--color-text-secondary)}
+.sb-row:last-child{border-bottom:none}
+.sb-row strong{color:var(--color-text-primary)}
+.sb-trait{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.35rem}
+.sb-trait strong{color:var(--color-text-primary);font-style:italic}
+
+.piso-header{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem;border-radius:var(--border-radius-lg);margin:2rem 0 .8rem;border:.5px solid}
+.piso-header.veda{background:#FAECE7;border-color:#E8A090}
+.piso-header.murim{background:#E1F5EE;border-color:#9FE1CB}
+.piso-header.neutral{background:var(--color-background-secondary);border-color:var(--color-border-tertiary)}
+@media(prefers-color-scheme:dark){.piso-header.veda{background:#4A1B0C;border-color:#7A2010}.piso-header.murim{background:#04342C;border-color:#0F6E56}.piso-header.neutral{background:var(--color-background-secondary)}}
+.piso-num{font-family:'Cinzel',serif;font-size:24px;font-weight:700;flex-shrink:0;min-width:40px}
+.piso-num.veda{color:#993C1D}
+.piso-num.murim{color:#0F6E56}
+.piso-num.gray{color:var(--color-text-tertiary)}
+@media(prefers-color-scheme:dark){.piso-num.veda{color:#F5C4B3}.piso-num.murim{color:#9FE1CB}}
+.piso-meta{flex:1}
+.piso-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:.15rem}
+.piso-sub{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.piso-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.25rem}
+
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}.tk{background:#FEF9ED;color:#9A7B0A}.tv{background:#FAECE7;color:#993C1D}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tv{background:#4A1B0C;color:#F5C4B3}}
+
+/* culto card especial */
+.culto-card{border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.culto-card.demonio{border:1.5px solid #534AB7}
+.culto-card.dragon{border:2px solid #9A7B0A}
+.culto-header{padding:.65rem 1rem;font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:.05em;display:flex;align-items:center;gap:.7rem}
+.culto-header.demonio{background:#1a1535;color:#CECBF6}
+.culto-header.dragon{background:#2A1E00;color:#FAC775}
+.culto-body{padding:.8rem 1rem;background:var(--color-background-primary);font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.culto-body p{margin-bottom:.45rem}
+.culto-body p:last-child{margin-bottom:0}
+.culto-body strong{color:var(--color-text-primary)}
+
+.caos-seed{border:1px dashed #3C3489;border-radius:var(--border-radius-md);padding:.6rem .9rem;margin:.7rem 0;background:var(--color-background-secondary);font-size:12.5px;color:var(--color-text-secondary);line-height:1.6}
+.caos-seed-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3C3489;margin-bottom:.3rem;display:block}
+@media(prefers-color-scheme:dark){.caos-seed-label{color:#AFA9EC}}
+
+.fn{font-size:11.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.6rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Torre II · Narración completa para el DM</p>
+<div class="ch-title">Pisos 18-21 · Veda · y el Gran Piso 23 — Murim</div>
+<div class="ch-sub">La Frontera del Desierto · Los Tres Mundos del Veda · La llegada al Reino Marcial</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<!-- ══════════ PISO 18 ══════════ -->
+<div class="piso-header neutral">
+<div class="piso-num gray">18</div>
+<div class="piso-meta">
+<div class="piso-name">⬜ El Oasis de las Tres Rutas — Segunda Frontera Neutral</div>
+<div class="piso-sub">El punto de cruce entre el bloque egipcio y el Veda · Tres caminos, tres elecciones</div>
+<div class="piso-tags"><span class="tag td">Neutral</span><span class="tag td">Descanso · Información</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 18</span>
+Después del bloque egipcio — con su Inframundo silencioso, su guerra eterna en el cielo, su Archivo que guarda más de lo que muestra — este piso tiene el aspecto de alguien que deliberadamente decidió no ser nada en particular.<br><br>
+Es un oasis. Un oasis real, sin adornos ni propósito narrativo inmediato: palmeras, agua limpia en un estanque de bordes irregulares, sombra suficiente para que tres grupos de Jugadores se sienten sin molestarse entre sí. El suelo alrededor del estanque tiene la textura específica de la arena que lleva milenios siendo pisada — compacta, firme, con el color del pan muy tostado.<br><br>
+Tres caminos salen del oasis en dirección al siguiente bloque. Uno ancho, bien marcado, con señales en cuatro idiomas. Uno estrecho, apenas una huella entre la arena, sin señal ninguna. Uno que no parece un camino sino una discontinuidad en la arena — como si el terreno hubiera decidido ser diferente en ese punto sin previo aviso.<br><br>
+El Kit notifica: <em>"Piso 18. Sin Prueba registrada. Los tres caminos llevan al mismo destino. El tiempo que tardan, no."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 18 — Mecánica del Oasis</p>
+<p>El Piso 18 es un piso de descanso genuino — el grupo puede completar un Descanso Largo sin las restricciones normales de zona peligrosa (Capítulo VII del Manual del Jugador). El oasis es neutral, seguro y sin amenazas activas.</p>
+<p><strong>Los tres caminos al Piso 19:</strong></p>
+<ul>
+<li><strong>El camino ancho (el señalado):</strong> El más rápido en tiempo narrativo — el grupo llega al Piso 19 directamente. Sin eventos intermedios. Sin encuentros. El destino es el mismo que los otros dos.</li>
+<li><strong>El camino estrecho (sin señal):</strong> Lleva al grupo por una zona del piso que no está en el itinerario estándar: un mercado improvisado bajo una tienda enorme donde se intercambian objetos de los bloques vecinos — con vendedores que vienen del bloque egipcio saliente y del bloque Veda entrante. Aquí el grupo puede comprar información sobre el Veda a precio reducido (100 PT por pista en lugar de 200 PT). También hay un vendedor sin mesa propia, sentado en el suelo con un saco cerrado, que solo vende a quien "tiene algo que no debería tener" — si el grupo muestra el fragmento del Archivo de Thoth del Piso 17, el vendedor saca del saco un objeto que el Kit describe como "origen: era anterior a la Torre". Es un fragmento de cerámica con parte del mismo símbolo del obelisco del Piso 14. No tiene función mecánica todavía. Precio: el grupo debe darle algo que sea único en su inventario — algo que no pueda comprarse.</li>
+<li><strong>La discontinuidad (el no-camino):</strong> Un camino que solo los personajes con PER 18+ o PA de Percepción activo pueden ver claramente. Los demás lo ven como una zona de arena levemente diferente. El camino discontinuo lleva a través de una grieta en el tejido del piso — una zona donde los dos bloques adyacentes (Egipcio y Veda) están tan cerca que el grupo puede escuchar simultáneamente los ecos del Inframundo de Osiris y los cánticos de los Devas del Piso 19. La experiencia es narrativamente intensa pero sin mecánica de daño. Al salir, el personaje que caminó en el no-camino recibe +1 permanente a PER — el PA ambiental de dos bloques distintos simultáneamente ha refinado su percepción. Solo un personaje puede usar el no-camino — es demasiado estrecho para más de uno caminando en paralelo.</li>
+</ul>
+<p><strong>La Prueba del Piso 18:</strong> Elegir un camino ya es la Prueba. No hay calificación numérica. El Administrador del piso registra qué camino eligió el grupo y lo nota como caracterización — el DM puede usar esta elección como indicador del estilo del grupo para ajustar los pisos futuros.</p>
+</div>
+
+<!-- ══════════ PISO 19 ══════════ -->
+<div class="piso-header veda">
+<div class="piso-num veda">19</div>
+<div class="piso-meta">
+<div class="piso-name">🔱 Los Tres Mundos — El Reino Veda I</div>
+<div class="piso-sub">Svarga arriba · Prithvi en el medio · Patala abajo · Una guerra fría de tres frentes</div>
+<div class="piso-tags"><span class="tag tv">Veda</span><span class="tag td">Diplomacia · Exploración vertical</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 19</span>
+La verticalidad del Piso 19 es lo primero que el cuerpo registra, antes que los ojos. Una sensación de que el espacio tiene más dimensiones de las que estabais usando, de que arriba y abajo son direcciones con tanto contenido como los cuatro puntos cardinales.<br><br>
+El piso tiene tres capas. Svarga, el cielo dorado, visible en lo alto como una franja de luz caliente que irradia hacia abajo. Prithvi, el plano donde estáis, de tierra roja y vegetación exuberante y ciudades construidas en la escala de la ambición humana — grandes pero no imposibles, complejas pero no laberínticas. Y Patala, el submundo, perceptible como una vibración bajo los pies, como si el suelo fuera el techo de algo enorme y poblado.<br><br>
+Nadie os recibe. En su lugar, en el primer cruce de caminos del plano medio, hay un cartel escrito en tres idiomas distintos. El Kit traduce el primero: <em>"Bienvenidos a Prithvi. Los visitantes tienen permiso de tránsito durante siete días. Después de siete días, el sistema os asignará a una de las tres capas según vuestras acciones. No elección voluntaria. Asignación."</em><br><br>
+Debajo, en letra más pequeña, alguien ha añadido a mano: <em>"O resolvéis el problema antes de siete días y os vais por donde vinisteis. También funciona."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El mundo del Piso 19 — La Estructura de los Tres Mundos</p>
+<p><strong>Svarga (el cielo):</strong> Gobernada por los Devas — seres de luz y PA de Luz que llevan milenios en la capa superior. Accesible volando o mediante el Pilar del Ascenso, una estructura en el centro de Prithvi que solo funciona durante las horas del mediodía. Los Devas son formales, protocolarios, y tratan a los visitantes de Prithvi con condescendencia amable. Su Ranker de más alto nivel es <strong>Indra</strong> — nivel equivalente 45, PA de Rayo y Luz, carácter arrogante pero con un código de honor genuino.</p>
+<p><strong>Prithvi (el plano medio):</strong> El plano de los mortales — Jugadores de distintos mundos que se asentaron aquí, nativos humanos del piso, y una mezcla de razas que no encajan completamente ni arriba ni abajo. Es el plano más conflictivo: presionado desde arriba por los Devas que exigen tributos de Luz y desde abajo por los Asuras que exigen tributos de sombra. La población de Prithvi está exhausta de ser el centro del conflicto entre sus vecinos.</p>
+<p><strong>Patala (el submundo):</strong> Gobernada por los Asuras — seres de PA de Sombra y Tierra que llevan el mismo tiempo que los Devas en la capa inferior. Accesible por las Bocas de Patala: grietas en el suelo de Prithvi que los Asuras abren y cierran a voluntad. Los Asuras no son malvados — son pragmáticos y tienen memoria larga de los agravios que los Devas les infligieron en la guerra original. Su Ranker de más alto nivel es <strong>Vritra</strong> — nivel equivalente 44, PA de Tormenta y Sombra, carácter directo y sin paciencia para las formalidades.</p>
+<p><strong>La situación actual:</strong> Los siete días del cartel no son arbitrarios. Cada siete días, el sistema del piso hace un "Pesaje de Capas" que determina qué proporción de la población de Prithvi "asciende" a Svarga (voluntariamente o no) y cuánta "desciende" a Patala (idem). Los habitantes de Prithvi llevan generaciones atrapados en este ciclo y lo ven como una fuerza de la naturaleza inevitable. El grupo que llega justo antes del próximo Pesaje tiene exactamente siete días para hacer algo al respecto — o ser asignados ellos mismos.</p>
+</div>
+
+<div class="h2">La Prueba del Piso 19 — "El Séptimo Día"</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica — "El Séptimo Día"</p>
+<p>El grupo tiene siete días de tiempo del mundo del juego para resolver o interrumpir el ciclo del Pesaje de Capas. La solución no es derrotar a ninguno de los dos poderes — es encontrar la fuente del ciclo y demostrar que puede interrumpirse.</p>
+<p><strong>La fuente del ciclo:</strong> El Pesaje no es una ley de la Torre ni una decisión de los Devas o los Asuras. Es un artefacto — el <strong>Vaso del Dharma</strong>, un objeto construido hace tanto tiempo que nadie recuerda quién lo hizo, ubicado en el exacto centro geométrico del piso (ni en Svarga ni en Patala sino en Prithvi, enterrado bajo el Pilar del Ascenso). El Vaso genera el ciclo de Pesaje automáticamente, sin intención de nadie.</p>
+<p><strong>Las tres fases de investigación:</strong></p>
+<ol>
+<li><strong>Días 1-2 — Diagnóstico:</strong> El grupo habla con habitantes de las tres capas para entender el ciclo. Los Devas no saben que el Vaso existe. Los Asuras lo sospechan pero no tienen acceso a Prithvi suficiente para investigarlo. Los habitantes de Prithvi lo saben pero nadie se lo ha preguntado nunca porque están demasiado ocupados sobreviviendo el ciclo.</li>
+<li><strong>Días 3-5 — Acceso:</strong> El Vaso está bajo el Pilar del Ascenso, que los Devas controlan durante el mediodía. El grupo necesita acceso al Pilar durante la noche (cuando los Devas no lo vigilan) para excavar. Sigilo AGI CD 14 o negociación con los guardianes del Pilar (los guardianes son habitantes de Prithvi, no Devas — más dispuestos a cooperar si el grupo les explica el plan).</li>
+<li><strong>Días 6-7 — Decisión:</strong> El grupo encuentra el Vaso. Tiene tres opciones: destruirlo (el ciclo se detiene permanentemente pero el equilibrio entre las tres capas colapsa de forma impredecible durante meses), modificarlo (el ciclo continúa pero se hace voluntario en lugar de automático — requiere INT CD 18 de PA), o dejarlo en paz (el ciclo continúa pero el grupo sale con el conocimiento de su existencia, lo que tiene valor de información en el Piso 21).</li>
+</ol>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta I — Los tres idiomas del cartel</span>
+<p>El cartel de llegada tiene texto en tres idiomas. El Kit tradujo el primero automáticamente. El segundo requiere INT CD 13 o un personaje que hable el idioma de los Asuras (cualquier personaje de linaje Demoniaco lo entiende). El segundo texto dice: <em>"El Vaso no puede ser destruido por nadie que haya nacido en una de las tres capas. Solo un foráneo puede tocarlo sin consecuencias."</em> El grupo es foráneo. Esta información cambia completamente el enfoque de los días 6-7. <strong>Calificación mínima si se descubre antes del Día 3: Notable.</strong></p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta II — La reunión de Indra y Vritra</span>
+<p>Si el grupo convence a Indra y a Vritra de reunirse en Prithvi simultáneamente (algo que no ha ocurrido en la historia del piso — requiere Persuasión CD 16 con cada uno, o CD 12 si el grupo ya demostró comprensión del ciclo en los días anteriores) y les muestra el Vaso, ambos se quedan en silencio durante un tiempo incómodo. Luego Vritra dice: <em>"Hemos estado peleando por el control de un mecanismo que ninguno de los dos construyó."</em> E Indra, después de otro silencio, responde: <em>"Eso es precisamente lo que haría alguien que quisiera mantenernos ocupados."</em></p>
+<p>La frase de Indra es la única vez en el bloque Veda donde un personaje canónico hace una observación que, en retrospectiva en el Piso 100, resultará ser la descripción exacta de lo que Caos Insensato llevaba haciendo en la Torre. Ningún jugador debería conectarlo ahora. <strong>Calificación: Excelente.</strong></p>
+</div>
+
+<div class="boss-box">
+<p class="boss-title">⚠️ Jefe oculto — El Pesaje Anticipado</p>
+<p>Si el grupo no toma ninguna acción respecto al ciclo durante los primeros cuatro días (exploran libremente sin investigar el problema central), el ciclo se activa con cuatro días de antelación — el Vaso, al detectar visitantes de alto PA, acelera su ciclo para "catalogarlos". El Pesaje anticipado se manifiesta como una presión física creciente sobre los personajes: cada 6 horas, salvación de CON CD 13 o el personaje siente que "pertenece" a una de las capas (el DM determina cuál según el Atributo dominante del personaje: Luz → Svarga, Sombra/Oscuridad → Patala, cualquier otro → Prithvi permanente). Con tres fallos acumulados, el personaje es "asignado" y físicamente atraído hacia su capa — puede resistir (FUE CD 15 cada turno) pero con esfuerzo creciente.<br><br>
+La única forma de detener el Pesaje anticipado es llegar al Vaso antes del séptimo día. Si el grupo fue pasivo durante cuatro días, ahora tiene urgencia real.</p>
+</div>
+
+<!-- ══════════ PISO 20 ══════════ -->
+<div class="piso-header veda">
+<div class="piso-num veda">20</div>
+<div class="piso-meta">
+<div class="piso-name">🌊 El Océano de Leche — El Reino Veda II</div>
+<div class="piso-sub">El Amrita · Los Dioses y los Demonios batiendo el mar · Y lo que emerge cuando algo más lo interrumpe</div>
+<div class="piso-tags"><span class="tag tv">Veda</span><span class="tag td">Supervivencia · Temporización</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 20</span>
+El blanco del océano es lo primero. No un blanco frío — un blanco cálido, casi luminoso, como si el líquido tuviera luz propia enterrada muy profunda. El olor es dulce y extraño, como flores que nunca habéis olido y leche que no es de ningún animal conocido, y algo más que el cerebro no puede categorizar porque no tiene referencia previa.<br><br>
+El océano se mueve. No con olas — se mueve como algo que está siendo agitado, removido, trabajado desde dentro. Desde la orilla donde aparecéis podéis ver, en los dos extremos del horizonte visible, dos grupos de figuras. A la izquierda, formas luminosas y doradas. A la derecha, formas oscuras y densas. Ambos grupos tienen agarrado algo — una soga de PA del grosor de un árbol — y tiran en direcciones opuestas. Entre ellos, el océano gira y gira y gira.<br><br>
+Devas y Asuras. Batiendo el Océano de Leche para extraer el Amrita — el néctar de la inmortalidad que surge cuando el batido alcanza su punto máximo. Llevan así desde que este piso existe. Ninguno lo ha conseguido todavía.<br><br>
+Un hombre de cuatro brazos se materializa a vuestro lado sin ninguna transición visible. <em>"Vishnu,"</em> dice, como si el nombre fuera suficiente presentación. Y lo es. <em>"El batido lleva milenios. Casi hemos llegado al punto crítico tres veces. Tres veces algo lo ha interrumpido antes de que emergiera el Amrita."</em> Os mira. <em>"Esta vez hay algo diferente en el fondo del océano. No sé qué es. Vosotros vais a averiguarlo."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 20 — Mecánica del Batido y lo que hay en el Fondo</p>
+<p><strong>El batido del océano:</strong> El proceso está en su fase final — el punto crítico llegará en exactamente 72 horas de tiempo del mundo del juego. Si el batido alcanza el punto crítico sin interrupciones, el Amrita emerge. Si es interrumpido de nuevo, el ciclo se reinicia y tardará otros mil años en alcanzar ese punto.</p>
+<p><strong>Lo que hay en el fondo:</strong> El grupo debe sumergirse para investigar. El océano tiene propiedades curativas en las capas superiores (recuperar 1d6 PG por hora de inmersión parcial) pero las capas profundas tienen efecto contrario — a más de 30 metros de profundidad, el PA dulce del océano comienza a interferir con el PA propio de los personajes. Cada 10 minutos de inmersión a esa profundidad, CON CD 12 o −1 temporal a una estadística de PA.</p>
+<p><strong>En el fondo, a 80 metros de profundidad:</strong> Una estructura que no debería estar ahí. No es una criatura — es un dispositivo de PA. Tiene el aspecto de una raíz enorme de un material que el Kit describe como "no catalogado" que se hunde en el suelo del piso desde abajo. La raíz no emite PA hacia el océano — lo absorbe. Es la razón por la que el batido ha fallado tres veces: en el momento del punto crítico, la raíz absorbe el PA concentrado del océano y el proceso colapsa.</p>
+<p><strong>La decisión:</strong>
+<ul>
+<li><strong>Destruir la raíz:</strong> FUE CD 18 o PA concentrado de al menos tres personajes simultáneamente (tirada colectiva de PA vs CD 16). Si se destruye, el batido llegará al punto crítico en las próximas horas y el Amrita emergerá. La raíz, al destruirse, emite una vibración de PA que Vishnu detecta con expresión perturbada — dice: <em>"Eso no es una raíz. Era un ancla."</em></li>
+<li><strong>Investigar primero:</strong> INT CD 16 para analizar la raíz sin destruirla. El análisis revela que el material de la raíz es el mismo que el del obelisco del Piso 14 y la descripción coincide con el símbolo del fragmento de Thoth. Si el grupo tiene el fragmento, el Kit muestra brevemente: <em>"Resonancia detectada: objeto de era anterior."</em> Tres segundos. Desaparece.</li>
+<li><strong>Dejar la raíz:</strong> El batido falla de nuevo en el punto crítico. El ciclo se reinicia. Vishnu no dice nada — solo desaparece con la misma fluidez con que apareció. El grupo supera el piso con calificación Suficiente.</li>
+</ul></p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — El Amrita y su precio</span>
+<p>Si el grupo destruye la raíz y el Amrita emerge, Vishnu aparece en el punto de emergencia para presidir la distribución. Los Devas y los Asuras se acercan desde ambos lados, la soga todavía en las manos, para reclamar su parte. Vishnu hace la distribución — justa, calculada, sin favoritismos. Al final queda una última porción que nadie ha reclamado. Vishnu se la ofrece al grupo: <em>"El océano siempre produce más de lo que los que batieron merecen. Esta porción es para los que hicieron posible que llegáramos al punto crítico."</em></p>
+<p>El Amrita (una dosis) es un objeto de uso único de rango Mítico: cuando se consume, el personaje recupera todos sus PG y PA, elimina todos los estados alterados y Puntos de Corrupción, y durante las próximas 24 horas es inmune a la muerte — si cae a 0 PG, regresa a 1 PG automáticamente (una sola vez durante esas 24 horas). Solo puede haber una dosis en posesión del grupo en cualquier momento. <strong>Calificación: Mítico.</strong></p>
+</div>
+
+<div class="caos-seed">
+<span class="caos-seed-label">🔮 Solo para el DM — Semilla de Caos Insensato · Piso 20</span>
+La raíz en el fondo del Océano de Leche es la cuarta semilla activa. No es una grieta ni un obelisco — es una estructura de PA de "era anterior a la Torre" que alguien colocó aquí con el propósito específico de impedir que el Amrita emergiera. El Amrita tiene una propiedad que el texto del registro de Thoth (del Piso 17) menciona oblicuamente: purifica el PA de influencias externas. Una Torre con Amrita disponible es una Torre más difícil de corromper desde dentro. Caos Insensato lo sabía. La raíz lleva aquí desde antes de que el piso existiera en su forma actual. Explicación alternativa para los jugadores si preguntan: reliquia de una civilización anterior al bloque Veda que usó el océano como almacén de energía.
+</div>
+
+<!-- ══════════ PISO 21 ══════════ -->
+<div class="piso-header veda">
+<div class="piso-num veda">21</div>
+<div class="piso-meta">
+<div class="piso-name">⚔️ El Campo de Kurukshetra — El Reino Veda III · El Cierre</div>
+<div class="piso-sub">La gran guerra · Krishna como árbitro · La lección que nadie quiere escuchar</div>
+<div class="piso-tags"><span class="tag tv">Veda</span><span class="tag tc">Combate · Enigma narrativo</span><span class="tag td">PISO DE CIERRE DEL BLOQUE</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 21</span>
+No hay transición suave entre el Océano de Leche y esto. Un momento estáis en la orilla blanca y al siguiente estáis en un campo abierto de tierra seca y hierba aplastada, con el olor específico del metal y el sudor y el PA quemado que solo tiene un lugar con este número de combatientes en un espacio cerrado.<br><br>
+El campo de Kurukshetra tiene el tamaño de una ciudad. No porque la batalla lo requiera — sino porque la batalla lleva tanto tiempo aquí que ha expandido su escala simplemente por inercia. Hay líneas de combate, posiciones de mando, campamentos de recuperación. Hay banderas. Hay estrategas con mapas. Hay médicos de PA desbordados. Hay muertos que nadie ha tenido tiempo de retirar.<br><br>
+Dos ejércitos. Los Pandavas a vuestra izquierda, los Kauravas a vuestra derecha. Entre ellos, el campo abierto donde el combate está momentáneamente detenido — no por acuerdo sino porque ambos lados están reorganizándose para la siguiente embestida.<br><br>
+Y en el centro exacto del campo, en un carro que no se mueve aunque los caballos estén vivos y en tensión, una figura azul observa el campo con la misma expresión que tendría alguien resolviendo un problema matemático. Krishna os ve y hace un gesto casi imperceptible — una inclinación de cabeza que en su código corporal específico significa, aparentemente, <em>lleváis mucho tiempo esperados</em>.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 21 — Mecánica de Kurukshetra</p>
+<p><strong>Krishna</strong> no lucha en la batalla — ese es su dharma específico aquí: ser testigo y conductor sin participar en el conflicto directamente. Cuando el grupo llega, les da la única información que les dará:</p>
+<p><em>"La guerra lleva mil años. El documento original que la inició está en el cuartel general del bando Kaurava. Nadie en ese bando lo ha leído en ochocientos años porque quien lo leyó murió y nadie se atrevió a abrir el cofre donde lo guardó."</em> Pausa. <em>"El bando Pandava tampoco lo ha leído porque el bando Kaurava tiene el cofre."</em> Otra pausa. <em>"¿Veis el problema?"</em></p>
+<p><strong>Las tres opciones del grupo:</strong></p>
+<ol>
+<li><strong>Unirse a los Pandavas:</strong> Combate directo en el frente. Tres encuentros escalados (CD Alta del Tramo Ascendente — los combatientes son nivel 16-22). Si el bando Pandava gana con la ayuda del grupo, el cofre cae en sus manos — pero lo abren y la guerra sigue porque el documento no resuelve el conflicto, solo lo explica.</li>
+<li><strong>Infiltrarse en el cuartel Kaurava para recuperar el cofre:</strong> Sigilo (AGI CD 15) o disfraz (con materiales del campo, INT CD 13 para construirlo). El cofre está en la tienda de mando del general Duryodhana — un hombre que sabe que el cofre existe y deliberadamente no lo abre porque tiene miedo de lo que dice. Si el grupo lo encuentra, Duryodhana los enfrentará directamente (CA 16, PG 75, nivel equivalente 22, experto en lanza).</li>
+<li><strong>Presentar el cofre ante ambos bandos simultáneamente:</strong> La única forma de terminar la guerra. Requiere primero obtener el cofre (opción 2) y luego convencer a ambos generales de detenerse para escuchar (Persuasión CD 16 con cada uno — la CD baja a 12 si el grupo ya resolvió el conflicto entre Devas y Asuras en el Piso 19, porque ese logro les precede como mediadores conocidos en el bloque).</li>
+</ol>
+<p><strong>El contenido del cofre:</strong> El documento original de la guerra dice que el conflicto entre Pandavas y Kauravas comenzó por un territorio que ninguno de los dos tiene derecho heredado genuino — el territorio fue dado a un tercer linaje que fue eliminado antes de que la guerra comenzara. El territorio correcto pertenece a una familia que no existe en el campo. La guerra es, técnicamente, por nada que alguno de los dos bandos pueda legítimamente reclamar.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — La familia del tercer linaje</span>
+<p>Si el grupo investigó a fondo el documento, PER CD 14 para notar un nombre en el margen — escrito a mano, diferente al resto del texto. El nombre no corresponde a ninguna familia del piso. Pero el Kit, si hace una búsqueda en su base de datos de mundos conocidos, no encuentra coincidencia. Sin embargo, si el grupo tiene en su inventario el fragmento de cerámica del Piso 18 (el vendedor del mercado del camino estrecho), INT CD 15 para notar que el nombre del margen y el símbolo del fragmento tienen correspondencia fonética en el idioma anterior a la Torre. El nombre y el símbolo son la misma cosa en dos sistemas distintos.</p>
+<p><strong>Esta conexión no tiene efecto mecánico inmediato. Pero es la cuarta pieza de la cadena de Caos Insensato — y en el Piso 100, el grupo que tenga esta pieza entenderá algo que los demás no.</strong> <strong>Calificación si se descubre: Mítico garantizado.</strong></p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎲 Resumen del bloque Veda — lo que el grupo lleva al Piso 22</p>
+<p><strong>Narrativo:</strong> Tres pisos conectados por el tema de conflictos que nadie originó conscientemente pero que todos mantienen por inercia. El Pesaje de Capas, el batido del Océano, la guerra de Kurukshetra — los tres tienen en común que alguien o algo se beneficia de que continúen. Indra lo dijo en voz alta en el Piso 19. El grupo que conecta los tres conflictos con esa observación tiene una intuición que todavía no pueden articular completamente.</p>
+<p><strong>Mecánico potencial:</strong> El Amrita (si emergió). El fragmento de cerámica del Piso 18. La conexión nombre/símbolo del Piso 21. El Kit con cuatro o más objetos marcados como "origen: era anterior" o "no catalogado".</p>
+<p><strong>Semilla de Caos Insensato:</strong> La raíz del fondo del Océano (Piso 20) es la cuarta semilla. El nombre del margen del documento de Kurukshetra es un elemento tangencial. El grupo que tenga ambos lleva ahora cuatro piezas del patrón — suficiente para que en el Piso 100, mirando atrás, el cuadro sea completo.</p>
+</div>
+
+<!-- ══════════ PISO 22 ══════════ -->
+<div class="piso-header neutral">
+<div class="piso-num gray">22</div>
+<div class="piso-meta">
+<div class="piso-name">⬜ La Encrucijada de los Tres Vientos — Tercera Frontera Neutral</div>
+<div class="piso-sub">Entre el Veda y Murim · El piso donde los clanes de Murim envían exploradores a los nuevos Jugadores</div>
+<div class="piso-tags"><span class="tag td">Neutral</span><span class="tag td">Primer contacto con Murim</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 22</span>
+Este piso tiene viento. Tres vientos distintos que se cruzan en un punto central del territorio — cada uno viene de una dirección diferente, cada uno tiene una temperatura diferente, y en el punto donde los tres se encuentran hay una plaza de piedra negra que actúa como el corazón del piso.<br><br>
+La plaza está llena. No de habitantes permanentes — de visitantes. Exploradores de los pisos siguientes que han venido hacia vosotros en lugar de esperar a que vosotros vayáis hacia ellos. La mayoría llevan ropa de distintos estilos de artes marciales: mangas largas, cinturones de colores específicos, insignias discretas que el Kit no puede identificar todavía pero que los propios portadores entienden perfectamente.<br><br>
+Os ven llegar y la reacción es variada. Algunos os evalúan con mirada de reclutador. Otros se limitan a saludar con una inclinación. Uno — un hombre de pelo blanco y aspecto de no haber dormido bien en semanas — se acerca directamente y sin preámbulos: <em>"¿Cuánto tiempo lleváis en la Torre?"</em><br><br>
+No espera a que respondáis. <em>"Da igual. El Piso 23 está a un paso. Los que llegan sin información sobre Murim cometen errores que tardan pisos en corregir. Yo vendo información. Precio justo."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 22 — Preparación para Murim</p>
+<p>El Piso 22 es un piso de transición que sirve como introducción controlada al bloque de Murim. Los exploradores y reclutadores que el grupo encuentra aquí son todos Jugadores de los primeros pisos del bloque — ninguno es un Alto Ranker, pero todos tienen experiencia real en Murim y pueden dar información genuinamente útil.</p>
+<p><strong>Los contactos disponibles en la plaza:</strong></p>
+<ul>
+<li><strong>Weng, el informador de pelo blanco:</strong> Ex miembro de cinco escuelas diferentes que fue expulsado de todas ellas por "conflictos filosóficos" (según él) o "incapacidad de someterse a la jerarquía" (según las escuelas). Vende información real sobre las escuelas de Murim: sus filosofías, sus técnicas, sus puntos débiles y sus reclutadores activos en el bloque. Precio: 300 PT por escuela, o una historia interesante de los pisos anteriores.</li>
+<li><strong>Dos reclutadoras de la Escuela del Viento del Sur:</strong> Amables, directas, claramente entrenadas para hacer que el reclutamiento parezca una conversación casual. Si el grupo muestra interés, ofrecen acceso prioritario al primer piso de Murim con escolta — lo que significa evitar la Prueba de entrada inicial. El precio no está claro todavía y se especificará al llegar al Piso 23.</li>
+<li><strong>Un hombre que no recluta:</strong> Sentado en el borde de la plaza, bebiendo algo que no es agua, mirando al grupo con el interés de un astrónomo observando una estrella que acaba de aparecer en el cielo. No se acerca. Si el grupo se acerca a él, responde a cualquier pregunta con una pregunta. Si le preguntan a qué escuela pertenece, su respuesta es: <em>"A ninguna que conozcáis todavía."</em> El Kit, si el grupo lo analiza con PA activo, muestra una lectura de nivel inusualmente alta — equivalente a un Ranker de nivel 55-60 — completamente inconsistente con su aspecto desinteresado. Es un observador del Culto del Demonio Celestial. No recluta aquí — evalúa.</li>
+</ul>
+<p><strong>La Prueba del Piso 22:</strong> No tiene Prueba de combate. La Prueba es de información: el grupo que llega al Piso 23 con conocimiento de al menos tres escuelas de Murim y una decisión tomada sobre afiliación (o no afiliación) supera el piso con calificación Notable automático. El grupo que llega al 23 sin preparación ninguna supera el piso con Suficiente.</p>
+</div>
+
+<!-- ══════════ PISO 23 — EL GRAN COMIENZO DE MURIM ══════════ -->
+<div class="piso-header murim">
+<div class="piso-num murim">23</div>
+<div class="piso-meta">
+<div class="piso-name">🥋 La Gran Ciudad de Murim — El Primer Piso del Reino Marcial</div>
+<div class="piso-sub">El mercado de los clanes · Los Rankers que evalúan · Y los que no quieren ser vistos</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag tc">Combate · Diplomacia · Reclutamiento</span><span class="tag td">INICIO DEL BLOQUE MURIM</span></div>
+</div>
+</div>
+
+<div class="read-aloud murim">
+<span class="label">📖 Narración de llegada al Piso 23 — el corazón de Murim</span>
+La Gran Ciudad de Murim no se anuncia. No tiene murallas visibles, no tiene puerta de entrada, no tiene un umbral que cruzar conscientemente. Lo que tiene es un cambio de densidad: de repente hay más personas, más ruido, más movimiento, más PA en el aire — y el Kit registra automáticamente la actualización: <em>"Piso 23 — Gran Ciudad de Murim. Jurisdicción: Alianza Marcial. Advertencia: el uso de PA de forma descuidada en zonas urbanas puede considerarse declaración de hostilidad según el código marcial local."</em><br><br>
+La ciudad tiene la escala de algo que no planeó ser tan grande pero que creció de todas formas porque las personas que se reunían aquí seguían llegando y no tenían razón para irse. Las calles son anchas en el centro y se vuelven intrincadas hacia los bordes, donde los barrios de cada escuela se distinguen por sus colores, sus olores y el tipo de sonido de entrenamiento que emite cada patio interior.<br><br>
+En la plaza central — la más grande que el grupo habrá visto en lo que va de Torre — hay Rankers.<br><br>
+No pocos. Docenas. En distintos puntos de la plaza, cada uno con su estilo propio de presencia: algunos sentados en taburetes con tazas de té. Algunos de pie con los brazos cruzados. Algunos caminando entre los grupos de recién llegados con la actitud de quien busca algo específico entre muchas opciones. Todos llevan insignias. Todas las insignias son distintas.<br><br>
+Son los reclutadores de Murim. Y el grupo acaba de entrar en su radio de visión.
+</div>
+
+<div class="rule-box murim">
+<p class="rb-title">La Plaza de Reclutamiento — Mecánica completa</p>
+<p>La plaza central del Piso 23 es el escenario más político que el grupo habrá encontrado hasta ahora dentro de un bloque no-Supremo. Cada Ranker en la plaza representa una escuela o clan de Murim con filosofía, técnica y código de honor distintos. El grupo tiene tiempo libre en la plaza — pueden hablar con quien quieran, ignorar a todos, o buscar activamente lo que necesitan.</p>
+<p><strong>Los Rankers visibles — los que se acercan o están disponibles:</strong></p>
+<ul>
+<li><strong>Maestra Yun Seo-Ha — Escuela del Viento del Sur:</strong> Nivel equivalente 38. Especialista en velocidad y evasión. Se acerca al grupo si detecta que algún miembro tiene AGI como estadística dominante. Su pitch de reclutamiento dura exactamente dos minutos — cronometrado, según ella, porque <em>"si no soy capaz de convenceros en dos minutos, no sois el tipo de estudiante que quiero."</em> Ofrece: entrenamiento de AGI acelerado en su escuela (los pisos de Murim donde su escuela tiene instalaciones dan +1 temporal a AGI durante el piso). Pide: exclusividad marcial — el estudiante no puede aprender técnicas de otra escuela mientras esté bajo su tutelaje.</li>
+<li><strong>Maestro Gao Tieshan — Escuela de la Roca Inamovible:</strong> Nivel equivalente 40. Guardián, FUE y CON como especialidades. No se acerca al grupo — espera que el grupo se acerque a él. Está sentado en una silla demasiado pequeña para su complexión, bebiendo té con la paciencia de alguien que no tiene prisa en ninguna dirección. Si el grupo se acerca: <em>"Sentaos. El té está caliente."</em> Su pitch de reclutamiento no existe — simplemente cuenta historias de su escuela hasta que el grupo decide si le interesa o no. Ofrece: técnicas de resistencia y aguante que se convierten en habilidades pasivas permanentes (no ocupan ranura de habilidad activa). Pide: que el estudiante complete la Prueba del primer piso de Murim sin usar ninguna Habilidad de PA. Lo llama "la prueba de si el cuerpo vale algo sin trucos".</li>
+<li><strong>Maestro-Dúo Hana y Riku — Escuela de los Dos Ríos:</strong> Niveles equivalentes 35 y 36 respectivamente. Hermanos que enseñan técnicas de combate en pareja — su especialidad es el combate sincronizado entre dos Jugadores. Si algún par del grupo tiene química de combate visible (han peleado bien juntos en las Pruebas anteriores), Hana y Riku se acercan juntos: <em>"Vosotros dos. Hemos visto mejores formaciones entre desconocidos, pero tenéis algo. Con entrenamiento, sería algo real."</em> Ofrecen: la única técnica de combate en pareja de rango Raro disponible en el bloque de Murim. Piden: que los dos estudiantes completen el entrenamiento juntos — si uno abandona la escuela, el otro también debe hacerlo.</li>
+<li><strong>Anciano Pak Chung-Won — Escuela del Susurro Vacío:</strong> Nivel equivalente 55. El más poderoso de los reclutadores visibles en la plaza. No recluta activamente — está en la plaza porque le gusta observar. Si el grupo se acerca a él, los estudia durante un minuto en silencio y luego dice: <em>"Venid a verme cuando hayáis superado el tercer piso de este bloque."</em> Nada más. Si preguntan por qué el tercer piso: <em>"Porque lo que enseña mi escuela no sirve de nada si aún no habéis entendido lo que Murim os va a enseñar por su cuenta antes de llegar a mí."</em> Su escuela enseña técnicas de PA integrado en combate físico — el equivalente de la subclase Luchador Árcano a nivel de escuela marcial.</li>
+</ul>
+</div>
+
+<!-- CULTOS OCULTOS -->
+<div class="h1">Los Cultos Ocultos de la Plaza — Lo que el grupo no ve a primera vista</div>
+
+<div class="culto-card demonio">
+<div class="culto-header demonio">🌑 El Culto del Demonio Celestial — Los que no se anuncian</div>
+<div class="culto-body">
+<p>En la plaza central hay, entre los reclutadores visibles, cuatro personas que no tienen mesa, no tienen insignia visible, y no se acercan a nadie. Están distribuidos en los cuatro bordes de la plaza — no juntos, no en contacto visual aparente entre sí, pero con una disposición que, si el grupo mira la plaza desde arriba (o desde algún punto elevado), tiene una geometría deliberada: forman un cuadrado perfecto alrededor de la zona de reclutamiento.</p>
+<p><strong>Detectarlos:</strong> PER CD 17 para notar que hay personas en los bordes de la plaza que no están reclutando ni siendo reclutadas, y que su disposición no es aleatoria. PER CD 20 para notar adicionalmente que sus niveles de PA son superiores a los de cualquier reclutador visible en la plaza.</p>
+<p><strong>Acercarse a uno:</strong> Si el grupo se acerca a uno de los cuatro, la persona los mira con la tranquilidad absoluta de alguien que ya sabía que vendrían. No dice nada primero. Espera. Si el grupo dice algo — cualquier cosa — la persona responde con exactamente una pregunta: <em>"¿Habéis sentido, en algún piso de los que habéis pasado, que algo no cuadra con la historia que la Torre os cuenta?"</em></p>
+<p>Si el grupo responde sí (y han encontrado las semillas de Caos Insensato, es probable que lo digan con convicción), la persona hace un gesto imperceptible hacia los otros tres. Los cuatro convergen hacia el grupo sin urgencia. El más anciano de los cuatro habla: <em>"El Culto del Demonio Celestial no recluta. Reconoce."</em> Pausa. <em>"Os hemos reconocido. Eso no es una oferta — es una observación. Si en algún momento queréis saber lo que sabemos sobre lo que no cuadra, venid al tercer piso del barrio este, la puerta azul, después de medianoche."</em> Y se dispersan de nuevo.</p>
+</div>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎭 El Culto del Demonio Celestial — Información para el DM</p>
+<p><strong>Quiénes son:</strong> El segundo culto más poderoso del bloque de Murim, por debajo del Culto Divino del Dragón Celestial. Su especialidad no es el combate sino el conocimiento — llevan generaciones recopilando información sobre anomalías en la Torre que el Sistema no registra. Saben de la existencia de las semillas de Caos Insensato sin llamarlas así — las llaman "las huellas del visitante antiguo".</p>
+<p><strong>Lo que ofrecen si el grupo los visita:</strong> Información sobre las anomalías que el grupo ha encontrado (conectan los símbolos del Piso 1, la raíz del Océano de Leche, el obelisco de Egipto y el nombre del margen de Kurukshetra como parte del mismo patrón). No tienen la imagen completa — tienen más piezas que el grupo pero también tienen lagunas. Una reunión con ellos es un intercambio, no una revelación unilateral.</p>
+<p><strong>Lo que piden a cambio:</strong> Que el grupo les cuente exactamente lo que encontraron en el Archivo de Thoth (el registro eliminado). Es la única pieza que ellos no tienen.</p>
+<p><strong>Su nivel real:</strong> Los cuatro observadores son Rankers de nivel equivalente 58-62. El anciano que habló es nivel 68. No son los más poderosos de la Torre, pero en el contexto del bloque de Murim, son una fuerza que ninguna escuela convencional desafiaría directamente.</p>
+</div>
+
+<div class="culto-card dragon">
+<div class="culto-header dragon">🐉 El Culto Divino del Dragón Celestial — Lo que casi nadie ve</div>
+<div class="culto-body">
+<p>El Culto Divino del Dragón Celestial no tiene presencia visible en la plaza. No tiene reclutador. No tiene observador. No tiene nada que el grupo pueda detectar en condiciones normales.</p>
+<p><strong>La condición de acceso:</strong> Solo puede ver la presencia del Culto quien cumple UNA de estas dos condiciones:</p>
+<ul>
+<li><strong>Ha usado una espada de PA (qi/arcana) como arma principal en combate real durante al menos tres encuentros en el bloque anterior a Murim</strong> — el Culto detecta el residuo de ese tipo específico de PA en el cuerpo del portador.</li>
+<li><strong>Ha combatido exclusivamente con las manos desnudas (sin arma, sin PA proyectado — solo físico puro) en al menos cinco encuentros del Tutorial y los primeros pisos</strong> — el Culto detecta el tipo de PA corporal que se desarrolla cuando el cuerpo es usado como única herramienta.</li>
+</ul>
+<p><strong>Lo que ven solo esos personajes:</strong> En un callejón lateral de la plaza — visible desde el ángulo específico donde ese personaje está parado — hay una figura. Una sola. De aspecto completamente ordinario, ropa sin ninguna marca, sin insignia, sin PA detectable (porque lo ha comprimido hasta ser invisible). La figura hace contacto visual con el personaje que la puede ver. Solo con ese personaje. Y espera.</p>
+<p>Si el personaje se acerca solo (la figura no recibirá al grupo — si viene más de una persona, simplemente no estará cuando lleguen), la figura dice: <em>"Lleváis vuestro PA de una forma que muy pocas personas desarrollan. No por entrenamiento — por naturaleza. El Culto Divino del Dragón Celestial no enseña esa forma de PA. La reconoce cuando aparece."</em> Pausa. <em>"Superad la Prueba del primer piso de este bloque con calificación Mítico. Solo. Sin que vuestro grupo participe en vuestra calificación individual. Si lo hacéis, volveré."</em></p>
+<p>Y desaparece. Sin rastro de PA. Sin que el Kit registre que algo ocurrió.</p>
+</div>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎭 El Culto Divino del Dragón Celestial — Información exclusiva para el DM</p>
+<p><strong>Quiénes son:</strong> El culto más poderoso del bloque de Murim. Su secreto no es una técnica específica sino una comprensión del PA que los maestros de todas las escuelas conocidas consideraban imposible: el PA puede integrarse en el cuerpo de forma tan completa que deja de ser una habilidad separada del ser y se convierte en el propio ser. Los practicantes del Culto Divino del Dragón Celestial no usan PA — son PA.</p>
+<p><strong>Su nivel de poder:</strong> El miembro más bajo del Culto tiene nivel equivalente 75. El líder no aparece en ningún registro del Kit de Jugador porque el Kit no tiene categoría suficiente para registrar su nivel. En el contexto de la Torre, son lo más cercano a una divinidad real que existe en los pisos del bloque de Murim.</p>
+<p><strong>Por qué son tan selectivos:</strong> No pueden enseñar lo que saben — solo pueden reconocer a quien ya lo lleva dentro de forma latente. La condición de espada de PA o manos desnudas no es arbitraria: ambas son formas de combate que obligan al Jugador a integrar su PA con su cuerpo en lugar de proyectarlo hacia el exterior. El resultado es un residuo de PA corporal que el Culto puede detectar.</p>
+<p><strong>Cuántos jugadores pueden cumplir la condición:</strong> El DM evalúa honestamente el historial de combate de cada personaje. En un grupo estándar de cuatro personas, probablemente uno o dos cumplen la condición. Puede ser ninguno si el grupo ha dependido principalmente de Habilidades de PA proyectado. Puede ser tres si el grupo tiene Artistas Marciales o Guerreros de Armas con qi.</p>
+<p><strong>La Prueba de calificación Mítico individual:</strong> Se desarrolla en el Piso 23. Ver la sección de Prueba del Piso 23 a continuación.</p>
+</div>
+
+<div class="h2">La Prueba del Piso 23 — "El Primer Día en Murim"</div>
+
+<div class="rule-box murim">
+<p class="rb-title">Mecánica — "El Primer Día en Murim"</p>
+<p>La Prueba oficial del Piso 23 no la establece el Administrador del piso — la establece la Gran Ciudad de Murim como institución. Todo Jugador que llega al Piso 23 debe superar la <strong>Prueba de Entrada</strong>: un combate de demostración ante testigos de las escuelas presentes.</p>
+<p><strong>Estructura:</strong> Cada personaje combate por separado contra un oponente asignado por sorteo (el Kit lo hace automáticamente). Los oponentes son de nivel equivalente al personaje +5. El combate es hasta incapacitación — no muerte. Sin límite de tiempo.</p>
+<p><strong>Calificación grupal:</strong>
+<ul>
+<li>Suficiente: Más de la mitad del grupo gana su combate individual.</li>
+<li>Notable: Todos ganan su combate.</li>
+<li>Excelente: Todos ganan su combate y al menos uno lo hace en menos de 3 rondas.</li>
+<li>Mítico grupal: Todos ganan en menos de 5 rondas y ninguno recibe daño en su ronda final.</li>
+</ul></p>
+<p><strong>Calificación individual para el Culto Divino del Dragón Celestial:</strong> Si el personaje que recibió el contacto del Culto gana su combate individual usando exclusivamente su arma de PA/qi O exclusivamente manos desnudas (según cuál sea su condición) sin usar ninguna otra Habilidad activa, y lo hace en menos de 4 rondas, la figura del Culto aparece en los márgenes del área de combate. Nadie más puede verla. El personaje sí. La figura asiente una sola vez y desaparece. El próximo paso del Culto ocurrirá en el Piso 26 (el tercer piso del bloque de Murim).</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — Los que observan desde las sombras</span>
+<p>Si el grupo ya visitó al Culto del Demonio Celestial la noche anterior a la Prueba, uno de los cuatro observadores asiste al combate de demostración del grupo — visible ahora con insignia de su culto, algo que en la plaza del día anterior no mostraron. Después de la Prueba, ese observador se acerca: <em>"Mejor de lo que esperaba. Podéis venir cuando queráis."</em> Esto confirma que la oferta de la noche anterior era genuina. <strong>Calificación: sube un grado respecto al resultado del combate, ya que la observación del Culto cuenta como testigo de calificación adicional en el sistema de Murim.</strong></p>
+</div>
+
+<div class="fn">Torre II · Pisos 18-23 completados con narración completa para mesa. Continuación: Pisos 24-32 — el resto del bloque de Murim, las escuelas, los torneos y la Prueba del Piso 30.</div>
+</div>

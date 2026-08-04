@@ -1,0 +1,411 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.2rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:11px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1rem}
+.orn{text-align:center;font-size:14px;color:#0F6E56;margin:.6rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#0F6E56;border-bottom:1px solid #E1F5EE;padding-bottom:3px;margin:1.8rem 0 .7rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-secondary);margin:1rem 0 .4rem}
+@media(prefers-color-scheme:dark){.h1{color:#9FE1CB;border-bottom-color:#04342C}.orn{color:#9FE1CB}}
+
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #0F6E56;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.85rem 1.1rem;margin:1rem 0;font-style:italic;font-size:13.5px;color:var(--color-text-secondary);line-height:1.8}
+.read-aloud .label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F6E56;margin-bottom:.4rem;display:block;font-style:normal}
+
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F6E56;margin-bottom:.5rem}
+.rule-box p,.rule-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+
+.dm-box{border:1px dashed #534AB7;border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-secondary)}
+.dm-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.dm-title{color:#AFA9EC}}
+.dm-box p,.dm-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.dm-box ul{padding-left:1.1rem}
+.dm-box strong{color:var(--color-text-primary)}
+
+.boss-box{border:1.5px solid #993C1D;border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.boss-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#993C1D;margin-bottom:.5rem}
+.boss-box p,.boss-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.boss-box ul{padding-left:1.1rem}
+.boss-box strong{color:var(--color-text-primary)}
+
+.oculta-box{border-left:3px solid #0F6E56;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.7rem 1rem;margin:.6rem 0}
+.oculta-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F6E56;margin-bottom:.3rem;display:block}
+.oculta-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.3rem}
+.oculta-box p:last-child{margin-bottom:0}
+.oculta-box strong{color:var(--color-text-primary)}
+
+.stat-block{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.sb-head{background:#E1F5EE;padding:.5rem .9rem}
+@media(prefers-color-scheme:dark){.sb-head{background:#04342C}}
+.sb-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#0F6E56}
+@media(prefers-color-scheme:dark){.sb-name{color:#9FE1CB}}
+.sb-type{font-size:11.5px;font-style:italic;color:var(--color-text-secondary)}
+.sb-body{padding:.7rem .9rem}
+.sb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:.4rem 0}
+.sb-stat{text-align:center;background:var(--color-background-secondary);border-radius:4px;padding:.3rem .2rem}
+.sb-stat-l{font-family:'Cinzel',serif;font-size:8.5px;color:var(--color-text-tertiary);text-transform:uppercase}
+.sb-stat-v{font-size:12.5px;font-weight:700}
+.sb-row{font-size:12.5px;padding:.15rem 0;border-bottom:.5px solid var(--color-border-tertiary);line-height:1.5;color:var(--color-text-secondary)}
+.sb-row:last-child{border-bottom:none}
+.sb-row strong{color:var(--color-text-primary)}
+.sb-trait{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.35rem}
+.sb-trait strong{color:var(--color-text-primary);font-style:italic}
+
+.piso-header{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem;background:#E1F5EE;border-radius:var(--border-radius-lg);margin:2rem 0 .8rem;border:.5px solid #9FE1CB}
+.piso-header.key{background:#C8EFE5;border-color:#0F6E56;border-width:1px}
+@media(prefers-color-scheme:dark){.piso-header{background:#04342C;border-color:#0F6E56}.piso-header.key{background:#063D28;border-color:#9FE1CB}}
+.piso-num{font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:#0F6E56;flex-shrink:0;min-width:40px}
+@media(prefers-color-scheme:dark){.piso-num{color:#9FE1CB}}
+.piso-meta{flex:1}
+.piso-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:.15rem}
+.piso-sub{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.piso-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.25rem}
+
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}.tp{background:#EEEDFE;color:#3C3489}
+@media(prefers-color-scheme:dark){.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tp{background:#26215C;color:#CECBF6}}
+
+.fn{font-size:11.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.6rem;font-style:italic}
+
+/* torneo brackets */
+.torneo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:.8rem 0}
+.torneo-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.65rem .9rem;background:var(--color-background-primary)}
+.torneo-ronda{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#0F6E56;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem}
+@media(prefers-color-scheme:dark){.torneo-ronda{color:#9FE1CB}}
+.torneo-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+</style>
+
+<div class="root">
+<p class="eyebrow">Torre II · Narración completa para el DM</p>
+<div class="ch-title">Pisos 24 al 32 — El Bloque de Murim</div>
+<div class="ch-sub">Las diez escuelas · Los torneos · Los secretos del Reino Marcial · La Prueba del Piso 30</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<!-- PISO 24 -->
+<div class="piso-header">
+<div class="piso-num">24</div>
+<div class="piso-meta">
+<div class="piso-name">🌿 El Valle de los Primeros Maestros</div>
+<div class="piso-sub">El piso de entrenamiento base · Donde las escuelas tienen sus dojos permanentes</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag td">Entrenamiento · Exploración</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 24</span>
+El Valle tiene la escala apropiada para lo que es: un lugar diseñado para que las personas crezcan en él, no para que las intimide. Las montañas a ambos lados son altas pero no hostiles — sus laderas tienen senderos marcados por décadas de pisadas, zonas de meditación, cascadas que los practicantes usan para entrenar la resistencia bajo el agua fría. El aire huele a pino y a sudor y a PA activo de baja intensidad, el olor específico de miles de personas entrenando simultáneamente en el mismo espacio.<br><br>
+Cada escuela tiene su dojo en el valle. No compiten por espacio — el valle es suficientemente grande para que cada una tenga su territorio sin necesidad de fronteras marcadas. Los dojos de cada escuela son reconocibles desde lejos: el del Viento del Sur está en la parte más alta y abierta, donde el viento real sopla sin obstáculos. El de la Roca Inamovible está en la base, construido directamente en la roca viva. El de los Dos Ríos está junto al río central. El del Susurro Vacío no está visible desde fuera — su entrada es una caverna sin señal.<br><br>
+El grupo llega en el momento en que el valle organiza sus ejercicios matutinos. Cientos de practicantes de todos los niveles entrenan en silencio coordinado.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 24 — El Valle como hub de entrenamiento</p>
+<p>El Piso 24 es el piso de entrenamiento más importante del bloque de Murim. Cada escuela tiene aquí su dojo principal y ofrece al grupo la posibilidad de comenzar el entrenamiento formal si se unieron a alguna en el Piso 23.</p>
+<p><strong>Lo que puede hacer el grupo aquí:</strong></p>
+<ul>
+<li><strong>Comenzar entrenamiento de Rango 1 (Iniciado):</strong> Si se afiliaron a una escuela en el Piso 23, este es el primer piso donde pueden aprender la Habilidad de Rango 1 de su escuela. Requiere una sesión de entrenamiento (mínimo un día de tiempo del mundo del juego) supervisada por un maestro del dojo.</li>
+<li><strong>Desafío de ingreso tardío:</strong> Si el grupo no se afilió en el Piso 23, todavía pueden hacerlo aquí — pero cada escuela pide ahora una demostración de combate contra uno de sus Discípulos (Rango 3) como prueba de que son dignos a pesar de llegar tarde. CD de combate equivalente al nivel del grupo +6.</li>
+<li><strong>El dojo del Susurro Vacío:</strong> La caverna sin señal. Si el grupo la encuentra (PER CD 14) y entra, el Anciano Pak está dentro meditando. Si el grupo esperó hasta llegar aquí tal como él indicó en el Piso 23, Pak abre un ojo, los estudia durante tres segundos, y dice: <em>"Aún no. Un piso más."</em> Cierra el ojo. Si el grupo discute su evaluación, Pak responde sin abrir el ojo: <em>"Cuando hayáis terminado el Piso 25, volved. Si seguís vivos y habéis entendido lo que ese piso tiene que enseñaros, seréis aptos."</em></li>
+</ul>
+<p><strong>Prueba del Piso 24 — "El Entrenamiento que Enseña":</strong> No es un combate. Es una evaluación del aprendizaje del grupo durante sus primeras sesiones de entrenamiento formal. El maestro de cada escuela observa y al final del piso da una calificación interna que equivale a la calificación de la Prueba. Calificación Suficiente = aprendizaje mecánico correcto. Notable = el grupo muestra comprensión de la filosofía de la escuela, no solo sus técnicas. Excelente = algún miembro del grupo hace algo durante el entrenamiento que sorprende al maestro.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — El diario del Primer Maestro</span>
+<p>En el dojo de la Roca Inamovible hay una biblioteca pequeña. Entre los textos de técnicas marciales hay un libro sin título que no es un manual de combate — es el diario personal del fundador de la escuela. Los últimos tres párrafos del diario hablan de algo que el fundador vio durante un entrenamiento de meditación de alta intensidad: una presencia en el PA ambiental del valle que no era de ninguna criatura ni de ningún practicante. La describió como <em>"un observador sin cuerpo que lleva aquí más tiempo que cualquier escuela."</em> No le dio más importancia — lo atribuyó al estado de su mente durante la meditación. Si el grupo encuentra y lee el diario (INT CD 12 para identificarlo en la biblioteca), el DM toma nota. No tiene efecto inmediato — pero en el Piso 100, si el grupo tiene esta pista, la cadena de Caos Insensato tiene un eslabón más.</p>
+</div>
+
+<!-- PISO 25 -->
+<div class="piso-header">
+<div class="piso-num">25</div>
+<div class="piso-meta">
+<div class="piso-name">⚔️ El Desfiladero de las Mil Batallas</div>
+<div class="piso-sub">El piso de combate puro · Sin escuelas, sin reglas, sin árbitros</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag tc">Combate libre</span><span class="tag td">Alta peligrosidad</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 25</span>
+El Valle del Piso 24 tenía orden. Este no.<br><br>
+El Desfiladero de las Mil Batallas es exactamente lo que su nombre promete: un territorio de roca y tierra donde los combatientes de Murim que quieren probarse sin las restricciones de los dojos vienen a pelear. No hay árbitros. No hay reglas salvo las que los propios combatientes acuerden antes de empezar. La muerte es posible — no buscada, pero posible.<br><br>
+Cuando el grupo llega, hay tres combates en curso simultáneamente en diferentes zonas del desfiladero. Los espectadores están distribuidos con la actitud de aficionados que han visto suficientes combates para saber cuándo algo es interesante de verdad y cuándo es solo calentamiento.<br><br>
+Un hombre con cicatrices simétricas en ambos antebrazos — demasiado simétricas para ser accidentales — se acerca al grupo sin haber terminado de masticar algo. <em>"Jugadores nuevos en el desfiladero."</em> Escupe a un lado. <em>"Tenéis dos opciones. Participáis o observáis. Si observáis tres combates completos sin participar, el piso os expulsa. Eso es la regla del desfiladero — no existe el turismo aquí."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 25 — Mecánica del Desfiladero</p>
+<p>El Desfiladero de las Mil Batallas es el piso de combate más libre del bloque de Murim. No tiene una Prueba oficial convencional — el Kit de Jugador simplemente notifica: <em>"Demuestra tu valor. El desfiladero decide la calificación."</em></p>
+<p><strong>Estructura de combate:</strong> El grupo debe participar en al menos un combate por miembro. Los combates no son a muerte por defecto — pero el grupo puede establecer condiciones diferentes antes de empezar. Los oponentes son Jugadores del bloque de Murim de nivel equivalente al grupo ±5 (el desfiladero empareja por nivel de PA detectado).</p>
+<p><strong>La regla del aprendizaje:</strong> Después de cada combate, el oponente derrotado o el oponente que derrotó al personaje debe decir una cosa — una sola observación sobre cómo peleó el personaje. Esta observación no es mecánica: es narrativa y el DM la usa como retroalimentación de personaje. Es la costumbre del desfiladero y se considera descortés no cumplirla.</p>
+<p><strong>Calificación:</strong> Suficiente = el grupo participa y sobrevive. Notable = algún miembro gana sin usar su Habilidad más poderosa. Excelente = el grupo completa todos sus combates sin que ningún miembro caiga a 0 PG. Mítico = algún miembro vence a un oponente de nivel equivalente +10 o superior.</p>
+<p><strong>El Anciano Pak y el Susurro Vacío:</strong> El Anciano Pak está en el desfiladero — observando, como siempre, desde las rocas elevadas. Si el grupo prometió volver al Piso 24 después de este piso, el Anciano habrá visto todo lo que hicieron aquí. Al terminar el piso, si el grupo se acerca a él: <em>"Ahora sí."</em> Puede comenzar el entrenamiento del Susurro Vacío en el Piso 26.</p>
+</div>
+
+<div class="boss-box">
+<p class="boss-title">⚠️ Jefe oculto — El Campeón Sin Nombre</p>
+<p>Si algún miembro del grupo gana tres combates consecutivos sin perder, el desfiladero reacciona. Un combatiente que estaba observando desde las sombras — sin escuela visible, sin insignia, sin PA detectable — desciende al área de combate y hace una señal al personaje. No habla. Solo señala al centro del desfiladero.<br><br>
+<strong>El Campeón Sin Nombre:</strong> CA 18 · PG 95 · Nivel equivalente 35 · Velocidad 12 m · No tiene Atributo de PA registrable (el Kit muestra "Desconocido" en lugar de un Atributo). Combate con manos desnudas exclusivamente.<br><br>
+<strong>Técnica — Reflejo Absoluto:</strong> La primera vez que un personaje usa una Habilidad activa contra el Campeón, este la analiza completamente. En su siguiente turno puede usar una versión reducida de esa Habilidad (daño/efecto × 0,6). Solo puede copiar una Habilidad por combate.<br><br>
+<strong>Técnica — Golpe de Punto Vacío:</strong> +7 a golpear, 2d8+5, ignora bonificadores de armadura de PA (solo cuenta la CA base del personaje, sin bonificadores mágicos).<br><br>
+Si el personaje derrota al Campeón Sin Nombre, el Kit muestra brevemente: <em>"Combate registrado. Resultado: sin precedente en este piso."</em> El Campeón, al caer de rodillas, hace una reverencia — la primera vez que alguien lo ha visto hacer eso. Nadie en el desfiladero sabe quién es. El DM puede usar esta figura como hilo narrativo posterior si lo desea.</p>
+</div>
+
+<!-- PISO 26 -->
+<div class="piso-header">
+<div class="piso-num">26</div>
+<div class="piso-meta">
+<div class="piso-name">🗡️ La Ciudad de los Tres Estilos — El Mercado Marcial</div>
+<div class="piso-sub">El centro comercial de Murim · Técnicas en venta · Y la Mazmorra de Susanoo para quienes tienen la llave</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag td">Comercio · Diplomacia</span><span class="tag ta">Conexión con el Piso 1</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 26</span>
+Si el Piso 23 era el corazón político de Murim y el Piso 24 era su corazón de entrenamiento, el Piso 26 es su estómago — el lugar donde todo se convierte en intercambio, en transacción, en el lenguaje universal de quien tiene algo que el otro quiere.<br><br>
+La Ciudad de los Tres Estilos debe su nombre a los tres mercados que la componen: el Mercado del Hierro (objetos, armas, equipamiento), el Mercado del Pergamino (técnicas, información, registros de combatientes) y el Mercado del Silencio (lo que no se anuncia públicamente pero que existe para quien sabe buscar). Los tres operan en el mismo espacio geográfico pero en franjas horarias distintas — el Hierro de día, el Pergamino al atardecer, el Silencio después de medianoche.<br><br>
+El grupo llega durante las horas del Mercado del Hierro. El sonido es el de un mercado — gritos de vendedores, el choque de metal probado, negociaciones en cuatro idiomas simultáneos. Y en algún punto entre los puestos, si el grupo lleva la llave negra del Piso 1 y presta atención, hay una puerta que no debería estar en un mercado.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 26 — Los tres mercados y la Mazmorra de Susanoo</p>
+<p><strong>El Mercado del Hierro (durante el día):</strong> Mejor selección de armas del bloque de Murim. Armas de rango Plata estándar. Armas de rango Oro disponibles con PT suficientes o con Reputación Notable en alguna escuela. Un herrero al fondo del mercado que no tiene cartel — trabaja solo por encargo y solo para quien Boros del Piso 1 le haya recomendado. Si el grupo tiene la carta de Hefesto (Piso 12), el herrero los reconoce como amigos del forjador y ofrece una mejora gratuita a cualquier arma Plata del grupo.</p>
+<p><strong>El Mercado del Pergamino (al atardecer):</strong> Técnicas marciales en forma de pergaminos de PA. No son las Habilidades de las escuelas principales — son técnicas menores de clanes secundarios, variaciones de estilo, mejoras de movimiento. Precio entre 500 y 3.000 PT según rango. Importante: el grupo puede vender aquí información de combate que hayan recopilado en pisos anteriores — el mercado paga bien por observaciones de técnicas de combate de pisos fuera del bloque de Murim.</p>
+<p><strong>El Mercado del Silencio (después de medianoche):</strong> Sin descripción pública. El DM lo revela solo si el grupo lo busca activamente. Es aquí donde el Culto del Demonio Celestial tiene presencia discreta — no reclutando, solo comprando y vendiendo información específica. El grupo que ya tuvo contacto con el culto puede encontrar aquí a uno de los cuatro observadores del Piso 23, quien los reconocerá y puede comenzar a compartir información si el grupo lo solicita.</p>
+<p><strong>La Mazmorra de Susanoo:</strong> Una puerta de madera negra entre dos puestos del Mercado del Hierro. Sin cartel. La cerradura corresponde exactamente a la llave obtenida en el Piso 1 con calificación Excelente. Al abrir, una escalera desciende a una mazmorra de tres niveles que Susanoo usa como sala de entrenamiento personal cuando visita el bloque de Murim. Susanoo no está ahora — pero dejó sus registros de combate en el nivel más profundo. El grupo que llega al nivel 3 (requiere superar dos guardianes mecánicos de PA: Golem de Tormenta, CA 17, PG 65) encuentra un pergamino de técnica de rango Épico relacionada con el Atributo de Tormenta.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — Lo que Susanoo dejó en el nivel más profundo</span>
+<p>Además del pergamino de técnica, el nivel 3 de la Mazmorra tiene un mensaje escrito directamente en la pared de piedra — no grabado sino escrito con PA de Tormenta solidificado. El mensaje está dirigido a "quien tenga la llave" y dice: <em>"Si llegasteis aquí, o sois del Olimpo o engañasteis al Olimpo para conseguir esto. En cualquier caso, tenéis talento. El objeto en el cofre del fondo es mío. Lo dejo aquí porque en el Olimpo no estará seguro."</em></p>
+<p>El cofre contiene una armadura ligera de Adamantium menor de rango Épico con el símbolo de Susanoo grabado. No puede venderse — el mercado de PA de Murim la reconocería como propiedad de Susanoo y avisaría al Olimpo. Pero usarla da +2 a CA y resistencia a daño de Rayo y Trueno. <strong>Calificación Mítico si llegan al nivel 3 y abren el cofre.</strong></p>
+</div>
+
+<!-- PISO 27 -->
+<div class="piso-header">
+<div class="piso-num">27</div>
+<div class="piso-meta">
+<div class="piso-name">🌊 El Río de los Estilos Perdidos — Las Escuelas que Cayeron</div>
+<div class="piso-sub">Los clanes menores expulsados · Sus técnicas olvidadas · Y lo que se puede aprender de ellas</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag td">Exploración · Historia</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 27</span>
+El río que da nombre al piso no es de agua. Es de PA — un flujo lento y azul pálido que recorre el piso de norte a sur y que, si un practicante de artes marciales lo toca con las manos abiertas y la mente tranquila, transmite fragmentos de técnicas de combate de estilos que ya no existen.<br><br>
+Este es el piso de los clanes perdidos de Murim. Los que fueron derrotados en torneos, los que se disolvieron por conflictos internos, los que simplemente envejecieron y murieron sin transmitir sus técnicas a una siguiente generación. Sus últimos practicantes dejaron aquí lo que sabían — en el río, en las piedras del fondo, en los edificios derruidos que salpican las orillas.<br><br>
+No hay población permanente. Hay visitantes — investigadores, coleccionistas de técnicas, personas que vienen a aprender lo que las escuelas establecidas decidieron que no valía la pena preservar.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 27 — Mecánica del río y los estilos perdidos</p>
+<p><strong>El río de PA:</strong> Tocar el río con intención de aprender (no solo con la mano — requiere que el personaje se siente en la orilla y dedique al menos 10 minutos de concentración) transmite un fragmento de técnica. El DM tira 1d6 y consulta la tabla:</p>
+<ol>
+<li>Técnica de evasión de un clan de velocidad extinto: +2 m de movimiento permanente.</li>
+<li>Técnica de golpe de un clan de FUE extinto: una vez por descanso corto, un ataque cuerpo a cuerpo puede ignorar la CA del objetivo y hacer tirada directa contra CON (CD = daño causado ÷ 4).</li>
+<li>Técnica de resistencia de un clan de CON extinto: +5 PG máximos permanentes.</li>
+<li>Técnica de PA de un clan de Susurro extinto: el personaje puede detectar PA invisible una vez por día como acción bonus.</li>
+<li>Fragmento incompleto: el personaje recibe la mitad de un técnica — para completarla debe encontrar el edificio derruido que corresponde a ese clan en las orillas del río (PER CD 15).</li>
+<li>El río transmite algo que no es una técnica: una emoción. La emoción del último practicante de un clan específico — la sensación de ser el último. El personaje tiene visión breve de ese momento. Sin efecto mecánico. Pero el DM toma nota.</li>
+</ol>
+<p><strong>Prueba del Piso 27 — "El Estilo que Nadie Enseña":</strong> En el edificio más grande de las orillas hay un anciano — el último practicante vivo de un estilo que no transmitió a nadie porque nadie llegó con las condiciones que él buscaba. La Prueba es convencerlo de que el grupo merece que lo enseñe. No es un combate — es una evaluación filosófica. Le hace una pregunta a cada miembro del grupo. La condición oculta: si algún miembro del grupo ha obtenido el resultado 6 en el río (la emoción del último), el anciano los mira diferente — alguien que entendió lo que se siente ser el último puede entender por qué él se resiste a transmitir. La conversación cambia de calidad.</p>
+</div>
+
+<!-- PISO 28 -->
+<div class="piso-header">
+<div class="piso-num">28</div>
+<div class="piso-meta">
+<div class="piso-name">🏔️ La Montaña de los Cien Maestros — El Retiro de los Grandes</div>
+<div class="piso-sub">Los maestros que eligieron no seguir ascendiendo · Su sabiduría y sus condiciones</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag td">Diplomacia · Entrenamiento avanzado</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 28</span>
+La montaña no tiene nombre en los registros del Kit de Jugador. Los practicantes de Murim la llaman "la Montaña de los Cien Maestros" aunque nunca ha habido exactamente cien — siempre más o menos que eso. Lo que hay en ella son los maestros que decidieron en algún momento de su ascenso que habían llegado suficientemente lejos y que lo que querían hacer con el resto de su tiempo en la Torre era perfeccionar lo que ya sabían en lugar de seguir adquiriendo cosas nuevas.<br><br>
+Tienen niveles entre 40 y 75. Son, individualmente, algunos de los combatientes más capaces del bloque de Murim. Y no tienen ningún incentivo de hacer nada para el grupo salvo que el grupo les dé algo que ellos quieran.<br><br>
+Subir la montaña es libre. El acceso a los maestros, no.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 28 — Los maestros y sus condiciones</p>
+<p>El DM prepara tres maestros específicos para el grupo, construidos a partir del historial de combate de los personajes. Cada maestro tiene una especialidad diferente y una condición diferente para compartirla. Las siguientes son plantillas que el DM puede personalizar:</p>
+<ul>
+<li><strong>Maestra de la Velocidad Detenida:</strong> Una antigua Jugadora de raza Elfo que desarrolló una técnica única de detener el propio movimiento en el momento exacto de máxima velocidad — creando un punto de impacto de fuerza concentrada imposible de predecir. Su condición: que el personaje interesado le traiga una flor del Bosque del Amanecer (Piso 34, futuro del grupo). No puede ir ella — hace décadas que no sale de la montaña. Si el grupo ya pasó por los pisos élficos (no es el caso en esta secuencia) la condición cambia a otra cosa que el DM improvisa.</li>
+<li><strong>Maestro de la Piedra Hueca:</strong> Un antiguo Enano que descubrió que los principios de la Roca Inamovible tienen una dimensión que la escuela oficial no enseña — la parte vacía de la roca es tan importante como la parte sólida. Su condición: un combate contra él. Sin PA. Solo físico. Dura hasta que el personaje golpea al maestro una vez — lo que puede tardar turnos. El maestro no contraataca; solo esquiva.</li>
+<li><strong>Maestro del Momento Justo:</strong> Un humano de avanzada edad que nunca perteneció a ninguna escuela. Su técnica no tiene nombre porque nunca la formalizó. Es la comprensión de cuándo atacar y cuándo no — no velocidad, no fuerza, sino temporización. Su condición: que el personaje le cuente la historia de un combate que perdió y qué aprendió de esa derrota. Si el personaje no ha perdido ningún combate todavía, el maestro los mira y dice: <em>"Volved cuando hayáis perdido algo."</em></li>
+</ul>
+<p><strong>Prueba del Piso 28:</strong> Conseguir que al menos un maestro comparta su enseñanza. Calificación Suficiente = uno. Notable = dos. Excelente = los tres. Mítico = los tres y el grupo descubre que los tres maestros se conocen entre sí desde hace décadas y que juntos tienen una cuarta enseñanza que ninguno transmite por separado — el DM la diseña como síntesis de las tres individuales.</p>
+</div>
+
+<!-- PISO 29 -->
+<div class="piso-header">
+<div class="piso-num">29</div>
+<div class="piso-meta">
+<div class="piso-name">⚡ El Piso de la Tormenta Interior — La Prueba del Clan</div>
+<div class="piso-sub">El piso donde cada escuela evalúa el progreso de sus miembros · Y donde los cultos observan sin intervenir</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag tc">Combate interno · Evaluación</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 29</span>
+El Piso 29 tiene el aspecto de un día antes de algo importante. No hay amenaza visible, no hay conflicto inmediato — pero en el aire hay una tensión de expectativa que el grupo reconocerá si ha pasado tiempo suficiente en el bloque de Murim.<br><br>
+Los maestros de cada escuela están aquí. No en sus dojos — en una sala común en el centro del piso, una construcción circular sin techo donde el cielo siempre está nublado. Los maestros están sentados en círculo, hablando en voz baja.<br><br>
+Al ver al grupo, el maestro de su escuela respectiva (o todos si el grupo no se afilió a ninguna) levanta la vista. <em>"Habéis llegado en el momento adecuado. El Piso 29 es donde las escuelas evaluamos a nuestros estudiantes antes del Gran Torneo del Piso 30. Si sois estudiantes nuestros, es vuestra evaluación. Si no lo sois, es vuestra oportunidad de demostraros sin el contexto de una escuela."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 29 — La Evaluación de las Escuelas</p>
+<p>Cada escuela evalúa a sus estudiantes de forma diferente según su filosofía:</p>
+<ul>
+<li><strong>Viento del Sur:</strong> Combate en movimiento continuo. El estudiante no puede permanecer quieto en ningún turno — si no se mueve al menos 3 m en su turno, recibe automáticamente 2d6 de daño de presión del PA del maestro. El combate dura hasta incapacitación. Objetivo: que el estudiante haya internalizado que el movimiento es su escudo, no una opción.</li>
+<li><strong>Roca Inamovible:</strong> El maestro Gao lleva al estudiante a una sala con el suelo inclinado 45 grados. La evaluación: mantenerse de pie sin moverse durante 10 minutos mientras Gao aplica presión de PA creciente. CON CD escalada desde 10 hasta 18 cada 2 minutos. Objetivo: que el cuerpo del estudiante sepa resistir sin que la mente tenga que ordenárselo.</li>
+<li><strong>Dos Ríos:</strong> Los dos miembros del par combaten juntos contra el dúo Hana y Riku. Sin restricciones. El objetivo no es ganar — es que Hana y Riku vean en el par algo que no pudieran predecir. Si el par hace algo que sorprende al dúo aunque pierdan, superan la evaluación.</li>
+<li><strong>Susurro Vacío:</strong> Una conversación. El Anciano Pak hace al estudiante una pregunta sobre el combate que tuvo en el Piso 25. Luego le hace la misma pregunta sobre el combate de forma distinta. Si las dos respuestas revelan comprensión diferente entre la primera y la segunda — si el estudiante entendió algo más entre la primera formulación y la segunda — la evaluación pasa.</li>
+</ul>
+<p><strong>Estudiantes sin escuela:</strong> La sala circular tiene una prueba alternativa. Un combatiente sin escuela aparece — nivel equivalente al grupo +8 — que usa una combinación de técnicas de las cuatro escuelas principales sin pertenecer a ninguna. La calificación depende de cuántos turnos el personaje aguante el combate: 3 turnos = Suficiente, 6 turnos = Notable, 10 turnos = Excelente, derrotarlo = Mítico.</p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎭 Los cultos en el Piso 29 — Solo para el DM</p>
+<p>El Culto del Demonio Celestial tiene dos observadores en el Piso 29. Están en las gradas de la sala circular, mezclados con espectadores de las escuelas. No hacen nada. Solo observan las evaluaciones con interés particular en los momentos donde algún practicante hace algo que no debería poder hacer con su nivel de entrenamiento.</p>
+<p>Si el grupo ya tiene contacto con el culto, uno de los observadores puede acercarse después de la evaluación y decir: <em>"Vuestra escuela os enseña bien. Pero hay preguntas que ninguna escuela tiene respuesta."</em> Y se va sin más. No es reclutamiento — es recordatorio de que la oferta sigue abierta.</p>
+<p>El Culto Divino del Dragón Celestial tiene un solo observador — la misma figura que apareció en el Piso 23. Si el personaje que tuvo contacto inicial está en la evaluación, la figura lo observa todo desde un punto elevado. Si el personaje cumplió la condición de calificación Mítico individual en el Piso 23, la figura desciende al terminar la evaluación, se acerca específicamente a ese personaje y dice una sola cosa: <em>"Siguiente piso. Tercer árbol del jardín norte, al amanecer."</em></p>
+</div>
+
+<!-- PISO 30 — GRAN TORNEO -->
+<div class="piso-header key">
+<div class="piso-num">30</div>
+<div class="piso-meta">
+<div class="piso-name">🏆 El Gran Canal de Murim — El Torneo de los Diez Nombres</div>
+<div class="piso-sub">PISO DÉCIMO DEL BLOQUE · El torneo más prestigioso de Murim · La Prueba que define rangos</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag tc">PRUEBA DE PISO DÉCIMO</span><span class="tag td">Torneo completo</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Gran Canal</span>
+El Gran Canal del Piso 30 no es un edificio ni una arena. Es una ciudad entera que existe exclusivamente durante el período del Gran Torneo de Murim — tres semanas de tiempo del mundo del juego durante las cuales el piso se transforma en el centro de poder del Reino Marcial.<br><br>
+El canal central da nombre al piso: un cuerpo de agua de PA azul intenso que cruza la ciudad de norte a sur y que sirve como escenario de los combates de fases clasificatorias. Las orillas están llenas de gradas improvisadas y permanentes, de mercaderes de técnicas, de herbolarios especializados en recuperación de PA post-combate, de apostadores con tabletas de PA donde registran las probabilidades en tiempo real.<br><br>
+Y en la plataforma central del canal — una estructura circular de piedra blanca sobre el agua — está el cartel del torneo con los nombres de los participantes registrados. El grupo puede ver sus propios nombres ahí. Fueron inscritos automáticamente al entrar al bloque de Murim. La decisión de competir es voluntaria. Pero los nombres ya están en el cartel.<br><br>
+<em>"El Gran Torneo de Murim,"</em> notifica el Kit, <em>"determina los diez mejores combatientes del bloque en este ciclo. Los diez reciben el título de 'Nombre del Torneo' — reconocido en todos los pisos del bloque de Murim durante el próximo año de la Torre."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Torneo de los Diez Nombres — Estructura completa</p>
+<p>El torneo tiene cuatro fases. El DM puede resolver las fases clasificatorias narrativamente, reservando los combates completos con tiradas para la semifinal y la final.</p>
+<div class="torneo-grid">
+<div class="torneo-card"><div class="torneo-ronda">Fase 1 — Clasificatoria</div><div class="torneo-desc">64 participantes, combates de eliminación directa. El DM resuelve los combates del grupo narrativamente (tirada de ataque base vs CD 14). Tres combates por miembro del grupo. Objetivo: clasificar para el Top 16.</div></div>
+<div class="torneo-card"><div class="torneo-ronda">Fase 2 — Cuartos</div><div class="torneo-desc">16 participantes. Los oponentes del grupo son Jugadores de nivel equivalente +4. Combate completo con tiradas. El oponente usa técnicas de una escuela específica que el grupo debe contrarrestar.</div></div>
+<div class="torneo-card"><div class="torneo-ronda">Fase 3 — Semifinal</div><div class="torneo-desc">4 participantes. Los oponentes del grupo son Jugadores de nivel equivalente +8. En esta fase, el oponente puede usar una Habilidad de Rango 4 (Maestro) de su escuela. Combate completo con todas las mecánicas.</div></div>
+<div class="torneo-card"><div class="torneo-ronda">Fase 4 — Final</div><div class="torneo-desc">2 participantes. El finalista del torneo que no es del grupo tiene nivel equivalente +12. Es el combatiente más fuerte del bloque en su nivel. El DM lo construye como antagonista respetable, no como villano.</div></div>
+</div>
+<p><strong>El guardián del Piso 30:</strong> No es el finalista del torneo. Es el Maestro del Torneo — el árbitro oficial que también es el combatiente más fuerte del piso. Si algún miembro del grupo actúa deshonrosamente durante el torneo (golpes a oponentes rendidos, uso de técnicas prohibidas, sabotaje), el Maestro del Torneo interviene personalmente. CA 19, PG 130, nivel equivalente 45. Su Habilidad especial — <em>Juicio Marcial:</em> Una vez por combate, puede anular completamente la Habilidad más poderosa que el oponente haya usado en ese combate.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta I — Ganar sin usar la Habilidad más alta desbloqueada</span>
+<p>Si algún miembro del grupo llega a la final usando exclusivamente Habilidades de Rango 1 o 2 de su escuela (sin la técnica más poderosa que ha aprendido), los maestros de todas las escuelas presentes en el torneo lo notan. El título que recibe no es solo "Nombre del Torneo" — recibe adicionalmente el título honorífico de <em>"El que no necesitó todo lo que tiene."</em> Este título tiene peso en el bloque de Murim durante toda la campaña: los Rankers de Murim lo tratan con el respeto específico de quien reconoce maestría real. <strong>Calificación Excelente mínimo.</strong></p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta II — El combate que los cultos observan</span>
+<p>Si algún miembro del grupo usa durante el torneo una combinación de técnica física y PA que ninguna escuela del bloque enseña — algo propio, desarrollado durante el entrenamiento en los pisos anteriores — ambos cultos lo registran. El Culto del Demonio Celestial lo anota como "potencial Camino B". El Culto Divino del Dragón Celestial (si el personaje cumple la condición de visibilidad) lo considera la confirmación que necesitaban. Ningún culto actúa durante el torneo — pero después del torneo, sus respectivos contactos buscan al personaje en cuestión.</p>
+<p><strong>Esta condición no mejora la calificación de la Prueba — pero abre narrativamente el acceso al Camino B de ambos cultos para los personajes que la activen.</strong></p>
+</div>
+
+<div class="stat-block">
+<div class="sb-head"><div class="sb-name">El Finalista — El Espejo del Grupo</div><div class="sb-type">PNJ · Combatiente de élite del Gran Torneo · Nivel equivalente al grupo +12</div></div>
+<div class="sb-body">
+<div class="sb-row"><strong>CA</strong> 17 · <strong>PG</strong> 120 · <strong>Velocidad</strong> 12 m · <strong>Escuela</strong> La del grupo ha encontrado más difícil durante el bloque</div>
+<div class="sb-grid">
+<div class="sb-stat"><div class="sb-stat-l">FUE</div><div class="sb-stat-v">20 (+5)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">AGI</div><div class="sb-stat-v">20 (+5)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">CON</div><div class="sb-stat-v">18 (+4)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">PER</div><div class="sb-stat-v">16 (+3)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">INT</div><div class="sb-stat-v">16 (+3)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">PA</div><div class="sb-stat-v">60</div></div>
+</div>
+<div class="sb-trait"><strong>Análisis de Combate.</strong> Después del primer turno de combate, el Finalista identifica el Atributo de PA dominante del oponente. A partir del segundo turno, tiene resistencia al daño de ese Atributo específico.</div>
+<div class="sb-trait"><strong>Habilidad de Rango 4 de su Escuela.</strong> El Finalista usa la Habilidad de Rango 4 (Maestro) de la escuela que el grupo encontró más difícil. El DM la selecciona basándose en los combates anteriores del grupo en el bloque.</div>
+<div class="sb-trait"><strong>Derrota con Dignidad.</strong> Si el Finalista es derrotado, felicita al ganador en persona antes de que el árbitro anuncie el resultado. Esta es la costumbre del torneo y él la sigue independientemente de cómo se sienta. En el largo plazo, puede convertirse en aliado del grupo si el DM lo desea.</div>
+</div>
+</div>
+
+<!-- PISOS 31-32 -->
+<div class="piso-header">
+<div class="piso-num">31</div>
+<div class="piso-meta">
+<div class="piso-name">🌿 El Bosque del Honor — Los Cementerios de Murim</div>
+<div class="piso-sub">El piso donde descansan los grandes combatientes · Y donde se toman los votos más serios</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag td">Narración · Reflexión</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 31</span>
+Después del ruido del Gran Torneo, el Piso 31 tiene el peso específico del silencio que sigue a algo importante. Un bosque de árboles grandes y viejos donde el suelo tiene lápidas marcadas — no de piedra, sino de PA solidificado, cada una con la técnica firma del combatiente que enterraron ahí grabada en su superficie.<br><br>
+No es un piso triste. Es un piso serio. Los practicantes de Murim que visitan aquí no vienen a llorar — vienen a recordar a qué vienen y por qué. Algunos vienen a hacer votos. Algunos vienen a pedir consejo a los que ya no están. Algunos simplemente vienen a estar en silencio durante un rato antes de seguir subiendo.<br><br>
+El grupo llega aquí con el título del Torneo todavía fresco. El bosque parece notar la diferencia.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 31 — Mecánica del Bosque del Honor</p>
+<p>El Piso 31 no tiene Prueba de combate. Su Prueba es completamente narrativa y personal.</p>
+<p><strong>Lo que el grupo puede hacer aquí:</strong></p>
+<ul>
+<li><strong>Visitar las lápidas de PA:</strong> Cada lápida tiene la técnica firma del combatiente grabada. Si un personaje toca una lápida con PA activo (cualquier Atributo), recibe un flash de memoria del combatiente — un único momento de combate, el que ese combatiente consideró el más importante de su vida. El DM puede usar estas memorias para dar contexto a la historia del bloque de Murim.</li>
+<li><strong>Hacer un voto:</strong> El bosque registra los votos hechos en él como si fueran contratos de PA. Un personaje que hace un voto en el Bosque del Honor y lo rompe pierde 5 PA máximos permanentemente hasta que lo cumpla. Un voto cumplido da +1 permanente a la estadística más baja del personaje. El DM decide si un voto fue genuinamente cumplido.</li>
+<li><strong>Encontrar la lápida del Campeón Sin Nombre:</strong> Si el grupo lo derrotó en el Piso 25, PER CD 16 para encontrar su lápida entre las miles que hay. La lápida no tiene nombre. Solo tiene grabado un símbolo — el mismo que aparece en el libro del Piso 40 y en el obelisco del Piso 14. El DM toma nota en silencio.</li>
+</ul>
+<p><strong>Prueba del Piso 31:</strong> Cada miembro del grupo debe responder ante el bosque (en voz alta o en pensamiento, el bosque detecta ambos) a una pregunta que ningún maestro les hizo: <em>"¿Por qué seguís subiendo?"</em> La calificación no depende de la respuesta sino de si la respuesta es la misma que la que dieron en el Piso 12 cuando el funcionario del Olimpo hizo algo similar. Si ha cambiado, el bosque lo registra. El Administrador del Piso 31 notifica al grupo cuál es su calificación sin explicar el criterio.</p>
+</div>
+
+<!-- PISO 32 -->
+<div class="piso-header">
+<div class="piso-num">32</div>
+<div class="piso-meta">
+<div class="piso-name">🌀 La Encrucijada Final de Murim — El Piso de la Despedida</div>
+<div class="piso-sub">El cierre del bloque · Las escuelas hacen sus últimas ofertas · La frontera con los Elfos se acerca</div>
+<div class="piso-tags"><span class="tag tt">Murim</span><span class="tag td">Diplomacia · Cierre narrativo del bloque</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 32</span>
+El Piso 32 tiene el aspecto de una ciudad que sabe que es la última antes de que algo cambie. Las calles son más anchas de lo necesario, como si el bloque de Murim quisiera dar espacio a la despedida. Los puestos de las escuelas están aquí — instalaciones permanentes de cada una — pero tienen una calidad diferente a los dojos del Piso 24: son más tranquilos, más reflexivos, como si el tiempo en este piso tuviera un ritmo distinto.<br><br>
+Los maestros de cada escuela hacen un último acto antes de que el grupo salga del bloque: una oferta, una advertencia, o un regalo, según la relación que el grupo haya construido con ellos durante los diez pisos.<br><br>
+Y en las afueras del piso, donde la vegetación empieza a cambiar de color y el aire a tener un olor diferente — más suave, más antiguo — comienza el territorio que llevará al Piso 33 y más allá. El bloque de Murim termina aquí.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 32 — Cierre del bloque de Murim</p>
+<p><strong>Lo que cada escuela ofrece al despedirse:</strong></p>
+<ul>
+<li><strong>Viento del Sur (Maestra Yun):</strong> Si el grupo tiene algún miembro de la escuela, Yun le da un objeto físico — un cinto de PA de su escuela que funciona como recordatorio de la técnica: mientras se lleve, el portador recibe un aviso físico (vibración suave en el cinto) 1 turno antes de que un enemigo le ataque por sorpresa. No bloquea el sorpresa — avisa. Sin efecto si el portador no es de la escuela.</li>
+<li><strong>Roca Inamovible (Maestro Gao):</strong> Una piedra del fondo del dojo que Gao lleva consigo desde hace décadas. <em>"No tiene magia,"</em> dice al dárla. <em>"Pero cuando la tengáis en la mano y sintáis que vais a fallar, pesad cómo pesa. Y recordad que lo que pesa no cae fácilmente."</em> Mecánicamente: una vez por sesión, el portador puede usar esta piedra para eliminar la condición de Asustado de sí mismo como acción bonus.</li>
+<li><strong>Dos Ríos (Hana y Riku):</strong> Los dos le dan al par algo que ningún objeto puede contener — una señal. Un gesto específico que el par puede usar en cualquier momento futuro de la campaña para activar Flujo Compartido (su habilidad de Rango 1) sin necesidad de tener el bono de PA activo. La señal es entre ellos dos — nadie más la conoce.</li>
+<li><strong>Susurro Vacío (Anciano Pak):</strong> Nada. Pak no regala nada. Cuando el grupo se acerca para despedirse, está meditando. Abre un ojo: <em>"El siguiente bloque tiene árboles que llevan aquí más tiempo que Murim. Prestád atención a lo que no se mueve en un bosque que siempre se mueve."</em> Cierra el ojo. No es una despedida — es una pista sobre el bloque de los Elfos.</li>
+</ul>
+<p><strong>La Prueba del Piso 32 — "El Último Combate de Murim":</strong> El Kit notifica que la Prueba del piso es opcional pero que completarla determina la calificación de cierre del bloque. La Prueba: un combate grupal contra los cuatro maestros simultáneamente — no a muerte, sino hasta que el grupo ceda o demuestre que puede aguantar 10 rondas. No se puede ganar (nivel combinado de los cuatro maestros es imposible en esta etapa). La calificación depende de cuántas rondas aguante el grupo: 3 = Suficiente, 6 = Notable, 10 = Excelente. Si algún miembro del grupo llega a la ronda 10 con más del 50% de sus PG, calificación Mítico y los maestros hacen una pausa simultánea — la primera vez que los cuatro paran un combate activo al mismo tiempo.</p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎲 Resumen del bloque de Murim — lo que el grupo lleva al Piso 33</p>
+<p><strong>Narrativo:</strong> Diez pisos que construyeron una identidad marcial para el grupo. Si se afiliaron a escuelas, llevan Habilidades concretas y relaciones con maestros específicos. Si no se afiliaron, llevan técnicas del río de los estilos perdidos y la evaluación del desfiladero como referencia de su estilo propio. El torneo del Piso 30 les dio un título y un lugar en la jerarquía del bloque.</p>
+<p><strong>Mecánico potencial:</strong> Habilidades de Rango 1-3 de la escuela afiliada. Posiblemente Rango 4 si el DM consideró que el ritmo de campaña lo permitía. La armadura de Susanoo si encontraron la Mazmorra. La técnica del estilo perdido del Piso 27. El objeto de despedida de la escuela.</p>
+<p><strong>Los cultos:</strong> El Culto del Demonio Celestial ha observado al grupo durante diez pisos. Si el grupo tuvo contacto, el observador del Piso 23 puede aparecer en el Piso 32 con una última nota: la dirección de su contacto en el Piso 33 (la siguiente frontera neutral). Si el grupo no tuvo contacto, el culto se mantiene invisible — y así seguirá hasta que el grupo lo busque activamente o hasta que el Piso 100 revele que siempre estuvo ahí.</p>
+<p><strong>El Culto Divino del Dragón Celestial:</strong> Si el personaje elegible cumplió las condiciones, lleva al Piso 33 el primer contacto real con el culto y la indicación del Piso 29 ("tercer árbol del jardín norte, al amanecer"). Esa cita ocurrirá en el Piso 34 — el primer piso del bloque de los Elfos — no en el Piso 33, porque la figura del culto sigue al personaje, no al bloque.</p>
+</div>
+
+<p class="fn">Torre II · Pisos 24-32 completados con narración completa para mesa. Continuación: Piso 33 (Frontera Neutral) y el bloque de los Elfos (Pisos 34-36).</p>
+</div>

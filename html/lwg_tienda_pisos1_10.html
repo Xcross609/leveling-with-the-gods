@@ -1,0 +1,793 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#854F0B;margin:.4rem 0;letter-spacing:.4em}
+
+/* TABS */
+.nav{display:flex;flex-wrap:wrap;gap:4px;margin:.8rem 0 1rem;border-bottom:1px solid var(--color-border-secondary);padding-bottom:.4rem}
+.nav button{font-family:'Cinzel',serif;font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:#854F0B}
+.panel{display:none}.panel.active{display:block}
+
+/* BANNER */
+.shop-banner{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:.6rem 0 1rem;border-left:4px solid #854F0B}
+.sb-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#854F0B;margin-bottom:.25rem}
+@media(prefers-color-scheme:dark){.sb-title{color:#FAC775}}
+.sb-body{font-size:12.5px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+
+/* TABLA */
+.t{width:100%;border-collapse:collapse;font-size:12px;margin:.4rem 0 1rem}
+.t th{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:.09em;text-transform:uppercase;padding:5px 7px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:6px 7px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{background:var(--color-background-secondary);opacity:.85}
+.n{font-weight:700;color:var(--color-text-primary);font-size:12.5px}
+.d{color:var(--color-text-secondary);font-size:11px;margin-top:2px;line-height:1.45}
+.pr{font-family:'Cinzel',serif;font-size:11px;font-weight:700;white-space:nowrap;color:#854F0B}
+@media(prefers-color-scheme:dark){.pr{color:#FAC775}}
+.cp{font-size:10px;font-style:italic;color:var(--color-text-tertiary)}
+
+/* rangos */
+.tag{display:inline-block;font-size:8px;font-weight:700;padding:1px 6px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.tc{background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-secondary)}
+.ts{background:#E5E7EB;color:#374151}
+.to{background:#FAEEDA;color:#854F0B}
+.tr2{background:#E8F0FE;color:#1A56BD}
+@media(prefers-color-scheme:dark){.tc{background:#1F2937;color:#9CA3AF}.ts{background:#374151;color:#D1D5DB}.to{background:#412402;color:#FAC775}.tr2{background:#0D2451;color:#93B8F5}}
+
+/* canon badge */
+.canon{display:inline-block;font-size:7.5px;font-weight:700;padding:1px 5px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:4px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}}
+
+/* sección */
+.sec{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin:1.2rem 0 .4rem;padding-bottom:3px;border-bottom:.5px solid #F0CB8E}
+@media(prefers-color-scheme:dark){.sec{color:#FAC775;border-color:#412402}}
+
+/* notas */
+.nota{font-size:11px;color:var(--color-text-tertiary);font-style:italic;margin:.3rem 0 .8rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.5rem .8rem;font-size:11.5px;color:var(--color-text-secondary);margin:.4rem 0 .8rem;line-height:1.55}
+.alerta strong{color:var(--color-text-primary)}
+
+/* AUDIENCIA */
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0}
+.aud-title{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:#854F0B;margin-bottom:.4rem}
+@media(prefers-color-scheme:dark){.aud-title{color:#FAC775}}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.3rem 0;font-size:12px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary);flex:1}
+.aud-val{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:#854F0B;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val{color:#FAC775}}
+
+.fn{font-size:10px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tienda del Olimpo I — Pisos 1 al 10</div>
+<div class="ch-sub">Administrador del Olimpo bajo · Emisarios del Olimpo · El primer catálogo con objetos canónicos de la novela</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav">
+<button class="active" onclick="show('info')">📋 Información</button>
+<button onclick="show('consumibles')">🧪 Consumibles</button>
+<button onclick="show('armas')">🗡️ Armas</button>
+<button onclick="show('armaduras')">🛡️ Armaduras</button>
+<button onclick="show('accesorios')">💍 Accesorios</button>
+<button onclick="show('habilidades')">⚡ Habilidades</button>
+<button onclick="show('huevos')">🥚 Huevos</button>
+<button onclick="show('materiales')">⚒️ Materiales</button>
+<button onclick="show('audiencia')">📞 Audiencia Admin.</button>
+</div>
+
+<!-- ══ INFO ══ -->
+<div id="info" class="panel active">
+<div class="shop-banner">
+<div class="sb-title">⚡ Tienda del Olimpo I — El Catálogo del Primer Tramo Real</div>
+<div class="sb-body">
+<p><strong>Canónico:</strong> El Piso 1 es donde el Olimpo muestra la mayor influencia. Sus Emisarios gestionan la tienda y tienen catálogos más amplios que los del Tutorial. El Lackey (Emisario) del Piso 11 tenía objetos que Kim YuWon deseaba comprar, haciendo que se preguntara cómo un Lackey de ese piso los había conseguido. En los Pisos 1-10 el catálogo ya incluye Adamantium en bruto — el mineral más preciado de la Torre — aunque procesarlo es otro problema.</p>
+<p><strong>Moneda:</strong> Puntos Torre (PT). El rango de PT esperado para grupos que llegan aquí directamente desde el Tutorial es de 3.000-30.000 PT. Grupos excepcionales que alcanzaron calificaciones altas en el Tutorial pueden tener más.</p>
+<p><strong>Novedad respecto al Tutorial:</strong> Aparecen por primera vez objetos de rango Oro en el catálogo general, aunque la mayoría están en la CP Shop. También aparecen los primeros objetos con propiedades del Olimpo — Cristales Divinos fragmentados, materiales de herrería de mayor calidad, y el Adamantium en bruto que Kim YuWon compra en este tramo canónicamente.</p>
+<p><strong>El Lackey del Olimpo:</strong> Los Emisarios de este bloque tienen personalidad más marcada que los del Tutorial — son empleados del gremio del Olimpo, no simples hadas. Conocen las relaciones entre los Jugadores y los Rankers del gremio. Si el grupo tiene conexión con Hefesto, el Lackey lo nota inmediatamente.</p>
+</div>
+</div>
+<div class="alerta">
+<strong>Nota del DM:</strong> Este es el tramo donde el grupo puede conseguir el Adamantium canónico para llevar a Hefesto. Si lo compran antes del Piso 3 (donde ocurre el evento canónico de Kim YuWon), abren una vía narrativa con Hefesto que el DM puede usar como palanca durante todo el ascenso.
+</div>
+</div>
+
+<!-- ══ CONSUMIBLES ══ -->
+<div id="consumibles" class="panel">
+<div class="sec">🧪 Consumibles — Nivel Ascendente Bajo</div>
+<p class="nota">Los consumibles de los Pisos 1-10 son un salto cualitativo respecto al Tutorial. Las pociones base son más eficientes, aparecen por primera vez los consumibles de apoyo táctico (humo, señuelos), y los cristales de PA de uso único comienzan a ser accesibles. Todo sigue siendo básico en el contexto de la Torre, pero para un grupo recién salido del Tutorial marca una diferencia real.</p>
+
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Poción de Curación Menor II</div><div class="d">Versión mejorada de la del Tutorial. Botella azul-verdosa con aroma a menta. Estándar del tramo.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Recupera 2d8+3 PG. Detiene hemorragias y elimina Quemado Menor</td>
+<td class="pr">120 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Poción de Curación Media</div><div class="d">Primer consumible de curación real. Botella de vidrio con líquido verde brillante.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Recupera 3d8+6 PG. Elimina Envenenado, Sangrado y Quemado de nivel Plata o inferior</td>
+<td class="pr">600 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Poción de PA Media</div><div class="d">Vial azul intenso. Doble de concentración que la del Tutorial.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Recupera 35 PA al instante</td>
+<td class="pr">200 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Poción de PA Superior</div><div class="d">Vial azul oscuro con partículas de cristal flotando. Se siente cálida al tocar.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Recupera 60 PA al instante. No puede usarse más de 2 veces por descanso corto (el cuerpo necesita asimilar)</td>
+<td class="pr">900 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Antídoto Universal de Nivel Plata</div><div class="d">Neutraliza cualquier veneno de rango Plata o inferior. Desarrollado por los alquimistas del Olimpo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Elimina todos los efectos de veneno de rango Plata o inferior. Recupera 1d6 PG por turno durante 3 turnos tras la aplicación</td>
+<td class="pr">400 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Granada de Humo de PA</div><div class="d">Esfera de arcilla con PA comprimido. Al romperse libera humo que bloquea la visión de PA.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Acción: lanzar en radio 6 m. Durante 3 rondas: visibilidad cero dentro del área. Los ataques dentro del humo tienen desventaja. El humo bloquea también la detección de PA pasiva</td>
+<td class="pr">300 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Baliza de Señalización</div><div class="d">Una bengala de PA que emite luz visible a 2 km. Los Emisarios del piso la detectan en 10 minutos.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Uso único. Señal de emergencia visible para los Emisarios del piso. En 1d10×10 minutos, un Emisario llega al punto de la señal. No resuelve combates activos — es para emergencias no combativas</td>
+<td class="pr">150 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Ración Concentrada del Olimpo</div><div class="d">Barra dorada compacta. Mucho más nutritiva que las raciones del Tutorial y con PA mínimo añadido.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Elimina Hambre y Sed 48 horas. +4 PG máximos temporales (duran 48h). +1 PA de recuperación pasiva durante 6 horas</td>
+<td class="pr">80 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Poción de Curación Superior <span class="canon">CANÓNICO</span></div><div class="d">La versión de calidad media-alta. Kim YuWon usa pociones de este rango durante los primeros pisos canónicos.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Recupera 5d10+10 PG. Cura Envenenado, Sangrado, Quemado, Paralizado Menor y Maldición de rango Común. No puede usarse en combate activo (acción completa necesaria)</td>
+<td class="pr">3.500 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Cristal de PA de Uso Único</div><div class="d">Un cristal que almacena PA concentrado. Al romperlo, se libera directamente al usuario.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Consumible: libera 80 PA instantáneamente al usuario. No puede ser usado en la misma ronda que otra poción de PA. El exceso de PA sobre el máximo del usuario se desperdicia</td>
+<td class="pr">1.800 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Píldora de Resistencia del Olimpo</div><div class="d">Desarrollada por los alquimistas del Olimpo. Reduce el daño recibido durante un tiempo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Durante 10 minutos: resistencia a todos los daños físicos (reduce en 3 el daño físico recibido). No acumulable con otras píldoras de resistencia</td>
+<td class="pr">700 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Elixir de Velocidad del Olimpo</div><div class="d">Líquido ámbar con chispas de PA de Relámpago. Canónico: similar al que usa Hermes en sus carreras.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Durante 5 minutos: +6 m de velocidad, +3 a AGI, inmunidad al estado Ralentizado. Al expirar: 2 niveles de Agotamiento si el usuario no descansa al menos 10 minutos</td>
+<td class="pr">4.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══ ARMAS ══ -->
+<div id="armas" class="panel">
+<div class="sec">🗡️ Armas — Primer catálogo con PA integrado real</div>
+<p class="nota">Las armas de los Pisos 1-10 ya tienen PA integrado como estándar, no como excepción. Aparecen por primera vez armas con propiedades activas (no solo pasivas) y las primeras armas vinculadas al Olimpo canónico como el Rayo Fragmentado y las Sandalias de Hermes (versión de arma).</p>
+
+<div class="sec">Rango Común y Plata</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Espada Corta de Hierro de PA</div><div class="d">Versión mejorada del estándar. El PA está integrado en el metal, no añadido superficialmente.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>1d6+2 córtante + 1 de PA. +1 a golpear. El PA del filo no se gasta — es permanente</td>
+<td class="pr">800 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Espada Larga de Plata de PA</div><div class="d">Aleación de plata con PA de Olimpo. El filo tiene un brillo dorado tenue permanente.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>1d8+3 córtante + 1d4 de PA. +2 a golpear. Los ataques con esta espada ignoran resistencias físicas de criaturas de nivel Común</td>
+<td class="pr">3.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Arco de PA Olímpico</div><div class="d">Madera del Monte Olimpo (réplica). Las flechas se cargan con PA de Luz al disparar.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>1d8+AGI de PA de Luz. +3 a golpear a distancia. Alcance 30/120 m. Genera 20 flechas de PA por descanso corto automáticamente</td>
+<td class="pr">4.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Lanza de PA Olímpica</div><div class="d">Basada en el diseño de las lanzas de los guardias del Olimpo. Equilibrada para lanzamiento y cuerpo a cuerpo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>1d8+2 perforante + 1d6 de PA. +2 a golpear. Lanzada: +4 a golpear, alcance 15/45 m. Regresa a la mano del portador como acción bonus (PA: 3)</td>
+<td class="pr">3.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Bastón del Mago Ascendente</div><div class="d">Un salto respecto al del Tutorial. El cristal de PA es más grande y más estable. Canónico: el tipo de bastón que usan los magos de los primeros pisos del Olimpo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>1d8+INT de PA. +3 a golpear con Habilidades de PA. Reduce el coste de PA de todas las Habilidades en 4 mientras se empuñe. 1/combate: recarga 15 PA al usuario</td>
+<td class="pr">5.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Par de Dagas Gemelas con PA</div><div class="d">Equilibradas para combate dual. El PA en ambas fases está sincronizado — cuando se usan juntas, el efecto se amplifica.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>1d6+2 cada una + 1d4 de PA. +2 a golpear. Sinergia: si se usan ambas en el mismo turno, el segundo ataque tiene +2 adicional al daño de PA</td>
+<td class="pr">4.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Guanteletes Marciales de PA</div><div class="d">Para combatientes que usan el cuerpo como arma. El PA se amplifica con cada impacto.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Puñetazo: 1d8+FUE + 1d6 de PA. +2 a golpear desarmado. Pasiva: cada golpe consecutivo al mismo objetivo acumula 1d4 de PA adicional (máximo 3 acumulaciones, se resetea si cambia de objetivo)</td>
+<td class="pr">5.500 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec">Rango Oro — CP Shop</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Fragmento del Rayo de Zeus <span class="canon">CANÓNICO</span></div><div class="d">Un fragmento del Rayo Divino que Hefesto forjó. Canónico: Kim YuWon sabe que existen tres fragmentos — el del Rayo, el del Tridente y el del Rayo Oscuro. Este fragmento del Rayo es el que aparece en la tienda del Piso 11 en la novela.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Arma: +4 a golpear. 3d10+8 de daño de Rayo. El fragmento libera PA de Rayo al impactar: el objetivo realiza SAL AGI CD 16 o queda Aturdido 1 turno. Como material de crafting para Hefesto: componente para forjar el Rayo Divino completo</td>
+<td class="pr">18.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Espada de PA Olímpico Concentrado</div><div class="d">Fabricada por los artesanos menores del Olimpo. No es obra de Hefesto pero es la mejor disponible sin él.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+4 a golpear. 2d10+6 córtante + 2d6 de PA de Olimpo. El PA de Olimpo ignora escudos de PA de nivel Plata o inferior. 1/combate: emite un destello de PA que cega a todos en radio 3 m (SAL AGI CD 17 o Cegado 1 turno)</td>
+<td class="pr">22.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Kyneé — Casco de Invisibilidad <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la Kyneé de Hades fue fabricada por un discípulo de Hefesto. El componente esencial es el Cristal Divino Oscuro. Esta es una réplica menor sin ese componente — pero con propiedades de invisibilidad parcial.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Equipo (casco): +2 CA. Activo (PA: 25): el portador se vuelve invisible durante 3 rondas o hasta que ataque. La invisibilidad es completa — no detectable por PER pasiva inferior a 20. 1 uso por combate. Sin el Cristal Divino Oscuro, el tiempo de invisibilidad es limitado</td>
+<td class="pr">28.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Sandalias de Hermes — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Kim YuWon usa las "Hermes's Treads" en varios momentos críticos. Esta es la réplica de tienda — no el original pero funcional para el tramo.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Equipo (botas): +3 m de velocidad permanente. Activo (PA: 20): durante 1 turno, el portador puede moverse hasta 30 m sin provocar ataques de oportunidad y sin que su movimiento pueda ser impedido por terreno difícil o efectos de control de masa. 2 usos por combate</td>
+<td class="pr">25.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══ ARMADURAS ══ -->
+<div id="armaduras" class="panel">
+<div class="sec">🛡️ Armaduras y Protecciones — Tramo Ascendente Real</div>
+<p class="nota">Las armaduras de los Pisos 1-10 ya incluyen PA activo como componente estándar. Aparece por primera vez la Égida en versión réplica menor, los primeros escudos con propiedades de reflejo de PA, y las armaduras con integración de Cristal Divino fragmentado en la CP Shop.</p>
+
+<div class="sec">Rango Común y Plata</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Armadura de Cuero con PA Integrado</div><div class="d">El cuero fue curtido con PA de nivel Plata durante el proceso. Más rígido, más ligero paradójicamente.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+4 CA. Sin penalización de movimiento. Resistencia al daño físico de nivel Común (reduce en 3). El PA integrado absorbe el primer impacto de PA de cada combate, reduciendo su daño en 1d6</td>
+<td class="pr">3.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Armadura de Placas de PA Ligera</div><div class="d">Placas de metal tratado con PA. Más protección que el cuero sin la penalización completa de las placas pesadas.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+5 CA. −1 m de velocidad. Resistencia al daño físico y perforante de nivel Plata (reduce en 4). Las placas de PA reducen el daño de Críticos en 1d8</td>
+<td class="pr">6.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Casco de PA Olímpico</div><div class="d">Diseño del Olimpo. Cubre completamente la cabeza con ranura para ojos. PA integrado en la sien.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+2 CA. +1 PER pasiva (el PA amplifica la audición periférica). Inmune a Ceguera causada por destello físico convencional. Los ataques que apunten a la cabeza no tienen los beneficios de Crítico adicional</td>
+<td class="pr">2.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Botas de Combate con PA</div><div class="d">Suela reforzada, PA que amortigua el impacto de la carrera. Estándar de los guardias del Olimpo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+2 m de velocidad permanente. El portador no puede ser Derribado por efectos físicos de nivel Plata o inferior. En terreno difícil: la penalización se reduce a la mitad</td>
+<td class="pr">2.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Escudo de PA Olímpico</div><div class="d">Construcción del Olimpo. El escudo emite un campo de PA pasivo que ralentiza los proyectiles entrantes.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+3 CA. Reacción: reduce daño de un ataque en 2d8+CON. Pasiva: los proyectiles físicos que impactan en el escudo tienen desventaja (su daño se tira con desventaja). 3 usos de Reacción por combate</td>
+<td class="pr">5.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Capa del Ascendente con PA</div><div class="d">La versión con PA de la capa del Tutorial. Más pesada pero con propiedades activas.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+1 CA. Activo (PA: 10): durante 1 turno, el portador tiene ventaja en todas las salvaciones. 2 usos por combate. En los pisos del Olimpo, los NPCs reconocen al portador como participante activo (no turista)</td>
+<td class="pr">3.500 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec">Rango Oro — CP Shop</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Égida Menor — Réplica <span class="canon">CANÓNICO</span></div><div class="d">La Égida de Atenea fabricada por Hefesto es la original. Esta réplica menor fue creada por artesanos del Olimpo estudiando el diseño. No tiene las propiedades de petrificación de la original pero sus propiedades de deflexión son reales.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Escudo: +4 CA. Pasiva: todos los proyectiles de PA de rango Plata o inferior que impactan en la Égida son desviados automáticamente (no requiere reacción). Activo (PA: 30): genera un campo de reflejo durante 1 turno — cualquier ataque de PA que impacte devuelve el 40% del daño al atacante. 1 uso por combate</td>
+<td class="pr">20.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Armadura del Guardia del Olimpo — Grado Superior</div><div class="d">La armadura real que usan los guardias de élite del Olimpo. No de réplica — obtenida de los almacenes del Olimpo a través del sistema de tienda.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+7 CA. Resistencia a daño físico y de PA de Luz (reduce en 6). El portador tiene ventaja en salvaciones de Miedo mientras la lleve. El Olimpo reconoce al portador como aliado — los NPCs del bloque no atacarán primero</td>
+<td class="pr">30.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══ ACCESORIOS ══ -->
+<div id="accesorios" class="panel">
+<div class="sec">💍 Accesorios y Objetos de Utilidad</div>
+<p class="nota">Los accesorios de los Pisos 1-10 incluyen los primeros objetos que modifican estadísticas de forma permanente más allá del +2 básico del Tutorial. El Anillo de PA +5, el Amuleto del Olimpo y el Inventario Grande son los más codiciados de este tramo. También aparecen los primeros objetos de utilidad táctica específica del Olimpo.</p>
+
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Inventario Personal Grande</div><div class="d">El inventario estándar de los Jugadores serios. 5 veces la capacidad del básico del Tutorial.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Capacidad 250 kg sin peso. Compartimentos automáticos. Sistema de búsqueda rápida — el usuario piensa en el objeto y lo tiene en la mano en 1 segundo. Indestructible desde el exterior</td>
+<td class="pr">5.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Anillo de PA +5</div><div class="d">Un anillo de plata con un cristal de PA incrustado. La versión estándar del tramo Ascendente.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+5 PA máximo permanente mientras se lleve puesto. Apilable con otros modificadores de PA pero no con otro Anillo de PA</td>
+<td class="pr">4.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Amuleto de Protección del Olimpo</div><div class="d">El símbolo del Olimpo grabado en oro. Más que decorativo: contiene PA de protección activa.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+2 a todas las salvaciones. En territorio del Olimpo (Pisos 1-12 y 77-89): +3 adicional a salvaciones de PA de Oscuridad. 1/combate: absorbe automáticamente el primer efecto de estado alterado que afecte al portador</td>
+<td class="pr">6.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Kit de Identificación Avanzado</div><div class="d">Lee no solo el nombre y rango sino también las propiedades de cualquier objeto de rango Oro o inferior.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Permanente. Revela nombre, rango y todas las propiedades de cualquier objeto de rango Oro o inferior al tocarlo. Para objetos de rango Raro o superior, revela solo nombre y rango. 100 usos recargables (recarga: 500 PT en cualquier tienda del bloque)</td>
+<td class="pr">3.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Gafas de Análisis de PA</div><div class="d">Permiten ver el PA de los seres vivos como un aura coloreada. Color diferente por Atributo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva: el portador ve el Atributo de PA de cualquier ser en radio de 9 m como un color de aura. El nivel aproximado se lee en la intensidad del color. No revela Habilidades específicas ni estadísticas exactas</td>
+<td class="pr">7.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Guantes Invisibles de PA <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Kim YuWon usa guantes invisibles en los que incrusta el Cristal Divino Oscuro. Estos guantes son la versión sin el cristal — pero con la misma tecnología de invisibilidad básica.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Los guantes son completamente invisibles y no detectables visualmente. PA: 0 para mantenerlos invisibles (siempre activo). Pueden ser la base para incrustar Cristales Divinos u otros materiales de PA sin que sean visibles para el exterior. +1 CA pasivo (protección de manos invisible)</td>
+<td class="pr">8.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Cristal de Comunicación del Olimpo (par)</div><div class="d">Dos cristales vinculados. Lo que se dice en uno lo escucha el otro. Alcance: ilimitado dentro del mismo piso.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Comunicación en tiempo real entre los dos cristales. Alcance: ilimitado dentro del mismo piso de la Torre. Entre pisos: solo funciona si ambos portadores están en pisos adyacentes. Precio: el par</td>
+<td class="pr">4.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Anillo del Olimpo — Afiliación</div><div class="d">Más que un accesorio: una declaración de alianza con el Olimpo. Los NPCs del bloque lo reconocen.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+3 PA máximo. +2 a tiradas sociales con NPCs del Olimpo. El portador es reconocido como afiliado del Olimpo — no como miembro pleno, pero los guardias no lo tratarán como amenaza. El Olimpo puede contactar al portador a través del anillo (el Kit notifica)</td>
+<td class="pr">15.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Piedra del Regreso</div><div class="d">Una piedra de PA que crea un punto de regreso. Canónico: Kim YuWon usa puntos de regreso para volver a pisos anteriores a trabajar con Hefesto.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>El portador puede establecer un punto de regreso en cualquier piso (acción completa fuera de combate). 1 uso: regresa instantáneamente a ese punto. Solo funciona si el piso de destino está en el mismo bloque o en pisos inferiores. 1 carga — recargable con 8.000 PT</td>
+<td class="pr">12.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══ HABILIDADES ══ -->
+<div id="habilidades" class="panel">
+<div class="sec">⚡ Habilidades — Primer catálogo con PA de Atributo real</div>
+<p class="nota">Las habilidades de los Pisos 1-10 son el primer catálogo donde las habilidades de Atributo específico (Rayo, Luz, Oscuridad, Fuego, Agua, Viento) tienen versiones reales con daño significativo. También aparecen las primeras habilidades de mejora permanente de estadísticas que el Tutorial no ofrecía.</p>
+
+<div class="sec">Rango Común — Universales mejoradas</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Refuerzo de Cuerpo II</div><div class="d">La versión completa del refuerzo. Ya no solo FUE o AGI — amplifica todo el cuerpo.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 10): +3 FUE, +3 AGI y +2 CON simultáneamente durante 2 minutos. Sustituye a Refuerzo I y II anteriores. 4 usos por descanso corto</td>
+<td class="pr">2.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Pulso de PA III — Proyectil Concentrado</div><div class="d">La versión de impacto concentrado. Menos área, más daño en un punto.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 15): +6 a golpear, 3d8+INT de daño de PA del Atributo del Jugador. Alcance 24 m. Si impacta, el objetivo realiza SAL FUE CD 14 o retrocede 3 m</td>
+<td class="pr">2.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Barrera de PA II</div><div class="d">La versión duradera. No absorbe un solo golpe — mantiene el campo activo.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 18): crea una barrera que reduce en 2d8+INT el daño de TODOS los ataques recibidos durante 2 rondas. Al expirar o si absorbe más de 50 puntos de daño total, colapsa. 2 usos por descanso corto</td>
+<td class="pr">3.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Curación de PA II</div><div class="d">Ya puede usarse en uno mismo además de en aliados.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 12): recupera 2d10+INT PG en un aliado o en el propio Jugador. Radio: 9 m (no requiere contacto). 3 usos por descanso corto</td>
+<td class="pr">3.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Sentido de Combate II</div><div class="d">El instinto de supervivencia amplificado. Ahora anticipa ataques de PA además de físicos.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Pasiva: +3 a Iniciativa. El Jugador no puede ser Sorprendido en ningún caso. 1/combate: si un ataque impacta al Jugador, puede declarar que "lo anticipó" — reduce el daño en 2d10 como reacción sin coste de PA</td>
+<td class="pr">4.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec">Rango Plata — Habilidades de Atributo</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Relámpago I <span class="canon">CANÓNICO</span></div><div class="d">La primera habilidad de Atributo Rayo de la tienda. Solo disponible para usuarios con ese Atributo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 20): +7 a golpear, 4d10+INT de Rayo, alcance 36 m. El objetivo realiza SAL AGI CD 15 o queda Aturdido 1 turno. En área de 3 m del impacto: 2d10 de Rayo adicional, SAL AGI CD 13 para mitad</td>
+<td class="pr">8.000 PT</td>
+<td class="cp">Abierta (solo Atributo Rayo)</td>
+</tr>
+<tr>
+<td><div class="n">Llama de PA I</div><div class="d">La primera habilidad de Atributo Fuego. Solo usuarios con ese Atributo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 18): proyectil de fuego. +6 a golpear, 3d10+INT de Fuego, alcance 24 m. El objetivo queda en llamas: 1d8 de Fuego por turno hasta que gasta una acción para apagarlo (CON CD 14)</td>
+<td class="pr">7.500 PT</td>
+<td class="cp">Abierta (solo Atributo Fuego)</td>
+</tr>
+<tr>
+<td><div class="n">Oscuridad Concentrada I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Kim YuWon usa el PA de Oscuridad del Cristal Divino Oscuro como su Atributo principal. Esta habilidad es su versión de tienda — no el poder del Cristal, sino la habilidad que cualquiera con ese Atributo puede comprar.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 22): proyectil de Oscuridad que viaja en línea recta ignorando obstáculos menores (atraviesa superficies de menos de 10 cm de grosor). +7 a golpear, 4d8+INT de Oscuridad, alcance 30 m. El objetivo pierde visión de PA durante 1 turno si falla SAL PER CD 16</td>
+<td class="pr">9.000 PT</td>
+<td class="cp">Abierta (solo Atributo Oscuridad)</td>
+</tr>
+<tr>
+<td><div class="n">Viento Cortante I</div><div class="d">Atributo Viento. Una cuchilla de aire comprimido de PA.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 16): crea una cuchilla de viento. +6 a golpear, 3d8+INT de córtante de PA, alcance 18 m en línea. Puede afectar a múltiples objetivos en línea recta (cada uno tira defensa individualmente)</td>
+<td class="pr">7.000 PT</td>
+<td class="cp">Abierta (solo Atributo Viento)</td>
+</tr>
+<tr>
+<td><div class="n">Regeneración Pasiva II</div><div class="d">La versión funcional en combate. Ya no solo fuera de él.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva: el Jugador recupera 2 PG por ronda, incluso en combate activo. En descanso corto: recupera el doble de dados de golpe normales</td>
+<td class="pr">8.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec">Rango Oro — CP Shop exclusivo</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Análisis de Primera Vista <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la habilidad definitoria del Creador de Quimeras en su versión básica. En la tienda del Olimpo I existe una versión simplificada que cualquier Jugador puede comprar.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Pasiva permanente: al ver a cualquier ser por primera vez, el Jugador detecta su nivel aproximado (bajo/medio/alto/élite/Ranker), su Atributo de PA principal, y uno de sus puntos débiles (el DM revela uno de los tres puntos débiles principales del ser). Las recargas de esta información cuestan 5 PA cada vez que el Jugador vuelve a activar el análisis sobre el mismo objetivo</td>
+<td class="pr">20.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Tormenta de Relámpagos I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la versión de área del Relámpago. Zeus usa una versión incomparablemente superior — esta es el primer escalón del mismo linaje de habilidad.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Activo (PA: 35): llama una tormenta de rayos en área de 9 m de radio. 5d10+INT de Rayo distribuido entre todos los objetivos en el área. SAL AGI CD 17 para mitad. Los objetivos que fallen por 5+ quedan Aturdidos 1 turno. Solo Atributo Rayo</td>
+<td class="pr">25.000 PT</td>
+<td class="cp">Excelente (solo Atributo Rayo)</td>
+</tr>
+<tr>
+<td><div class="n">Ojo Divino — Nivel I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los Golden Cinder Eyes de Son OhGong son el Ojo Divino en su forma máxima. Esta habilidad de tienda es el primer escalón — el Ojo Divino Nivel I. No ve esencias, pero ve el flujo de PA con claridad.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Pasiva (PA: 5 para activar, luego 0 mantenimiento): los ojos del Jugador cambian de color (el DM elige — se mantiene consistente). El Jugador puede ver el PA de todos los seres en radio de 18 m: su Atributo, sus Habilidades activas en ese momento, y si están mintiendo (el PA fluctúa levemente al mentir)</td>
+<td class="pr">30.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══ HUEVOS ══ -->
+<div id="huevos" class="panel">
+<div class="sec">🥚 Huevos de Criaturas — Catálogo del Olimpo I</div>
+<p class="nota">Los huevos de los Pisos 1-10 son significativamente mejores que los del Tutorial. Aparecen por primera vez criaturas con PA de Atributo real, montures viables, y los primeros huevos de criaturas míticas en la CP Shop. Canónico: Kim YuWon recibe un huevo como recompensa al final del Tutorial — en esta tienda pueden adquirirse versiones de tienda de criaturas similares.</p>
+
+<div class="alerta">
+<strong>Mecánica de escala (recordatorio):</strong> Las criaturas escalan al 50% del ratio del Jugador (criaturas normales) o al 80% (criaturas míticas). Una criatura del Olimpo I que eclosiona aquí llegará a ser significativamente más poderosa que las del Tutorial, pero su techo máximo también es mayor. Las criaturas del Olimpo tienen acceso al PA olímpico como Atributo secundario de desarrollo.
+</div>
+
+<div class="sec">Criaturas Normales</div>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Huevo de Lobo del Olimpo</div><div class="d">Huevo gris con venas doradas. Más grande que el del Tutorial. Incubación: 3 días.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Lobo del Olimpo: CA 14, PG 40, Mordisco +6 (2d8+4), Velocidad 15 m. PA: Luz (básico). Rastreo de PA: detecta objetos con PA en radio de 3 km. Escala hasta nivel equiv. 40</td>
+<td class="pr">2.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Águila del Olimpo</div><div class="d">Huevo dorado con manchas marrones. Del tamaño de un balón. Incubación: 2 días. Canónico: las águilas del Olimpo son el símbolo de Zeus.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Águila del Olimpo: CA 15, PG 30, Garra +7 (2d6+5 + 1d6 Rayo), Vuelo 36 m. Pasiva: visión perfecta hasta 5 km. Puede transmitir lo que ve al Kit del Jugador (comunicación visual). Escala hasta nivel equiv. 45</td>
+<td class="pr">3.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Toro de PA</div><div class="d">Huevo marrón oscuro de gran tamaño. Incubación: 5 días. La criatura resultante es una montura potente.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Toro de PA: CA 16, PG 80, Embestida +8 (3d10+6, DES CD 16 o Derribado), Velocidad 15 m. Montura: el portador tiene +2 a ataques mientras monta. El Toro puede cargar 300 kg además del jinete. Escala hasta nivel equiv. 40</td>
+<td class="pr">4.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Caballo Alado <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los Pegasos del Olimpo son criaturas emblemáticas del bloque. Huevo blanco-nacarado con venas de luz. Incubación: 7 días.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pegaso Joven: CA 15, PG 55, Casco +7 (2d8+5), Vuelo 27 m. Montura aérea: el portador puede atacar desde el lomo con sus habilidades normales. Velocidad de vuelo combinada (Pegaso + habilidad de velocidad del portador) se suma. Escala hasta nivel equiv. 50</td>
+<td class="pr">8.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Hidra Joven</div><div class="d">Nueve huevos pequeños vinculados entre sí con hilo de PA. Son uno solo — todos deben incubarse juntos. Incubación: 6 días.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Hidra Joven (2 cabezas iniciales): CA 17, PG 70. Cada cabeza ataca independientemente: Mordisco +7 (2d8+5 + Veneno de PA, CON CD 15). Al llegar a 0 PG en una cabeza, regenera 2 cabezas en 2 rondas (máximo 6 cabezas). Veneno acumulativo. Escala hasta nivel equiv. 55</td>
+<td class="pr">10.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec">Criaturas Míticas — CP Shop</div>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Huevo de Grifo <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Kim YuWon recibe un huevo al final del Tutorial como recompensa de CP excepcional. El tipo exacto no siempre es un Grifo pero este es el equivalente de la tienda. Huevo dorado-rojizo, extremadamente cálido al tacto. Incubación: 10 días.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Grifo Joven: CA 18, PG 100, Garra Delantera +9 (3d8+7), Pico +9 (2d10+7), Vuelo 30 m. PA de Luz y Rayo (desarrolla ambos). Pasiva: los ataques del Grifo cuentan como de PA incluso cuando son físicos. Escala al 80% del ratio del Jugador hasta nivel equiv. 65</td>
+<td class="pr">18.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de León de Nemea <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el León de Nemea en la novela. Piel que resiste cualquier arma convencional. Huevo dorado intenso con textura rugosa. Incubación: 12 días.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>León de Nemea Joven: CA 20, PG 120, Zarpazo +10 (3d10+8), Velocidad 15 m. Piel Invulnerable: resistencia a todos los daños físicos (reduce en 8). Solo el PA concentrado de nivel Plata o superior puede dañarle normalmente. Escala al 80% hasta nivel equiv. 70</td>
+<td class="pr">25.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Quimera Menor</div><div class="d">Un huevo negro con tres manchas de colores: roja, gris y verde. Incubación: 14 días. Requiere cuidados especiales — las tres naturalezas internas del huevo compiten hasta que eclosiona.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Quimera Menor: CA 19, PG 110. Cabeza de León: Mordisco +10 (3d10+8). Cabeza de Cabra: Aliento de Fuego (cono 6 m, 4d10 Fuego, DES CD 18). Cola de Serpiente: Mordisco +8 (2d8+6 + Veneno fuerte, CON CD 17 o 2d8/turno durante 5 turnos). Escala al 80% hasta nivel equiv. 68</td>
+<td class="pr">30.000 PT</td>
+<td class="cp">Solo calificación Mítico en al menos una Prueba de este bloque</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══ MATERIALES ══ -->
+<div id="materiales" class="panel">
+<div class="sec">⚒️ Materiales de Artesanía — El catálogo real comienza aquí</div>
+<p class="nota">Los materiales de los Pisos 1-10 son el primer catálogo donde aparecen materiales de verdadera importancia narrativa. El Adamantium — el mineral más preciado de la Torre — está disponible aquí, aunque procesarlo es otro asunto. También aparece el Mithril por primera vez, la Piedra de PA de Olimpo, y las primeras gemas de Atributo de calidad real.</p>
+
+<div class="sec">🪨 Materiales Estándar</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Hierro de PA de Alta Pureza (lingote, 1 kg)</div><div class="d">Hierro procesado con PA de pureza superior al estándar del Tutorial. El estándar de este tramo.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Material base de rango Plata. Los objetos fabricados con él tienen +1 a golpear y +2 de daño de PA adicional vs el Hierro de PA básico del Tutorial. Herrero nivel Plata puede trabajarlo</td>
+<td class="pr">350 PT por lingote</td>
+</tr>
+<tr>
+<td><div class="n">Cuero de Criatura del Olimpo (pieza, 1 m²)</div><div class="d">Cuero de las criaturas de estos pisos. Más resistente al PA que el cuero convencional.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Armaduras de rango Plata con resistencia a PA de Luz mínima (reduce 1 el daño de PA de Luz). Herrero básico puede trabajarlo</td>
+<td class="pr">200 PT por pieza</td>
+</tr>
+<tr>
+<td><div class="n">Madera del Monte Olimpo (tabla, 2 kg)</div><div class="d">Madera de los árboles del Piso 10 "Mundo Marcial". Canónico: el Piso 10 tiene una flora específica que Kim YuWon aprecia.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Arcos y bastones de rango Plata. Los objetos de combate a distancia fabricados con ella tienen +1 a la tirada de golpear adicional</td>
+<td class="pr">180 PT por tabla</td>
+</tr>
+<tr>
+<td><div class="n">Aceite de PA de Olimpo (frasco)</div><div class="d">Versión mejorada del aceite del Tutorial. PA de tipo Olímpico — afinado con el bloque.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Aplica sobre un arma: +1d4 de daño de PA de Olimpo (Luz/Rayo según el Atributo del portador) durante 2 horas. 3 aplicaciones por frasco. En el territorio del Olimpo, la duración es 4 horas</td>
+<td class="pr">200 PT por frasco</td>
+</tr>
+<tr>
+<td><div class="n">Cuerda de Seda de PA de Alta Resistencia (10 m)</div><div class="d">Versión mejorada. Producida por las arañas de PA de los primeros pisos del bloque. Estándar del tramo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Soporta hasta 2.000 kg. Resistencia a daño físico hasta 25 puntos. Conductora de PA: si se usa para atar a alguien, puede transmitir una descarga de PA del Jugador a través de ella (PA: 8, daño 1d10 de PA)</td>
+<td class="pr">300 PT por 10 m</td>
+</tr>
+<tr>
+<td><div class="n">Piedra de Afilar de PA Olímpico</div><div class="d">Piedra impregnada con PA del bloque. Afila cualquier arma mejorando sus propiedades de PA.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Uso único sobre un arma: el arma gana +1 permanente a daño de PA (se suma a las propiedades actuales). No puede superar el +3 total por afilado en la misma arma. Solo funciona en armas de rango Plata o superior</td>
+<td class="pr">800 PT</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec">✨ Materiales de Alto Valor</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Mithril — Primera aparición (lingote, 1 kg)</div><div class="d">El metal mágico por excelencia. Más ligero que el aluminio, más resistente que el acero. Se incrusta con PA de forma natural sin necesidad de tratamiento adicional.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Material para objetos de rango Oro. Propiedades: −2 CA de penalización en armaduras (es tan ligero que no penaliza el movimiento). +1 adicional a golpear en armas. Conduce el PA del portador amplificándolo ×1.2. Herrero nivel Oro requerido (Hefesto puede trabajarlo perfectamente)</td>
+<td class="pr">5.000 PT por lingote</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Adamantium en Bruto — Grado Bajo <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Kim YuWon compra Adamantium en el Piso 11 para llevar a Hefesto. El material de sueños de los herreros. El único que puede auto-amplificar PA. Este es el grado más bajo disponible — aun así, incomparable. Menos de 10 personas en toda la Torre pueden trabajarlo.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>El material más valioso de la Torre en términos de conductividad de PA. Auto-amplifica el PA que conduce ×1.5 (en manos de Hefesto: ×3). Puede conducir los tres Cristales Divinos (Oscuro, Mar, Cielo) simultáneamente. Herrero requerido: nivel Alto Ranker (Hefesto o equivalente). Sin el herrero adecuado, es solo un metal muy brillante y muy duro</td>
+<td class="pr">15.000 PT por 5g</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Cristal de PA Fragmentado — Calidad Media</div><div class="d">Fragmento del sistema de PA del bloque. Más grande y más puro que el del Tutorial.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Crafting: añade +8 PA de carga a cualquier objeto de rango Plata o superior (permanente). En objetos de rango Oro: añade +12 PA. Herrero nivel Plata puede trabajarlo. Límite: 2 cristales por objeto</td>
+<td class="pr">3.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Cristal Divino Oscuro — Fragmento Menor <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Cristal Divino Oscuro que Kim YuWon obtiene al final del Tutorial como recompensa CP es la versión completa. Este fragmento menor es la versión de tienda — un 15% del tamaño del original. Aun así, es uno de los materiales más raros del bloque.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Fragmento: conduce PA de Oscuridad con máxima eficiencia. Incrustado en un arma con Adamantium: el PA de Oscuridad del portador se amplifica ×1.8 (con Adamantium). Incrustado en los Guantes Invisibles: permite cambiar el Atributo de PA del portador a Oscuridad temporalmente (PA: 20, dura 5 minutos). Solo procesable por Hefesto o herrero equivalente</td>
+<td class="pr">28.000 PT por fragmento</td>
+<td class="cp">Solo calificación Excelente o Mítico</td>
+</tr>
+<tr>
+<td><div class="n">Gema de Atributo de Olimpo (tipo elegido)</div><div class="d">Gemas formadas en los puntos de concentración de PA del Olimpo. El color varía según el Atributo: dorado (Luz), azul oscuro (Rayo), negro (Oscuridad).</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Incrustada en un arma: +2d6 de daño del Atributo de la gema en cada ataque. En una armadura: +2 a salvaciones contra ese Atributo. Conductor de PA: si el portador tiene el mismo Atributo, el daño aumenta a +2d8. No acumulable — solo 1 gema por objeto</td>
+<td class="pr">4.000 PT por gema</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Escamas de Criatura Mítica del Olimpo (x5)</div><div class="d">Escamas del León de Nemea o del Grifo — las criaturas más comunes de nivel mítico en este bloque. Durísimas y con PA de Olimpo integrado.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Crafting de armadura: 5 escamas usadas como refuerzo añaden +2 CA, resistencia a daño físico (reduce 5) y resistencia a PA de nivel Plata (reduce 3). El objeto resultante no puede ser dañado por armas de nivel Común. Herrero nivel Oro requerido</td>
+<td class="pr">6.000 PT por set de 5</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Hueso de Titán — Fragmento <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los Titanes del Olimpo son los antepasados de los dioses. Sus huesos tienen propiedades de PA extraordinarias. Este fragmento viene de criaturas menores del linaje — no de los Titanes reales.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Crafting de arma: el arma fabricada con hueso de Titán tiene +3 de daño base permanente y no puede ser rota por fuerzas de PA inferiores a rango Oro. En manos de Hefesto con Adamantium: el resultado es un arma de rango Raro garantizado. Herrero nivel Alto requerido</td>
+<td class="pr">10.000 PT por fragmento</td>
+<td class="cp">Notable o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══ AUDIENCIA ══ -->
+<div id="audiencia" class="panel">
+<div class="sec">📞 Audiencia con el Administrador del Olimpo I</div>
+<p class="nota">El Administrador del bloque de los Pisos 1-10 tiene más poder que el del Tutorial pero también es más difícil de convocar. A diferencia del Tutorial, este Administrador ya no aparece solo porque el grupo tenga muchos puntos — solo aparece si es convocado formalmente y si el motivo justifica el gasto.</p>
+
+<div class="aud-card">
+<div class="aud-title">📋 Coste de Audiencia — Administrador Pisos 1-10</div>
+<div class="aud-row"><span class="aud-label">Coste base (sin calificaciones especiales)</span><span class="aud-val">50.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en al menos 3 Pruebas del bloque</span><span class="aud-val">35.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en al menos 2 Pruebas</span><span class="aud-val">25.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico en cualquier Prueba del bloque</span><span class="aud-val">12.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el Administrador detecta una anomalía (acción automática)</span><span class="aud-val">0 PT — el Administrador convoca al grupo</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera estándar</span><span class="aud-val">1-3 días en el piso solicitado</span></div>
+<div class="aud-row"><span class="aud-label">Cancelación</span><span class="aud-val">No reembolsable</span></div>
+<div class="aud-row"><span class="aud-label">Descuento adicional por Anillo del Olimpo activo</span><span class="aud-val">−10% del coste final</span></div>
+</div>
+
+<div class="alerta" style="margin-top:.8rem">
+<strong>Qué puede ofrecer el Administrador de los Pisos 1-10:</strong>
+<ul style="margin-top:.4rem;padding-left:1.1rem;font-size:12px;color:var(--color-text-secondary);line-height:1.8">
+<li>Información clasificada sobre el Olimpo: quiénes son los PNJs clave, qué conflictos internos existen (incluyendo los relacionados con Hefesto y Zeus), y qué ocurre en el Piso 11 que el grupo debería conocer antes de llegar.</li>
+<li>Modificar la dificultad de una Prueba pendiente del bloque (solo una vez por audiencia).</li>
+<li>Acceso a la CP Shop completa del bloque sin necesidad de superar las Pruebas — el grupo puede ver y comprar con PT todo el catálogo.</li>
+<li>Intervención en un conflicto con un NPC del Olimpo: si el grupo tiene un problema con un guardia o un miembro menor del gremio, el Administrador puede mediar oficialmente (el Olimpo está bajo vigilancia especial de los Administradores canónicamente).</li>
+<li><strong>Solo con calificación Mítico:</strong> El Administrador puede desbloquear el acceso al área restringida del Coliseo del Piso 1 — la sala subterránea donde están los símbolos que el grupo debería investigar. No lo explica — solo abre la puerta.</li>
+<li><strong>Solo si el grupo lleva el Cristal Divino Oscuro completo:</strong> El Administrador lo nota inmediatamente y hace una pausa. No comenta sobre él — pero el Kit de Jugador registra que el Administrador lo identificó. Esto tiene consecuencias narrativas futuras.</li>
+</ul>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tienda de los Pisos 1-10. Próxima tienda: Pisos 11-20 (bloque Egipcio / Veda). Los precios están calibrados para grupos con 3.000-30.000 PT. Con más de 50.000 PT, el Lackey del bloque trae objetos adicionales de la trastienda sin que nadie lo pida.</p>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

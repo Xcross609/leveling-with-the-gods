@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Veda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Veda <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISOS 19-21 · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">11 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles de Veda: los que ya tienen ficha en el Buró de Clasificación y los que aparecen en la trama sin estar rankeados. Las fichas de los Rankers se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. Los NPC no rankeados están marcados en gris y documentados a partir del propio lore del proyecto (Torre II, Pisos 18-24). Haz clic en cualquier entrada para desplegar la ficha completa.
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> Veda ocupa los Pisos 19 al 21 y es, junto con Olimpo y el Reino Celestial, uno de los tres grandes bloques religiosos originales. Vishnu, Shiva y Brahma forman la Trimurti — Preservador, Destructor y Creador respectivamente. Indra gobierna a los Devas desde Prithvi, mientras que Vritra lidera a los Asuras desde Patala, el submundo — rivales desde la guerra original entre ambas facciones, cuyo conflicto puede resolverse (o no) en el Piso 19 según las decisiones del grupo. Yama, Agni, Surya, Ganesha, Kubera y Lakshmi completan el panteón con dominios propios sobre la muerte, el fuego, el sol, los nuevos comienzos, la riqueza y la fortuna.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row" id="row2" onclick="toggleSheet('sheet2','row2')">
+    <div class="rn">2<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Vishnu</div>
+      <div class="row-title">«El Preservador» · Fundador de Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda — Fundador</span>
+        <span class="rtag rtag-pa">PA: Preservación Absoluta / Avatar</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.100</span>
+      <span class="row-pg">PG 2.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet2" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #2 · CÚSPIDE · VEDA</span>
+    <h2 class="char-name">Vishnu</h2>
+    <div class="char-epithet">«El Preservador» · Fundador de Veda</div>
+    <div class="char-quote">"Casi toda la Torre cree que ocupo el primer puesto. Nunca he sentido la necesidad de corregir ese error. Corregirlo no preservaría nada — y preservar es, precisamente, lo único que me importa."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Fundador del gremio</span><span class="ctag">PA: Preservación Absoluta / Avatar</span>
+      <span class="ctag">Creído por casi toda la Torre como Puesto #1</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Vishnu fundó Veda y sostiene, hasta hoy, la lealtad absoluta de Indra, Agni, Yama, Surya, Brahma, Shiva, Ganesha, Lakshmi y Kubera —cada uno de ellos ya presente en este registro. Su poder de preservación le permite mantener intacto lo que considera esencial, desde el equilibrio interno de su propio gremio hasta el propio orden de la Torre cuando algo verdaderamente lo amenaza.</p>
+      <p>Es, casi universalmente, asumido como el Alto Ranker número uno de toda la Torre —una creencia tan extendida que ni el propio Vishnu se ha molestado nunca en desmentirla públicamente. El Buró conoce la verdad desde hace generaciones y, por razones que nunca ha explicado del todo, ha optado por no corregir el error de forma oficial. Vishnu, por su parte, parece considerar ese malentendido colectivo una forma más de preservar la estabilidad de la Torre: mientras el mundo crea que la cúspide está ocupada, nadie se molesta en disputarla.</p>
+      <p class="hl">Su puesto real —el segundo, no el primero— es uno de los secretos peor guardados y a la vez más respetados de todo este registro. El Buró lo confirma aquí, por primera vez de forma explícita, sin que eso cambie nada de lo que la Torre entera sigue creyendo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 32</span><span><b>PG</b> 2.500</span><span><b>PA</b> 1.100</span>
+      <span><b>Mov.</b> 15 m / vuelo (Garuda) 36 m</span><span><b>Bonus golpear</b> +25</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">52</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">50</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌀 Preservación Absoluta</div>
+      <div class="ab-meta">PA: 65</div>
+      <div class="ab-desc">Restaura instantáneamente el estado anterior de un aliado, objeto o estructura en 24 m a como estaba hasta 1 minuto atrás, siempre que Vishnu decida que "merece ser preservado".</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦅 Avatar de Garuda</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Vuela a 36 m sobre Garuda; deja una estela que otorga ventaja en salvaciones a los aliados que la crucen.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💫 Chakra Sudarshana</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc"><b>12d10 fuerza</b>. Regresa a su mano tras ser lanzado, cortando cualquier trayectoria en línea recta que encuentre.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Lealtad Fundacional</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier Ranker de Veda, sin importar su propio poder, prioriza la seguridad de Vishnu por encima de la suya propia en combate.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Chakra Sudarshana (Mítico)</b> — disco cortante que jamás falla ni se pierde</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Caracola Panchajanya (Legendario)</b> — su sonido reconforta a todo aliado de Veda en un radio de varios kilómetros</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 2:</b> Preservación absoluta y lealtad fundacional sin igual dentro de Veda. Su puesto real —el segundo— es confirmado aquí de forma explícita por primera vez, sin que eso altere la creencia popular de toda la Torre.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row15" onclick="toggleSheet('sheet15','row15')">
+    <div class="rn">15<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Shiva</div>
+      <div class="row-title">«El Destructor» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Destrucción / Transformación</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 2.150</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet15" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #15 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Shiva</h2>
+    <div class="char-epithet">«El Destructor» · Veda</div>
+    <div class="char-quote">"Brahma crea. Vishnu preserva. Yo destruyo lo que ya cumplió su propósito, para que Brahma tenga algo nuevo que crear. Ninguno de los tres existe sin los otros dos."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Tercer aspecto de la Trinidad</span><span class="ctag">PA: Destrucción / Transformación</span>
+      <span class="ctag">Rara vez interviene fuera de su ciclo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Shiva completa, junto a Brahma y Vishnu, la Trinidad conceptual que sostiene la lógica interna de Veda: creación, preservación, destrucción. Su función no es maliciosa ni caótica —a diferencia de Set en Egipto—, sino cíclica: destruye lo que ya cumplió su propósito para permitir que algo nuevo ocupe su lugar, un principio que Veda entiende como esencial, no como amenaza.</p>
+      <p>Rara vez interviene fuera de ese ciclo natural, lo que mantiene su actividad de combate directo notablemente baja pese a un poder que, según quienes lo han presenciado, rivaliza con el del propio Vishnu. Su relación con Yama es de colaboración distante: ambos gestionan aspectos de la finalización, aunque desde ángulos completamente distintos.</p>
+      <p class="hl">Su puesto refleja poder destructivo de un nivel casi sin comparación en este registro, contenido casi por completo por una función cíclica que rara vez exige intervención activa fuera de su propio ritmo natural.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.150</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔱 Danza de la Destrucción</div>
+      <div class="ab-meta">Radio 24 m · PA: 65</div>
+      <div class="ab-desc"><b>13d10 verdadero</b>. SAL SAB CD 32 para mitad. Destruye por completo cualquier estructura no orgánica de nivel Legendario o inferior en el área.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Tercer Ojo</div>
+      <div class="ab-meta">PA: 60 · 1/día</div>
+      <div class="ab-desc">Un único objetivo en 18 m realiza SAL SAB CD 32 con desventaja. Si falla, sufre <b>18d10 daño verdadero</b>, ignorando toda forma de resistencia o inmunidad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐍 Cuerpo del Yogui</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a veneno y enfermedad. Ventaja en todas las salvaciones. Puede entrar en meditación profunda para regenerar 30 PG al inicio de cada uno de sus turnos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Trishula</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>10d10+FUE perforante</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Trishula (Mítico)</b> — el tridente original; no puede ser empuñado por nadie más</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 15:</b> Poder destructivo de un nivel casi sin comparación en este registro, contenido casi por completo por una función cíclica que rara vez exige intervención fuera de su propio ritmo natural.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row41" onclick="toggleSheet('sheet41','row41')">
+    <div class="rn">41<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Brahma</div>
+      <div class="row-title">«El Creador» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Creación / Realidad</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 1.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet41" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #41 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Brahma</h2>
+    <div class="char-epithet">«El Creador» · Veda</div>
+    <div class="char-quote">"Vishnu preserva lo que yo creo. Yama decide cuándo termina. Yo simplemente sigo dando forma a lo que viene después."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Aspecto Creador de la Trinidad</span><span class="ctag">PA: Creación / Realidad</span>
+      <span class="ctag">Rara vez interviene directamente</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Brahma completa, junto a Vishnu y Yama, un triángulo conceptual que sostiene buena parte de la lógica interna de Veda: creación, preservación, y el orden final de la muerte. A diferencia de sus dos contrapartes, Brahma rara vez se involucra en asuntos cotidianos del gremio —su función es, casi por definición, anterior a cualquier conflicto que pueda surgir después.</p>
+      <p>Su poder de creación directa es, dentro de Veda, prácticamente sin parangón: puede dar forma temporal a materia y energía de formas que ni siquiera Hefesto, con toda su maestría artesanal, puede replicar sin herramientas físicas. Sin embargo, ese poder rara vez se traduce en combate convencional, lo que mantiene su puesto notablemente por debajo de lo que su capacidad real sugeriría.</p>
+      <p class="hl">Su puesto refleja poder creativo de un nivel casi sin comparación en este registro, con una actividad de combate tan infrecuente que el Buró apenas dispone de datos recientes que evaluar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.800</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 9 m / vuelo 18 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">✨ Creación Temporal</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Crea un objeto o estructura no mágica de tamaño Grande o menor, que persiste hasta 1 hora antes de disolverse.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Palabra Primigenia</div>
+      <div class="ab-meta">Radio 12 m · PA: 55</div>
+      <div class="ab-desc"><b>9d10 fuerza</b>. SAL CON CD 29 para mitad. Reordena temporalmente la materia del área, imponiendo terreno difícil durante 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧠 Sabiduría de los Cuatro Rostros</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede observar en cuatro direcciones simultáneamente; nunca puede ser flanqueado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕉️ Origen del Orden</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en cualquier prueba relacionada con el origen o la creación de un objeto, lugar o efecto mágico.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vasija de la Creación (Mítico)</b> — contiene las aguas primigenias de las que, según el mito, surgió todo lo demás</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 41:</b> Poder creativo casi sin comparación en este registro, con actividad de combate tan infrecuente que el Buró apenas dispone de datos recientes que evaluar.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row83" onclick="toggleSheet('sheet83','row83')">
+    <div class="rn">83<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Indra</div>
+      <div class="row-title">«El Señor de las Tormentas» · General de Veda, bajo Vishnu</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Rayo / Tormenta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 720</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet83" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #83 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Indra</h2>
+    <div class="char-epithet">«El Señor de las Tormentas» · General de Veda</div>
+    <div class="char-quote">"Vishnu ve el todo. Yo solo necesito ver la tormenta que se acerca a nuestras fronteras."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">General bajo Vishnu</span><span class="ctag">PA: Rayo / Tormenta</span>
+      <span class="ctag">Portador del Vajra</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Indra comanda las fuerzas de frontera de Veda bajo la autoridad de Vishnu, el fundador del gremio y Alto Ranker número uno de toda la Torre. Empuña el Vajra, el rayo forjado que da nombre a uno de los objetos más buscados que ha salido alguna vez de Veda — el mismo cuya réplica circula ocasionalmente en tiendas de pisos altos, siempre a un precio que refleja lo poco dispuesto que está Veda a dejarlo ir con facilidad.</p>
+      <p>A diferencia de otros generales de otros gremios, Indra no busca protagonismo. Su rol es defensivo por elección propia: mantiene estables las fronteras de Veda, resuelve incursiones antes de que lleguen a oídos de Vishnu, y evita cualquier conflicto que pudiera desestabilizar la paz que su fundador ha cultivado durante siglos.</p>
+      <p class="hl">El Buró reconoce abiertamente que su puesto podría ser mucho más alto si Indra buscara reconocimiento activo. No lo hace. Para él, la tormenta que nadie ve llegar es la que mejor ha hecho su trabajo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.500</span><span><b>PA</b> 720</span>
+      <span><b>Mov.</b> 15 m / vuelo 24 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚡ Vajra, el Rayo Forjado</div>
+      <div class="ab-meta">PA: 30 · arma vinculada</div>
+      <div class="ab-desc"><b>8d10+FUE eléctrico</b>. Regresa a su mano tras ser lanzado. Contra criaturas voladoras o de origen elemental, el daño aumenta a <b>10d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌩️ Muro de Tormenta</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Crea un muro de tormenta de hasta 30 m de largo y 9 m de alto que bloquea vuelo y visión. Quien lo atraviese recibe <b>6d10 eléctrico</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Guardián de Frontera</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras defienda territorio de Veda, gana +4 a golpear y +4 CA. Detecta cualquier incursión hostil en un radio de 5 km alrededor de una frontera de Veda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☁️ Monta las Nubes</div>
+      <div class="ab-meta">PA: 15</div>
+      <div class="ab-desc">Vuelo a 24 m sobre una nube de tormenta; deja una estela eléctrica que inflige <b>3d10 eléctrico</b> a quien la atraviese.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vajra Original (Legendario)</b> — el arma de la que derivan todas las réplicas que circulan por la Torre; no puede ser robada mientras Indra viva</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Tormenta (Raro)</b> — insignia de general de Veda; otorga resistencia a daño eléctrico</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 83:</b> Poder militar y mítico muy por encima de su rango oficial. No asciende porque nunca ha pedido subir — su lealtad a Vishnu y su preferencia por el anonimato defensivo pesan más para él que cualquier puesto en esta tabla.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row55" onclick="toggleSheet('sheet55','row55')">
+    <div class="rn">55<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Yama</div>
+      <div class="row-title">«El Señor del Dharma y la Muerte» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Muerte / Dharma</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 800</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet55" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #55 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Yama</h2>
+    <div class="char-epithet">«El Señor del Dharma y la Muerte» · Veda</div>
+    <div class="char-quote">"Osiris renace. Anubis juzga después de morir. Yo decido, antes de que nada de eso ocurra, si te correspondía morir en absoluto."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Señor de la Muerte y el Dharma</span><span class="ctag">PA: Muerte / Dharma</span>
+      <span class="ctag">Primer mortal en morir, según el mito</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Yama gobierna la muerte dentro de Veda con una lógica distinta a la de Osiris o Anubis en Egipto: no juzga tras el hecho ni resucita después de él, sino que determina, con precisión absoluta, si la muerte de una criatura corresponde al orden natural del dharma o si constituye una ruptura que debe corregirse. Fue, según el mito fundacional de Veda, el primer ser mortal en morir —y por tanto, el primero en trazar el camino que todos los demás siguen desde entonces.</p>
+      <p>Su relación con Indra y Agni es de respeto distante: los tres sirven a Vishnu de formas completamente distintas, y ninguno interfiere en el dominio del otro sin razón grave. Yama rara vez abandona su función para intervenir en conflictos convencionales, reservando su presencia activa para casos donde el propio orden de la muerte está en juego.</p>
+      <p class="hl">Su puesto refleja autoridad absoluta sobre un dominio fundamental, con una intervención tan selectiva que el Buró apenas dispone de actividad de combate reciente que evaluar con precisión.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.850</span><span><b>PA</b> 800</span>
+      <span><b>Mov.</b> 12 m / vuelo (búfalo) 18 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Sentencia del Dharma</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 30. Si falla y su muerte "correspondería al orden natural" (a discreción del DJ), sufre <b>10d10 necrótico</b> sin posibilidad de resistencia adicional.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐃 Nandi, el Búfalo del Juicio</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Monta a Nandi para volar a 18 m; los ataques realizados mientras lo cabalga ganan +3 a golpear.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🪢 Lazo del Alma</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Ata el alma de un objetivo en 12 m. SAL CON CD 28 o queda Sujeto e Incapacitado durante 1 ronda, incapaz de regenerar PG.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📖 Registro del Dharma</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce con precisión si una criatura ha vivido más allá de lo que su propio destino natural dictaba, información que puede compartir o retener a su entera discreción.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lazo del Alma (Mítico)</b> — no puede ser robado ni replicado por ningún artesano de la Torre</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 55:</b> Autoridad absoluta sobre el orden de la muerte dentro de Veda, con intervención tan selectiva que el Buró rara vez tiene actividad reciente sustancial que evaluar.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row68" onclick="toggleSheet('sheet68','row68')">
+    <div class="rn">68<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Agni</div>
+      <div class="row-title">«El Fuego que Todo lo Consagra» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Fuego Sagrado</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet68" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #68 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Agni</h2>
+    <div class="char-epithet">«El Fuego que Todo lo Consagra» · Veda</div>
+    <div class="char-quote">"Indra defiende la frontera. Yo me aseguro de que lo que arde dentro de ella arda con un propósito."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Mensajero entre mortales y dioses</span><span class="ctag">PA: Fuego Sagrado</span>
+      <span class="ctag">Guardián de los rituales</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Agni ocupa en Veda un rol casi sacerdotal: es el fuego a través del cual las ofrendas y los juramentos se consagran, el intermediario tradicional entre los mortales del gremio y sus dioses superiores. Su poder de combate es real y considerable, pero su función principal —igual que la de Indra— es de servicio a la estructura de Veda, no de ambición personal.</p>
+      <p>Rara vez inicia un conflicto por cuenta propia; su fuego se despliega casi siempre en defensa de un ritual, un juramento o un templo que alguien más ha decidido proteger. Esa naturaleza reactiva, sumada a su lealtad absoluta a Vishnu, mantiene su puesto en un nivel notable pero no dominante.</p>
+      <p class="hl">Su relación con Indra es de camaradería silenciosa: dos guardianes de Veda que rara vez compiten por reconocimiento porque ninguno de los dos lo busca activamente.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.500</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Fuego que Consagra</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>8d10 fuego</b>. Contra profanadores de templos o juramentos rotos, el daño aumenta a <b>11d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕯️ Llama Eterna del Ritual</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Crea una llama que protege un área de 9 m durante 1 hora; cualquier intento de profanar el ritual dentro sufre <b>6d10 fuego</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐎 Siete Lenguas de Fuego</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Siete llamaradas simultáneas contra hasta 7 objetivos distintos en 24 m. Cada una: <b>4d10 fuego</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo de Brasa</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a daño de fuego. Cualquiera que lo toque en combate cuerpo a cuerpo sufre <b>2d10 fuego</b> automáticamente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Brasero Portátil de Veda (Raro)</b> — permite invocar Llama Eterna del Ritual sin gasto de PA una vez por día</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 68:</b> Poder ritual y ofensivo considerable, subordinado por completo a un rol de servicio dentro de Veda. Como Indra, nunca ha pedido subir más alto.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row45" onclick="toggleSheet('sheet45','row45')">
+    <div class="rn">45<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Surya</div>
+      <div class="row-title">«El Ojo del Cielo» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Sol / Luz Reveladora</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 870</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet45" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #45 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Surya</h2>
+    <div class="char-epithet">«El Ojo del Cielo» · Veda</div>
+    <div class="char-quote">"Ra cruza el cielo de Egipto en su barca. Yo lo cruzo en un carro de siete caballos. El resultado, al final del día, es el mismo: nada se esconde de nosotros."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Señor del Sol</span><span class="ctag">PA: Sol / Luz Reveladora</span>
+      <span class="ctag">Paralelo directo de Ra (Puesto 50)</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Surya recorre el cielo de Veda en su carro tirado por siete caballos, uno por cada color de la luz que se descompone al amanecer. Su función dentro de Veda es, en muchos sentidos, un espejo directo de la de Ra en Egipto —ambos garantizan, cada uno en su propio bloque, que exista un día tras la noche—, aunque ninguno de los dos admitiría abiertamente cuánto se parecen sus responsabilidades.</p>
+      <p>Su luz no solo ilumina: revela. Ninguna ilusión, disfraz o mentira sobrevive plenamente bajo su mirada directa, una propiedad que Vishnu ha aprovechado más de una vez para resolver disputas internas de Veda sin necesidad de intervenir personalmente.</p>
+      <p class="hl">Su puesto, casi idéntico al de Ra, refleja autoridad suprema sobre un principio cósmico fundamental de Veda, con intervención directa igualmente selectiva y por las mismas razones estructurales.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 1.950</span><span><b>PA</b> 870</span>
+      <span><b>Mov.</b> 12 m / vuelo (carro) 33 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Luz que Todo lo Revela</div>
+      <div class="ab-meta">Radio 24 m · PA: 45</div>
+      <div class="ab-desc">Disipa automáticamente toda ilusión, invisibilidad o disfraz de PA 40 o inferior en el área durante 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐎 Carro de los Siete Caballos</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Vuela a 33 m; deja una estela solar que inflige <b>5d10 radiante</b> a criaturas de oscuridad pura que la crucen.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔆 Rayo Solar Directo</div>
+      <div class="ab-meta">Línea 27 m · PA: 50</div>
+      <div class="ab-desc"><b>11d10 radiante</b>. SAL CON CD 30 para mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌅 El Ciclo No se Detiene</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser afectado por efectos que alteren el día/noche en su presencia. Regenera 20 PG al amanecer de cada día.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Rueda Solar (Mítico)</b> — no puede ser retirada; fuente directa de su poder</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 45:</b> Autoridad suprema sobre un principio cósmico fundamental de Veda, en paralelo directo con Ra de Egipto (Puesto 50), y con las mismas limitaciones estructurales de intervención poco frecuente.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row32" onclick="toggleSheet('sheet32','row32')">
+    <div class="rn">32<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Ganesha</div>
+      <div class="row-title">«El que Remueve los Obstáculos» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Sabiduría / Obstáculo</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet32" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #32 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Ganesha</h2>
+    <div class="char-epithet">«El que Remueve los Obstáculos» · Veda</div>
+    <div class="char-quote">"Puedo ponerte un obstáculo delante que no podrás cruzar en toda tu vida. O puedo quitarte uno que llevas cargando desde hace años. La diferencia depende enteramente de cómo me hayas tratado."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Señor de los Comienzos y Obstáculos</span><span class="ctag">PA: Sabiduría / Obstáculo</span>
+      <span class="ctag">Consultado antes de cualquier gran empresa de Veda</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Ninguna gran empresa dentro de Veda —una expedición, una negociación con otro gremio, incluso una boda— comienza sin que alguien, en algún punto, invoque a Ganesha primero. Su función dentro del gremio es doblemente poderosa: puede colocar obstáculos insalvables frente a quien considere una amenaza, y removerlos por completo para quien haya ganado su favor genuino.</p>
+      <p>Su relación con Vishnu es de respeto profundo pero informal, más cercana a la de un consejero de confianza que a la de un subordinado estricto. Es, dentro de la jerarquía de Veda, quien decide en la práctica qué proyectos del gremio avanzan sin problemas y cuáles se enfrentan a una resistencia que nadie logra explicar del todo.</p>
+      <p class="hl">Su puesto refleja un poder de manipulación de circunstancias casi sin parangón en este registro, aplicado de formas que rara vez se traducen en las métricas de combate directo que el Buró suele priorizar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 9 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🚧 Obstáculo Insalvable</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 30. Si falla, no puede avanzar hacia un objetivo u objetivo específico durante 3 rondas, sin importar el medio que use para intentarlo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌟 Camino Despejado</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Elimina un obstáculo, trampa o efecto de control de área en un radio de 12 m, sin importar su origen, siempre que sea de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐘 Fuerza del Elefante</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>9d10+FUE contundente</b>. SAL FUE CD 28 o el objetivo es derribado y desplazado 6 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📖 Escriba de Todo lo Sabido</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en cualquier prueba de INT relacionada con registros, tratados o conocimiento acumulado de Veda.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Colmillo Roto (Mítico)</b> — usado como pluma para registrar los textos fundacionales de Veda; jamás se separa de él</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 32:</b> Poder de manipulación de circunstancias casi sin parangón, aplicado de formas que las métricas de combate directo del Buró rara vez logran capturar.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row99" onclick="toggleSheet('sheet99','row99')">
+    <div class="rn">99<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Kubera</div>
+      <div class="row-title">«El Señor de las Riquezas» · Alto Ranker del Gremio Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Riqueza / Tierra / Védico</span>
+        <span class="rtag rtag-tipo">Divinidad Védica</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 480</span>
+      <span class="row-pg">PG 900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet99" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #99 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Kubera</h2>
+    <div class="char-epithet">«El Señor de las Riquezas» · Rey de los Yaksha</div>
+    <div class="char-quote">"El poder que no puede pagarse no existe. El poder que no puede protegerse, tampoco."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">PA: Riqueza Védica</span><span class="ctag">PA: Tierra sagrada</span>
+      <span class="ctag">Señor de los Yaksha</span><span class="ctag">Político de Veda</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Alto Ranker del gremio Veda — la facción hindú que incluye a Vishnu e Indra. Kubera es el dios de las riquezas en la mitología védica, señor de los Yaksha (guardianes del tesoro). En la Torre controla recursos de PT y economía de gremio a una escala que pocos Alto Rankers pueden igualar.</p>
+      <p>Su influencia política en el bloque Veda es comparable a la de Li Jing en el Reino Celestial. Mientras Vishnu representa el equilibrio y la preservación, Kubera representa la acumulación y la defensa de lo acumulado — el tesoro, los archivos y los secretos que el gremio no quiere que nadie más toque.</p>
+      <p class="hl">Su posición se sostiene tanto en poder personal como en control de recursos. Es el Alto Ranker con mayor capacidad de convertir riqueza en poder de combate de toda la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 900</span><span><b>PA</b> 480</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +15 / +18 (habilidades)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">28</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">💰 Dominio de Riqueza Védica</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede convertir PT en PA temporal durante el combate: <b>1.000 PT = 10 PA</b> (máximo 200 PA adicionales por combate). El PA convertido no puede ser drenado por efectos de absorción.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👥 Guardianes Yaksha</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc">Invoca <b>1d6+2 Yaksha</b> (CA 22, PG 300 c/u, +14 a golpear, 5d10+10 de PA Védico). Los Yaksha obedecen cualquier orden y se regeneran 20 PG por ronda mientras Kubera esté activo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔱 Maza Kaumodaki — Sagrada</div>
+      <div class="ab-meta">Pasiva de arma</div>
+      <div class="ab-desc">Su arma personal inflige <b>+4d10 de PA Védico</b> que no tiene resistencias conocidas en el Sistema. La maza no puede ser dañada ni destruida por ningún medio de nivel Épico o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏛️ Tesoro Infinito</div>
+      <div class="ab-meta">Activo · 1/día</div>
+      <div class="ab-desc">Puede materializar cualquier objeto de tienda de hasta rango Épico de forma temporal (duración 1 combate). El objeto desaparece al final del combate. No puede materializar objetos de rango Divino o superior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Protección del Señor</div>
+      <div class="ab-meta">Reacción</div>
+      <div class="ab-desc">Cuando un aliado de Veda recibe daño letal, Kubera absorbe el 50% del daño para sí mismo (sin salvación).</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Maza Kaumodaki (Legendario)</b> — arma personal de Kubera; indestructible; +16 a golpear, 10d10+FUE + 4d10 de PA Védico</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Armadura Védica del Tesoro (Divino)</b> — +18 CA; inmunidad a efectos de reducción de riqueza o recursos</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de los Yaksha (Legendario)</b> — amplifica la invocación de guardianes ×2; los Yaksha tienen PG dobles</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 99:</b> influencia política y económica en el bloque Veda combinada con poder personal considerable. Su control de recursos en la Torre es único entre los Alto Rankers de este rango — puede financiar ejércitos enteros.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row27" onclick="toggleSheet('sheet27','row27')">
+    <div class="rn">27<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Lakshmi</div>
+      <div class="row-title">«La Diosa de la Fortuna» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Fortuna / Prosperidad</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 880</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet27" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #27 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Lakshmi</h2>
+    <div class="char-epithet">«La Diosa de la Fortuna» · Veda</div>
+    <div class="char-quote">"Ganesha te quita el obstáculo. Yo decido si, una vez quitado, encuentras algo bueno al otro lado."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Esposa de Vishnu</span><span class="ctag">PA: Fortuna / Prosperidad</span>
+      <span class="ctag">Consorte del fundador del gremio</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Lakshmi es la consorte de Vishnu, fundador de Veda y Alto Ranker número uno de toda la Torre —una posición que, lejos de eclipsarla, la sitúa en un lugar de influencia casi sin comparación dentro del propio gremio. Su dominio sobre la fortuna y la prosperidad determina, de formas que Veda rara vez discute abiertamente, qué proyectos del gremio florecen y cuáles se marchitan sin razón aparente.</p>
+      <p>Su relación con Ganesha es de colaboración constante: él remueve o coloca obstáculos, ella decide qué encuentra quien los cruza. Juntos forman, dentro de Veda, un sistema de causa y consecuencia que ningún Ranker del gremio se atreve a intentar manipular abiertamente.</p>
+      <p class="hl">Su puesto refleja una influencia de primer nivel sobre la prosperidad de todo un gremio mayor, con un poder de combate directo real pero secundario frente a esa misma influencia.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.850</span><span><b>PA</b> 880</span>
+      <span><b>Mov.</b> 12 m / vuelo (loto) 21 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">48</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🪷 Bendición de la Fortuna</div>
+      <div class="ab-meta">Radio 15 m · PA: 45</div>
+      <div class="ab-desc">Hasta 6 aliados ganan ventaja en su próxima tirada de ataque, salvación o prueba de habilidad, a elección de cada uno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌊 Ola de Prosperidad</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>7d10 fuerza</b> a un objetivo en 18 m. Si el objetivo ha causado ruina económica o robo grave (a discreción del DJ), el daño aumenta a <b>10d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✨ Toque Dorado</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede convertir un objeto pequeño en oro puro una vez por descanso largo, sin coste de PA.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🪷 Loto Flotante</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Vuela a 21 m sobre un loto de luz; ignora terreno difícil por completo.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Loto Dorado (Mítico)</b> — símbolo de su dominio; jamás se marchita</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 27:</b> Influencia de primer nivel sobre la prosperidad de todo el gremio de Veda, con poder de combate directo real pero secundario frente a esa influencia.</div>
+  </div>
+  </div>
+  <!-- NR1 — VRITRA -->
+  <div class="rank-row" id="vedarownr1" onclick="toggleSheet('vedasheetnr1','vedarownr1')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeado</small></div>
+    <div class="row-center">
+      <div class="row-name">Vritra</div>
+      <div class="row-title">«El Ranker Superior de los Asuras» · Patala, el submundo de Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+        <span class="rtag rtag-pa">Tormenta / Sombra</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">NE 44</span>
+      <span class="row-pg">Piso 19</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="vedasheetnr1" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DEL TOP 100</span>
+    <h2 class="char-name">Vritra</h2>
+    <div class="char-epithet">«El Ranker Superior de los Asuras»</div>
+    <div class="char-quote">"Hemos estado peleando por el control de un mecanismo que ninguno de los dos construyó."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Veda · Piso 19 · Patala (submundo)</span><span class="ctag vd">Nivel equivalente 44</span><span class="ctag vd">Líder de los Asuras</span>
+    </div>
+    <div class="lore vd">
+      <p>Vritra gobierna Patala, el submundo de Veda, accesible por las Bocas de Patala que los propios Asuras abren y cierran a voluntad desde las grietas del suelo de Prithvi. Los Asuras no son malvados — son pragmáticos, y conservan memoria larga de los agravios que los Devas les infligieron en la guerra original entre ambas facciones. Vritra es su Ranker de más alto nivel: carácter directo, sin paciencia para formalidades ni protocolos.</p>
+      <p class="hl">Rival tradicional de Indra desde la guerra original entre Devas y Asuras, no figura en el registro del Buró porque su conflicto con Indra siempre se ha resuelto en el terreno de Patala, fuera del alcance de cualquier evaluación pública del gremio de Veda.</p>
+    </div>
+    <div class="sec vd">Encuentro clave — Piso 19</div>
+    <div class="ability vd">
+      <div class="ab-name">🌩️ Condición Oculta — La Reunión de Indra y Vritra</div>
+      <div class="ab-meta">Persuasión CD 16 con cada uno (CD 12 si el grupo ya demostró comprensión del ciclo del piso)</div>
+      <div class="ab-desc">Si el grupo convence a Indra y a Vritra de reunirse simultáneamente en Prithvi —algo que no ha ocurrido nunca en la historia del piso— y les muestra el Vaso del piso, ambos guardan un silencio incómodo. Luego Vritra reconoce que ambos han estado peleando por el control de un mecanismo que ninguno de los dos construyó; Indra responde que eso es exactamente lo que haría alguien que quisiera mantenerlos ocupados.</div>
+    </div>
+    <div class="nota-orig vd"><b>// Nota del Buró:</b> Si esta reconciliación se activa, Indra y Vritra desbloquean una habilidad combinada única (La Tormenta Unificada) documentada como posibilidad de campaña a largo plazo — ver Guía del DM si la alianza llega a consolidarse.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Veda · 11 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

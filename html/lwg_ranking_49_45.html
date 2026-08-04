@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 49 al 45</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 49 → 45 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Titanes · Dragones · Elfos Oscuros · Veda</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo presenta a dos Titanes más allá de Kronos —Atlas y Prometeo, ninguno afiliado a gremio alguno—, al verdadero soberano del Consejo de Dragones por encima del Anciano del Piso 40, al General de las Raíces de la corte de la Reina de los Elfos Oscuros, y a Surya, señor del sol en Veda, en paralelo directo a Ra de Egipto. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 49 — ATLAS -->
+  <div class="rank-row" id="row49" onclick="toggleSheet('sheet49','row49')">
+    <div class="rn">49<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Atlas</div>
+      <div class="row-title">«El que Sostiene el Cielo» · Titán, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Fuerza Primordial / Sostén</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 2.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet49" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #49 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Atlas</h2>
+    <div class="char-epithet">«El que Sostiene el Cielo» · Titán, sin gremio</div>
+    <div class="char-quote">"Kronos pelea porque quiere. Yo no he peleado en siglos, y aun así sigo sosteniendo algo mucho más pesado que cualquier golpe que puedas darme."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Condena eterna de sostén</span><span class="ctag">PA: Fuerza Primordial / Sostén</span>
+      <span class="ctag">Casi nunca abandona su puesto</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Atlas carga, dentro de la estructura cosmológica que sostiene ciertas fronteras neutrales entre bloques de la Torre, un peso que ningún otro nombre de este registro podría siquiera intentar sostener por más de unos segundos. A diferencia de Kronos, contenido activamente por acuerdos entre gremios, Atlas no necesita contención: su propia condena lo mantiene fijo, y esa fijeza es, paradójicamente, lo que ha evitado que Olimpo o cualquier otro gremio se moleste en intervenir contra él.</p>
+      <p>Rara vez combate. Cuando lo hace —porque algo ha amenazado directamente aquello que sostiene—, su fuerza bruta es descomunal, del tipo que se mide más en lo que puede levantar que en la precisión con la que golpea. No tiene rencor hacia Olimpo por su condena; simplemente ha dejado de contar los siglos.</p>
+      <p class="hl">Su puesto refleja fuerza descomunal, casi nunca demostrada porque su propia función lo mantiene inmóvil por definición.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 2.400</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 6 m (mientras sostiene su carga)</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">56</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">16</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">18</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌌 Fuerza que Sostiene el Cielo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Su valor de FUE se considera siempre suficiente para cualquier prueba de fuerza, sin importar la escala del objeto o efecto involucrado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👊 Golpe del Titán Cargado</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>12d10+FUE contundente</b>. SAL FUE CD 30 o el objetivo es lanzado 15 m y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⛰️ Condena Inamovible</div>
+      <div class="ab-meta">Rasgo permanente impuesto</div>
+      <div class="ab-desc">No puede desplazarse más de 6 m de su punto de sostén sin abandonar por completo su carga, lo que desestabilizaría gravemente la frontera que sostiene. Solo lo hace en circunstancias verdaderamente extremas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Piel de Piedra Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico no mágico. Inmune a efectos de derribo o desplazamiento forzado.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Atlas no porta objetos; su condena es, en sí misma, su única posesión</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 49:</b> Fuerza descomunal, casi nunca demostrada porque su propia condena lo mantiene fijo. Un ejemplo más de poder real que la actividad medible del Buró no logra capturar del todo.</div>
+  </div>
+  </div>
+
+  <!-- 48 — EL EMPERADOR DRAGÓN -->
+  <div class="rank-row" id="row48" onclick="toggleSheet('sheet48','row48')">
+    <div class="rn">48<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Emperador Dragón</div>
+      <div class="row-title">«El Primero entre Escamas» · Soberano del Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Dragones (Pisos 38–40)</span>
+        <span class="rtag rtag-pa">PA: Aliento Imperial / Dominio</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.300</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet48" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #48 · ALTO RANKER · DRAGONES</span>
+    <h2 class="char-name">El Emperador Dragón</h2>
+    <div class="char-epithet">«El Primero entre Escamas» · Soberano del Consejo de Dragones</div>
+    <div class="char-quote">"El Anciano recuerda la Torre de antes. Kaelos la escribe. Arathos la archiva. Yo simplemente decido qué parte de todo eso puede salir de nuestras montañas."</div>
+    <div class="char-tags">
+      <span class="ctag">Dragones</span><span class="ctag">Soberano del Consejo</span><span class="ctag">PA: Aliento Imperial / Dominio</span>
+      <span class="ctag">Superior directo del Anciano, Kaelos y Arathos</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Por encima incluso del Anciano del Piso 40 está el Emperador Dragón, el único Dragón cuya autoridad ninguno de los otros tres nombres del Consejo ya presentes en este registro ha cuestionado jamás. Donde el Anciano recuerda, Kaelos escribe y Arathos archiva, el Emperador decide —qué conocimiento sale del Consejo, qué forasteros pueden cruzar más allá del Piso 40, y qué amenazas justifican que el Consejo entero se movilice como una sola fuerza.</p>
+      <p>Su poder de combate, cuando se manifiesta, combina la antigüedad del Anciano con una autoridad de mando que ningún otro Dragón del Consejo posee. Rara vez abandona su propio dominio, confiando en que la jerarquía que ha construido —Anciano, Kaelos, Arathos, y el resto del Consejo— gestione lo cotidiano sin necesidad de su intervención directa.</p>
+      <p class="hl">Su puesto refleja autoridad suprema sobre todo el bloque de Dragones, con una intervención tan selectiva que el Buró rara vez dispone de actividad reciente sustancial para reevaluarlo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.300</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 15 m / vuelo 33 m</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Aliento Imperial</div>
+      <div class="ab-meta">Cono 30 m · PA: 60</div>
+      <div class="ab-desc"><b>13d10 fuego</b>. SAL CON CD 32 para mitad. El calor residual inflige <b>3d10 fuego</b> adicional a quien permanezca en el área tras el impacto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Dominio sobre el Consejo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier Dragón del Consejo, incluidos el Anciano, Kaelos y Arathos, debe obedecer sus órdenes directas dentro del territorio de los Pisos 38–40.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Garras y Cola Imperial</div>
+      <div class="ab-meta">PA: 35 · 3 ataques</div>
+      <div class="ab-desc">Cada ataque: <b>9d10+FUE cortante/contundente</b>. El tercer impacto contra el mismo objetivo lo derriba automáticamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Escamas del Primero entre Escamas</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico y de fuego no mágico. Inmune a efectos de miedo y control mental.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Escamas Imperiales (Mítico)</b> — símbolo de soberanía sobre el Consejo; no puede ser retirada ni falsificada</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Consejo de Dragones, Pisos 38–40).</b> Autoridad suprema sobre todo el bloque de Dragones, con intervención directa poco frecuente por preferir gestionar a través de su jerarquía establecida.</div>
+  </div>
+  </div>
+
+  <!-- 47 — PROMETEO -->
+  <div class="rank-row" id="row47" onclick="toggleSheet('sheet47','row47')">
+    <div class="rn">47<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Prometeo</div>
+      <div class="row-title">«El que Robó el Fuego» · Titán, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Fuego Robado / Previsión</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet47" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #47 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Prometeo</h2>
+    <div class="char-epithet">«El que Robó el Fuego» · Titán, sin gremio</div>
+    <div class="char-quote">"Le robé el fuego a Olimpo una vez. No necesito repetirlo para que sepan que podría hacerlo de nuevo."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Robó el fuego de Olimpo para los mortales</span><span class="ctag">PA: Fuego Robado / Previsión</span>
+      <span class="ctag">Relación tensa pero no hostil con Olimpo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>A diferencia de Kronos, activamente contenido, o de Atlas, condenado a la inmovilidad, Prometeo se mueve libremente por la Torre —una libertad que Olimpo tolera con reservas desde que él mismo entregó el fuego divino a los mortales hace incontables generaciones. Esa historia no lo ha convertido en enemigo declarado de los Doce, pero tampoco en aliado: Zeus lo vigila, y Prometeo lo sabe, y ninguno de los dos ha decidido todavía que valga la pena resolver esa tensión por la fuerza.</p>
+      <p>Su don de previsión —ve las consecuencias probables de una acción antes de que ocurra, con una precisión que ni Atenea logra igualar en el terreno estratégico— lo convierte en un consultor ocasional para gremios que necesitan anticipar movimientos ajenos, siempre que estén dispuestos a pagar el precio que Prometeo considere justo.</p>
+      <p class="hl">Su puesto refleja poder considerable de un Titán libre, moderado por una relación con Olimpo que ninguno de los dos bandos ha decidido tensar más allá de la vigilancia mutua.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Fuego Robado</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>9d10 fuego</b>. A diferencia del fuego divino convencional, este daña por igual a criaturas con y sin resistencia mágica al fuego.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Previsión del Titán</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Una vez por combate, puede predecir la próxima acción de un enemigo antes de que ocurra, otorgando a él y hasta 3 aliados ventaja en su próxima tirada contra ese objetivo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚱️ Regalo Robado</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Otorga temporalmente a un aliado el acceso a una habilidad de PA 20 o inferior que Prometeo conozca, durante 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⛓️ Cicatrices de la Condena</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Regenera de heridas que matarían a la mayoría de los Rankers de este registro; su hígado, en particular, se regenera por completo cada día sin importar el daño sufrido.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Hinojo del Fuego Robado (Único, no vendible)</b> — la vara original con la que ocultó el fuego robado; jamás se separa de ella</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 47:</b> Poder considerable y previsión estratégica de primer nivel, moderados por una relación de vigilancia mutua con Olimpo que ninguno de los dos bandos ha tensado hasta el conflicto abierto.</div>
+  </div>
+  </div>
+
+  <!-- 46 — EL GENERAL DE LAS RAÍCES -->
+  <div class="rank-row" id="row46" onclick="toggleSheet('sheet46','row46')">
+    <div class="rn">46<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El General de las Raíces</div>
+      <div class="row-title">«La Espada de la Reina» · Elfos Oscuros</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos Oscuros (Piso 36 — Noche Sin Fin)</span>
+        <span class="rtag rtag-pa">PA: Sombra / Raíz de Guerra</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 760</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet46" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #46 · ALTO RANKER · ELFOS OSCUROS</span>
+    <h2 class="char-name">El General de las Raíces</h2>
+    <div class="char-epithet">«La Espada de la Reina» · Elfos Oscuros</div>
+    <div class="char-quote">"La Reina protege el árbol. Yo protejo todo lo demás que crece bajo su sombra."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos Oscuros</span><span class="ctag">Comandante militar de la Reina</span><span class="ctag">PA: Sombra / Raíz de Guerra</span>
+      <span class="ctag">Nombre no público, igual que su soberana</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Así como la Reina de la Noche Sin Fin nunca comparte su nombre con quien no ha ganado su confianza, su General sigue la misma costumbre por deferencia directa a ella. Es el comandante de todos los guardianes que protegen el bosque de la Reina, y la única figura del Piso 36 con autoridad para movilizar tropas élficas oscuras sin consultarla primero, siempre que la amenaza sea inmediata.</p>
+      <p>Su estilo de combate combina sombra y raíz de guerra —una variante militar de la Voz de las Raíces que la propia Reina emplea con fines defensivos y de percepción. En sus manos, esa misma conexión se convierte en un arma capaz de inmovilizar a un ejército entero desde el subsuelo antes de que note que está siendo atacado.</p>
+      <p class="hl">Su puesto refleja poder militar de primer nivel, contenido por la misma opacidad estructural que limita al Buró en su evaluación de toda la corte de la Reina de los Elfos Oscuros.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.850</span><span><b>PA</b> 760</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌳 Raíz de Guerra</div>
+      <div class="ab-meta">Radio 18 m · PA: 45</div>
+      <div class="ab-desc">Raíces surgen del suelo bajo hasta 4 objetivos. SAL FUE CD 28 o quedan Sujetos e Incapacitados durante 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌑 Golpe de Sombra Doble</div>
+      <div class="ab-meta">PA: 30 · 2 ataques</div>
+      <div class="ab-desc">Cada golpe: <b>7d10+FUE cortante + 3d10 oscuridad</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Autoridad de Campo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede movilizar a cualquier guardián del bosque de la Reina sin necesidad de su autorización previa, siempre que exista una amenaza inmediata confirmada.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕳️ Emboscada desde la Raíz</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras esté oculto entre raíces o vegetación densa, sus ataques contra objetivos que no lo hayan detectado tienen ventaja automática.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espadas Gemelas de Raíz Oscura (Legendario)</b> — insignia de su cargo; solo puede empuñarlas quien la Reina reconozca como su General</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 36).</b> Poder militar de primer nivel, limitado en reconocimiento por la misma opacidad estructural que rodea a toda la corte de la Reina de los Elfos Oscuros.</div>
+  </div>
+  </div>
+
+  <!-- 45 — SURYA -->
+  <div class="rank-row" id="row45" onclick="toggleSheet('sheet45','row45')">
+    <div class="rn">45<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Surya</div>
+      <div class="row-title">«El Ojo del Cielo» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Sol / Luz Reveladora</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 870</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet45" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #45 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Surya</h2>
+    <div class="char-epithet">«El Ojo del Cielo» · Veda</div>
+    <div class="char-quote">"Ra cruza el cielo de Egipto en su barca. Yo lo cruzo en un carro de siete caballos. El resultado, al final del día, es el mismo: nada se esconde de nosotros."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Señor del Sol</span><span class="ctag">PA: Sol / Luz Reveladora</span>
+      <span class="ctag">Paralelo directo de Ra (Puesto 50)</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Surya recorre el cielo de Veda en su carro tirado por siete caballos, uno por cada color de la luz que se descompone al amanecer. Su función dentro de Veda es, en muchos sentidos, un espejo directo de la de Ra en Egipto —ambos garantizan, cada uno en su propio bloque, que exista un día tras la noche—, aunque ninguno de los dos admitiría abiertamente cuánto se parecen sus responsabilidades.</p>
+      <p>Su luz no solo ilumina: revela. Ninguna ilusión, disfraz o mentira sobrevive plenamente bajo su mirada directa, una propiedad que Vishnu ha aprovechado más de una vez para resolver disputas internas de Veda sin necesidad de intervenir personalmente.</p>
+      <p class="hl">Su puesto, casi idéntico al de Ra, refleja autoridad suprema sobre un principio cósmico fundamental de Veda, con intervención directa igualmente selectiva y por las mismas razones estructurales.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 1.950</span><span><b>PA</b> 870</span>
+      <span><b>Mov.</b> 12 m / vuelo (carro) 33 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Luz que Todo lo Revela</div>
+      <div class="ab-meta">Radio 24 m · PA: 45</div>
+      <div class="ab-desc">Disipa automáticamente toda ilusión, invisibilidad o disfraz de PA 40 o inferior en el área durante 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐎 Carro de los Siete Caballos</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Vuela a 33 m; deja una estela solar que inflige <b>5d10 radiante</b> a criaturas de oscuridad pura que la crucen.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔆 Rayo Solar Directo</div>
+      <div class="ab-meta">Línea 27 m · PA: 50</div>
+      <div class="ab-desc"><b>11d10 radiante</b>. SAL CON CD 30 para mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌅 El Ciclo No se Detiene</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser afectado por efectos que alteren el día/noche en su presencia. Regenera 20 PG al amanecer de cada día.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Rueda Solar (Mítico)</b> — no puede ser retirada; fuente directa de su poder</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 45:</b> Autoridad suprema sobre un principio cósmico fundamental de Veda, en paralelo directo con Ra de Egipto (Puesto 50), y con las mismas limitaciones estructurales de intervención poco frecuente.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 49 al 45 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Cuarenta y cuatro nombres restantes antes del Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

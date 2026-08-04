@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 24 al 20</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --inf:      #FF3B3B;
+  --inf-dim:  #5A1414;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-inf{color:var(--inf);border-color:var(--inf-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+.disclaimer b.iv{color:var(--inf)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rank-row.inf-row{border-color:var(--inf-dim)}
+.rank-row.inf-row::before{background:var(--inf)}
+.rank-row.inf-row:hover, .rank-row.inf-row.active-row{border-color:var(--inf);background:var(--card2)}
+.rank-row.inf-row:hover::before, .rank-row.inf-row.active-row::before{background:var(--inf)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-inf{background:rgba(255,59,59,.1);color:var(--inf);border-color:var(--inf-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.inf-wrap{border-top:3px solid var(--inf)}
+.sheet-wrap.inf-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(255,59,59,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.iv{background:var(--inf)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.inf-wrap .char-quote{border-left-color:var(--inf-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.iv{color:var(--inf);border-color:var(--inf-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.iv{border-left-color:var(--inf-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+.stats-core b.iv{color:var(--inf)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stc.iv::before{background:var(--inf);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+.stc.iv .stv{color:var(--inf)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+.sec.iv{color:var(--inf)}
+.sec.iv::before{content:'🜏';color:var(--inf)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ability.iv{border-left-color:var(--inf-dim)}
+.ability.iv::before{background:var(--inf-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ability.iv .ab-meta{color:var(--inf-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item.iv .item-dot{background:var(--inf-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.iv{border-color:var(--inf-dim);background:rgba(255,59,59,.05)}
+.nota-orig.iv b{color:var(--inf)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 24 → 20 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Titanes · Cielos · Elfos Oscuros</span>
+    <span class="badge badge-inf">Gremio de los Demonios</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Nota permanente del Buró: los Administradores de la Torre, encargados de sus leyes y funcionamiento interno, no forman parte de este registro bajo ninguna circunstancia — su función es ajena por completo al sistema de clasificación de Rankers. Este tramo presenta a Oceanus, Titán del mar cuya reivindicación sobre ese dominio ha cobrado nueva fuerza tras la muerte de Poseidón; a Astaroth, segunda entidad demoníaca —tras Lilith— anterior al sistema de los Doce Reyes; a Rafael, arcángel de la sanación junto a Uriel y Gabriel; y a la primera pareja consorte de una corte élfica en aparecer en este registro. Cierra con Mnemósine, Titánide de la memoria primordial. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 24 — OCEANUS -->
+  <div class="rank-row" id="row24" onclick="toggleSheet('sheet24','row24')">
+    <div class="rn">24<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Oceanus</div>
+      <div class="row-title">«El Titán del Mar sin Trono» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Corriente Primordial / Marea</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.200</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet24" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #24 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Oceanus</h2>
+    <div class="char-epithet">«El Titán del Mar sin Trono» · Sin gremio</div>
+    <div class="char-quote">"El mar tenía un rey. Kronos se aseguró de que dejara de tenerlo. Yo gobernaba esas aguas antes de que Poseidón naciera, y las sigo gobernando ahora que ya no está."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Reivindica el dominio del mar tras la muerte de Poseidón</span>
+      <span class="ctag">PA: Corriente Primordial / Marea</span><span class="ctag">Relación tensa con Olimpo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Oceanus gobernaba las aguas del mundo antes de que Poseidón naciera siquiera, y la muerte reciente de este a manos de Kronos ha reactivado, según los rumores que circulan entre gremios costeros, una reivindicación que Oceanus nunca abandonó del todo. No ha declarado abiertamente su intención de ocupar el vacío dejado en Olimpo, pero tampoco lo ha descartado, y esa ambigüedad mantiene a Hades y al resto de los Grandes Reyes de Olimpo en estado de alerta discreta.</p>
+      <p>Su poder sobre las corrientes y mareas es de una escala que ningún dios del mar posterior ha logrado igualar del todo —ni siquiera el propio Poseidón en su mejor momento, según los pocos testimonios de Titanes que sobrevivieron a ambas eras. Rea lo conoce de la era anterior a Olimpo, aunque su relación actual es más distante que la que ella mantiene con Hiperión.</p>
+      <p class="hl">Su puesto refleja poder primordial de un nivel que rivaliza con el de cualquier Gran Rey de Olimpo, moderado por la misma falta de anclaje institucional que afecta a todos los Titanes libres de este registro.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 2.200</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m / natación 40 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌊 Marea Primordial</div>
+      <div class="ab-meta">Radio 24 m · PA: 55</div>
+      <div class="ab-desc"><b>11d10 contundente</b>. SAL FUE CD 30 o el objetivo es arrastrado al centro y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Corriente que Devora</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL CON CD 29. Si falla, queda Atrapado bajo el agua durante 2 rondas, incapaz de respirar salvo que tenga respiración acuática.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐋 Cuerpo del Mar Antiguo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Respira bajo el agua indefinidamente. Resistencia a daño frío. En terreno acuático: +4 CA, +4 a golpear.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Reivindicación Silenciosa</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en pruebas de CAR frente a cualquier Ranker de Olimpo relacionado con el antiguo dominio de Poseidón.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Oceanus no porta objetos; su propio dominio sobre el agua es su única posesión reconocida</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 24:</b> Poder primordial que rivaliza con cualquier Gran Rey de Olimpo, moderado por la falta de anclaje institucional común a todos los Titanes libres de este registro.</div>
+  </div>
+  </div>
+
+  <!-- 23 — ASTAROTH -->
+  <div class="rank-row inf-row" id="row23" onclick="toggleSheet('sheet23','row23')">
+    <div class="rn" style="color:var(--inf)">23<small style="color:var(--inf)">Sin título de Rey</small></div>
+    <div class="row-center">
+      <div class="row-name">Astaroth</div>
+      <div class="row-title">«El Segundo Primigenio» · Anterior a los Doce Reyes Demonio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno — anterior al sistema de Reyes Demonio</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Primigenia</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 920</span>
+      <span class="row-pg">PG 2.150</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet23" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #23 · ALTO RANKER · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Astaroth</h2>
+    <div class="char-epithet">«El Segundo Primigenio» · Anterior a los Doce Reyes Demonio</div>
+    <div class="char-quote">"Lilith y yo vimos nacer este sistema de tronos que Diablo administra hoy con tanto orgullo. No necesitamos disputárselo. Solo necesitamos recordarle, de vez en cuando, que nosotros estábamos aquí primero."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Anterior al sistema de los Doce Reyes</span>
+      <span class="ctag iv">Energía Demoníaca: Primigenia</span><span class="ctag iv">Vínculo con Lilith</span><span class="ctag iv">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Astaroth comparte con Lilith el estatus de entidad primigenia dentro del Infierno, anterior a la fundación del sistema de los Doce Reyes Demonio que hoy encabeza Diablo. A diferencia de ella, mantiene una presencia algo más activa en los asuntos del gremio, sin llegar jamás a disputar formalmente ningún título ni a intervenir directamente en la política de Kaynus o del resto de los Reyes.</p>
+      <p>Su relación con Lilith es de vínculo antiguo, casi fraternal —ambos recuerdan una era del Infierno que ningún Rey Demonio actual, ni siquiera Diablo, llegó a presenciar. Esa memoria compartida les da, dentro del gremio, un peso simbólico que ningún título formal podría otorgarles con más autoridad.</p>
+      <p class="hl">Su puesto refleja poder primigenio comparable al de Lilith, sin ningún título formal que el Buró pueda usar como referencia estándar dentro de la jerarquía demoníaca actual.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 29</span><span><b class="iv">PG</b> 2.150</span><span><b class="iv">Energía Demoníaca</b> 920</span>
+      <span><b class="iv">Mov.</b> 15 m / vuelo 27 m</span><span><b class="iv">Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🖤 Golpe Primigenio</div>
+      <div class="ab-meta">Energía Demoníaca: 45</div>
+      <div class="ab-desc"><b>10d10 oscuridad + 4d10 verdadero</b>. Ignora resistencia a oscuridad de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🦂 Aguijón del Vacío Primero</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Un objetivo en 9 m realiza SAL CON CD 29 o queda Envenenado, sufriendo <b>3d10 verdadero</b> por turno durante 3 turnos.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🔥 Energía Demoníaca Estable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al igual que Lilith, no sufre el riesgo de sobrecarga volátil que afecta a la mayoría de los Demonios del gremio.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🌑 Memoria del Primer Infierno</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en pruebas de SAB e INT sobre la historia del Infierno anterior a la fundación del sistema de los Doce Reyes.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — el Buró no ha podido confirmar objetos vinculados a Astaroth</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Razón del puesto 23:</b> Poder primigenio comparable al de Lilith (Puesto 40), sin título formal alguno dentro del sistema actual de los Doce Reyes Demonio.</div>
+  </div>
+  </div>
+
+  <!-- 22 — RAFAEL -->
+  <div class="rank-row" id="row22" onclick="toggleSheet('sheet22','row22')">
+    <div class="rn">22<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rafael</div>
+      <div class="row-title">«El Sanador de la Legión» · Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Sanación / Luz Restauradora</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet22" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #22 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Rafael</h2>
+    <div class="char-epithet">«El Sanador de la Legión» · Reino Celestial</div>
+    <div class="char-quote">"Gabriel anuncia la batalla. Sariel la libra. Yo simplemente me aseguro de que, al final del día, la Legión de Fuego siga teniendo a quién enviar mañana."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Arcángel de la Sanación</span><span class="ctag">PA: Sanación / Luz Restauradora</span>
+      <span class="ctag">Sostiene a la Legión de Fuego de Sariel</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Rafael completa, junto a Raguel, Sariel, Uriel y Gabriel, el círculo de arcángeles reconocibles del Reino Celestial en este registro. Su función es sostener: la Legión de Fuego de Sariel depende de su capacidad de sanación para mantenerse operativa campaña tras campaña, y ningún plan militar angelical de peso se ejecuta sin su presencia cercana o su respaldo confirmado.</p>
+      <p>Su relación con Sariel es de confianza casi total —ella lidera la ofensiva sabiendo que Rafael sostiene la retaguardia, una división de funciones que ninguna de las dos ha necesitado renegociar en generaciones. Su poder ofensivo es menor que el de la propia Sariel, pero su capacidad de mantener a un ejército entero en pie compensa esa diferencia con creces.</p>
+      <p class="hl">Su puesto refleja capacidad de sanación de primer nivel dentro de una de las estructuras militares más grandes de la Torre, con un poder ofensivo directo secundario frente a esa función de sostén.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m / vuelo 27 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">✨ Sanación de la Legión</div>
+      <div class="ab-meta">Radio 30 m · PA: 55</div>
+      <div class="ab-desc">Hasta 10 aliados regeneran <b>8d10 PG</b> y eliminan una condición negativa cada uno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Restauración Completa</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc">Restaura por completo a un aliado caído hace menos de 1 minuto, siempre que su cuerpo esté presente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔆 Luz que Sostiene</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al final de cada uno de sus turnos, un aliado en radio 15 m elegido por Rafael regenera 3d10 PG adicionales.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Lanza de Luz Menor</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc"><b>6d10 radiante</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Báculo de la Sanación Eterna (Legendario)</b> — potencia todos sus efectos de restauración</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 22:</b> Capacidad de sanación de primer nivel dentro de la estructura militar del Reino Celestial, con poder ofensivo directo secundario frente a esa función de sostén de la Legión de Fuego.</div>
+  </div>
+  </div>
+
+  <!-- 21 — EL CONSORTE DE LAS SOMBRAS -->
+  <div class="rank-row" id="row21" onclick="toggleSheet('sheet21','row21')">
+    <div class="rn">21<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Consorte de las Sombras</div>
+      <div class="row-title">«El que Comparte su Trono» · Elfos Oscuros</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos Oscuros (Piso 36)</span>
+        <span class="rtag rtag-pa">PA: Sombra Compartida / Raíz Gemela</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet21" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #21 · ALTO RANKER · ELFOS OSCUROS</span>
+    <h2 class="char-name">El Consorte de las Sombras</h2>
+    <div class="char-epithet">«El que Comparte su Trono» · Elfos Oscuros</div>
+    <div class="char-quote">"La Reina gobierna el árbol. Yo gobierno lo que crece en su sombra. Ninguno de los dos tronos existe sin el otro, aunque solo uno de nosotros lleve corona."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos Oscuros</span><span class="ctag">Consorte de la Reina</span><span class="ctag">PA: Sombra Compartida / Raíz Gemela</span>
+      <span class="ctag">Cuarta figura de la corte en este registro</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Cuarta figura de la corte de la Reina de los Elfos Oscuros en aparecer en este registro, tras la propia soberana, el General de las Raíces y la Vidente, el Consorte ocupa un lugar único: no manda ejércitos como el General ni interpreta presagios como la Vidente, pero su vínculo directo con la Reina le otorga una autoridad que ninguno de los otros dos posee del todo.</p>
+      <p>Su poder está profundamente entrelazado con el de la propia Reina —su Raíz Gemela responde y amplifica la Voz de las Raíces que ella misma emplea, formando una defensa combinada del bosque que ningún atacante ha logrado superar estando ambos presentes a la vez. Sigue, como el resto de la corte, la costumbre de no revelar su nombre verdadero.</p>
+      <p class="hl">Su puesto refleja poder entrelazado con el de la propia soberana del Piso 36, limitado en reconocimiento independiente por la misma opacidad que rodea a toda su corte.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.950</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌑 Raíz Gemela</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras la Reina esté presente en el mismo combate, ambos comparten el alcance de Voz de las Raíces y de Raíz de Guerra, duplicando su radio efectivo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🖤 Golpe de Sombra Entrelazada</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>9d10 cortante + 5d10 oscuridad</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Escudo del Trono</div>
+      <div class="ab-meta">Reacción · PA: 35</div>
+      <div class="ab-desc">Puede interponerse ante un ataque dirigido a la Reina, reduciendo el daño que ella recibe en un 75%.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌳 Susurro del Bosque Compartido</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca puede ser sorprendido dentro del territorio de la Reina.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona Menor de Raíz (innata)</b> — símbolo de su vínculo con la Reina; deja de funcionar si ese vínculo se rompe</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 36).</b> Poder entrelazado con el de la propia soberana, limitado en reconocimiento independiente por la misma opacidad que rodea a toda la corte de la Noche Sin Fin.</div>
+  </div>
+  </div>
+
+  <!-- 20 — MNEMÓSINE -->
+  <div class="rank-row" id="row20" onclick="toggleSheet('sheet20','row20')">
+    <div class="rn">20<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Mnemósine</div>
+      <div class="row-title">«La Memoria Primordial» · Titánide, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titánide</span>
+        <span class="rtag rtag-pa">PA: Memoria Absoluta / Verdad</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 920</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet20" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #20 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Mnemósine</h2>
+    <div class="char-epithet">«La Memoria Primordial» · Titánide, sin gremio</div>
+    <div class="char-quote">"Kaelos recuerda ochocientos años. Arathos organiza lo que otros olvidaron catalogar. Yo recuerdo todo lo que ha ocurrido en esta Torre desde antes de que existiera un Piso 1."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titánide</span><span class="ctag">Memoria absoluta de la Torre</span><span class="ctag">PA: Memoria Absoluta / Verdad</span>
+      <span class="ctag">Consultada por múltiples gremios sin pertenecer a ninguno</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Mnemósine recuerda, según quienes han logrado hablar con ella, cada evento significativo ocurrido en la Torre desde antes de que existiera un Piso 1 reconocible. Ni Kaelos con sus ochocientos años de vida ni Arathos con toda su Biblioteca-Laberinto se acercan siquiera a la profundidad de lo que ella conserva sin esfuerzo aparente.</p>
+      <p>No pertenece a ningún gremio, y varios de los grandes bloques de la Torre —Olimpo, Veda, incluso el Reino Celestial en ocasiones— la han consultado en algún momento para resolver disputas sobre hechos históricos que ningún archivo escrito logra zanjar. Cobra un precio por esa información, aunque rara vez es oro: casi siempre pide, a cambio, que quien pregunta comparta con ella un recuerdo propio que valga la pena conservar.</p>
+      <p class="hl">Su puesto refleja un poder de conocimiento absoluto sin comparación en este registro, sin ningún anclaje institucional que el Buró pueda usar para situarla con mayor precisión dentro de la jerarquía general de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.950</span><span><b>PA</b> 920</span>
+      <span><b>Mov.</b> 9 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📖 Memoria Absoluta</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Recuerda con precisión perfecta cualquier evento ocurrido en la Torre, sin límite de antigüedad, siempre que haya sido presenciado por al menos una criatura consciente en algún momento.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Palabra de Verdad Absoluta</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 15 m realiza SAL SAB CD 30. Si falla, debe responder con total honestidad a una pregunta formulada por Mnemósine.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Eco del Pasado</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Proyecta una escena real del pasado en un radio de 12 m, visible para todos los presentes, con precisión completa.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Guardiana de lo que Fue</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a efectos que alteren o borren memoria, propia o ajena, mientras esté presente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Mnemósine no porta objetos; su memoria es, en sí misma, un archivo más completo que cualquier objeto físico</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 20:</b> Poder de conocimiento absoluto sin comparación en este registro, sin ningún anclaje institucional que facilite al Buró una clasificación más precisa dentro de la jerarquía general de la Torre.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 24 al 20 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Diecinueve nombres restantes antes del Puesto 1. Ningún Administrador de la Torre figura ni figurará en este registro.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

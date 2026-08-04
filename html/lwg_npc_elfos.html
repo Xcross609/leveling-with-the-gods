@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Elfos y Elfos Oscuros</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Elfos <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISOS 33-36 · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">8 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles de Elfos y Elfos Oscuros: los que ya tienen ficha en el Buró de Clasificación y los que aparecen en la trama sin estar rankeados. Las fichas de los Rankers se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. Haz clic en cualquier entrada para desplegar la ficha completa.
+  <br><br><i>Nota: hay dos personajes distintas llamadas <b>Vaelindra</b> en el registro — Vaelindra Ashveil (puesto 98), Alta Sacerdotisa del Bosque del Amanecer, y Vaelindra «la Archivista» (puesto 82), Guardiana de los Tres Bosques que recibe al grupo en el Piso 33 de tránsito. El propio capítulo del DM (Torre II, Pisos 33-40) confirma que la segunda es quien actúa como guía introductoria del cruce — parecen ser dos personajes distintas con el mismo nombre, no un error de continuidad, pero XCross puede confirmarlo si lo desea.</i>
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> El bloque élfico ocupa los Pisos 33 al 36: el 33 es una frontera neutral de tránsito sin Prueba de combate, custodiada por Vaelindra la Archivista; el 34 es el Bosque del Amanecer, gobernado por El Rey del Amanecer Eterno junto a su «Espada», La Guardiana del Amanecer; el 35 es Genosha (compendio aparte, un mundo convocado ajeno a los Elfos); y el 36 es la Noche Sin Fin, dominio de los Elfos Oscuros bajo La Reina de los Elfos Oscuros, con El Consorte de las Sombras, El General de las Raíces y La Vidente de la Noche Sin Fin completando su corte. Los Elfos Oscuros consideran preocupantes —o simplemente inexplicables— las raíces de los árboles más viejos de su bosque, que llegan «a donde ningún Elfo ha ido».
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row" id="row66" onclick="toggleSheet('sheet66','row66')">
+    <div class="rn">66<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Rey del Amanecer Eterno</div>
+      <div class="row-title">«El Rey sin Nombre Público» · Bosque del Amanecer Perpetuo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos (Piso 34 — Bosque del Amanecer)</span>
+        <span class="rtag rtag-pa">PA: Luz / Memoria Viva</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 720</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet66" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #66 · ALTO RANKER · ELFOS</span>
+    <h2 class="char-name">El Rey del Amanecer Eterno</h2>
+    <div class="char-epithet">«El Rey sin Nombre Público» · Bosque del Amanecer Perpetuo</div>
+    <div class="char-quote">"La Reina de la Noche guarda su nombre en la oscuridad. Yo guardo el mío en una luz que nunca termina de amanecer. El resultado es el mismo: no lo tienes."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos</span><span class="ctag">Soberano del Piso 34</span><span class="ctag">PA: Luz / Memoria Viva</span>
+      <span class="ctag">Nombre no público — costumbre compartida con la Reina de la Noche</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Así como la Reina de los Elfos Oscuros no comparte su nombre con quien no ha ganado su confianza absoluta, el soberano del Bosque del Amanecer Perpetuo sigue exactamente la misma costumbre —una de las pocas tradiciones que ambas cortes élficas, separadas por generaciones de distancia cultural, nunca han dejado de compartir. Para el Buró, y para casi cualquier visitante, es simplemente «el Rey».</p>
+      <p>Gobierna un bosque donde siempre es la primera luz del día, y su presencia se nota en cada árbol que recuerda algo que él mismo vivió siglos atrás. Vaelindra, la Archivista del Cruce, responde ante él en asuntos formales, aunque en la práctica ambos operan con una independencia mutua que ninguno de los dos ha sentido nunca la necesidad de cuestionar.</p>
+      <p class="hl">Su puesto refleja soberanía absoluta sobre su propio bosque y una influencia que rara vez se ejerce fuera de él —el amanecer, después de todo, no necesita conquistar nada para seguir llegando cada día.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.500</span><span><b>PA</b> 720</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌅 Primera Luz</div>
+      <div class="ab-meta">Radio 18 m · PA: 40</div>
+      <div class="ab-desc"><b>8d10 radiante</b>. Los no-muertos y criaturas de oscuridad pura fallan automáticamente su salvación.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌳 Voz del Árbol que Recuerda</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede consultar la memoria de cualquier árbol de su bosque para conocer eventos pasados ocurridos cerca de él, sin límite de antigüedad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏹 Flecha del Alba</div>
+      <div class="ab-meta">Alcance 60 m · PA: 25</div>
+      <div class="ab-desc"><b>6d10 perforante + 4d10 radiante</b>. Nunca falla contra un objetivo que ya haya sido marcado por Primera Luz este combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad del Amanecer</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ningún Elfo del Bosque del Amanecer puede actuar contra su voluntad expresa dentro de su propio territorio.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Luz Perpetua (innata)</b> — no puede ser retirada por nadie salvo por el propio Rey; lo conecta con cada árbol de su bosque</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook, en paralelo directo a la Reina de los Elfos Oscuros (Puesto 81).</b> Soberanía absoluta de su propio territorio, sin ambición de expandirse más allá de él.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row36" onclick="toggleSheet('sheet36','row36')">
+    <div class="rn">36<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">La Guardiana del Amanecer</div>
+      <div class="row-title">«La Espada del Rey» · Elfos</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos (Piso 34 — Bosque del Amanecer)</span>
+        <span class="rtag rtag-pa">PA: Luz de Guerra / Memoria Viva</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet36" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #36 · ALTO RANKER · ELFOS</span>
+    <h2 class="char-name">La Guardiana del Amanecer</h2>
+    <div class="char-epithet">«La Espada del Rey» · Elfos</div>
+    <div class="char-quote">"El General de las Raíces protege a su Reina desde la sombra. Yo protejo a mi Rey desde la primera luz. Ninguno de los dos necesitamos saber cuál método es mejor."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos</span><span class="ctag">Comandante militar del Rey del Amanecer Eterno</span><span class="ctag">PA: Luz de Guerra / Memoria Viva</span>
+      <span class="ctag">Paralelo directo del General de las Raíces</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Así como el General de las Raíces protege a la Reina de la Noche Sin Fin, la Guardiana del Amanecer cumple exactamente el mismo rol para el Rey del Amanecer Eterno —una simetría que ninguna de las dos cortes élficas ha comentado jamás abiertamente, pero que ambas conocen bien. Comanda a los guardianes del Bosque del Amanecer con una autoridad que solo el propio Rey supera.</p>
+      <p>Su vínculo con Vaelindra, la Archivista del Cruce, es de colaboración constante: la Guardiana defiende lo que Vaelindra registra, y ambas entienden que la seguridad del bloque élfico depende de que ninguna de sus funciones falle. Su luz de guerra —una variante marcial de la Primera Luz que el Rey emplea en su forma más pura— es capaz de cegar a un ejército entero antes de que este cruce la frontera del Piso 34.</p>
+      <p class="hl">Su puesto refleja poder militar de primer nivel, en paralelo casi exacto con el General de las Raíces, y limitado por las mismas razones estructurales que afectan a toda la corte del Amanecer Eterno.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.800</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Luz de Guerra del Alba</div>
+      <div class="ab-meta">Radio 18 m · PA: 45</div>
+      <div class="ab-desc"><b>8d10 radiante</b>. SAL CON CD 28 para mitad. Los objetivos que fallen quedan Cegados 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏹 Doble Disparo del Alba</div>
+      <div class="ab-meta">PA: 30 · 2 ataques</div>
+      <div class="ab-desc">Cada flecha: <b>6d10+DES perforante + 3d10 radiante</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌳 Voz de las Raíces del Amanecer</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede consultar la memoria de cualquier árbol del bosque del Rey para detectar amenazas antes de que se acerquen lo suficiente para atacar.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Autoridad de Campo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede movilizar a cualquier guardián del bosque del Rey sin necesidad de su autorización previa, siempre que la amenaza sea inmediata.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Arco Gemelo del Alba (Legendario)</b> — insignia de su cargo; solo puede empuñarlo quien el Rey reconozca como su Guardiana</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 34), en paralelo directo con el General de las Raíces (Puesto 46).</b> Poder militar de primer nivel, limitado por la misma opacidad estructural de toda corte élfica.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row98" onclick="toggleSheet('sheet98','row98')">
+    <div class="rn">98<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Vaelindra Ashveil</div>
+      <div class="row-title">«La Guardiana del Umbral» · Alta Sacerdotisa del Bosque del Amanecer</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos — Bosque del Amanecer</span>
+        <span class="rtag rtag-pa">PA: Naturaleza / Memoria</span>
+        <span class="rtag rtag-tipo">Élfico anciano</span>
+        <span class="rtag rtag-orig">✦ Original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 550</span>
+      <span class="row-pg">PG 780</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet98" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #98 · ALTO RANKER · ORIGINAL</span>
+    <h2 class="char-name">Vaelindra Ashveil</h2>
+    <div class="char-epithet">«La Guardiana del Umbral» · Alta Sacerdotisa del Bosque del Amanecer</div>
+    <div class="char-quote">"El árbol guarda todo lo que vio. Yo guardo lo que el árbol no pudo olvidar."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos — Bosque del Amanecer</span><span class="ctag">PA: Naturaleza</span><span class="ctag">PA: Memoria Élfica</span>
+      <span class="ctag">PA: Luz Élfica</span><span class="ctag">Alta Sacerdotisa</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>La Alta Sacerdotisa más antigua del Bosque del Amanecer de los Pisos 33-37. Vaelindra es la guardiana del Árbol de la Memoria — el árbol que custodió el Medallón del Piso 36 desde antes de que los Elfos llegaran al bosque. Lleva milenios en el Piso 36.</p>
+      <p>Es la única persona viva que presenció el momento en que alguien depositó el Medallón en el árbol. No cuenta lo que vio. No porque no quiera — porque el idioma del ser que lo depositó no tiene equivalente en ningún idioma de la Torre. El árbol lleva ese recuerdo en sus raíces más profundas, y Vaelindra lo nota cada vez que lo toca.</p>
+      <p class="hl">Su SAB de 32 la convierte en la fuente de información más valiosa de la Torre en los pisos intermedios. Conoce secretos que el Archivo de Mimir no tiene — porque el árbol los vio antes de que Mimir empezara a recopilar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26 <em>(bosque: 32)</em></span><span><b>PG</b> 780</span><span><b>PA</b> 550</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +19 (habilidades)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌳 Memoria del Bosque — Acceso Total</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Accede a toda la memoria del Árbol de la Memoria sin límite de consultas. El bosque le habla en tiempo real — cualquier evento que ocurra en los Pisos 33-37 llega a ella en segundos. En combate: puede anticipar cualquier acción de un ser que el bosque haya visto antes.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌿 Raíces Eternas</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Controla las raíces del bosque en radio 100 m. Pueden Agarrar, Elevar o Destruir estructuras de nivel Divino. En terreno natural: las raíces actúan en el mismo turno de activación sin penalización.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌲 Idioma de los Árboles — Nivel Supremo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Entiende y habla con cualquier ser vegetal de PA en la Torre. Los árboles milenarios revelan información que no revelarían a nadie más. En el bosque del Amanecer: el portador nunca puede ser Sorprendido.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌟 Golpe de Luz Élfica</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">10d10+SAB de PA de Luz Élfica. Este daño <b>solo afecta a entidades que mienten o que llevan semillas de Outer God</b>. Contra esas entidades: el daño se triplica y el objetivo no puede mentir durante 5 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Velo del Umbral</div>
+      <div class="ab-meta">PA: 60 · 1/día</div>
+      <div class="ab-desc">Hace invisible al Árbol de la Memoria para cualquier sistema de detección durante 24 horas — incluyendo los de Olimpo, Asgard y Caos Insensato. Cualquier objeto vinculado al árbol queda igualmente oculto.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Arco del Amanecer Eterno (Legendario)</b> — +16 a golpear, 10d8+DES de PA de Luz Élfica; las flechas pasan a través de ilusiones sin impactar en ellas</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Veste del Árbol de la Memoria (Divino)</b> — +20 CA; en el bosque +26 CA; tejida con la seda más antigua del Piso 36</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Medallón del Árbol — La Llave Original (Legendario)</b> — el original que el Lackey del Piso 33 replica en tienda; da acceso ilimitado al Archivo completo del bosque</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Puesto 98: su SAB de 32 y su acceso a la memoria del bosque la hacen extremadamente valiosa estratégicamente, pero su poder de combate directo no alcanza los puestos superiores. Conoce más secretos de la Torre que cualquier otro Ranker de su rango. No pertenece a ningún gran gremio de la Torre.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row82" onclick="toggleSheet('sheet82','row82')">
+    <div class="rn">82<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Vaelindra</div>
+      <div class="row-title">«La Archivista del Cruce» · Guardiana de los Tres Bosques</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos (Pisos 33–36)</span>
+        <span class="rtag rtag-pa">PA: Memoria / Naturaleza</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 560</span>
+      <span class="row-pg">PG 1.250</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet82" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #82 · ALTO RANKER · ELFOS</span>
+    <h2 class="char-name">Vaelindra</h2>
+    <div class="char-epithet">«La Archivista del Cruce» · Guardiana de los Tres Bosques</div>
+    <div class="char-quote">"¿Qué os enseñó Murim que ninguna Habilidad puede enseñaros? No hay respuesta correcta. Solo respuesta honesta."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos</span><span class="ctag">Archivista de los Tres Bosques</span><span class="ctag">Guardiana del Piso 33</span>
+      <span class="ctag">PA: Memoria / Naturaleza</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Todo grupo que cruza del bloque de Murim hacia el territorio élfico se encuentra primero con ella: sentada en una raíz del diámetro de un carro, en el primer cruce del sendero principal del Piso 33, con la paciencia de quien sabía exactamente cuándo iban a llegar. Vaelindra no es sovereign de ninguno de los tres bosques —el del Amanecer, el de Genosha en el umbral, o la Noche Sin Fin— sino su archivista compartida, la única figura élfica con acceso reconocido a los tres.</p>
+      <p>Su Prueba no exige combate ni destreza: exige honestidad. Una sola pregunta, formulada con calma, cuya respuesta el Kit registra y guarda hasta el Piso 100. Los Elfos confían en su juicio precisamente porque nunca ha buscado nada para sí misma —ni territorio, ni título, ni ejército— más allá de la memoria que custodia.</p>
+      <p class="hl">Su puesto en el ranking refleja esa elección: influencia real sobre el acceso a todo el bloque élfico, pero ningún interés en el poder político que ese acceso podría darle si quisiera ejercerlo con otra intención.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 23</span><span><b>PG</b> 1.250</span><span><b>PA</b> 560</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +12</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📖 Memoria Guardada</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Recuerda con precisión perfecta cualquier evento que haya presenciado, incluyendo respuestas dadas por Rankers en su Prueba años atrás. Ventaja permanente en pruebas de INT relacionadas con historia de los Tres Bosques.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌿 Susurro de la Raíz</div>
+      <div class="ab-meta">PA: 25 · radio 30 m</div>
+      <div class="ab-desc">Consulta a las raíces del bosque bajo sus pies para detectar cualquier movimiento hostil en el área, incluso invisible o subterráneo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🍃 Barrera de Espinas Vivas</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Radio 12 m. <b>5d10 perforante</b> a quien intente cruzar sin su permiso. SAL FUE CD 24 para atravesar de todos modos con la mitad del movimiento.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Juicio del Cruce</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede negar el paso a cualquier individuo hacia los tres bosques élficos, decisión que ningún Elfo cuestiona abiertamente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Báculo del Archivo Vivo (Raro)</b> — almacena fragmentos de memoria vegetal; puede reproducir un evento pasado presenciado por un árbol cercano</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 33).</b> Su puesto refleja autoridad de acceso, no ambición de poder. No sube más alto porque jamás lo ha pedido — su lealtad es a la memoria de los Tres Bosques, no a esta tabla.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row81" onclick="toggleSheet('sheet81','row81')">
+    <div class="rn">81<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">La Reina de los Elfos Oscuros</div>
+      <div class="row-title">«La Reina de las Sombras» · Nombre no registrado por decisión propia</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos Oscuros (Piso 36 — Noche Sin Fin)</span>
+        <span class="rtag rtag-pa">PA: Bioluminiscencia / Raíz</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.550</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet81" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #81 · ALTO RANKER · ELFOS OSCUROS</span>
+    <h2 class="char-name">La Reina de los Elfos Oscuros</h2>
+    <div class="char-epithet">«La Reina de las Sombras» · Piso 36, Noche Sin Fin</div>
+    <div class="char-quote">"Las raíces de este árbol llegan a un lugar que no debería existir bajo este piso. Llevamos generaciones sin entender eso."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos Oscuros</span><span class="ctag">Reside en el árbol más antiguo del Piso 36</span>
+      <span class="ctag">PA: Bioluminiscencia / Raíz</span><span class="ctag">Nombre no público</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>El Buró no tiene su nombre real registrado — y no por negligencia. En el lenguaje de los Elfos Oscuros, el nombre propio es algo privado que se comparte solo en confianza absoluta, y la Reina jamás lo ha entregado a ninguna institución de la Torre. Para todo registro oficial, incluido este, es simplemente «la Reina».</p>
+      <p>Reside en el núcleo del árbol más antiguo del bosque de la Noche Sin Fin — el mismo cuyas raíces descienden más profundo de lo que el piso debería permitir físicamente. Ha pasado generaciones intentando entender por qué, sin éxito, y ha llegado a aceptar que la respuesta podría no estar destinada a ella. Solo recibe audiencia a quienes llegan guiados por un Elfo Oscuro de confianza, o a quienes demuestran ser capaces de cruzar su bosque sin luz artificial.</p>
+      <p class="hl">Su puesto en el ranking es, en parte, un reflejo de su propia opacidad: el Buró solo puede evaluar lo que puede observar, y la Reina se ha asegurado, durante siglos, de que eso sea muy poco.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.550</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌑 Manto de Oscuridad Absoluta</div>
+      <div class="ab-meta">PA: 30 · radio 24 m</div>
+      <div class="ab-desc">Extingue toda luz no mágica en el área. Quien no tenga visión en la oscuridad sufre desventaja en ataques y percepción mientras dure.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✨ Bioluminiscencia Dirigida</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Su propio brillo tenue puede intensificarse como arma: <b>6d10 radiante</b> en línea de 18 m contra quien la mire directamente sin protección.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌳 Voz de las Raíces</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede comunicarse y percibir a través de cualquier raíz del árbol más antiguo, sin importar la profundidad. Nunca es sorprendida dentro de su propio bosque.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐺 Guardia Silenciosa</div>
+      <div class="ab-meta">PA: 40 · 1/combate</div>
+      <div class="ab-desc">Invoca hasta 3 Elfos Oscuros guardianes (CA 20, PG 90, ataque +12, 3d10+6 cortante) desde la oscuridad circundante.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Raíz Viva (innata)</b> — no puede ser retirada por nadie salvo por la propia Reina; la conecta directamente con el árbol más antiguo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 36).</b> Su puesto bajo no refleja debilidad, sino secretismo deliberado durante generaciones. El Buró la clasifica con la información mínima que ha logrado reunir — que es, deliberadamente, muy poca.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row21" onclick="toggleSheet('sheet21','row21')">
+    <div class="rn">21<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Consorte de las Sombras</div>
+      <div class="row-title">«El que Comparte su Trono» · Elfos Oscuros</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos Oscuros (Piso 36)</span>
+        <span class="rtag rtag-pa">PA: Sombra Compartida / Raíz Gemela</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet21" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #21 · ALTO RANKER · ELFOS OSCUROS</span>
+    <h2 class="char-name">El Consorte de las Sombras</h2>
+    <div class="char-epithet">«El que Comparte su Trono» · Elfos Oscuros</div>
+    <div class="char-quote">"La Reina gobierna el árbol. Yo gobierno lo que crece en su sombra. Ninguno de los dos tronos existe sin el otro, aunque solo uno de nosotros lleve corona."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos Oscuros</span><span class="ctag">Consorte de la Reina</span><span class="ctag">PA: Sombra Compartida / Raíz Gemela</span>
+      <span class="ctag">Cuarta figura de la corte en este registro</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Cuarta figura de la corte de la Reina de los Elfos Oscuros en aparecer en este registro, tras la propia soberana, el General de las Raíces y la Vidente, el Consorte ocupa un lugar único: no manda ejércitos como el General ni interpreta presagios como la Vidente, pero su vínculo directo con la Reina le otorga una autoridad que ninguno de los otros dos posee del todo.</p>
+      <p>Su poder está profundamente entrelazado con el de la propia Reina —su Raíz Gemela responde y amplifica la Voz de las Raíces que ella misma emplea, formando una defensa combinada del bosque que ningún atacante ha logrado superar estando ambos presentes a la vez. Sigue, como el resto de la corte, la costumbre de no revelar su nombre verdadero.</p>
+      <p class="hl">Su puesto refleja poder entrelazado con el de la propia soberana del Piso 36, limitado en reconocimiento independiente por la misma opacidad que rodea a toda su corte.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.950</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌑 Raíz Gemela</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras la Reina esté presente en el mismo combate, ambos comparten el alcance de Voz de las Raíces y de Raíz de Guerra, duplicando su radio efectivo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🖤 Golpe de Sombra Entrelazada</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>9d10 cortante + 5d10 oscuridad</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Escudo del Trono</div>
+      <div class="ab-meta">Reacción · PA: 35</div>
+      <div class="ab-desc">Puede interponerse ante un ataque dirigido a la Reina, reduciendo el daño que ella recibe en un 75%.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌳 Susurro del Bosque Compartido</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca puede ser sorprendido dentro del territorio de la Reina.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona Menor de Raíz (innata)</b> — símbolo de su vínculo con la Reina; deja de funcionar si ese vínculo se rompe</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 36).</b> Poder entrelazado con el de la propia soberana, limitado en reconocimiento independiente por la misma opacidad que rodea a toda la corte de la Noche Sin Fin.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row46" onclick="toggleSheet('sheet46','row46')">
+    <div class="rn">46<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El General de las Raíces</div>
+      <div class="row-title">«La Espada de la Reina» · Elfos Oscuros</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos Oscuros (Piso 36 — Noche Sin Fin)</span>
+        <span class="rtag rtag-pa">PA: Sombra / Raíz de Guerra</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 760</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet46" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #46 · ALTO RANKER · ELFOS OSCUROS</span>
+    <h2 class="char-name">El General de las Raíces</h2>
+    <div class="char-epithet">«La Espada de la Reina» · Elfos Oscuros</div>
+    <div class="char-quote">"La Reina protege el árbol. Yo protejo todo lo demás que crece bajo su sombra."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos Oscuros</span><span class="ctag">Comandante militar de la Reina</span><span class="ctag">PA: Sombra / Raíz de Guerra</span>
+      <span class="ctag">Nombre no público, igual que su soberana</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Así como la Reina de la Noche Sin Fin nunca comparte su nombre con quien no ha ganado su confianza, su General sigue la misma costumbre por deferencia directa a ella. Es el comandante de todos los guardianes que protegen el bosque de la Reina, y la única figura del Piso 36 con autoridad para movilizar tropas élficas oscuras sin consultarla primero, siempre que la amenaza sea inmediata.</p>
+      <p>Su estilo de combate combina sombra y raíz de guerra —una variante militar de la Voz de las Raíces que la propia Reina emplea con fines defensivos y de percepción. En sus manos, esa misma conexión se convierte en un arma capaz de inmovilizar a un ejército entero desde el subsuelo antes de que note que está siendo atacado.</p>
+      <p class="hl">Su puesto refleja poder militar de primer nivel, contenido por la misma opacidad estructural que limita al Buró en su evaluación de toda la corte de la Reina de los Elfos Oscuros.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.850</span><span><b>PA</b> 760</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌳 Raíz de Guerra</div>
+      <div class="ab-meta">Radio 18 m · PA: 45</div>
+      <div class="ab-desc">Raíces surgen del suelo bajo hasta 4 objetivos. SAL FUE CD 28 o quedan Sujetos e Incapacitados durante 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌑 Golpe de Sombra Doble</div>
+      <div class="ab-meta">PA: 30 · 2 ataques</div>
+      <div class="ab-desc">Cada golpe: <b>7d10+FUE cortante + 3d10 oscuridad</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Autoridad de Campo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede movilizar a cualquier guardián del bosque de la Reina sin necesidad de su autorización previa, siempre que exista una amenaza inmediata confirmada.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕳️ Emboscada desde la Raíz</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras esté oculto entre raíces o vegetación densa, sus ataques contra objetivos que no lo hayan detectado tienen ventaja automática.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espadas Gemelas de Raíz Oscura (Legendario)</b> — insignia de su cargo; solo puede empuñarlas quien la Reina reconozca como su General</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 36).</b> Poder militar de primer nivel, limitado en reconocimiento por la misma opacidad estructural que rodea a toda la corte de la Reina de los Elfos Oscuros.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row26" onclick="toggleSheet('sheet26','row26')">
+    <div class="rn">26<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">La Vidente de la Noche Sin Fin</div>
+      <div class="row-title">«Los Ojos de la Reina» · Elfos Oscuros</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos Oscuros (Piso 36)</span>
+        <span class="rtag rtag-pa">PA: Presagio / Sombra Profunda</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 830</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet26" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #26 · ALTO RANKER · ELFOS OSCUROS</span>
+    <h2 class="char-name">La Vidente de la Noche Sin Fin</h2>
+    <div class="char-epithet">«Los Ojos de la Reina» · Elfos Oscuros</div>
+    <div class="char-quote">"El General protege el cuerpo de nuestra Reina. Yo protejo su futuro. De los dos trabajos, el mío es el que nunca termina."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos Oscuros</span><span class="ctag">Vidente personal de la Reina</span><span class="ctag">PA: Presagio / Sombra Profunda</span>
+      <span class="ctag">Nombre no público, igual que el resto de la corte</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Tercera figura de la corte de la Reina en aparecer en este registro, tras la propia soberana y el General de las Raíces, la Vidente cumple un rol que ninguna otra corte élfica de la Torre replica exactamente igual: interpreta los presagios que emergen de las raíces más profundas del árbol de la Reina, las mismas que descienden más allá de lo que el Piso 36 debería permitir físicamente.</p>
+      <p>Su relación con la Reina es de confianza absoluta y silenciosa —rara vez habla en presencia de otros, dejando que sea la propia soberana quien decida qué presagios compartir y con quién. Sigue, como el resto de su corte, la costumbre de no revelar su nombre verdadero a nadie que no haya ganado esa confianza.</p>
+      <p class="hl">Su puesto refleja poder de presagio y manipulación de sombra profunda de primer nivel, limitado en reconocimiento por el mismo secretismo estructural que rodea a toda la corte de la Noche Sin Fin.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.700</span><span><b>PA</b> 830</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔮 Presagio de la Raíz Profunda</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Revela un evento futuro probable relacionado con una amenaza a la corte de la Reina. La información es veraz, pero siempre fragmentaria.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌑 Sombra Profunda</div>
+      <div class="ab-meta">Radio 18 m · PA: 40</div>
+      <div class="ab-desc">Extingue toda luz mágica y no mágica en el área. Los enemigos sin visión en la oscuridad sufren desventaja en ataques.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕳️ Golpe desde el Presagio</div>
+      <div class="ab-meta">PA: 30 · requiere presagio activo de este combate</div>
+      <div class="ab-desc"><b>8d10 psíquico + 4d10 oscuridad</b>. Solo puede usarse contra un objetivo cuya acción fue predicha por Presagio de la Raíz Profunda este mismo combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👁️ Ojos que No Duermen</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca puede ser sorprendida. Ventaja permanente en pruebas de Percepción dentro del territorio de la Reina.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Velo de la Raíz Profunda (Legendario)</b> — potencia todos sus presagios; jamás se lo retira en público</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 36).</b> Poder de presagio y sombra de primer nivel, limitado en reconocimiento por el mismo secretismo estructural de toda la corte de la Noche Sin Fin.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Elfos y Elfos Oscuros · 8 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

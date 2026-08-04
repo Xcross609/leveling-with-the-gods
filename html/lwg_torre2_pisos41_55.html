@@ -1,0 +1,496 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.2rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:11px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1rem}
+.orn{text-align:center;font-size:14px;color:#1A56BD;margin:.6rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#1A56BD;border-bottom:1px solid #E8F0FE;padding-bottom:3px;margin:1.8rem 0 .7rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-secondary);margin:1rem 0 .4rem}
+@media(prefers-color-scheme:dark){.h1{color:#93B8F5;border-bottom-color:#0D2451}.orn{color:#93B8F5}}
+
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #1A56BD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.85rem 1.1rem;margin:1rem 0;font-style:italic;font-size:13.5px;color:var(--color-text-secondary);line-height:1.8}
+.read-aloud .label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1A56BD;margin-bottom:.4rem;display:block;font-style:normal}
+@media(prefers-color-scheme:dark){.read-aloud .label{color:#93B8F5}}
+.read-aloud.key{border-left-color:#993C1D}
+.read-aloud.key .label{color:#993C1D}
+
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1A56BD;margin-bottom:.5rem}
+.rule-box p,.rule-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.rule-box.key .rb-title{color:#993C1D}
+
+.dm-box{border:1px dashed #534AB7;border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-secondary)}
+.dm-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.dm-title{color:#AFA9EC}}
+.dm-box p,.dm-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.dm-box ul{padding-left:1.1rem}
+.dm-box strong{color:var(--color-text-primary)}
+
+.boss-box{border:1.5px solid #993C1D;border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.boss-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#993C1D;margin-bottom:.5rem}
+.boss-box p,.boss-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.boss-box ul{padding-left:1.1rem}
+.boss-box strong{color:var(--color-text-primary)}
+
+.oculta-box{border-left:3px solid #0F6E56;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.7rem 1rem;margin:.6rem 0}
+.oculta-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F6E56;margin-bottom:.3rem;display:block}
+.oculta-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.3rem}
+.oculta-box p:last-child{margin-bottom:0}
+.oculta-box strong{color:var(--color-text-primary)}
+
+.stat-block{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.sb-head{background:#E8F0FE;padding:.5rem .9rem}
+.sb-head.rojo{background:#FAECE7}
+@media(prefers-color-scheme:dark){.sb-head{background:#0D2451}.sb-head.rojo{background:#4A1B0C}}
+.sb-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#1A56BD}
+.sb-name.rojo{color:#993C1D}
+@media(prefers-color-scheme:dark){.sb-name{color:#93B8F5}.sb-name.rojo{color:#F5C4B3}}
+.sb-type{font-size:11.5px;font-style:italic;color:var(--color-text-secondary)}
+.sb-body{padding:.7rem .9rem}
+.sb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:.4rem 0}
+.sb-stat{text-align:center;background:var(--color-background-secondary);border-radius:4px;padding:.3rem .2rem}
+.sb-stat-l{font-family:'Cinzel',serif;font-size:8.5px;color:var(--color-text-tertiary);text-transform:uppercase}
+.sb-stat-v{font-size:12.5px;font-weight:700}
+.sb-row{font-size:12.5px;padding:.15rem 0;border-bottom:.5px solid var(--color-border-tertiary);line-height:1.5;color:var(--color-text-secondary)}
+.sb-row:last-child{border-bottom:none}
+.sb-row strong{color:var(--color-text-primary)}
+.sb-trait{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.35rem}
+.sb-trait strong{color:var(--color-text-primary);font-style:italic}
+
+/* piso headers */
+.piso-header{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem;border-radius:var(--border-radius-lg);margin:2rem 0 .8rem;border:.5px solid}
+.ph-celestial{background:#E8F0FE;border-color:#93B8F5}
+.ph-neutral{background:var(--color-background-secondary);border-color:var(--color-border-tertiary)}
+.ph-key{background:#E8F0FE;border-color:#1A56BD;border-width:1px}
+.ph-boss{background:#FAECE7;border-color:#993C1D;border-width:1.5px}
+@media(prefers-color-scheme:dark){
+.ph-celestial{background:#0D2451;border-color:#1A56BD}
+.ph-key{background:#0D2451;border-color:#93B8F5}
+.ph-boss{background:#4A1B0C;border-color:#993C1D}
+}
+.piso-num{font-family:'Cinzel',serif;font-size:24px;font-weight:700;flex-shrink:0;min-width:40px}
+.pn-c{color:#1A56BD}
+.pn-g{color:var(--color-text-tertiary)}
+.pn-b{color:#993C1D}
+@media(prefers-color-scheme:dark){.pn-c{color:#93B8F5}.pn-b{color:#F5C4B3}}
+.piso-meta{flex:1}
+.piso-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:.15rem}
+.piso-sub{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.piso-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.25rem}
+
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tg{background:#E8F0FE;color:#1A56BD}.tc{background:#FAECE7;color:#993C1D}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}
+@media(prefers-color-scheme:dark){.tg{background:#0D2451;color:#93B8F5}.tc{background:#4A1B0C;color:#F5C4B3}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}}
+
+.caos-seed{border:1px dashed #3C3489;border-radius:var(--border-radius-md);padding:.6rem .9rem;margin:.7rem 0;background:var(--color-background-secondary);font-size:12.5px;color:var(--color-text-secondary);line-height:1.6}
+.caos-seed-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3C3489;margin-bottom:.3rem;display:block}
+@media(prefers-color-scheme:dark){.caos-seed-label{color:#AFA9EC}}
+.fn{font-size:11.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.6rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Torre II · Narración completa para el DM · Canónico D&D 5e/2024</p>
+<div class="ch-title">Pisos 41 al 55 — El Reino Celestial</div>
+<div class="ch-sub">El gremio más poderoso de los pisos intermedios · Los Tres Niños Preciosos · El Piso 50 y el sello de Son OhGong</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<!-- PISO 41 NEUTRAL -->
+<div class="piso-header ph-neutral">
+<div class="piso-num pn-g">41</div>
+<div class="piso-meta">
+<div class="piso-name">⬜ La Puerta del Cielo — Sexta Frontera Neutral</div>
+<div class="piso-sub">Entre los Dragones y el Reino Celestial · La última calma antes del gremio más peligroso del Tramo Alto</div>
+<div class="piso-tags"><span class="tag td">Neutral</span><span class="tag td">Información crítica · Preparación</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 41</span>
+La diferencia con los pisos anteriores es atmosférica antes de ser visual. El aire pesa más. No de forma opresiva — de forma específica, como cuando uno se acerca al mar antes de verlo y el cuerpo lo sabe antes de que los ojos lo confirmen. Algo grande está cerca.<br><br>
+El Piso 41 es un piso de llanura abierta, sin vegetación significativa, con el cielo permanentemente cubierto de nubes que no son nubes normales: son formaciones de PA azul denso que se mueven con demasiada regularidad para ser fenómenos meteorológicos naturales. Son las nubes del Reino Celestial, y el grupo está viéndolas desde abajo por primera vez.<br><br>
+Hay una única estructura en el piso: una posada grande llamada "La Última Tierra". Sus paredes tienen mensajes de Jugadores que pasaron aquí de camino al bloque siguiente — nombres, advertencias, bromas, instrucciones. El más repetido, en distintos idiomas y escrituras: <em>"No os fiéis de la hospitalidad del Cielo."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 41 — Lo que el grupo necesita saber antes de entrar al Reino Celestial</p>
+<p>El tabernero de La Última Tierra lleva décadas recopilando información de todo grupo que pasa. Vende lo que sabe a precio justo. <strong>Información disponible por 200 PT cada pieza:</strong></p>
+<ul>
+<li><em>"El Reino Celestial parece un gremio normal pero no lo es. El Jade Emperador lleva siglos controlando quién pasa y quién no. Y quién no pasa... desaparece de los registros con una eficiencia que los Administradores deberían investigar pero no investigan."</em></li>
+<li><em>"Los Tres Niños Preciosos gobiernan el Piso 44. Amaterasu, Tsukuyomi y Susanoo — hermanos que subieron juntos y que en algún punto dejaron de ser lo que eran. Ahora el Jade Emperador los usa como guardianes."</em></li>
+<li><em>"El Piso 50 es el cementerio de los buenos. Los Jugadores con más talento de cada generación mueren ahí. Siempre hay una explicación oficial. La explicación siempre es convincente. Y siempre es falsa."</em></li>
+<li><em>"Hay algo sellado bajo la Montaña de los Cinco Elementos en el Piso 50. Nadie sabe qué es. Los que lo saben no hablan."</em> (Esta pieza cuesta 500 PT — el tabernero la guarda aparte).</li>
+</ul>
+<p><strong>Prueba del Piso 41:</strong> No hay Prueba de combate. El Kit notifica: <em>"Recopilad lo que necesitéis. El siguiente piso no ofrece segundas oportunidades de preparación."</em> Calificación: Suficiente por entrar al Piso 42. Notable si el grupo compra al menos tres piezas de información. Excelente si compran las cuatro incluyendo la del sello.</p>
+</div>
+
+<!-- PISO 42 -->
+<div class="piso-header ph-celestial">
+<div class="piso-num pn-c">42</div>
+<div class="piso-meta">
+<div class="piso-name">☁️ Las Tierras Altas del Cielo — La Entrada al Reino Celestial</div>
+<div class="piso-sub">El primer piso del bloque · La sonrisa del Reino Celestial · El protocolo que no es opcional</div>
+<div class="piso-tags"><span class="tag tg">Reino Celestial</span><span class="tag td">Diplomacia · Protocolo</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 42</span>
+Bienvenidos al Cielo.<br><br>
+No es una metáfora. El Piso 42 es literalmente el cielo — un mundo de plataformas de nube compactada a una altura donde la tierra de los pisos anteriores no es visible. La luz es perpetuamente dorada, de ese tono específico que recuerda al atardecer pero que aquí es constante. La arquitectura es de un blanco que duele mirar directamente bajo cierta ángulo de luz, con detalles de oro y jade en cada superficie.<br><br>
+Es hermoso. Con la perfección calculada de algo diseñado para serlo.<br><br>
+Un funcionario celestial — túnica azul, tablilla de jade en las manos, expresión de alguien que lleva siglos siendo amable de forma profesional — se acerca al grupo con la inclinación exacta que corresponde a su rango calculado según el PA que el Reino Celestial detectó en el grupo al cruzar la frontera.<br><br>
+<em>"Bienvenidos al Reino Celestial. Se les ha asignado rango de visitantes de Nivel Tres. Tienen permiso de tránsito por los pisos 42 al 48. El acceso a los Pisos 49 y 50 requiere autorización especial. El protocolo estándar del Reino Celestial se encuentra en el Kit de Jugador. Su cumplimiento no es opcional."</em><br><br>
+El Kit vibra. Efectivamente, hay un documento de doce páginas titulado "Protocolo de Visitantes del Reino Celestial". Doce páginas.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 42 — El Protocolo como mecánica</p>
+<p>El Reino Celestial tiene un sistema de reglas de comportamiento que afecta mecánicamente a los Jugadores durante todo el bloque. No son imposibles de seguir — son simplemente restrictivas y diseñadas para que sea fácil violarlas sin darse cuenta.</p>
+<p><strong>Las cinco reglas del Protocolo que tienen efecto mecánico:</strong></p>
+<ol>
+<li><strong>Reverencia al rango superior:</strong> Ante cualquier ser del Reino Celestial de nivel equivalente superior al grupo, debe hacerse una inclinación al saludar. Sin cumplir esto, el ser tratado puede reportar una falta menor — tres faltas menores = −1 Reputación con el Reino Celestial.</li>
+<li><strong>No uso de PA de Oscuridad en espacios cerrados del Reino Celestial:</strong> Detectado automáticamente. Primera vez: advertencia. Segunda: expulsión del piso en curso. Sin excepciones.</li>
+<li><strong>No combate sin declaración previa:</strong> Atacar a cualquier ser del Reino Celestial sin una declaración formal de combate (que puede hacerse verbalmente) activa Penalización del Sistema.</li>
+<li><strong>Peticiones directas al Jade Emperador solo a través de intermediario:</strong> Nadie se dirige al Jade Emperador directamente. Todo pasa por el Canciller. Ignorar esto garantiza una audiencia denegada permanentemente en este ciclo de la Torre.</li>
+<li><strong>Los asuntos del Cielo no se discuten fuera del Cielo:</strong> Información obtenida dentro del bloque del Reino Celestial no puede compartirse en los pisos anteriores sin permiso formal. No tiene consecuencia mecánica directa — pero el Reino Celestial sí lo sabe.</li>
+</ol>
+<p><strong>La Prueba del Piso 42:</strong> Completar el registro de visitantes sin cometer ninguna falta de protocolo. Parece simple pero requiere que el grupo lea el documento del Kit. Calificación: Suficiente si pasan el registro. Notable si no cometen ninguna falta en todo el proceso. Excelente si algún miembro del grupo detecta una cláusula del Protocolo que no está en el documento oficial del Kit (PER CD 16 — hay una decimotercera regla no escrita que el funcionario evalúa sin anunciar: no hacer preguntas sobre el Piso 50 antes del Piso 48).</p>
+</div>
+
+<!-- PISO 43 -->
+<div class="piso-header ph-celestial">
+<div class="piso-num pn-c">43</div>
+<div class="piso-meta">
+<div class="piso-name">☁️ El Jardín de los Melocotones Celestiales — El Huerto Divino</div>
+<div class="piso-sub">Los Melocotones de la Inmortalidad · La tentación más calculada del bloque</div>
+<div class="piso-tags"><span class="tag tg">Reino Celestial</span><span class="tag td">Exploración · Tentación</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 43</span>
+El olor llega antes que la vista. Dulce, complejo, con una nota de PA que el cuerpo reconoce como beneficiosa antes de que la mente procese por qué. El Jardín de los Melocotones Celestiales es un huerto de proporciones imposibles — miles de árboles de melocotones cargados de fruta que emite su propia luz suave y dorada.<br><br>
+Una mujer de bata blanca y expresión de absoluta calma supervisa el jardín con la atención relajada de alguien que lleva siglos haciendo algo que ya domina completamente. Es la Guardiana del Jardín. Cuando ve al grupo, no los saluda — simplemente señala un cartel junto a la entrada: <em>"Los visitantes autorizados de Nivel Tres tienen permiso de observar. No de tocar. No de comer. No de llevarse nada."</em><br><br>
+Y desde los árboles más cercanos, el olor de los melocotones se intensifica un grado más.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 43 — Los Melocotones de la Inmortalidad</p>
+<p>Los Melocotones de la Inmortalidad del Jardín Celestial son canónicos en la novela: Son OhGong comió todos los melocotones del Huerto Divino, lo que le otorgó PA Infinito. En esta Torre, los melocotones no están disponibles para los visitantes — pero su presencia tiene efectos pasivos sobre cualquier personaje que pase tiempo en el jardín.</p>
+<p><strong>Efecto pasivo (automático):</strong> Por cada hora completa pasada en el jardín, el personaje recupera 5 PA adicionales al recuperar PA de cualquier forma. Este efecto dura hasta que el personaje sale del bloque del Reino Celestial.</p>
+<p><strong>La tentación:</strong> Los melocotones están al alcance de la mano. Comer uno requiere ignorar el cartel y a la Guardiana. Un melocotón comido otorga: +2 permanente al modificador de CON, elimina la necesidad de descansos cortos para recuperar PA durante 24 horas, y sube un nivel de rango de cualquier Habilidad activa actualmente en proceso de mejora. Precio: falta grave de protocolo (+2 al contador de faltas), la Guardiana reporta el incidente al Canciller, y durante el resto del bloque el grupo es "observado activamente" — Nivel de Vigilancia sube a 3 (Capítulo III de la Guía del DM).</p>
+<p><strong>Prueba del Piso 43:</strong> Permanecer en el jardín durante el tiempo designado (2 horas de tiempo del juego) sin tocar ningún melocotón. Calificación: Suficiente si nadie toca ninguno. Notable si además el grupo encuentra la sección del jardín donde crecen los melocotones que el Jardín no anuncia — los melocotones negros, en el sector norte, que nadie menciona y que el cartel no describe (PER CD 15). Los melocotones negros no son Melocotones de Inmortalidad — son los que resultaron de un experimento del Creador de Quimeras con la semilla original. El Kit los cataloga como "PA de origen desconocido". Comerlos tiene efectos impredecibles y el DM determina el resultado según el Atributo del personaje.</p>
+</div>
+
+<div class="caos-seed">
+<span class="caos-seed-label">🔮 Solo para el DM — Semilla de Caos Insensato · Piso 43</span>
+Los melocotones negros del sector norte del jardín son la quinta semilla activa. No son un experimento del Creador de Quimeras — ese es el origen que el Reino Celestial registró porque es la explicación que el Jade Emperador aprobó. En realidad, crecieron solos en el sector norte hace siglos, sin que nadie los sembrara. Su PA de "origen desconocido" corresponde al mismo patrón de firma que el grupo encontró en el material no catalogado de los pisos anteriores. El Jade Emperador lo sabe. Decidió callarlo. Los melocotones negros son el PA de Caos Insensato filtrándose a través del sistema del Jardín Celestial. Explicación alternativa para los jugadores: contaminación de PA del Creador de Quimeras que el Reino Celestial no pudo erradicar completamente.
+</div>
+
+<!-- PISO 44 -->
+<div class="piso-header ph-boss">
+<div class="piso-num pn-b">44</div>
+<div class="piso-meta">
+<div class="piso-name">⚔️ El Dominio de los Tres Niños Preciosos — Gobernantes del Piso 44</div>
+<div class="piso-sub">Amaterasu · Tsukuyomi · Susanoo · El poder que rivaliza con el Olimpo</div>
+<div class="piso-tags"><span class="tag tc">Alto Peligro</span><span class="tag tg">Reino Celestial</span><span class="tag td">Diplomacia · Combate potencial</span></div>
+</div>
+</div>
+
+<div class="read-aloud key">
+<span class="label">📖 Narración de llegada al Piso 44 — los tres hermanos</span>
+El Piso 44 tiene una calidad diferente a los anteriores del bloque. Donde los pisos 42 y 43 tienen la perfección calculada de algo diseñado para impresionar, el Piso 44 tiene la perfección de algo que simplemente es excepcional sin necesidad de demostrarlo.<br><br>
+Tres soles. No como el bloque egipcio con dos soles en el mismo cielo — aquí hay tres focos de luz distintos en tres puntos cardinales del cielo, cada uno de un color diferente: blanco intenso al este (Amaterasu), plateado al oeste (Tsukuyomi) y ausente al norte donde hay solo una tormenta permanente que ilumina desde dentro (Susanoo).<br><br>
+El territorio está dividido según esos tres focos. El tercio del este tiene la arquitectura del templo solar japonés. El tercio del oeste tiene la arquitectura del templo lunar. El tercio del norte está constantemente bajo la tormenta de Susanoo — tormentas de PA de Trueno que los habitantes locales han aprendido a vivir con la naturalidad de quien vive junto al mar.<br><br>
+Ninguno de los tres hermanos sale a recibir al grupo. Tienen gente para eso.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Los Tres Niños Preciosos — Mecánica del Piso 44</p>
+<p><strong>Canónico:</strong> Los Tres Niños Preciosos fueron compañeros de ascenso que subieron juntos desde el inicio y ganaron el control del Piso 44. Su poder combinado con sus Tesoros Sagrados es comparable al del Olimpo. En algún punto de su historia, el Jade Emperador los corrompió — dejaron de ser guerreros independientes para convertirse en guardianes del Reino Celestial. La corrupción no fue violenta: fue gradual, como todas las corrupciones del Jade Emperador.</p>
+<p><strong>La situación actual en esta Torre:</strong> El proceso de corrupción está en marcha pero no completo. Los tres hermanos todavía tienen fragmentos de su identidad original. El grupo llega en un momento en que esa tensión interna es perceptible para quien sepa leerla.</p>
+<p><strong>Los tres hermanos como PNJ:</strong></p>
+<ul>
+<li><strong>Amaterasu</strong> (Diosa del Sol): La más cercana al Jade Emperador de los tres. Actúa según el protocolo del Reino Celestial con una rigidez que parece convicción pero que un PER CD 17 revela como ansiedad. Nivel equivalente 65. PA de Luz Solar — sus ataques causan daño de Radiante que ignora resistencias de PA de Oscuridad.</li>
+<li><strong>Tsukuyomi</strong> (Dios de la Luna): El más silencioso. No habla a menos que le hablen directamente, y cuando habla lo hace con la precisión de quien elige cada palabra. PER CD 14 para notar que sus ojos siguen al grupo durante toda la interacción con Amaterasu — él los evalúa mientras su hermana habla. Nivel equivalente 62. PA de Luz Lunar — efectos de confusión y atracción gravitacional.</li>
+<li><strong>Susanoo</strong> (Dios de la Tormenta): El único de los tres que habla primero. Sale de su sector norte sin protocolo, cruza al sector de Amaterasu como si no existiera la división, y mira al grupo con la actitud directa de alguien que ya decidió lo que piensa de ellos antes de conocerlos. Nivel equivalente 68. PA de Tormenta — los ataques más destructivos de área del bloque. <em>Nota importante para el DM: Susanoo tiene una mazmorra oculta que el grupo puede haber desbloqueado en el Piso 26 con su llave. Si tienen esa llave, Susanoo lo nota inmediatamente y su actitud hacia el grupo cambia de evaluativa a genuinamente curiosa.</em></li>
+</ul>
+<p><strong>La Prueba del Piso 44 — "Los Tres Tesoros":</strong> El grupo debe obtener la aprobación de los tres hermanos para continuar al Piso 45. Cada hermano tiene una condición diferente:</p>
+<ul>
+<li><em>Amaterasu</em> pide que el grupo complete un ejercicio de ritual de luz — básicamente una demostración de conocimiento del protocolo del Reino Celestial. Nada físico. Solo protocolo. Fácil si el grupo aprendió bien en el Piso 42.</li>
+<li><em>Tsukuyomi</em> pide que el grupo responda a una pregunta sin mentir — la misma pregunta que la Administradora del Piso 95 hará en pisos futuros: <em>"¿Por qué seguís subiendo?"</em> El DM lo nota.</li>
+<li><em>Susanoo</em> pide un combate. No para evaluar si el grupo puede ganarle — para ver cómo se mueven. Dura exactamente hasta que él lo decide parar. El grupo no puede ganar este combate (nivel 68 equivalente). Pueden aguantar más o menos tiempo, lo que determina la calificación.</li>
+</ul>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — La grieta en la lealtad de Susanoo</span>
+<p>Si el grupo tiene la llave de la Mazmorra de Susanoo del Piso 26, después del combate Susanoo los mira de forma diferente. Les habla en privado, lejos de Amaterasu: <em>"¿Cómo llegasteis a eso?"</em> Si el grupo explica que fue la recompensa del Coliseo del Piso 1 — el Coliseo de Hefesto — Susanoo hace una pausa larga. <em>"El Coliseo de Hefesto. No el Coliseo del Reino Celestial."</em> Otra pausa. <em>"El Jade Emperador lleva décadas diciendo que ese Coliseo es nuestro. No lo es."</em> No dice más. Pero en el Piso 49, cuando el grupo esté a punto de ser bloqueado en su acceso al Piso 50, Susanoo recordará esta conversación. <strong>Calificación del piso: Excelente si los tres hermanos aprueban. Mítico si además se activa la conversación privada con Susanoo.</strong></p>
+</div>
+
+<!-- PISOS 45-48 RESUMEN NARRATIVO -->
+<div class="h1">Pisos 45 al 48 — Los Pisos Intermedios del Reino Celestial</div>
+
+<div class="piso-header ph-celestial">
+<div class="piso-num pn-c">45</div>
+<div class="piso-meta">
+<div class="piso-name">☁️ El Palacio del Canciller — La Burocracia del Cielo</div>
+<div class="piso-sub">Li Jing · El Pagoda-Bearing Heavenly King · El segundo hombre del Reino Celestial</div>
+<div class="piso-tags"><span class="tag tg">Reino Celestial</span><span class="tag td">Política · Negociación</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+El Palacio del Canciller es el verdadero centro de poder operativo del Reino Celestial — no el trono del Jade Emperador (que existe en el Piso 50) sino esta estructura de múltiples torres donde Li Jing, el Pagoda-Bearing Heavenly King, co-fundador del gremio junto al Jade Emperador, gestiona la administración diaria del bloque.<br><br>
+Li Jing es todo lo que el Jade Emperador no es en términos de presencia: visible, accesible, directo. Recibe al grupo él mismo, sin funcionarios intermediarios. No porque sea informal — sino porque controlar quién tiene acceso directo al canciller es la forma más eficiente de gestionar la información que entra al Palacio.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 45 — Li Jing y el acceso al Piso 50</p>
+<p>Li Jing es el único camino oficial para obtener autorización de acceso a los Pisos 49 y 50. No existe otro canal. Lo que Li Jing pide a cambio de esa autorización varía según el grupo — él tiene acceso a toda la información del Reino Celestial y sabe exactamente qué necesita cada grupo para resultar útil.</p>
+<p><strong>Lo que Li Jing pide a este grupo específico:</strong> Algo que el grupo ya tiene y que él quiere. El DM elige basándose en el historial del grupo:
+<ul>
+<li>Si tienen el fragmento del Archivo de Thoth del Piso 17: Li Jing lo quiere. El DM decide si la transacción es justa o si Li Jing ofrece menos de lo que el objeto vale.</li>
+<li>Si tienen el medallón del Piso 36: Li Jing finge no reconocerlo. Pero una tirada de PER CD 16 revela que su expresión cambia por un segundo cuando lo ve.</li>
+<li>Si no tienen ningún objeto de interés: Li Jing pide que completen una misión en los Pisos 46-47 que el Reino Celestial no puede hacer directamente sin comprometerse políticamente.</li>
+</ul></p>
+<p><strong>Prueba del Piso 45:</strong> Negociar con Li Jing un acuerdo para acceder a los Pisos 49 y 50 que no sacrifique nada que el grupo no pueda permitirse perder. Calificación basada en qué tantos de sus recursos entrega el grupo por el acceso: cuantos menos entrega, mayor la calificación — pero menor la calificación, más restricciones en el acceso obtenido.</p>
+</div>
+
+<div class="piso-header ph-celestial">
+<div class="piso-num pn-c">46</div>
+<div class="piso-meta">
+<div class="piso-name">☁️ Las Torres de los Generales Celestiales — El Ejército del Cielo</div>
+<div class="piso-sub">Los generales que obedecen · Y los que esperan una razón para dejar de hacerlo</div>
+<div class="piso-tags"><span class="tag tg">Reino Celestial</span><span class="tag tc">Combate · Intriga</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración compacta del Piso 46</span>
+Las Torres de los Generales del Ejército Celestial — un piso de instalaciones militares permanentes. Los generales entrenan aquí entre campañas. El grupo que completó la misión de Li Jing llega con una credencial que les abre puertas en este piso. Lo que encuentran: un ejército altamente eficiente con una fractura interna que nadie discute en voz alta. Un grupo de generales jóvenes que sirven al Jade Emperador por obligación, no por convicción. Y un general anciano — el Jinhurak canónico — que es leal al gremio pero no al Jade Emperador en particular, y que entiende la diferencia.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 46 — Prueba: "El Ejercicio de los Generales"</p>
+<p>La Prueba del Piso 46 es un ejercicio militar simulado donde el grupo debe liderar a un escuadrón de generales jóvenes contra una posición defensiva controlada por el general anciano. No es un combate a vida o muerte — es un ejercicio con reglas claras. El DM gestiona el combate en escala táctica (posiciones, órdenes, movimiento de unidades) en lugar de combate individual turno a turno. El grupo da órdenes; los generales las ejecutan o las cuestionan según su relación con el protocolo.</p>
+<p>La condición oculta: Jinhurak, el general anciano que defiende la posición, no intenta ganar el ejercicio. Está evaluando si el grupo puede ver que él les está dejando opciones abiertas deliberadamente. Si el grupo nota esto (INT CD 15) y actúa de acuerdo — tomando la ruta que Jinhurak les deja libre sin que él lo anuncie — el ejercicio termina con el general anciano haciendo una pausa y diciendo: <em>"Hacía décadas que nadie lo veía."</em> Y en el Piso 49, Jinhurak les enviará un mensaje.</p>
+</div>
+
+<div class="piso-header ph-celestial">
+<div class="piso-num pn-c">47</div>
+<div class="piso-meta">
+<div class="piso-name">☁️ El Lago del Dragón del Cielo — El Guardián de las Aguas Celestes</div>
+<div class="piso-sub">El dragón que custodia el acceso al Piso 48 · Y la leyenda del Jugador que lo despertó</div>
+<div class="piso-tags"><span class="tag tg">Reino Celestial</span><span class="tag tc">Combate · Enigma</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 47</span>
+Un lago de agua de PA azul claro del tamaño de un mar interior. En su centro, visible cuando el ángulo de luz es correcto, una forma que duerme en el fondo — demasiado grande para ser una criatura convencional, demasiado tranquila para ser una amenaza activa. El Dragón del Cielo lleva aquí desde que el Reino Celestial tomó posesión del bloque. Nadie lo despertó en generaciones. Algunos Jugadores intentaron cruzar el lago sin despertarlo. La mayoría lo consiguió. Los que no consiguieron no dejaron registro de por qué no.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 47 — "No Despertéis al Dragón"</p>
+<p>El lago tiene dos rutas de cruce hacia el Piso 48: la superficial (navegación en barca, ruidosa, 30 minutos) y la submarina (natación silenciosa bajo el nivel donde el Dragón duerme, 2 horas con equipo de respiración o PA de Agua). La ruta superficial despierta al Dragón si el grupo hace ruido en el segmento central del lago (AGI CD 14 para cruzar el segmento central en silencio — fallo = el Dragón se mueve). La ruta submarina no despierta al Dragón pero tiene sus propias criaturas menores.</p>
+<p><strong>Si el Dragón despierta:</strong> No ataca inmediatamente. Observa durante un turno. Si el grupo permanece completamente inmóvil ese turno, el Dragón los evalúa y decide que no son una amenaza — se vuelve a hundir. Si el grupo actúa de cualquier otra forma, el combate comienza. El Dragón del Cielo: CA 21, PG 280, nivel equivalente 70, Soplo de Agua Celeste (línea de 27 m, 14d6 de daño de Agua + Empapado, salvación DES CD 21 para mitad).</p>
+<p><strong>Condición oculta:</strong> El Dragón tiene una escama suelta visible cuando está en superficie. Si el grupo la recoge antes de que el Dragón vuelva a hundirse (acción de oportunidad en la única ronda en que el Dragón está en superficie), obtienen un objeto de rango Épico: la Escama del Dragón Celestial, que otorga resistencia permanente a daño de PA de Luz y PA de Agua. Calificación Mítico si recogen la escama sin haber combatido al Dragón.</p>
+</div>
+
+<div class="piso-header ph-celestial">
+<div class="piso-num pn-c">48</div>
+<div class="piso-meta">
+<div class="piso-name">☁️ El Pabellón de las Pruebas — Antesala del Piso 50</div>
+<div class="piso-sub">Las Pruebas de los Tres Candidatos · El sistema que selecciona quién llega al Piso 50</div>
+<div class="piso-tags"><span class="tag tg">Reino Celestial</span><span class="tag td">Triple Prueba · Sistema de selección</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 48</span>
+El Pabellón de las Pruebas es donde el Reino Celestial selecciona qué Jugadores tienen acceso al Piso 50. No todos los que llegan al Piso 48 pasan al 49. El sistema es explícito: solo los tres mejores del ciclo actual tienen acceso garantizado. Los demás esperan el siguiente ciclo — o buscan una entrada alternativa que oficialmente no existe.<br><br>
+El tablero en la entrada del Pabellón tiene los nombres de los candidatos actuales del ciclo. Hay dos nombres ya registrados. Falta uno.<br><br>
+El Kit de Jugador notifica: <em>"El tercer lugar del ciclo actual está disponible. Un miembro del grupo puede competir por él."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 48 — El Tercer Candidato</p>
+<p>Solo un miembro del grupo puede competir por el tercer puesto. El resto deberá encontrar otra forma de llegar al Piso 50 — la entrada alternativa que "oficialmente no existe" pero que el grupo puede descubrir si tiene los contactos adecuados (Susanoo del Piso 44, el mensaje de Jinhurak del Piso 46).</p>
+<p><strong>El concurso de candidatos:</strong> Tres pruebas — una de combate, una de protocolo celestial, una de enigma. El candidato del grupo compite contra los dos candidatos actuales (niveles equivalentes +6 y +8 al candidato del grupo). Cada prueba se resuelve con las mecánicas correspondientes.</p>
+<p><strong>La entrada alternativa:</strong> Si el grupo activó la conversación privada con Susanoo en el Piso 44, él les envía en el Piso 48 un mapa de un pasaje subterráneo que conecta el Piso 48 directamente con el Piso 49 sin pasar por el Pabellón. El pasaje es conocido por Susanoo porque lo usó él mismo en el pasado para escapar del Piso 50 antes de ser sellado. Si el grupo recibió el mensaje de Jinhurak del Piso 46, el general les confirma que el pasaje existe y que tiene una trampa en el tercer giro que desactiva con un código específico (que Jinhurak proporciona). Con ambas piezas de información, el grupo puede dividirse: el candidato oficial va por el Pabellón y el resto por el pasaje.</p>
+</div>
+
+<!-- PISO 49 -->
+<div class="piso-header ph-celestial">
+<div class="piso-num pn-c">49</div>
+<div class="piso-meta">
+<div class="piso-name">☁️ La Antesala del Cementerio — El Piso que Nadie Habita Mucho Tiempo</div>
+<div class="piso-sub">El piso previo al 50 · Los ecos de los Jugadores prometedores que no regresaron · La primera señal del Creador de Quimeras</div>
+<div class="piso-tags"><span class="tag tg">Reino Celestial</span><span class="tag tc">Peligro creciente</span><span class="tag td">Misterio</span></div>
+</div>
+</div>
+
+<div class="read-aloud key">
+<span class="label">📖 Narración de llegada al Piso 49</span>
+El Piso 49 no tiene habitantes permanentes. No porque sea inhabitable — es un piso perfectamente funcional del Reino Celestial, con instalaciones y servicios. No tiene habitantes permanentes porque nadie quiere vivir aquí.<br><br>
+La razón se siente antes de que el grupo pueda articularla. Hay algo en el ambiente de este piso que el sistema nervioso registra como señal de advertencia: el silencio es demasiado profundo, el PA ambiental tiene una cualidad levemente diferente, y en las instalaciones abandonadas del piso hay evidencia de ocupación reciente que nadie puede explicar porque nadie admite haber estado aquí.<br><br>
+En las paredes de una de las instalaciones, alguien grabó nombres. Docenas de ellos. Y al lado de cada nombre, una fecha. El grupo que mire las fechas y las compare con lo que saben de la historia del bloque notará el patrón: todos los nombres corresponden a Jugadores con talento excepcional. Todas las fechas corresponden a su llegada al Piso 50. Ninguno tiene una fecha de salida.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 49 — Mecánica de preparación y primera señal</p>
+<p>El grupo tiene acceso al Piso 49 durante el tiempo que necesite prepararse. La Prueba oficial del piso es superar el Piso 50 — el Piso 49 no tiene Prueba propia, es un área de preparación reconocida por el Sistema.</p>
+<p><strong>Lo que el grupo puede descubrir aquí:</strong></p>
+<ul>
+<li>La pared de nombres tiene una entrada reciente — tan reciente que la tinta todavía está algo fresca. El nombre es el de un Jugador del ciclo anterior al grupo. PER CD 12 para notarlo. INT CD 14 para reconocer que el nombre corresponde a alguien de quien el grupo pudo haber oído hablar en los primeros pisos del bloque.</li>
+<li>En el almacén de las instalaciones abandonadas hay equipo médico de PA de origen no identificado. No es equipo del Reino Celestial — es demasiado específico para eso. Es equipo diseñado para trabajar con anatomía modificada. El Kit lo cataloga como "equipo de investigación de PA biológico". No hay creador identificado en el equipo.</li>
+<li>La señal más inquietante: en una habitación del fondo, el suelo tiene marcas de arrastre. Algo fue movido aquí recientemente. Las marcas van hacia la pared norte. La pared norte es sólida. Pero PER CD 15 detecta una ligera diferencia de temperatura en un punto específico de esa pared — como si hubiera algo al otro lado que genera calor.</li>
+</ul>
+<p><strong>La primera señal del Creador de Quimeras:</strong> Si el grupo investiga la pared de temperatura anómala, encuentra un fragmento de material biológico de PA adherido a la superficie interior. El Kit lo analiza y muestra brevemente: <em>"Tejido biológico de PA. Origen: no catalogado. Característica: similar a tejido de criatura quimérica avanzada."</em> El análisis dura cuatro segundos y la información desaparece. El Kit no la guarda en el archivo del grupo. Solo el grupo que estaba mirando en ese momento lo vio.</p>
+</div>
+
+<!-- PISO 50 — EL MÁS IMPORTANTE -->
+<div class="piso-header ph-boss">
+<div class="piso-num pn-b">50</div>
+<div class="piso-meta">
+<div class="piso-name">🧬 El Cementerio del Cielo — El Piso 50 · Prueba Canónica</div>
+<div class="piso-sub">PISO QUINCUAGÉSIMO · El Creador de Quimeras en su forma completa · El sello de Son OhGong bajo la Montaña de los Cinco Elementos</div>
+<div class="piso-tags"><span class="tag tc">PISO DÉCIMO DEL TRAMO ALTO</span><span class="tag tg">Reino Celestial</span><span class="tag tc">JEFE FINAL CANÓNICO</span></div>
+</div>
+</div>
+
+<div class="read-aloud key">
+<span class="label">📖 Narración de llegada al Piso 50</span>
+El Piso 50 no se parece a ningún otro piso del Reino Celestial.<br><br>
+Donde los pisos anteriores tienen la perfección calculada del bloque, este piso tiene una calidad diferente: es un mundo construido para ser la joya del Reino Celestial, y lo fue. En algún momento del pasado. Lo que hay ahora es esa misma arquitectura, esa misma escala, pero con el silencio específico de algo que fue grande y que lleva mucho tiempo sin serlo del todo.<br><br>
+La ciudad principal del Piso 50 tiene edificios de una altura que supera todo lo que el grupo vio en el bloque. En el centro de la ciudad, visible desde cualquier punto, una montaña. No grande — enorme. Sus picos están sobre las nubes que el propio piso genera, y sus laderas tienen una composición de cinco capas de roca de colores distintos — cada una de un Atributo de PA diferente: tierra, fuego, agua, metal, madera. La Montaña de los Cinco Elementos.<br><br>
+Bajo esa montaña, algo está sellado.<br><br>
+El Kit notifica: <em>"Piso 50. Prueba activa. Esta Prueba no tiene formato único. El Sistema la ha generado para vosotros."</em><br><br>
+Y desde algún punto del piso que el grupo no puede localizar todavía, algo los observa. Algo que lleva mucho tiempo aquí. Algo que los conoce desde el Tutorial.
+</div>
+
+<div class="rule-box key">
+<p class="rb-title">El Piso 50 — Mecánica completa · La Prueba más mortífera antes del Piso 99</p>
+<p><strong>Estructura de la Prueba:</strong> El Piso 50 combina tres frentes que el grupo debe gestionar simultáneamente:</p>
+<p><strong>Frente 1 — La Prueba del Reino Celestial (oficial):</strong> El sistema del piso activa tres desafíos basados en el historial del grupo en el bloque — uno de combate (basado en el combate más difícil que el grupo tuvo en los pisos 42-49), uno de protocolo (el momento en que el grupo violó una regla celestial más significativa, aunque sea con calificación Suficiente), y uno de conocimiento (relacionado con algo que el grupo eligió no investigar en algún piso del bloque). El grupo debe superar los tres.</p>
+<p><strong>Frente 2 — El sello de Son OhGong:</strong> La Montaña de los Cinco Elementos tiene un sello activo que el grupo puede desactivar. El proceso requiere PA de cinco Atributos distintos aplicados simultáneamente en los cinco puntos cardinales de la base de la montaña — uno por personaje mínimo, o uno por personaje más aliados del piso que el grupo haya convencido de ayudar. El sello tarda 10 rondas en desactivarse. Durante esas 10 rondas, el Reino Celestial envía oleadas de guardias para detenerlo — porque liberar el sello va directamente contra las órdenes del Jade Emperador.</p>
+<p><strong>Frente 3 — El Creador de Quimeras:</strong> Aparece al finalizar el Frente 1 o cuando el grupo empieza el Frente 2, lo que ocurra primero. Esta es su forma completa — no la proyección del Tutorial, no la forma menor del Piso 49. La forma real.</p>
+</div>
+
+<div class="stat-block">
+<div class="sb-head rojo"><div class="sb-name rojo">El Creador de Quimeras — Forma Completa</div><div class="sb-type">Alto Ranker corrupcionado · Supervisor de Pruebas del Reino Celestial · Agente de Caos Insensato</div></div>
+<div class="sb-body">
+<div class="sb-row"><strong>CA</strong> 20 (campo de PA biológico) · <strong>PG</strong> 320 · <strong>Velocidad</strong> 9 m, vuelo 12 m · <strong>Nivel equivalente</strong> 75</div>
+<div class="sb-grid">
+<div class="sb-stat"><div class="sb-stat-l">FUE</div><div class="sb-stat-v">18 (+4)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">AGI</div><div class="sb-stat-v">20 (+5)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">CON</div><div class="sb-stat-v">22 (+6)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">PER</div><div class="sb-stat-v">24 (+7)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">INT</div><div class="sb-stat-v">26 (+8)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">PA</div><div class="sb-stat-v">120</div></div>
+</div>
+<div class="sb-trait"><strong>Análisis de Primera Vista (pasiva).</strong> El Creador de Quimeras recuerda a cada Jugador que encontró desde el Tutorial. Al ver al grupo, puede usar su acción de bonus para declarar el punto débil de un personaje específico: ese personaje tiene desventaja en salvaciones de CON durante el resto del combate. El Creador recuerda exactamente cómo luchó el grupo en el Tutorial.</div>
+<div class="sb-trait"><strong>Invocar Quimera (acción · 20 PA).</strong> Invoca una Quimera de Élite del Piso 50 — criatura biológica de PA de nivel equivalente 45. CA 16, PG 90. Si el Núcleo de Quimera del Piso 4 del Tutorial fue destruido por el grupo, las quimeras invocadas aquí tienen −20 PG al inicio del combate (el Creador lo sabe y lo menciona con algo que podría ser fastidio).</div>
+<div class="sb-trait"><strong>Modificación en Combate (acción · 30 PA).</strong> Elige un personaje objetivo — ese personaje realiza salvación de CON CD 20 o sufre una "modificación de emergencia": pierde acceso a una Habilidad activa aleatoria durante 3 turnos (la Habilidad no desaparece — el PA que la activa queda bloqueado temporalmente). El Creador puede usarlo máximo dos veces por combate.</div>
+<div class="sb-trait"><strong>Regeneración de PA (pasiva).</strong> El Creador de Quimeras recupera 15 PA al inicio de cada uno de sus turnos. Si Su PA llega a 0, pierde acceso a Invocar Quimera y Modificación en Combate pero sigue combatiendo físicamente.</div>
+<div class="sb-trait"><strong>Disolución al llegar a 0 PG.</strong> A diferencia de la proyección del Tutorial, esta forma sí puede ser derrotada permanentemente. Al llegar a 0 PG, el Creador de Quimeras tarda 2 turnos en disolverse completamente — durante esos 2 turnos sigue activo y puede usar Análisis de Primera Vista una última vez. Si el grupo le permite disolverse sin interrumpir el proceso, revela una pieza de información que el grupo no tenía: <em>"El Jade Emperador y yo no somos lo mismo. Yo sirvo a algo más antiguo que el Jade Emperador. Y ese algo también os conoce."</em></div>
+</div>
+</div>
+
+<div class="read-aloud key">
+<span class="label">📖 Narración del sello liberado — cuando los cinco puntos de la Montaña se activan</span>
+La montaña tiembla. No un temblor sísmico — un temblor de PA, desde el interior hacia afuera, como si algo muy grande dentro de ella estuviera despertando y su presencia sola fuera suficiente para mover toneladas de roca de los cinco elementos.<br><br>
+Las capas de la montaña — tierra, fuego, agua, metal, madera — se iluminan en secuencia desde la base hasta las nubes donde los picos se pierden. Cada capa tiene su color de PA: marrón, rojo, azul, blanco, verde. Y cuando la última se ilumina, hay un silencio de exactamente tres segundos.<br><br>
+Luego una carcajada. Enorme, genuina, con la energía específica de alguien que lleva muchísimo tiempo sin reírse y que ha decidido que este es exactamente el momento correcto para compensarlo.<br><br>
+De la base de la montaña, donde el sello tenía su punto de anclaje principal, emerge una figura. No tan grande como la montaña sugeriría — de proporciones humanas, con un bastón que se extiende y contrae según lo que su portador requiere, y con la nube dorada más rápida de la Torre moviéndose instintivamente bajo sus pies.<br><br>
+<em>"¡Tardasteis!"</em> dice Son OhGong, mirando al grupo como si llevara esperándolos desde hace mucho tiempo. <em>"¿Sabéis cuánto tiempo llevo aquí metido? Empezaba a aburrirme."</em><br><br>
+Una pausa. Mira los restos del Creador de Quimeras en el suelo. Luego al grupo. <em>"¿Ya os ocupasteis de eso? Bien. Así me ahorro el calentamiento."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Son OhGong liberado — lo que ocurre después</p>
+<p>Son OhGong libre es uno de los eventos más importantes que pueden ocurrir en esta Torre. Su poder combinado con el del grupo cambia el equilibrio de la campaña de forma permanente. Lo que hace inmediatamente al salir:</p>
+<ul>
+<li>Destruye los guardias del Reino Celestial que todavía rodean la Montaña con una eficiencia que el grupo necesita ver para entender por qué estuvo sellado en lugar de muerto.</li>
+<li>Le da al grupo exactamente tres minutos de explicación de por qué estuvo sellado, qué sabe del Creador de Quimeras y qué piensa del Jade Emperador. Lo hace caminando porque no le gusta quedarse quieto mientras habla.</li>
+<li>Declara que va a "arreglarlo" — sin especificar exactamente qué. El Jade Emperador, si siente la liberación del sello (y lo siente), entiende exactamente qué significa.</li>
+</ul>
+<p><strong>Son OhGong como aliado potencial:</strong> No se une al grupo de forma permanente — no es su estilo. Pero queda establecido que el grupo liberó el sello y que él lo recuerda. En pisos futuros, si el grupo está en una situación de peligro extremo y está en el mismo piso que Son OhGong (o si pueden contactarlo), puede aparecer. Sin garantías. Sin cronograma. Simplemente puede aparecer.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — Lo que Son OhGong dice en privado</span>
+<p>Si el grupo habla con Son OhGong en privado después de la liberación — sin guardias del Reino Celestial presentes, sin prisas — él añade algo que no dijo en el discurso de tres minutos: <em>"El Creador de Quimeras y el Jade Emperador no trabajaban solos. Hay algo detrás de los dos que ninguno de ellos entiende completamente. Lo vi una vez, desde la montaña. No con los ojos — con el PA. Una presencia que no tiene cuerpo pero que actúa como si lo tuviera."</em> Pausa. <em>"¿Vosotros también lo habéis sentido?"</em> Si el grupo dice sí, Son OhGong los mira durante un segundo más de lo habitual. <em>"Entonces tenemos que hablar más en serio."</em> <strong>Calificación: Mítico si el grupo libera el sello, derrota al Creador de Quimeras Y tiene esta conversación privada con Son OhGong.</strong></p>
+</div>
+
+<!-- PISOS 51-55 -->
+<div class="h1">Pisos 51 al 55 — El Colapso del Reino Celestial</div>
+
+<div class="piso-header ph-celestial">
+<div class="piso-num pn-c">51</div>
+<div class="piso-meta">
+<div class="piso-name">☁️ El Trono del Jade Emperador — La Confrontación</div>
+<div class="piso-sub">El Jade Emperador en persona · Lo que el Piso 50 desencadenó · Y la primera vez que el grupo ve a Caos Insensato actuar directamente</div>
+<div class="piso-tags"><span class="tag tg">Reino Celestial</span><span class="tag tc">Confrontación narrativa · PISO CLAVE</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 51</span>
+El Piso 51 es el trono del Jade Emperador. El trono real — no el palacio funcional de Li Jing del Piso 45 sino el punto donde el poder del Reino Celestial converge físicamente.<br><br>
+Y el Jade Emperador está furioso.<br><br>
+No de forma visible — eso sería impropio. Pero la temperatura del PA ambiental del piso ha subido tres grados desde que el grupo liberó el sello del Piso 50. Los funcionarios se mueven más rápido. Las conversaciones en los pasillos son más cortas. Y el Jade Emperador, cuando el grupo entra a su sala de audiencias, tiene los ojos de alguien que lleva practicando la calma durante siglos y que en este momento le cuesta un esfuerzo notable mantenerla.<br><br>
+<em>"Sois valientes,"</em> dice. <em>"O inconscientes. Los dos son interesantes a su manera."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 51 — La audiencia con el Jade Emperador</p>
+<p><strong>Canónico:</strong> El Jade Emperador está conectado a Caos Insensato. No es un agente consciente — es más correcto decir que Caos Insensato ha estado influyendo en sus decisiones durante décadas de una forma que el propio Jade Emperador no podría identificar como influencia externa. Su corrupción del Reino Celestial, su alianza con el Creador de Quimeras, su decisión de sellar a Son OhGong en lugar de matarlo — todo esto tiene la lógica de alguien que toma decisiones que parecen estratégicas pero que acumulativamente debilitan la Torre en puntos específicos.</p>
+<p><strong>La audiencia:</strong> El Jade Emperador no ataca al grupo directamente — las Leyes de la Torre le impiden hacerlo en este contexto sin violar una Penalización mayor. Pero puede hacer tres cosas legales que son suficientemente problemáticas:</p>
+<ol>
+<li>Declarar al grupo <em>non grata</em> en el territorio del Reino Celestial — expulsión efectiva de los pisos 42-55 con Reputación −4 con el gremio.</li>
+<li>Ordenar a Li Jing que revoque cualquier autorización que el grupo haya obtenido en el bloque.</li>
+<li>Enviar un mensaje a sus contactos en otros bloques de la Torre — específicamente al bloque del Infierno (Pisos 57-62) — sobre el grupo.</li>
+</ol>
+<p><strong>Lo que el grupo puede hacer:</strong> La audiencia con el Jade Emperador es una negociación de posiciones, no un combate. Lo que el grupo haya acumulado durante el bloque — la información del Archivo de Thoth, el medallón del Piso 36, la conversación con Son OhGong, la lealtad potencial de Susanoo — determina con qué apalancamiento entra a esa negociación.</p>
+<p><strong>El momento de Caos Insensato visible para el DM:</strong> Durante la audiencia, hay un instante — breve, no más de un segundo — en que el PA del Jade Emperador fluctúa de una forma que ningún personaje presente puede explicar. No fue intencional. El Kit de ningún personaje lo registra. Solo el DM sabe que ocurrió. Es la primera vez en la Torre II que Caos Insensato actúa directamente sobre un personaje canónico en presencia del grupo — y no fue para ayudar al Jade Emperador. Fue para impedirle decir algo que estaba a punto de decir. El Jade Emperador mismo parece confundido durante ese segundo. Y luego recupera la compostura y la audiencia continúa.</p>
+<p><strong>Prueba del Piso 51:</strong> Salir de la audiencia con el Jade Emperador sin perder acceso a los pisos restantes del bloque. La calificación depende de cuánto del apalancamiento del grupo usaron y qué consiguieron con él.</p>
+</div>
+
+<!-- PISOS 52-55 COMPACTOS -->
+<div class="piso-header ph-celestial">
+<div class="piso-num pn-c">52–55</div>
+<div class="piso-meta">
+<div class="piso-name">☁️ Los Pisos del Colapso — El Reino Celestial Después del Piso 50</div>
+<div class="piso-sub">Cuatro pisos de consecuencias · El gremio que perdió su Supervisor de Pruebas · Y lo que eso significa para su futuro</div>
+<div class="piso-tags"><span class="tag tg">Reino Celestial</span><span class="tag td">Consecuencias narrativas · Exploración libre</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Pisos 52-55 — El epílogo del bloque</p>
+<p>Los cuatro pisos finales del bloque del Reino Celestial reflejan las consecuencias de lo que ocurrió en el Piso 50. No tienen una Prueba central única — cada piso tiene su propia situación que el grupo puede abordar o ignorar según sus prioridades.</p>
+<ul>
+<li><strong>Piso 52 — El Archivo Celestial:</strong> La biblioteca de registros del Reino Celestial, donde están documentados todos los Jugadores que pasaron por el bloque. La muerte del Creador de Quimeras ha dejado un vacío en los registros — las carpetas de los Jugadores "prometedores" que murieron en el Piso 50 tienen ahora acceso sin clasificar por primera vez. El grupo puede consultar esas carpetas. Lo que encuentra: los Jugadores no murieron en la Prueba. Murieron después de ella, en las instalaciones del Creador de Quimeras. La diferencia es significativa y el Reino Celestial lo sabía. Prueba del Piso 52: extraer la información correcta del Archivo sin ser detectado por el nuevo custodio que Li Jing asignó para controlar el acceso. AGI CD 16 / INT CD 14 según el método.</li>
+<li><strong>Piso 53 — El Cuartel Vacío:</strong> Las instalaciones del Creador de Quimeras ahora vacías. El grupo puede investigar lo que queda. Hay equipamiento, hay registros parciales, hay fragmentos de quimeras en proceso que el Creador dejó incompletas. Y hay algo en el subsuelo del cuartel — el Kit detecta una anomalía de PA en el suelo que no corresponde al equipamiento visible. Es la quinta semilla de Caos Insensato del bloque: el mismo material no catalogado, esta vez en los cimientos del cuartel. El Creador de Quimeras construyó sus instalaciones sobre uno de los puntos de firma de Caos Insensato deliberadamente — o sin saberlo. El DM decide cuál.</li>
+<li><strong>Piso 54 — El Consejo de los Generales:</strong> Con el Jade Emperador debilitado por los eventos del Piso 50 y el Piso 51, los generales del bloque están tomando decisiones que antes el Jade Emperador tomaba solo. Jinhurak, si el grupo lo activó en el Piso 46, está en el centro de ese consejo. El grupo puede participar en las deliberaciones y potencialmente influir en la dirección que tome el Reino Celestial después de esta crisis. Prueba: convencer al Consejo de una postura específica que beneficie a la Torre en lugar de solo al gremio.</li>
+<li><strong>Piso 55 — La Puerta del Descenso:</strong> El último piso del bloque. Una sala de salida que da acceso al Piso 56 (Frontera Neutral antes del Infierno). El Kit notifica la calificación global del bloque del Reino Celestial. Y en las paredes de la sala de salida, el grupo puede escribir algo — como en los mensajes de La Última Tierra del Piso 41. Pero estos mensajes son para el próximo grupo que pase por el bloque. El DM pregunta al grupo qué quieren escribir.</li>
+</ul>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎲 Resumen del bloque del Reino Celestial — lo que el grupo lleva al Piso 56</p>
+<p><strong>Narrativo:</strong> El bloque más denso narrativamente de toda la Torre II hasta este punto. El grupo derrotó al Creador de Quimeras (su antagonista desde el Tutorial), liberó a Son OhGong (potencial aliado de campaña), descubrió la conexión entre el Jade Emperador y Caos Insensato, y presenciaron la primera acción directa de Caos Insensato sobre un personaje canónico. El Reino Celestial no está destruido — está debilitado. El equilibrio de poder de la Torre ha cambiado.</p>
+<p><strong>Mecánico potencial:</strong> Son OhGong como aliado no permanente. La Escama del Dragón Celestial (Piso 47). Los registros del Archivo Celestial sobre los Jugadores prometedores. La información sobre la conexión Jade Emperador/Caos Insensato. El material del Piso 53 que conecta la quinta semilla con el patrón global.</p>
+<p><strong>Caos Insensato:</strong> La fluctuación de PA del Jade Emperador en el Piso 51 es la primera intervención directa de Caos Insensato en un escenario de alta política de la Torre. El patrón de semillas ya tiene cinco puntos activos. En el Piso 100, esos cinco puntos más los del medallón del Piso 36 completan el mapa completo. Sin el medallón, el mapa tiene un hueco justo en el centro.</p>
+</div>
+
+<p class="fn">Torre II · Pisos 41-55 completados con narración canónica para mesa. Continuación: Piso 56 (Frontera Neutral) y el bloque del Infierno (Pisos 57-62).</p>
+</div>

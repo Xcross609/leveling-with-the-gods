@@ -1,0 +1,487 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#9A7B0A;margin:.4rem 0;letter-spacing:.4em}
+
+/* TABS PRINCIPALES */
+.nav-main{display:flex;gap:4px;margin:.6rem 0 .4rem;border-bottom:2px solid var(--color-border-secondary);padding-bottom:.4rem}
+.nav-main button{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;border:.5px solid var(--color-border-secondary);border-bottom:none;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.nav-main button.active{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-main button.btn-olimpo.active{border-color:#854F0B;color:#854F0B}
+.nav-main button.btn-egipcio.active{border-color:#9A7B0A;color:#9A7B0A}
+@media(prefers-color-scheme:dark){.nav-main button.btn-olimpo.active{color:#FAC775}.nav-main button.btn-egipcio.active{color:#F0CB8E}}
+
+.block{display:none}.block.active{display:block}
+
+/* TABS SECUNDARIOS */
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:.5px solid var(--color-border-secondary)}
+.nav button{font-family:'Cinzel',serif;font-size:8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.panel{display:none}.panel.active{display:block}
+
+/* BANNER */
+.shop-banner{border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0 .9rem}
+.sb-ol{background:var(--color-background-secondary);border-left:4px solid #854F0B}
+.sb-eg{background:var(--color-background-secondary);border-left:4px solid #9A7B0A}
+.sb-title-ol{font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;color:#854F0B;margin-bottom:.2rem}
+.sb-title-eg{font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;color:#9A7B0A;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.sb-title-ol{color:#FAC775}.sb-title-eg{color:#F0CB8E}}
+.sb-body{font-size:12.5px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+
+/* TABLA */
+.t{width:100%;border-collapse:collapse;font-size:11.5px;margin:.4rem 0 .9rem}
+.t th{font-family:'Cinzel',serif;font-size:7px;letter-spacing:.09em;text-transform:uppercase;padding:5px 6px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:5px 6px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{opacity:.88}
+.n{font-weight:700;color:var(--color-text-primary);font-size:12px}
+.d{color:var(--color-text-secondary);font-size:10.5px;margin-top:2px;line-height:1.4}
+.pr-ol{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;white-space:nowrap;color:#854F0B}
+.pr-eg{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;white-space:nowrap;color:#9A7B0A}
+@media(prefers-color-scheme:dark){.pr-ol{color:#FAC775}.pr-eg{color:#F0CB8E}}
+.cp{font-size:9.5px;font-style:italic;color:var(--color-text-tertiary)}
+
+/* rangos */
+.tag{display:inline-block;font-size:7.5px;font-weight:700;padding:1px 5px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.tc{background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-secondary)}
+.ts{background:#E5E7EB;color:#374151}
+.to{background:#FAEEDA;color:#854F0B}
+.tr2{background:#E8F0FE;color:#1A56BD}
+@media(prefers-color-scheme:dark){.tc{background:#1F2937;color:#9CA3AF}.ts{background:#374151;color:#D1D5DB}.to{background:#412402;color:#FAC775}.tr2{background:#0D2451;color:#93B8F5}}
+.canon{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}}
+
+/* sección interna */
+.sec{font-family:'Cinzel',serif;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .3rem;padding-bottom:2px;border-bottom:.5px solid}
+.sec-ol{color:#854F0B;border-color:#F0CB8E}
+.sec-eg{color:#9A7B0A;border-color:#F5E27A}
+@media(prefers-color-scheme:dark){.sec-ol{color:#FAC775;border-color:#412402}.sec-eg{color:#F0CB8E;border-color:#2A1E00}}
+
+.nota{font-size:10.5px;color:var(--color-text-tertiary);font-style:italic;margin:.25rem 0 .6rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.45rem .75rem;font-size:11px;color:var(--color-text-secondary);margin:.35rem 0 .7rem;line-height:1.5}
+.alerta strong{color:var(--color-text-primary)}
+
+/* AUDIENCIA */
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem 1rem;margin:.5rem 0}
+.aud-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;margin-bottom:.35rem}
+.aud-title-ol{color:#854F0B}
+.aud-title-eg{color:#9A7B0A}
+@media(prefers-color-scheme:dark){.aud-title-ol{color:#FAC775}.aud-title-eg{color:#F0CB8E}}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.28rem 0;font-size:11.5px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary);flex:1}
+.aud-val-ol{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;color:#854F0B;white-space:nowrap}
+.aud-val-eg{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;color:#9A7B0A;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val-ol{color:#FAC775}.aud-val-eg{color:#F0CB8E}}
+
+.fn{font-size:10px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tiendas de los Pisos 11 al 20</div>
+<div class="ch-sub">Dos bloques · Dos tiendas · Olimpo Alto (11-12) y Egipcio-Veda (13-20)</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<!-- SELECTOR DE BLOQUE -->
+<div class="nav-main">
+<button class="btn-olimpo active" onclick="showBlock('olimpo')">⚡ Olimpo Alto — Pisos 11-12</button>
+<button class="btn-egipcio" onclick="showBlock('egipcio')">☀️ Egipcio-Veda — Pisos 13-20</button>
+</div>
+
+<!-- ═══════════════ BLOQUE OLIMPO 11-12 ═══════════════ -->
+<div id="olimpo" class="block active">
+
+<div class="nav">
+<button class="active" onclick="showPanel('ol_info','olimpo')">📋 Info</button>
+<button onclick="showPanel('ol_consumibles','olimpo')">🧪 Consumibles</button>
+<button onclick="showPanel('ol_armas','olimpo')">🗡️ Armas</button>
+<button onclick="showPanel('ol_armaduras','olimpo')">🛡️ Armaduras</button>
+<button onclick="showPanel('ol_accesorios','olimpo')">💍 Accesorios</button>
+<button onclick="showPanel('ol_habilidades','olimpo')">⚡ Habilidades</button>
+<button onclick="showPanel('ol_huevos','olimpo')">🥚 Huevos</button>
+<button onclick="showPanel('ol_materiales','olimpo')">⚒️ Materiales</button>
+<button onclick="showPanel('ol_audiencia','olimpo')">📞 Audiencia</button>
+</div>
+
+<!-- OL INFO -->
+<div id="ol_info" class="panel active">
+<div class="shop-banner sb-ol">
+<div class="sb-title-ol">⚡ Tienda del Olimpo Alto — Pisos 11 y 12</div>
+<div class="sb-body">
+<p><strong>Canónico:</strong> El Piso 11 es el último piso del dominio del Olimpo en el tramo bajo. El Lackey del Piso 11 tenía objetos que Kim YuWon deseaba comprar y se preguntaba cómo ese Emisario los había conseguido. Hypnos fue atrapado interfiriendo en la Prueba del Piso 11 por el Administrador — lo que puso al Olimpo bajo vigilancia especial. Este es el piso donde el Olimpo concentra más actividad política de los Pisos 1-12.</p>
+<p><strong>PT esperados:</strong> 10.000 – 60.000 PT. Los pisos 11 y 12 son los últimos del primer bloque olímpico y tienen el catálogo más completo del tramo. El Lackey de este bloque es notablemente más competente que los anteriores — conoce a los compradores habituales y puede hacer sugerencias personalizadas.</p>
+<p><strong>Novedad:</strong> Aparecen por primera vez objetos de rango Raro en el catálogo general. La CP Shop a partir de 20.000 CP tiene habilidades que impresionaron incluso a Kim YuWon canónicamente. El Fragmento del Tridente de Poseidón está disponible aquí como material raro de CP Shop.</p>
+</div>
+</div>
+<div class="alerta"><strong>Nota del DM:</strong> Si el grupo trae Adamantium de los pisos anteriores y busca a Hefesto en el Piso 3, este es el bloque donde Hefesto puede empezar a trabajar el material. El Lackey del Piso 11 conoce a Hefesto — si el grupo menciona su nombre, el Emisario reacciona visiblemente.</div>
+</div>
+
+<!-- OL CONSUMIBLES -->
+<div id="ol_consumibles" class="panel">
+<div class="sec sec-ol">🧪 Consumibles — Olimpo Alto</div>
+<p class="nota">PT base del tramo: ×0.3 del escalar general. Precios calibrados para grupos con 10.000-60.000 PT.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Poción de Gran Curación</div><div class="d">Botella de vidrio grueso verde esmeralda. El estándar de curación del segundo bloque.</div></td><td><span class="tag ts">Plata</span></td><td>Recupera 4d10+8 PG. Elimina todos los estados de nivel Plata. Puede usarse como acción bonus (en lugar de acción) si el usuario tiene calificación Notable+ en alguna Prueba del bloque</td><td class="pr-ol">1.200 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Poción de PA Mayor</div><div class="d">Vial negro con núcleo azul brillante. La versión mejorada significativa.</div></td><td><span class="tag ts">Plata</span></td><td>Recupera 80 PA al instante. Si el usuario tiene Atributo de Olimpo (Rayo, Luz, Oscuridad): +20 PA adicional de bonus del gremio</td><td class="pr-ol">1.500 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Néctar del Olimpo — Grado Menor</div><div class="d">Canónico: el néctar de los dioses en su versión diluida para mortales. Dorado y espeso.</div></td><td><span class="tag to">Oro</span></td><td>Recupera todos los PG y 60 PA. Elimina TODOS los estados alterados incluyendo Maldición de nivel Oro. No puede usarse más de 1 vez por descanso largo (el cuerpo necesita tiempo para procesar la divinidad)</td><td class="pr-ol">8.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Elixir de Fuerza del Olimpo</div><div class="d">Rojo intenso. Amplifica la FUE más allá de los límites normales del tramo.</div></td><td><span class="tag ts">Plata</span></td><td>Durante 10 minutos: +6 FUE, +4 CON. Los ataques físicos ignoran resistencias de nivel Plata. Al expirar: Agotamiento 1 por 1 hora</td><td class="pr-ol">2.500 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Píldora de Regeneración Acelerada</div><div class="d">Comprimido blanco con venas doradas. Desarrollado por los alquimistas de Hefesto.</div></td><td><span class="tag ts">Plata</span></td><td>Durante 5 rondas de combate: recupera 1d10+3 PG al inicio de cada turno. Puede acumularse con Regeneración Pasiva pero no con otras píldoras de este tipo</td><td class="pr-ol">2.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Granada de Relámpago</div><div class="d">Esfera de hierro cargada con PA de Rayo del Olimpo. Característica del bloque.</div></td><td><span class="tag to">Oro</span></td><td>Acción: lanzar en punto a 18 m. Explosión de Rayo en radio 6 m: 5d10+5 de Rayo, DES CD 17 para mitad. Los que fallen la salvación quedan Aturdidos 1 turno. 1 uso</td><td class="pr-ol">3.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Aceite de Hefesto — Grado Artesano <span class="canon">CANÓNICO</span></div><div class="d">Elaborado por el propio Hefesto para mantener sus creaciones. Raro en tienda — solo aparece cuando Hefesto cede stock al Lackey.</div></td><td><span class="tag to">Oro</span></td><td>Aplica sobre cualquier arma: durante 24 horas, el arma inflige +2d8 de daño de PA del tipo del portador adicional y no puede ser dañada por PA de nivel inferior a Oro. 1 aplicación por frasco</td><td class="pr-ol">6.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Antídoto del Olimpo — Absoluto</div><div class="d">Elimina cualquier veneno o enfermedad de origen mundano. Los de PA requieren una versión superior.</div></td><td><span class="tag ts">Plata</span></td><td>Elimina CUALQUIER veneno o enfermedad de nivel Plata o inferior. Recupera 2d8 PG tras la purificación. 1 uso</td><td class="pr-ol">800 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Cristal de Carga de PA — Grado Olimpo</div><div class="d">Cristal preñado de PA del bloque. Al romperlo: liberación instantánea y total al usuario.</div></td><td><span class="tag to">Oro</span></td><td>Consumible: libera 120 PA al usuario al instante. El exceso por encima del PA máximo no se pierde — queda en reserva durante 3 rondas como PA adicional temporal</td><td class="pr-ol">5.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- OL ARMAS -->
+<div id="ol_armas" class="panel">
+<div class="sec sec-ol">🗡️ Armas — Olimpo Alto</div>
+<p class="nota">El catálogo de armas del Piso 11-12 incluye los primeros objetos fabricados con intervención directa del Olimpo como gremio — no solo artesanos menores. Aparece el Tridente de Poseidón en versión réplica y las primeras armas con propiedades de PA de Océano.</p>
+
+<div class="sec sec-ol">Plata</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Espada Larga de Mithril con PA</div><div class="d">El primer arma de Mithril disponible en tienda. Ligerísima y con excelente conducción de PA.</div></td><td><span class="tag ts">Plata</span></td><td>1d10+4 córtante + 1d6 de PA. +3 a golpear. El Mithril amplifica el PA del portador ×1.2 en cada golpe. A dos manos: 1d12+4</td><td class="pr-ol">9.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Espada Corta de Combate Rápido</div><div class="d">Diseño del Olimpo para combate dual. Balanceada para dos armas.</div></td><td><span class="tag ts">Plata</span></td><td>1d6+3 córtante + 1d4 PA. +3 a golpear. Sinergia dual: si se usa junto a otra arma del mismo rango, el segundo ataque tiene +1d6 de PA adicional</td><td class="pr-ol">7.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Bastón del Mago del Olimpo</div><div class="d">Fabricado con madera del Monte Olimpo real. El cristal de PA es de grado superior.</div></td><td><span class="tag ts">Plata</span></td><td>2d6+INT de PA. +4 a golpear con habilidades. Reduce coste de PA de habilidades en 5. 2/combate: genera un proyectil adicional sin coste de PA</td><td class="pr-ol">10.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Arco de Artémis — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el arco de Artémis es un símbolo del Olimpo. Esta réplica es la versión de tienda — sin las propiedades divinas pero con la mecánica de disparo múltiple.</div></td><td><span class="tag ts">Plata</span></td><td>2d8+AGI de PA de Luz. +4 a golpear. Disparo múltiple: puede atacar a 2 objetivos diferentes en el mismo turno repartiendo los dados de daño. Genera 30 flechas de PA por descanso largo</td><td class="pr-ol">12.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+
+<div class="sec sec-ol">Oro — CP Shop</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Tridente de Poseidón — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Tridente de Poseidón es el arma de uno de los Tres Grandes del Olimpo. Esta réplica tiene el 30% del poder del original — suficiente para ser el arma más potente disponible en el tramo. PA de Agua del Océano.</div></td><td><span class="tag to">Oro</span></td><td>+5 a golpear. 3d10+10 de daño de Agua/Océano. Propiedades: (1) Marea: 1/combate, crea una ola de PA de 6 m de ancho que empuja todo en su camino 6 m (FUE CD 18 para resistir). (2) Llamada del Mar: en radio 30 m, todas las criaturas de tipo Agua se vuelven neutrales hacia el portador durante 1 hora. (3) El PA de Agua del Tridente puede dañar entidades de PA de Fuego o Tierra ignorando resistencias</td><td class="pr-ol">40.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Kyneé — Réplica con Incrustación Parcial <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la Kyneé (Casco de Hades) requiere el Cristal Divino Oscuro completo. Esta réplica tiene un fragmento menor incrustado — más potente que la versión del tramo anterior.</div></td><td><span class="tag to">Oro</span></td><td>+3 CA. Invisibilidad completa (PA: 30, 5 rondas). Durante la invisibilidad: ataques de PA del portador tienen ventaja y el objetivo no puede contraatacar en la misma ronda. 1 uso por combate. Condición: si el portador tiene el Cristal Divino Oscuro completo, la duración aumenta a 10 rondas</td><td class="pr-ol">35.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Espada de Ares — Réplica Menor <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Ares es el dios de la guerra del Olimpo. Su espada es símbolo de combate puro. La réplica menor captura la esencia del combate sin la divinidad del original.</div></td><td><span class="tag to">Oro</span></td><td>+5 a golpear. 3d8+10 córtante + 2d6 PA de Guerra. Propiedades: (1) Sed de Batalla: +1 acumulativo a daño (máximo +5) por cada objetivo diferente golpeado en el mismo combate. (2) Determinación: el portador no puede ser reducido a 0 PG mientras tenga al menos 1 enemigo a su alcance (puede caer a 1 PG una vez por combate, CD CON 20)</td><td class="pr-ol">38.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- OL ARMADURAS -->
+<div id="ol_armaduras" class="panel">
+<div class="sec sec-ol">🛡️ Armaduras — Olimpo Alto</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura de Mithril Ligera</div><div class="d">El Mithril hace que esta armadura pese menos que el cuero convencional pero proteja más que las placas de hierro.</div></td><td><span class="tag ts">Plata</span></td><td>+6 CA. Sin penalización de movimiento ni Sigilo. Resistencia a daño físico (reduce 5). El Mithril conduce el PA del portador — habilidades activas cuestan 3 PA menos mientras se lleve</td><td class="pr-ol">15.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Armadura Completa del Olimpo — Grado Élite</div><div class="d">La armadura estándar de los guardias de élite del Piso 11. No una réplica — el original.</div></td><td><span class="tag ts">Plata</span></td><td>+7 CA. −1 m velocidad. Resistencia a daño físico (reduce 6) y PA de Oscuridad (reduce 4). 1/combate: absorbe automáticamente el próximo efecto de estado alterado sin salvación</td><td class="pr-ol">18.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Botas del Olímpico Rápido</div><div class="d">Diseño de Hermes adaptado para combatientes sin su velocidad divina. Las más rápidas disponibles en tienda hasta este tramo.</div></td><td><span class="tag ts">Plata</span></td><td>+4 m de velocidad permanente. El portador puede moverse hasta su velocidad completa sin gastar acción (como acción bonus). 1/turno: puede cambiar de dirección a mitad del movimiento sin costo adicional</td><td class="pr-ol">12.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Égida Mayor — Réplica con PA Activo <span class="canon">CANÓNICO</span></div><div class="d">La réplica más completa disponible en tienda. El artesano capturó más del 50% de las propiedades del original.</div></td><td><span class="tag to">Oro</span></td><td>+5 CA. Pasiva: desvía automáticamente proyectiles de PA de rango Plata (sin reacción). Activo (PA: 40): campo de reflejo durante 2 turnos — ataques de PA recibidos se devuelven al 60% de daño al atacante. 1 uso por combate. Si el portador tiene conexión con Atenea (audiencia o relación narrativa): el reflejo sube al 80%</td><td class="pr-ol">45.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Escudo de Poseidón — Réplica</div><div class="d">Un escudo circular con el símbolo del tridente. Canónico: los generales de Poseidón usan escudos de este diseño.</div></td><td><span class="tag to">Oro</span></td><td>+4 CA. Reacción: reduce daño en 3d10+CON. El escudo tiene PA de Agua — los ataques de Fuego que bloquea reciben reducción adicional de 1d10. 1/combate: puede crear una barrera de agua (radio 3 m, dura 3 rondas, los ataques físicos la atraviesan con desventaja)</td><td class="pr-ol">30.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- OL ACCESORIOS -->
+<div id="ol_accesorios" class="panel">
+<div class="sec sec-ol">💍 Accesorios — Olimpo Alto</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Anillo de PA +8</div><div class="d">La versión de este tramo. Cristal de PA de mayor pureza que los anteriores.</div></td><td><span class="tag ts">Plata</span></td><td>+8 PA máximo permanente. Bonus del Olimpo: en territorio olímpico (Pisos 1-12 y 77-89) el bonus sube a +12</td><td class="pr-ol">8.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Inventario del Olímpico Serio</div><div class="d">Capacidad 500 kg, organización automática, sistema de recuperación rápida mejorado.</div></td><td><span class="tag ts">Plata</span></td><td>Capacidad 500 kg sin peso. Sistema de búsqueda por categoría y nombre. 3 "ranuras rápidas" — objetos designados que aparecen en mano sin acción al activarlos mentalmente</td><td class="pr-ol">12.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Collar del Olimpo — Protección de PA</div><div class="d">El símbolo del Olimpo en plata. Contiene un campo de PA activo pasivo.</div></td><td><span class="tag ts">Plata</span></td><td>+3 a todas las salvaciones. Pasiva: el portador absorbe 5 puntos de daño de PA por turno automáticamente (el primero que llegue en cada turno se reduce en 5 antes de aplicar resistencias)</td><td class="pr-ol">10.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Guantes Invisibles de PA — Grado Hefesto <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Kim YuWon usa guantes invisibles fabricados o modificados por Hefesto con el Cristal Divino incrustado. Estos son la versión directa de Hefesto para el mercado — sin el Cristal pero con la misma tecnología.</div></td><td><span class="tag to">Oro</span></td><td>Completamente invisibles. +2 CA. Pueden alojar hasta 2 gemas o fragmentos de cristal sin que sean visibles. El PA que pasa a través de los guantes se amplifica ×1.3 (interacciona perfectamente con el Adamantium si el portador lleva objetos forjados con él). Solo 30 pares existentes en toda la Torre</td><td class="pr-ol">25.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Amuleto del Tres Grandes</div><div class="d">Tres símbolos: rayo, tridente, calavera. El reconocimiento de los Tres Grandes del Olimpo en miniatura.</div></td><td><span class="tag to">Oro</span></td><td>+3 a todas las salvaciones. Los NPCs de los Tres Grandes (Zeus, Poseidón, Hades y sus subordinados) reconocen al portador como figura neutral — no atacan primero. En negociaciones con cualquiera del Olimpo: +4 a tiradas sociales</td><td class="pr-ol">20.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Piedra de Origen Divino — Fragmento <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el fragmento del Tridente (la Piedra del Mar / Cristal Divino del Mar en fragmento) que Poseidón busca en el Piso 20 tiene su origen en estas piedras más pequeñas. Este fragmento tiene propiedades de PA de Océano.</div></td><td><span class="tag to">Oro</span></td><td>Accesorio: +5 PA máximo. Pasiva: el portador tiene respiración acuática permanente y visión perfecta bajo el agua. Los ataques del portador en entornos acuáticos tienen +2d6 de daño de Agua. Como material de crafting para Hefesto: componente para el Tridente completo</td><td class="pr-ol">35.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- OL HABILIDADES -->
+<div id="ol_habilidades" class="panel">
+<div class="sec sec-ol">⚡ Habilidades — Olimpo Alto</div>
+<p class="nota">Canónico: alrededor de las 20.000 CP había habilidades que impresionaron incluso a Kim YuWon. Este es el tramo donde aparecen esas habilidades por primera vez en la CP Shop.</p>
+
+<div class="sec sec-ol">Plata — Generales</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Gigantificación I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la habilidad de Hércules. En su forma básica de tienda, una versión reducida del mismo principio — amplificar el cuerpo con PA.</div></td><td><span class="tag ts">Plata</span></td><td>Activo (PA: 30): durante 3 rondas, el usuario crece hasta 3 m de altura. FUE +8, CON +6, alcance de ataques físicos +1 m, PG temporales +30. Al expirar: Agotamiento 2 durante 1 hora. 1 uso por combate</td><td class="pr-ol">12.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Velocidad de Hermes I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: las Sandalias de Hermes le dan velocidad incomparable. Esta habilidad captura el mismo principio sin el objeto físico.</div></td><td><span class="tag ts">Plata</span></td><td>Activo (PA: 25): durante 2 rondas, la velocidad del usuario se triplica. Puede realizar hasta 3 movimientos de su velocidad base por turno. Los ataques de oportunidad contra el usuario tienen desventaja. 2 usos por combate</td><td class="pr-ol">14.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Dominio del Elemento I</div><div class="d">La habilidad de dominar el elemento del Atributo del usuario — agua, fuego, rayo o tierra — de forma pasiva.</div></td><td><span class="tag ts">Plata</span></td><td>Pasiva: el entorno cercano (radio 6 m) refleja el Atributo del usuario. Los ataques del elemento del usuario en ese radio tienen +1d8 de daño adicional. Objetos del mismo elemento no pueden ser usados contra el usuario (los desvía pasivamente). Solo funciona con el Atributo principal del Jugador</td><td class="pr-ol">10.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Regeneración de PA Pasiva II</div><div class="d">La versión en combate, más eficiente que la del tramo anterior.</div></td><td><span class="tag ts">Plata</span></td><td>Pasiva: recupera 5 PA por ronda en combate y 10 PA por ronda fuera de combate. Compatible con otras fuentes de regeneración</td><td class="pr-ol">15.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+
+<div class="sec sec-ol">Oro — Las que impresionaron a Kim YuWon (CP Shop 20.000+)</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Tormenta Divina I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la versión básica de la habilidad de Zeus de tormenta de área. Solo usuarios con Atributo Rayo.</div></td><td><span class="tag to">Oro</span></td><td>Activo (PA: 50): invoca una tormenta de rayos en área de 15 m de radio durante 3 rondas. Cada ronda: 1d4 rayos caen en puntos aleatorios del área (cada uno: +8 a golpear, 4d10+INT de Rayo). Los aliados en el área son inmunes. Solo Atributo Rayo avanzado</td><td class="pr-ol">40.000 PT</td><td class="cp">Excelente · Solo Rayo</td></tr>
+<tr><td><div class="n">Poder Divino — Chispa Olímpica <span class="canon">CANÓNICO</span></div><div class="d">La habilidad que Kim YuWon consideró extraordinaria al verla en el catálogo de 20.000 CP. Una chispa de divinidad del Olimpo que amplifica todos los Atributos simultáneamente.</div></td><td><span class="tag to">Oro</span></td><td>Pasiva permanente: +2 a TODOS los Atributos de PA del usuario (Rayo, Luz, Oscuridad — o el equivalente de otro bloque). Las habilidades del usuario que usen cualquiera de esos Atributos infligen +1d10 de daño adicional de PA de Olimpo. El Kit registra al usuario como "Portador de chispa divina del Olimpo"</td><td class="pr-ol">55.000 PT</td><td class="cp">Solo 20.000 CP o superior · Mítico</td></tr>
+<tr><td><div class="n">Dominación del Mar I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el PA de Agua/Océano de Poseidón. La versión de tienda es el primer escalón del mismo linaje.</div></td><td><span class="tag to">Oro</span></td><td>Activo (PA: 45): el usuario convoca agua de PA en radio de 20 m. Las criaturas en el área realizan SAL FUE CD 19 o son arrastradas 9 m en la dirección del usuario. En el área de agua: el usuario tiene +4 a todos sus ataques de Agua/Océano y puede respirar bajo el agua. Dura 5 rondas. Solo Atributo Agua u Océano</td><td class="pr-ol">48.000 PT</td><td class="cp">Excelente · Solo Agua/Océano</td></tr>
+<tr><td><div class="n">Ojo Divino — Nivel II <span class="canon">CANÓNICO</span></div><div class="d">El siguiente escalón del Ojo Divino. Ve esencias además del flujo de PA.</div></td><td><span class="tag to">Oro</span></td><td>Mejora del Nivel I (requiere haberlo adquirido). Ahora ve la "esencia" de los seres — su historia, sus heridas antiguas, su punto de quiebre. 1/combate: el usuario puede declarar el "punto de quiebre" de un objetivo — el próximo ataque contra ese objetivo es automáticamente un Crítico</td><td class="pr-ol">50.000 PT</td><td class="cp">Solo 20.000 CP · Requiere Nivel I</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- OL HUEVOS -->
+<div id="ol_huevos" class="panel">
+<div class="sec sec-ol">🥚 Huevos — Olimpo Alto</div>
+<p class="nota">El catálogo de huevos del Piso 11-12 añade las primeras criaturas míticas de nivel real del Olimpo. El huevo de Basilisco del Olimpo, el Caballo del Océano y — en CP Shop exclusiva — el huevo de Cíclope joven de la linea de Poseidón.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo de Grifo del Olimpo — Grado Superior</div><div class="d">Versión mejorada del Grifo estándar. Criado en las alturas del Monte Olimpo. Incubación: 10 días.</div></td><td><span class="tag ts">Plata</span></td><td>Grifo del Olimpo: CA 19, PG 120. Garras +10 (3d8+8), Pico +10 (2d10+8). Vuelo 36 m. PA de Luz y Rayo dual. Montura aérea de combate: el portador tiene +2 a todos sus ataques desde el lomo. Escala al 80% hasta nivel equiv. 70</td><td class="pr-ol">25.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Huevo de Caballo del Océano — Hipocampo <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los Hipocampos son las monturas de Poseidón. Mitad caballo, mitad pez. Incubación: 7 días en agua de mar. Fuera del agua es completamente funcional — tiene patas en tierra.</div></td><td><span class="tag ts">Plata</span></td><td>Hipocampo: CA 17, PG 90. Casco +9 (3d8+6). En agua: velocidad de nado 45 m, combate sin penalización. En tierra: velocidad 15 m, vuelo rasante sobre agua. PA de Océano pasivo. El portador puede respirar bajo el agua mientras lo monta. Escala al 80% hasta nivel equiv. 60</td><td class="pr-ol">18.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Huevo de Basilisco del Olimpo — Grado Veneno</div><div class="d">Versión olímpica del Basilisco. Más grande, veneno de PA en lugar de físico. Incubación: 8 días bajo luz solar directa.</div></td><td><span class="tag ts">Plata</span></td><td>Basilisco Olímpico: CA 18, PG 110. Mordisco +10 (3d10+8 + Veneno de PA, CON CD 18 o 3d8/turno 5 turnos). Mirada Petrificadora: 2 usos/descanso, SAL CON CD 17 o Petrificado 2 rondas. Escala al 80% hasta nivel equiv. 65</td><td class="pr-ol">20.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Huevo de Cíclope Joven — Linaje de Poseidón <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los Cíclopes originales son forjadores — los que crearon el rayo de Zeus. Los del linaje de Poseidón son combatientes. Incubación: 15 días. Requiere entorno con piedra.</div></td><td><span class="tag to">Oro</span></td><td>Cíclope Joven: CA 20, PG 200. Golpe de Puño +13 (4d12+10, Derribado automático si falla FUE CD 20). Lanzamiento de Roca: +10, 6d8+8, alcance 30 m, zona de impacto 3 m de radio. PA de Tierra y Agua. Ojo Único: visión completa 360°, no puede ser sorprendido. Escala al 80% hasta nivel equiv. 80</td><td class="pr-ol">50.000 PT</td><td class="cp">Solo calificación Mítico en Prueba del bloque</td></tr>
+<tr><td><div class="n">Huevo de Medusa — Linaje de Ofión</div><div class="d">No es la Medusa canónica — es una descendiente de su linaje con capacidades similares reducidas. Incubación: 12 días en oscuridad total.</div></td><td><span class="tag to">Oro</span></td><td>Medusa Menor: CA 18, PG 130. Mordisco de Serpiente ×6 (cada una +9, 2d6+6 + Veneno fuerte). Mirada Petrificadora de Área: (1/combate) todos en cono de 9 m realizan SAL CON CD 20 o Petrificados 1d4 rondas. Cabello de Serpientes: reacción, ataca a quien se acerque a menos de 3 m. Escala al 80% hasta nivel equiv. 75</td><td class="pr-ol">45.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- OL MATERIALES -->
+<div id="ol_materiales" class="panel">
+<div class="sec sec-ol">⚒️ Materiales — Olimpo Alto</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Mithril Refinado (lingote, 1 kg)</div><div class="d">El Mithril que ha pasado por un proceso de purificación adicional. Color plateado perfecto.</div></td><td><span class="tag ts">Plata</span></td><td>Superior al Mithril básico del tramo 1-10. Los objetos fabricados tienen −3 CA de penalización en armaduras, +2 a golpear en armas, y conductividad de PA ×1.4. Herrero Oro puede trabajarlo</td><td class="pr-ol">9.000 PT por lingote</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Escama de Dragón del Olimpo (x3)</div><div class="d">De las criaturas del Monte Olimpo superior. Más duras y con mayor conductividad de PA que las del bloque anterior.</div></td><td><span class="tag ts">Plata</span></td><td>Refuerzo de armadura: 3 escamas dan +2 CA, resistencia física (reduce 6) y PA de Luz/Rayo (reduce 4). Herrero Oro requerido</td><td class="pr-ol">8.000 PT por set</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Cristal Divino del Mar — Fragmento Menor <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Cristal Divino del Mar está escondido en la isla de Tritón del Piso 20 dentro de la tortuga gigante. Este fragmento menor fue extraído de fragmentos periféricos — no el cristal principal. Pero ya contiene el poder del mar.</div></td><td><span class="tag to">Oro</span></td><td>Fragmento de crafting: incrustado en arma con Adamantium, el PA de Agua del portador se amplifica ×2.0 (con Adamantium). Incrustado en armadura: resistencia al fuego (reduce 8) y respiración acuática permanente. Como material en Hefesto: componente para el Tridente completo o para el Casco del Mar</td><td class="pr-ol">40.000 PT por fragmento</td><td class="cp">Solo Excelente o Mítico</td></tr>
+<tr><td><div class="n">Adamantium — Grado Medio <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Kim YuWon compra Adamantium de grado medio-bajo en el Piso 11 para llevarlo a Hefesto. Esta es la versión de grado medio — más pura que la del Piso 1-10.</div></td><td><span class="tag to">Oro</span></td><td>El mismo material que el grado bajo pero con mayor pureza — Hefesto puede trabajarlo con un 20% menos de esfuerzo, lo que significa que puede añadir propiedades adicionales al objeto final. Auto-amplifica PA ×1.7 (Hefesto: ×3.5). Conduce los tres Cristales Divinos</td><td class="pr-ol">25.000 PT por 5g</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Hueso de Titán del Olimpo — Grado Real</div><div class="d">De los Titanes que combatieron en la Gigantomaquia. No un descendiente — de los originales.</div></td><td><span class="tag to">Oro</span></td><td>El arma o armadura fabricada con este hueso es indestructible por medios físicos convencionales. +4 de daño base permanente en armas. En Hefesto con Adamantium: resultado garantizado de rango Raro con propiedad Anti-Maldición</td><td class="pr-ol">18.000 PT por fragmento</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Gema de Rayo del Olimpo — Alta Pureza</div><div class="d">La gema de PA de Rayo más concentrada disponible en tienda hasta este tramo. Color: azul eléctrico con destellos blancos.</div></td><td><span class="tag to">Oro</span></td><td>Incrustada en arma: +3d8 de Rayo por ataque. En armadura: +3 a salvaciones de Rayo e inmunidad a Parálisis por electricidad. Si el portador tiene Atributo Rayo: el bonus de daño sube a +3d10</td><td class="pr-ol">8.000 PT por gema</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- OL AUDIENCIA -->
+<div id="ol_audiencia" class="panel">
+<div class="sec sec-ol">📞 Audiencia — Administrador Pisos 11-12</div>
+<div class="aud-card">
+<div class="aud-title aud-title-ol">📋 Coste de Audiencia — Administrador Pisos 11-12</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-ol">80.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-ol">55.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en alguna Prueba</span><span class="aud-val-ol">35.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-ol">15.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">El Olimpo está bajo vigilancia especial (canónico) — si el grupo denuncia interferencia</span><span class="aud-val-ol">0 PT — el Admin viene solo</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-ol">1-2 días</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer:</strong> Información sobre la interferencia de Hypnos en el Piso 11 (canónico). Acceso a la sala de vigilancia del Coliseo del Piso 1 (si no se hizo antes). Desbloqueo de Prueba personalizada del Piso 12 con recompensa de rango Raro garantizada. Si el grupo tiene el Cristal Divino Oscuro completo: el Administrador lo reconoce sin preguntar y añade al Kit una nota de "objeto de interés de los Tres Grandes" — lo que tiene implicaciones narrativas desde este punto.</div>
+</div>
+
+</div><!-- fin bloque olimpo -->
+
+<!-- ═══════════════ BLOQUE EGIPCIO-VEDA 13-20 ═══════════════ -->
+<div id="egipcio" class="block">
+
+<div class="nav">
+<button class="active" onclick="showPanel('eg_info','egipcio')">📋 Info</button>
+<button onclick="showPanel('eg_consumibles','egipcio')">🧪 Consumibles</button>
+<button onclick="showPanel('eg_armas','egipcio')">🗡️ Armas</button>
+<button onclick="showPanel('eg_armaduras','egipcio')">🛡️ Armaduras</button>
+<button onclick="showPanel('eg_accesorios','egipcio')">💍 Accesorios</button>
+<button onclick="showPanel('eg_habilidades','egipcio')">⚡ Habilidades</button>
+<button onclick="showPanel('eg_huevos','egipcio')">🥚 Huevos</button>
+<button onclick="showPanel('eg_materiales','egipcio')">⚒️ Materiales</button>
+<button onclick="showPanel('eg_audiencia','egipcio')">📞 Audiencia</button>
+</div>
+
+<!-- EG INFO -->
+<div id="eg_info" class="panel active">
+<div class="shop-banner sb-eg">
+<div class="sb-title-eg">☀️ Tienda del Bloque Egipcio-Veda — Pisos 13 al 20</div>
+<div class="sb-body">
+<p><strong>Dos sub-bloques, un administrador de tienda:</strong> Los Pisos 13-17 son el bloque Egipcio (Thoth, Ra, Anubis, Osiris) y los Pisos 18-20 son el inicio del bloque Veda (Indra, Vritra, Vishnu). El Administrador gestiona ambos como un solo catálogo pero con secciones diferenciadas por origen cultural.</p>
+<p><strong>Canónico del Piso 20:</strong> El Cristal Divino del Mar está escondido en la isla de Tritón dentro de la tortuga gigante. Theseus (hijo ilegítimo de Poseidón) era el Director de Prueba del Piso 20 buscándolo para su padre. Poseidón llevaba miles de años buscando esta piedra y estaba dispuesto a desobedecer a Zeus para obtenerla.</p>
+<p><strong>PT esperados:</strong> 15.000 – 100.000 PT. El salto de calidad respecto al bloque anterior es significativo. Aparecen los primeros objetos del linaje egipcio (pergaminos de Ra, objetos de Thoth) y los primeros materiales del Veda (agua del Océano de Leche, fragmentos de vajra).</p>
+<p><strong>Especialidad del bloque:</strong> El conocimiento. Los egipcios son el linaje de la escritura, los archivos y el karma. Los objetos más valiosos de esta tienda no son armas — son fuentes de información. Los pergaminos de Thoth, los Ojos de Ra y los catálogos de karma son únicos de este bloque.</p>
+</div>
+</div>
+<div class="alerta"><strong>Nota del DM:</strong> El Cristal Divino del Mar no está en la tienda — está en la Prueba del Piso 20. Si el grupo lo obtiene como recompensa de Prueba, pueden usarlo aquí como material o llevarlo a Hefesto. Si no lo obtienen, el Lackey de la tienda sabe de su existencia pero nunca lo tendrá disponible en catálogo.</div>
+</div>
+
+<!-- EG CONSUMIBLES -->
+<div id="eg_consumibles" class="panel">
+<div class="sec sec-eg">🧪 Consumibles — Egipcio-Veda</div>
+<p class="nota">Los consumibles de este bloque reflejan la doble especialidad: los egipcios producen antídotos, maldiciones y pociones de conocimiento sin igual; los vedas producen los primeros elixires de purificación real — precursores del Amrita.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Bálsamo de Osiris</div><div class="d">El ungüento de resurrección menor de los egipcios. Aplicado sobre un caído en los primeros 3 turnos.</div></td><td><span class="tag ts">Plata</span></td><td>Aplicar sobre un aliado a 0 PG dentro de 3 rondas de haber caído: recupera 2d10+8 PG y el aliado puede actuar en el siguiente turno. 1 uso por combate</td><td class="pr-eg">3.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Tinta de Thoth — Pergamino en Blanco <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Thoth es el dios del conocimiento y la escritura. Su tinta permite inscribir habilidades en pergaminos que cualquiera puede usar una vez.</div></td><td><span class="tag ts">Plata</span></td><td>Set de tinta + pergamino. Un usuario con alguna habilidad de PA puede inscribir una de sus habilidades de rango Plata en el pergamino (proceso: 1 hora). Cualquier otro usuario puede activar el pergamino para usar esa habilidad una vez. 1 uso</td><td class="pr-eg">2.500 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Elixir de Ra — Purificación Solar</div><div class="d">Dorado y cálido. Huele a arena calentada por el sol. Elimina cualquier oscuridad en el sistema del usuario.</div></td><td><span class="tag ts">Plata</span></td><td>Elimina Maldición, Veneno y cualquier efecto de PA de Oscuridad. Recupera 3d8 PG. Durante 1 hora: +3 a salvaciones contra PA de Oscuridad</td><td class="pr-eg">2.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Vendajes del Inframundo</div><div class="d">Tiras de lino impregnadas con PA de Osiris. La curación especializada del bloque.</div></td><td><span class="tag ts">Plata</span></td><td>3 usos. Cada uso: 4d10+8 PG + cura Maldición de nivel Plata + detiene cualquier hemorragia. Si se usan los 3 en el mismo objetivo: elimina también estados de Maldición de nivel Oro</td><td class="pr-eg">5.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Pergamino de Maldición de Anubis</div><div class="d">Peligroso. Los Emisarios lo venden con una advertencia escrita en jeroglífico que pocos leen.</div></td><td><span class="tag ts">Plata</span></td><td>Consumible ofensivo. Lanzar a un objetivo en 15 m como acción: el objetivo realiza SAL CON CD 19 o queda Maldito durante 3 días. La Maldición aplica: −4 a todas las tiradas de ataque y salvación. Solo los antídotos de Osiris o Thoth la curan</td><td class="pr-eg">3.500 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Agua del Océano de Leche — Vial <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Océano de Leche del bloque Veda tiene propiedades de curación extraordinarias. Kim YuWon lo conoce de los pisos del Veda. Esta es la versión en vial — fracción del poder del océano original.</div></td><td><span class="tag to">Oro</span></td><td>Recupera todos los PG y 80 PA. Elimina TODOS los estados alterados incluyendo Maldiciones de nivel Raro. Durante 24 horas: el usuario regenera 5 PG y 3 PA por ronda en combate. No puede usarse más de 1 vez por semana (el cuerpo no puede asimilar más)</td><td class="pr-eg">15.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Polvo de Ra — Ceguera Solar</div><div class="d">Polvo dorado que al lanzar al aire genera una explosión de luz solar concentrada.</div></td><td><span class="tag ts">Plata</span></td><td>Acción: lanzar en radio 9 m. Todos los en el área realizan SAL AGI CD 17 o quedan Ciegos 3 rondas. Los que tengan Atributo de Oscuridad realizan la salvación con desventaja. Los aliados designados previamente son inmunes. 1 uso</td><td class="pr-eg">2.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Elixir de Amrita — Versión Menor <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Amrita es el elixir de inmortalidad del Veda. La versión de tienda es una fracción ínfima — pero ya tiene propiedades que no existen en ningún otro consumible del tramo.</div></td><td><span class="tag to">Oro</span></td><td>Consumible único por campaña (solo se vende 1 por grupo). El usuario recupera todos sus PG y PA. Durante 10 minutos: es inmune a la muerte (si cae a 0 PG, se mantiene en 1 PG). El Amrita purifica cualquier semilla de corrupción de nivel Plata que el usuario porte</td><td class="pr-eg">30.000 PT</td><td class="cp">Excelente o superior · 1 por grupo</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- EG ARMAS -->
+<div id="eg_armas" class="panel">
+<div class="sec sec-eg">🗡️ Armas — Egipcio-Veda</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Khopesh de Ra <span class="canon">CANÓNICO</span></div><div class="d">La espada curva característica de Egipto. PA de Luz Solar que cauteriza las heridas infligidas.</div></td><td><span class="tag ts">Plata</span></td><td>+4 a golpear. 2d8+5 córtante + 1d8 de Luz Solar. Las heridas infligidas no pueden ser curadas por medios convencionales hasta el siguiente descanso corto del objetivo (el PA de Ra lo impide)</td><td class="pr-eg">12.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Cayado de Thoth <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Thoth porta el cayado del conocimiento. Esta réplica captura su propiedad de lectura de PA.</div></td><td><span class="tag ts">Plata</span></td><td>Arma mágica: +4 a golpear con habilidades, 2d6+INT de PA de Conocimiento. Pasiva permanente: el portador puede leer cualquier idioma de la Torre. Al golpear a un objetivo: el portador recibe automáticamente la lectura de 1 Habilidad activa del objetivo (como Reconocimiento de PA pero sin coste)</td><td class="pr-eg">15.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Lanza de Horus <span class="canon">CANÓNICO</span></div><div class="d">Horus, el dios del cielo, usa una lanza que puede localizare cualquier objetivo. Esta réplica captura la propiedad de rastreo.</div></td><td><span class="tag ts">Plata</span></td><td>+5 a golpear. 3d8+7 perforante + 1d6 Luz. Rastreo: 1/combate, la lanza puede ser lanzada a cualquier objetivo que el portador haya visto en ese combate, independientemente de cobertura o invisibilidad (el PA de Horus lo localiza). Regresa a la mano como bonus</td><td class="pr-eg">18.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Vajra de Indra — Réplica Menor <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Vajra de Indra es su arma definitoria. Esta réplica menor tiene el 25% del poder del original pero ya es notable.</div></td><td><span class="tag to">Oro</span></td><td>+6 a golpear. 4d10+10 de Rayo. Propiedades: (1) Cadena de Rayo: al impactar, el rayo salta a 2 objetivos adicionales a 6 m del primero (mismo ataque, daño base sin bonus). (2) Relámpago: 1/combate, en lugar del ataque normal, golpea en línea de 30 m afectando a todo en el camino. Solo Atributo Rayo</td><td class="pr-eg">45.000 PT</td><td class="cp">Excelente · Solo Rayo</td></tr>
+<tr><td><div class="n">Ankh de Osiris — Arma/Accesorio</div><div class="d">El símbolo de la vida. Funciona como arma y como accesorio simultáneamente. El PA de vida y muerte fluye en él.</div></td><td><span class="tag to">Oro</span></td><td>Arma: +4 a golpear, 2d8+INT de PA de Vida/Muerte. Accesorio: +2 CA pasivo. Habilidad única: 1/combate, el portador puede "marcar" a un aliado — si ese aliado cae a 0 PG en ese combate, recupera instantáneamente 3d10+10 PG (el Ankh absorbe la energía y la redistribuye)</td><td class="pr-eg">35.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- EG ARMADURAS -->
+<div id="eg_armaduras" class="panel">
+<div class="sec sec-eg">🛡️ Armaduras — Egipcio-Veda</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura del Faraón Menor</div><div class="d">Placas doradas con jeroglíficos de PA. El diseño del Olimpo pero con la estética y el PA egipcio.</div></td><td><span class="tag ts">Plata</span></td><td>+6 CA. Resistencia a daño de PA de Oscuridad (reduce 5). Los jeroglíficos emiten un aura de autoridad — las criaturas de nivel inferior al portador realizan SAL SAB CD 15 o no atacan primero</td><td class="pr-eg">20.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Vendas de Momia de PA</div><div class="d">No es una armadura convencional — son vendas de PA que el usuario puede enrollar alrededor de su cuerpo en combate. Poco vistoso pero muy efectivo.</div></td><td><span class="tag ts">Plata</span></td><td>Acción (aplicar): +4 CA durante el combate. Las vendas absorben el 20% del daño recibido y lo distribuyen al PA del usuario (no PG — el daño se convierte en PA recuperado). Al terminar el combate, las vendas se deshacen</td><td class="pr-eg">12.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Yelmo de Thoth — Conocimiento Protector</div><div class="d">Un casco con el ibis de Thoth en la frente. El PA de conocimiento protege al portador de ser engañado.</div></td><td><span class="tag ts">Plata</span></td><td>+2 CA. Inmune a Ilusión y Encantamiento de nivel Plata. El portador detecta mentiras automáticamente (el PA de Thoth hace que el flujo de PA fluctúe al mentir — el portador lo nota). +3 a PER pasiva</td><td class="pr-eg">18.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Armadura del Guerrero de Indra <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los guerreros de Indra del bloque Veda usan armaduras que conducen el rayo sin dañar al portador. Esta es la versión de tienda.</div></td><td><span class="tag to">Oro</span></td><td>+8 CA. Inmunidad total a daño de Rayo (absorbe el daño y lo convierte en PA: 1 PA recuperado por cada 2 puntos de daño de Rayo absorbidos). Resistencia a daño de Agua y Viento (reduce 5). Los ataques de Rayo del portador tienen +1d10 de daño adicional mientras lleve esta armadura</td><td class="pr-eg">50.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Escudo del Sol de Ra</div><div class="d">Un escudo circular dorado que refleja PA de luz con el símbolo de Ra en el centro. Cegador bajo la luz directa.</div></td><td><span class="tag to">Oro</span></td><td>+4 CA. Reacción: reduce daño en 3d10+CON. Activo (PA: 35): el escudo emite un pulso de Luz Solar en radio 9 m — todos los enemigos en el área realizan SAL AGI CD 19 o quedan Ciegos 2 rondas. Los de PA de Oscuridad realizan con desventaja. 1 uso por combate</td><td class="pr-eg">40.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- EG ACCESORIOS -->
+<div id="eg_accesorios" class="panel">
+<div class="sec sec-eg">💍 Accesorios — Egipcio-Veda</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Ojo de Horus — Amuleto <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Ojo de Horus es el símbolo de la protección y la visión en Egipto. El amuleto de tienda captura ambas propiedades.</div></td><td><span class="tag ts">Plata</span></td><td>+3 PER pasiva. Detecta ilusiones automáticamente. 1/combate: cuando el portador es el objetivo de un ataque, puede "verlo venir" — reduce el daño en 2d10+PER sin tirada ni coste de PA</td><td class="pr-eg">10.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Escarabeo de Ra — Protección Solar</div><div class="d">Un pequeño escarabeo dorado. Símbolo de protección del sol. Llévalo y Ra te vigila.</div></td><td><span class="tag ts">Plata</span></td><td>+2 a todas las salvaciones. En terreno iluminado por luz natural (o PA de Luz): +4 a todas las salvaciones. 1/día: absorbe un efecto de Maldición que le lanzen al portador (el escarabeo se oscurece por 24h tras absorber)</td><td class="pr-eg">8.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Pluma de Maat — La Pluma de la Verdad <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Maat pesa el corazón de los muertos contra su pluma. Esta versión de tienda tiene la propiedad de equilibrio — quien la lleva no puede ser juzgado injustamente.</div></td><td><span class="tag ts">Plata</span></td><td>Pasiva: el portador no puede ser afectado por efectos de Miedo o Charme de ningún nivel mientras la lleve. El portador tiene ventaja en tiradas sociales de Persuasión cuando defiende una causa que es objetivamente justa (el DM determina). 1/combate: niega automáticamente el primer efecto de estado alterado recibido</td><td class="pr-eg">15.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Joya de Indra — Fragmento <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Indra porta una joya que simboliza su poder sobre el rayo y el cielo. Este fragmento es una reliquia menor — pero el PA de Rayo que contiene es auténtico.</div></td><td><span class="tag to">Oro</span></td><td>+6 PA máximo. Pasiva: el portador tiene visión de los patrones de ataque de los enemigos — +2 CA efectivo (el portador anticipa las trayectorias). En territorio del Veda (Pisos 18-22): el bonus de PA sube a +12 y el bonus de CA sube a +4</td><td class="pr-eg">25.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Anillo de Osiris — Ciclo de Vida</div><div class="d">Un anillo con el ankh de Osiris. La vida y la muerte ciclan alrededor del portador.</div></td><td><span class="tag to">Oro</span></td><td>+4 PA. 1/combate: cuando el portador caería a 0 PG, puede activar el anillo — en lugar de caer, queda en 1 PG y el siguiente ataque del portador tiene daño máximo automático (todos los dados sacan su valor máximo). El anillo no puede usarse dos veces en el mismo combate</td><td class="pr-eg">30.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Fragmento del Cristal Divino del Mar — Accesorio <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Cristal Divino del Mar está en el Piso 20. Si el grupo lo obtuvo y decide usarlo como accesorio en lugar de material, puede incrustarlo en un artefacto existente.</div></td><td><span class="tag to">Oro</span></td><td>Solo disponible si el grupo obtuvo el Cristal del Mar en la Prueba del Piso 20. Incrustado en cualquier accesorio existente: añade +8 PA, respiración acuática permanente, y las habilidades de Agua/Océano del portador tienen su daño aumentado en +3d10. El accesorio resultante es de rango Raro automáticamente</td><td class="pr-eg">No se vende — solo se procesa</td><td class="cp">Solo si el grupo lo tiene</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- EG HABILIDADES -->
+<div id="eg_habilidades" class="panel">
+<div class="sec sec-eg">⚡ Habilidades — Egipcio-Veda</div>
+<p class="nota">El bloque Egipcio-Veda tiene las primeras habilidades de conocimiento real disponibles en tienda — el Análisis de Karma de Thoth y la Lectura de Destino son únicas de este bloque. En el lado Veda, aparecen las primeras habilidades de PA de Tormenta real y la precursora de la Preservación de Vishnu.</p>
+
+<div class="sec sec-eg">Plata — Generales y de Atributo</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Ojo de Ra I — Visión Solar <span class="canon">CANÓNICO</span></div><div class="d">La habilidad del dios del sol. Ve todo bajo la luz y a través de las mentiras.</div></td><td><span class="tag ts">Plata</span></td><td>Activo (PA: 15): el portador ve a través de cualquier oscuridad, ilusión o disfraz durante 5 minutos. Los seres invisibles aparecen con un contorno dorado. Las mentiras que el portador escuche mientras la habilidad está activa activan una señal visual en el Kit (el engañador brilla tenuemente en rojo)</td><td class="pr-eg">12.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Maldición de Anubis I</div><div class="d">La primera habilidad de PA de Muerte real. Solo usuarios con Atributo Oscuridad o Muerte.</div></td><td><span class="tag ts">Plata</span></td><td>Activo (PA: 25): el portador lanza una maldición a un objetivo en radio 20 m. El objetivo realiza SAL CON CD 18 o queda Maldito: −3 a todas las tiradas durante 3 días y no puede recuperar PG por encima del 50% de su máximo durante ese tiempo. Solo Atributo Oscuridad o Muerte</td><td class="pr-eg">15.000 PT</td><td class="cp">Abierta · Solo Oscuridad/Muerte</td></tr>
+<tr><td><div class="n">Invocación de Ra — Rayo Solar</div><div class="d">Una columna de luz solar concentrada. Más precisa que un rayo — quema en el punto exacto.</div></td><td><span class="tag ts">Plata</span></td><td>Activo (PA: 28): una columna de luz solar de 3 m de diámetro cae en un punto a 30 m. 6d10+INT de daño de Luz Solar. SAL AGI CD 17 para mitad. Los que fallen la salvación quedan Cegados 2 rondas. Solo Atributo Luz o Solar</td><td class="pr-eg">18.000 PT</td><td class="cp">Abierta · Solo Luz</td></tr>
+<tr><td><div class="n">Tormenta de Indra I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Rayo de Indra es su habilidad definitoria. La versión I de la tienda es el primer escalón.</div></td><td><span class="tag ts">Plata</span></td><td>Activo (PA: 30): proyectil de Rayo único. +9 a golpear, 5d12+INT de Rayo. El objetivo realiza SAL CON CD 18 o queda Paralizado 1 turno. Cadena: salta a 2 objetivos adicionales a 9 m del primero (daño base sin bonus). Solo Atributo Rayo avanzado</td><td class="pr-eg">20.000 PT</td><td class="cp">Suficiente · Solo Rayo</td></tr>
+<tr><td><div class="n">Regeneración Divina — Bendición de Osiris</div><div class="d">La primera habilidad de regeneración que funciona incluso sobre la muerte.</div></td><td><span class="tag ts">Plata</span></td><td>Pasiva: el portador recupera 3 PG por ronda en combate y 8 PG por ronda fuera. Activo (PA: 40, 1/combate): si el portador cae a 0 PG, puede activar esta habilidad en ese instante — queda en 1 PG y la regeneración pasiva se triplica durante 3 rondas</td><td class="pr-eg">22.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+
+<div class="sec sec-eg">Oro — Las Habilidades de Conocimiento del Bloque</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Lectura de Karma — Thoth <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Thoth es el escriba del universo — lo registra todo. La Lectura de Karma es su habilidad de acceso al registro. No tiene equivalente en ningún otro bloque.</div></td><td><span class="tag to">Oro</span></td><td>Pasiva permanente: al tocar a cualquier ser, el portador accede a su historial de PA — todos los Atributos que usó, sus habilidades actuales, su linaje de PA y su nivel real (no el aproximado). Activo (PA: 20): accede al "karma" del ser — el DM revela el mayor error estratégico de ese objetivo y su mayor punto débil en combate</td><td class="pr-eg">50.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Preservación de Vishnu I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Vishnu es el Preservador. Esta habilidad refleja su función primaria — mantener con vida a los aliados.</div></td><td><span class="tag to">Oro</span></td><td>Activo (PA: 40, 2/combate): cuando un aliado en radio 24 m caería a 0 PG, puede activar como reacción — el aliado queda en 1 PG en su lugar. Además, el aliado recupera 2d10+INT PG al inicio de su siguiente turno. El portador no puede usar esta habilidad en sí mismo</td><td class="pr-eg">55.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Manos de Osiris — Resurrección Menor</div><div class="d">La habilidad más poderosa del bloque en términos de impacto narrativo. Solo disponible con CP excepcional.</div></td><td><span class="tag to">Oro</span></td><td>Activo (PA: 60, 1 uso por combate): puede resucitar a un aliado que murió en el combate actual (no en combates anteriores). El aliado regresa con 50% de sus PG y PA máximos. La resurrección requiere que el cuerpo esté presente y que no hayan pasado más de 3 rondas desde la muerte</td><td class="pr-eg">80.000 PT</td><td class="cp">Solo calificación Mítico en Piso 17 o Piso 20</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- EG HUEVOS -->
+<div id="eg_huevos" class="panel">
+<div class="sec sec-eg">🥚 Huevos — Egipcio-Veda</div>
+<p class="nota">El catálogo de huevos de este bloque introduce las primeras criaturas de origen mitológico doble — egipcias y védicas. Los Esfinges son únicos de este bloque, y el Nāga del Veda es la criatura más valiosa disponible aquí.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo de Chacal de Anubis</div><div class="d">Negro intenso, liso. No emite calor. Incubación: 5 días en oscuridad absoluta.</div></td><td><span class="tag ts">Plata</span></td><td>Chacal de Anubis: CA 16, PG 85. Mordisco +9 (3d8+7 + Veneno de PA de Muerte, CON CD 17). Velocidad 18 m. Pasiva: detecta criaturas muertas o semimuertas en radio 1 km. El chacal no puede ser engañado por ilusiones. Escala al 80% hasta nivel equiv. 55</td><td class="pr-eg">8.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Huevo de Esfinge — Grado Menor <span class="canon">CANÓNICO</span></div><div class="d">Las Esfinges de Egipto son guardianas del conocimiento. Hacen preguntas — y atacan si la respuesta falla. Incubación: 10 días. Proceso inusual: el huevo debe ser expuesto a una pregunta difícil diariamente.</div></td><td><span class="tag ts">Plata</span></td><td>Esfinge Menor: CA 18, PG 140. Zarpa +11 (3d10+9). Vuelo 24 m. Pasiva: Aura de Pregunta — todos los seres en radio 9 m de la Esfinge realizan SAL INT CD 16 o no pueden mentir mientras estén en el área. Activo (1/combate): Pregunta Paralizante — un objetivo realiza SAL INT CD 18 o queda Paralizado 2 rondas. Escala al 80% hasta nivel equiv. 65</td><td class="pr-eg">18.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Huevo de Halcón de Horus — Solar</div><div class="d">Dorado brillante con plumas pintadas en la cáscara. Incubación: 6 días bajo luz solar directa.</div></td><td><span class="tag ts">Plata</span></td><td>Halcón de Horus: CA 17, PG 65. Garra +10 (2d8+8 + 2d6 de Luz Solar). Vuelo 45 m. Pasiva: puede ver el PA de todos los seres en radio de 5 km y transmitir la información al Kit del portador. No puede ser atacado por criaturas de nivel inferior a 30. Escala al 80% hasta nivel equiv. 60</td><td class="pr-eg">15.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Huevo de Nāga del Veda <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los Nāgas son seres serpentinos del Veda de enorme poder y sabiduría. El huevo es azul-verde con escamas en la superficie. Incubación: 12 días en agua corriente.</div></td><td><span class="tag to">Oro</span></td><td>Nāga Joven: CA 19, PG 170. Mordisco +12 (3d10+10 + Veneno Divino, CON CD 20 o 4d10/turno 5 turnos). Cuerpo de Constricción: puede Agarrar automáticamente y causar 3d8 por turno al objetivo agarrado. PA de Agua y Veneno dual. Seminteligente — puede comunicarse con el portador telepáticamente. Escala al 80% hasta nivel equiv. 75</td><td class="pr-eg">40.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Huevo de Tortuga Gigante del Océano <span class="canon">CANÓNICO</span></div><div class="d">Canónico: en el Piso 20, la Tortuga Gigante protege el Cristal Divino del Mar en su corazón. Este huevo es de su misma especie — no el jefe del Piso 20, pero sí un descendiente de ese linaje.</div></td><td><span class="tag to">Oro</span></td><td>Tortuga Gigante Joven: CA 22, PG 250. Mordisco +11 (4d10+9). Velocidad tierra 6 m, nado 30 m. Concha Indestructible: mientras no ataque, tiene CA 30 y resistencia a todos los daños. Pasiva: el corazón de PA de la tortuga late con PA de Océano — el portador tiene acceso a respiración acuática y +3 PA por ronda en entornos acuáticos. Escala al 80% hasta nivel equiv. 80</td><td class="pr-eg">55.000 PT</td><td class="cp">Solo calificación Mítico en Piso 20</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- EG MATERIALES -->
+<div id="eg_materiales" class="panel">
+<div class="sec sec-eg">⚒️ Materiales — Egipcio-Veda</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Arena del Desierto de Ra (1 kg)</div><div class="d">Arena recogida en el corazón del desierto del Piso 13. Cargada con PA solar durante décadas.</div></td><td><span class="tag tc">Común</span></td><td>Material de crafting consumible: aplicado sobre cualquier objeto durante la forja, añade +1d6 de daño de Luz Solar permanente al objeto. Herrero básico puede usarlo. También funciona como bomba de arena: lanzado (acción bonus), cega a un objetivo en 3 m (SAL AGI CD 14 o Cegado 1 turno)</td><td class="pr-eg">400 PT por kg</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Lino de PA Sagrado (metro)</div><div class="d">El lino usado para fabricar los vendajes de momia. Impregnado con PA de Osiris durante el tejido.</div></td><td><span class="tag tc">Común</span></td><td>Material de armadura: un metro de lino sagrado como refuerzo de cualquier armadura añade +1 CA y resistencia a Maldiciones (cualquier maldición que afecte al portador tiene su duración reducida a la mitad). Herrero básico puede trabajarlo</td><td class="pr-eg">300 PT por metro</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Oro del Nilo con PA (lingote, 1 kg)</div><div class="d">El oro del río sagrado tiene propiedades de PA de Vida que el oro convencional no tiene.</div></td><td><span class="tag ts">Plata</span></td><td>Material para objetos de rango Plata o superior: los objetos fabricados con Oro del Nilo tienen la propiedad de "regeneración" — el portador recupera 1 PG adicional por ronda mientras lleve el objeto. Herrero Plata requerido. No acumulable con otros efectos de regeneración pasiva</td><td class="pr-eg">3.000 PT por lingote</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Polvo de Lapislázuli de PA (frasco)</div><div class="d">El color sagrado de Egipto. El Lapislázuli con PA conduce el conocimiento además del color.</div></td><td><span class="tag ts">Plata</span></td><td>Incrustado en cualquier arma o accesorio: el portador puede "leer" el último usuario anterior del objeto que golpea (ve el tipo de PA y una acción reciente). También puede ser usado como tinta de Thoth de forma más económica (una aplicación crea un Pergamino de habilidad de rango Plata sin el kit completo)</td><td class="pr-eg">2.500 PT por frasco</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Agua del Océano de Leche — Frasco (100 ml) <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Océano de Leche del Piso 20 es la fuente del Amrita. 100 ml del agua del océano — sin llegar a ser el Amrita completo, pero con propiedades purificadoras reales.</div></td><td><span class="tag ts">Plata</span></td><td>Material de crafting: mezclado con cualquier poción de curación durante su creación, duplica su efecto de curación de PG. Como material en Hefesto: añade la propiedad "Purificador" a cualquier objeto — el objeto puede disipar maldiciones de nivel Plata 1 vez por luna</td><td class="pr-eg">5.000 PT por frasco</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Fragmento de Vajra — Astilla <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Vajra de Indra es su arma definitoria. Una astilla de la versión original (no la réplica de tienda) tiene propiedades de Rayo concentradísimas.</div></td><td><span class="tag to">Oro</span></td><td>Crafting de arma con Adamantium: añade la propiedad "Cadena de Rayo" permanente — cada vez que el arma impacta, el rayo salta a 1 objetivo adicional a 6 m (daño 2d10 de Rayo sin tirada). Sin Adamantium: astilla incrustada en cualquier arma de rango Plata, añade +2d10 de Rayo pero el objeto se desgasta (10 usos antes de perder la propiedad). Solo procesable con herrero de nivel Alto</td><td class="pr-eg">20.000 PT por astilla</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Cristal Divino del Mar — Sin procesar <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Cristal Divino del Mar fue extraído del corazón de la Tortuga Gigante del Piso 20. NO se vende en tienda — solo está disponible si el grupo lo obtuvo en la Prueba y lo lleva al Lackey para saber qué puede hacerse con él.</div></td><td><span class="tag to">Oro</span></td><td>No se vende. Si el grupo lo tiene: el Lackey puede informarles de que con Adamantium y Hefesto pueden crear el Tridente completo. O puede ser incrustado en cualquier accesorio existente (ver sección Accesorios). O vendido al Lackey por 80.000 PT (Poseidón lo quiere — el Lackey actúa como intermediario, aunque el grupo nunca sabrá que es Poseidón el comprador a menos que lo investigue)</td><td class="pr-eg">No se vende · Solo procesado</td><td class="cp">Solo si el grupo lo tiene</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- EG AUDIENCIA -->
+<div id="eg_audiencia" class="panel">
+<div class="sec sec-eg">📞 Audiencia — Administrador Pisos 13-20</div>
+<div class="aud-card">
+<div class="aud-title aud-title-eg">📋 Coste de Audiencia — Administrador Pisos 13-20</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-eg">150.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 3+ Pruebas del bloque</span><span class="aud-val-eg">100.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en 2+ Pruebas</span><span class="aud-val-eg">60.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico en el Piso 17 o el Piso 20</span><span class="aud-val-eg">25.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo posee el Cristal Divino del Mar</span><span class="aud-val-eg">0 PT — el Admin los convoca</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera estándar</span><span class="aud-val-eg">3-7 días en el piso solicitado</span></div>
+<div class="aud-row"><span class="aud-label">Si Theseus (Director de Prueba del Piso 20) está activo</span><span class="aud-val-eg">+50.000 PT (conflicto de interés)</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador del Egipcio-Veda:</strong>
+<ul style="padding-left:1.1rem;font-size:11.5px;color:var(--color-text-secondary);line-height:1.8;margin-top:.3rem">
+<li>Información sobre Theseus y la misión de Poseidón en el Piso 20 — incluyendo que Zeus ordenó no interferir pero Poseidón desobedeció.</li>
+<li>Acceso al Archivo de Thoth del Piso 17 — la única copia de un texto en idioma anterior a la Torre presente en el bloque (vínculo con las semillas de Caos Insensato que el grupo lleva documentando).</li>
+<li>Modificar la Prueba del Piso 20 para que la Tortuga Gigante tenga el Cristal expuesto más fácilmente — a cambio de que el grupo entregue el Cristal al Administrador (no a Poseidón). El Administrador luego lo guarda en el Archivo.</li>
+<li>Si el grupo tiene el Cristal Divino del Mar y el Administrador los convoca: les ofrece 80.000 PT por el Cristal o les dice qué pueden hacer con él en Hefesto. No presiona — informa. La decisión es del grupo.</li>
+<li><strong>Solo con calificación Mítico en el Piso 20:</strong> El Administrador revela que el texto en el Archivo de Thoth es una parte del mismo idioma que el obelisco del Piso 14 — y que hay más fragmentos en los pisos del Veda superiores.</li>
+</ul>
+</div>
+</div>
+
+</div><!-- fin bloque egipcio -->
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tiendas Pisos 11-20. Dos bloques: Olimpo Alto (11-12) y Egipcio-Veda (13-20). Próxima tienda: Pisos 21-32 — el bloque de Murim.</p>
+</div>
+
+<script>
+function showBlock(id){
+  document.querySelectorAll('.block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-main button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  // reset panels dentro del bloque activo
+  document.querySelectorAll('#'+id+' .panel').forEach(p=>p.classList.remove('active'));
+  const first=document.querySelector('#'+id+' .panel');
+  if(first)first.classList.add('active');
+  document.querySelectorAll('#'+id+' .nav button').forEach(b=>b.classList.remove('active'));
+  const firstBtn=document.querySelector('#'+id+' .nav button');
+  if(firstBtn)firstBtn.classList.add('active');
+}
+function showPanel(id,block){
+  document.querySelectorAll('#'+block+' .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+block+' .nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

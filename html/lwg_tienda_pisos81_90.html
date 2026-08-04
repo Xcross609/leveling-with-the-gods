@@ -1,0 +1,406 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#3B1F6E;margin:.4rem 0;letter-spacing:.4em}
+.nav-main{display:flex;gap:3px;margin:.6rem 0 .4rem;border-bottom:2px solid var(--color-border-secondary);padding-bottom:.4rem;flex-wrap:wrap}
+.nav-main button{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;border:.5px solid var(--color-border-secondary);border-bottom:none;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav-main button.active{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-main button.btn-n.active{border-color:#3B1F6E;color:#3B1F6E}
+.nav-main button.btn-a.active{border-color:#1A3A2A;color:#1A3A2A}
+@media(prefers-color-scheme:dark){.nav-main button.btn-n.active{color:#C4B5FD}.nav-main button.btn-a.active{color:#6EE7B7}}
+.block{display:none}.block.active{display:block}
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:.5px solid var(--color-border-secondary)}
+.nav button{font-family:'Cinzel',serif;font-size:7.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.panel{display:none}.panel.active{display:block}
+.shop-banner{border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0 .9rem}
+.sb-n{background:var(--color-background-secondary);border-left:4px solid #3B1F6E}
+.sb-a{background:var(--color-background-secondary);border-left:4px solid #1A3A2A}
+.sb-title-n{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#3B1F6E;margin-bottom:.2rem}
+.sb-title-a{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#1A3A2A;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.sb-title-n{color:#C4B5FD}.sb-title-a{color:#6EE7B7}}
+.sb-body{font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+.t{width:100%;border-collapse:collapse;font-size:11px;margin:.4rem 0 .9rem}
+.t th{font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:.09em;text-transform:uppercase;padding:4px 6px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:5px 6px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{opacity:.88}
+.n{font-weight:700;color:var(--color-text-primary);font-size:11.5px}
+.d{color:var(--color-text-secondary);font-size:10px;margin-top:2px;line-height:1.4}
+.pr-n{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#3B1F6E}
+.pr-a{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#1A3A2A}
+@media(prefers-color-scheme:dark){.pr-n{color:#C4B5FD}.pr-a{color:#6EE7B7}}
+.cp{font-size:9px;font-style:italic;color:var(--color-text-tertiary)}
+.tag{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.tep{background:#FDF2F8;color:#9D174D}
+.tdiv{background:#FFF7ED;color:#78350F;border:.5px solid #D97706}
+.tleg{background:#F0FFF4;color:#14532D;border:.5px solid #16A34A}
+.tabs{background:#EFF6FF;color:#1E3A8A;border:.5px solid #3B82F6}
+@media(prefers-color-scheme:dark){.tep{background:#500724;color:#F9A8D4}.tdiv{background:#1C0A00;color:#FDE68A;border-color:#92400E}.tleg{background:#052E16;color:#86EFAC;border-color:#15803D}.tabs{background:#0C1A40;color:#BAE6FD;border-color:#1D4ED8}}
+.canon{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl-n{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#EDE9FE;color:#3B1F6E;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl-a{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#ECFDF5;color:#1A3A2A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.aviso{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FEF2F2;color:#991B1B;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}.excl-n{background:#1E0F40;color:#C4B5FD}.excl-a{background:#052E16;color:#6EE7B7}.aviso{background:#450A0A;color:#FCA5A5}}
+.sec{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .3rem;padding-bottom:2px;border-bottom:.5px solid}
+.sec-n{color:#3B1F6E;border-color:#C4B5FD}
+.sec-a{color:#1A3A2A;border-color:#6EE7B7}
+@media(prefers-color-scheme:dark){.sec-n{color:#C4B5FD;border-color:#1E0F40}.sec-a{color:#6EE7B7;border-color:#052E16}}
+.nota{font-size:10px;color:var(--color-text-tertiary);font-style:italic;margin:.2rem 0 .5rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.4rem .7rem;font-size:10.5px;color:var(--color-text-secondary);margin:.3rem 0 .6rem;line-height:1.5}
+.alerta strong{color:var(--color-text-primary)}
+.alerta ul{padding-left:1.1rem;margin-top:.2rem}
+.alerta li{font-size:10px;margin-bottom:.15rem}
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;margin:.5rem 0}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.25rem 0;font-size:11px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary);flex:1;font-size:10.5px}
+.aud-val-n{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#3B1F6E;white-space:nowrap}
+.aud-val-a{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#1A3A2A;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val-n{color:#C4B5FD}.aud-val-a{color:#6EE7B7}}
+.fn{font-size:9.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tiendas de los Pisos 81 al 90</div>
+<div class="ch-sub">Dos bloques · La Tierra de Nadie (81-86) · La Antesala del Techo (87-90)</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav-main">
+<button class="btn-n active" onclick="showBlock('bl_n')">🌌 La Tierra de Nadie — Pisos 81-86</button>
+<button class="btn-a" onclick="showBlock('bl_a')">⚔️ La Antesala del Techo — Pisos 87-90</button>
+</div>
+
+<!-- ═══════════ BLOQUE N: 81-86 ═══════════ -->
+<div id="bl_n" class="block active">
+<div class="nav">
+<button class="active" onclick="showPanel('n_info','bl_n')">📋 Info</button>
+<button onclick="showPanel('n_consumibles','bl_n')">🧪 Consumibles</button>
+<button onclick="showPanel('n_armas','bl_n')">🗡️ Armas</button>
+<button onclick="showPanel('n_armaduras','bl_n')">🛡️ Armaduras</button>
+<button onclick="showPanel('n_accesorios','bl_n')">💍 Accesorios</button>
+<button onclick="showPanel('n_habilidades','bl_n')">⚡ Habilidades</button>
+<button onclick="showPanel('n_huevos','bl_n')">🥚 Huevos</button>
+<button onclick="showPanel('n_materiales','bl_n')">⚒️ Materiales</button>
+<button onclick="showPanel('n_audiencia','bl_n')">📞 Audiencia</button>
+</div>
+
+<div id="n_info" class="panel active">
+<div class="shop-banner sb-n">
+<div class="sb-title-n">🌌 La Tierra de Nadie — Pisos 81 al 86</div>
+<div class="sb-body">
+<p><strong>El espacio entre los poderes máximos de la Torre:</strong> Los Pisos 81-86 no pertenecen a ningún gran gremio. Están entre el Olimpo reformado (que termina en el 80), Nibelung (que empieza en el 91) y el territorio de las facciones secundarias que no tienen sede fija. Es el único tramo de la Torre donde los Alto Rankers de todos los gremios coexisten sin jerarquía política implícita. Nadie tiene autoridad sobre nadie. Lo único que importa es el rango.</p>
+<p><strong>Los grandes nombres de la Tierra de Nadie:</strong> Aquí residen —de forma permanente o temporal— algunos de los Alto Rankers más poderosos que no tienen afiliación exclusiva con un gran gremio: <strong>Asura</strong>, el guerrero de múltiples brazos cuya filosofía es "golpear primero, preguntar nunca"; <strong>Merlin</strong>, el Alto Ranker de la Mesa Redonda y aliado de Kim YuWon antes de la regresión, que vive aquí porque Camelot quedó destruido; y <strong>Vishnu</strong>, preservador del equilibrio cósmico y uno de los únicos seres de la Torre que conoce el verdadero alcance del poder de los Exteriores. Estos tres no tienen tiendas. Pero sus objetos y técnicas circulan por el mercado de la Tierra de Nadie — y el Lackey del Piso 83 tiene acceso a algunos.</p>
+<p><strong>Clima político:</strong> La presencia simultánea de Asura, Merlin y Vishnu hace que la Tierra de Nadie sea el lugar más peligroso y el más seguro de la Torre al mismo tiempo. Nadie ataca primero porque nadie sabe si el que está a su lado puede matarlo sin esfuerzo. El Lackey del Piso 83 lleva aquí décadas y ha desarrollado un sistema de precios basado en una sola variable: la calificación del grupo en el Piso 82. Si el grupo llegó con Excelente, el Lackey los recibe. Si llegó con Mítico, el Lackey los invita a sentarse.</p>
+<p><strong>PT esperados:</strong> 5.000.000 – 15.000.000 PT. El bloque de mayor precio absoluto de toda la Torre hasta el Piso 90. Los objetos más baratos del catálogo cuestan más que los más caros del Monte Olimpo. El multiplicador Alto Ranker ×4 aquí es ×6 efectivo por el estatus del bloque.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones de la Tierra de Nadie:</strong> Los objetos personales de Asura (sus brazos de PA), el bastón de Merlin original y el Disco Sudarshana de Vishnu no están en tienda — son armas personales que el Sistema bloquea. Las recompensas de las batallas de los grandes gremios son eventos especiales inasequibles. <strong>Nota de Merlin:</strong> si el grupo liberó al Death Knight de Arthur en el Piso 56, Merlin lo sabe cuando el grupo llega. Cambia el coste de audiencia a 0 PT. Eso no está anunciado en ningún lado — el Lackey simplemente dice "el Señor Merlin ya sabe que estáis aquí".</div>
+</div>
+
+<!-- N CONSUMIBLES -->
+<div id="n_consumibles" class="panel">
+<div class="sec sec-n">🧪 Consumibles — La Tierra de Nadie</div>
+<p class="nota">Los consumibles del bloque 81-86 son los más directos y poderosos de toda la Torre antes del Piso 90. Sin filosofías de facción, sin restricciones políticas — el Lackey compra lo que puede y vende lo que tiene. Algunos de los mejores consumibles llevan el nombre de quien los desarrolló, como ocurre en el Piso 49.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Elixir de la Tierra de Nadie — Supervivencia Pura</div><div class="d">Sin facción, sin filosofía. El consumible de curación más directo de la Torre.</div></td><td><span class="tag tdiv">Divino</span></td><td>Recupera todos los PG, todos los PA y elimina todos los estados de cualquier nivel incluyendo efectos de Outer básicos y semillas menores de Caos Insensato. Durante 8 rondas: el portador regenera 12 PG y 8 PA por ronda en combate activo. No puede ser neutralizado por ningún antídoto ni suprimido por efectos de PA. 1 por persona por bloque</td><td class="pr-n">3.000.000 PT</td><td class="cp">Abierta a todos · 1 por persona</td></tr>
+<tr><td><div class="n">Píldora de Asura — Los Seis Brazos <span class="canon">CANÓNICO</span></div><div class="d">Asura tiene múltiples brazos de PA como capacidad innata. Esta píldora replica durante un tiempo esa capacidad para usuarios externos. No es la misma que Asura usaría — es una adaptación que él mismo autorizó poner en el mercado de la Tierra de Nadie. "Para quien sea digno de sostenerlos", dijo.</div></td><td><span class="tag tdiv">Divino</span></td><td>Durante 6 rondas: el portador puede realizar 2 ataques adicionales por acción de Ataque (total: ataques de clase +2) con brazos de PA materializado. Cada brazo adicional hace 6d10+INT de PA puro sin tipo clasificado. Los brazos ignoran las restricciones de equipo del portador (pueden atacar aunque esté desarmado o portando un objeto en cada mano). Al expirar: Agotamiento 2 durante 1 hora. 1 por persona por bloque</td><td class="pr-n">5.000.000 PT</td><td class="cp">Excelente o superior · 1 por persona</td></tr>
+<tr><td><div class="n">Tintura de Vishnu — Preservación Absoluta <span class="canon">CANÓNICO</span></div><div class="d">Vishnu es el preservador del equilibrio — su PA protege y sostiene. Esta tintura lleva ese principio en su forma más pura destilada. Vishnu la aprueba para venta porque "quien la compra ya sabe lo que hace".</div></td><td><span class="tag tdiv">Divino</span></td><td>Al consumir: durante 24 horas, el portador no puede morir. Cualquier daño que lo llevaría a 0 PG o menos lo deja en 1 PG. No hay límite de activaciones — cualquier ataque que debería matarlo simplemente no lo hace durante esas 24 horas. Al expirar: el portador queda con los PG que tenga en ese momento sin efectos adicionales. El Kit del portador muestra "estado: Preservación de Vishnu activa". Los Deva y Rankers que conocen a Vishnu reaccionan con asombro al ver el estado activo</td><td class="pr-n">8.000.000 PT</td><td class="cp">Solo Mítico en Tierra de Nadie · 1 por campaña</td></tr>
+<tr><td><div class="n">Pócima de Merlin — Memoria de la Mesa Redonda <span class="canon">CANÓNICO</span></div><div class="d">Merlin era el mago más poderoso de la Mesa Redonda y aliado de YuWon antes de la regresión. Esta pócima lleva el PA de su magia acumulada a lo largo de siglos — no el nivel de Merlin en sí, sino el principio de su sistema mágico.</div></td><td><span class="tag tdiv">Divino</span></td><td>Consumible permanente. El portador obtiene el "Principio de Magia de Merlin": +20 PA máximo permanente, el portador puede usar habilidades de PA de cualquier tipo que haya aprendido en la campaña con eficiencia máxima (sin penalización por tipo incompatible). El Kit muestra "PA: Sistema de Merlin activo — múltiple compatibilidad". Los Rankers de Camelot y del gremio Mesa Redonda reconocen el PA de Merlin. Merlin, si el grupo lo encuentra, reacciona con sorpresa al ver su propio sistema en alguien más. 1 por campaña</td><td class="pr-n">10.000.000 PT</td><td class="cp">Solo Mítico en Tierra de Nadie · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N ARMAS -->
+<div id="n_armas" class="panel">
+<div class="sec sec-n">🗡️ Armas — La Tierra de Nadie</div>
+<p class="nota">Las armas de la Tierra de Nadie son las más diversas y las más poderosas de la Torre antes del Piso 90. Sin facción que restrinja el catálogo, el Lackey tiene objetos de todos los orígenes. Primer bloque con armas de rango "Trascendente" — la categoría por encima de Legendario que el Sistema apenas puede registrar, reservada para objetos que bordean el nivel de los Dioses Exteriores.</p>
+<div class="sec sec-n">Divino y Legendario — Arsenal de la Tierra de Nadie</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Bastón de la Mesa Redonda — Réplica de Merlin <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Merlin es el mago más poderoso de la Mesa Redonda. Su bastón original es un arma personal — no está en tienda. Esta réplica fue fabricada por él mismo "para alguien que pudiera necesitarlo más que yo en algún momento".</div></td><td><span class="tag tleg">Legendario</span></td><td>+14 a golpear con habilidades. 10d8+INT de PA de Magia Antigua (tipo anterior a los sistemas de PA de los grandes gremios — el Sistema lo clasifica como "PA histórico pre-Torre"). Reduce el coste de PA de todas las habilidades del portador en 25. Pasiva de Merlin: el portador puede combinar dos habilidades activas en una sola acción (el efecto de ambas se aplica simultáneamente, el coste es la suma de ambas −10). Merlin puede detectar al portador de la réplica de su bastón desde cualquier piso</td><td class="pr-n">8.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Espada de los Seis Brazos — Principio de Asura <span class="excl-n">EXCL. TIERRA DE NADIE</span></div><div class="d">Fabricada en la Tierra de Nadie por un herrero que estudió el PA de Asura durante siglos. No tiene los brazos adicionales del Asura real — pero tiene el principio de multiplicación de ataque que define su estilo.</div></td><td><span class="tag tleg">Legendario</span></td><td>+14 a golpear. 10d12+FUE córtante + 6d10 de PA de Combate Puro. Multiplicación de Asura: cada ataque exitoso con esta espada genera un ataque adicional automático contra el mismo objetivo (sin tirada adicional — el ataque se repite con el mismo resultado de la tirada original pero la mitad del daño). Máximo 3 repeticiones por turno. Al tercer ataque consecutivo contra el mismo objetivo: el cuarto ataque tiene daño completo ×2. Asura reconoce el PA de la espada y reacciona con aprobación contenida</td><td class="pr-n">9.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Fragmento de Chakra de Vishnu <span class="canon">CANÓNICO</span></div><div class="d">El Chakra de Vishnu (Disco Sudarshana) es uno de los objetos más poderosos de la Torre — el arma del preservador del equilibrio. Este fragmento es del filo exterior, donde el disco rozó algo durante una batalla antigua. Vishnu lo puso en el mercado "porque ese fragmento ya no pertenece al disco — es su propia entidad ahora".</div></td><td><span class="tag tleg">Legendario</span></td><td>Arma/accesorio. Como arma arrojadiza: +15 a golpear, 11d10+AGI de PA de Preservación (tipo único de Vishnu — ignora toda resistencia de nivel Divino o inferior porque el PA de Preservación no tiene tipo que pueda ser resistido convencional- mente). Regresa a la mano del portador instantáneamente. Como accesorio: +12 PA máximo y el portador tiene una capa de "Preservación" — el primero crítico que recibe en cada combate es convertido en daño normal. Vishnu puede llamar al fragmento de vuelta si lo necesita — el portador siente el llamado antes de que ocurra</td><td class="pr-n">12.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+<div class="sec sec-n">Trascendente — Límite del Sistema (1 en toda la campaña)</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Información</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Eco de Nombre de Exterior — Fragmento Contenido <span class="aviso">PELIGROSO</span></div><div class="d">El Lackey del Piso 83 tiene esto en una caja sellada con tres capas de PA Divino. No lo muestra normalmente. Si el grupo pregunta por "el objeto más peligroso que tiene", el Lackey saca la caja. El Kit del portador inmediatamente muestra "advertencia: objeto de origen exterior a la Torre — contacto no recomendado". El Lackey lo compró a un Ranker que "prefirió no decir cómo lo obtuvo" y que "se fue muy deprisa después de la venta".</div></td><td><span class="tag tabs">Trascendente</span></td><td>Un fragmento de PA de un Outer God menor contenido en una esfera de cristal rúnico. El Sistema no puede clasificarlo — el Kit muestra "objeto: PA de Exterior, clasificación imposible, nivel de peligro: máximo para nivel Divino". Efectos al liberar (destruir la esfera): el PA de Exterior infunde una habilidad aleatoria del portador con PA de Exterior durante 10 rondas — el daño de esa habilidad se cuadruplica y afecta a entidades con inmunidad a PA convencional. Al expirar: el portador sufre Agotamiento 4 durante 24 horas. Caos Insensato, si puede detectar al portador, notará la presencia del fragmento</td><td class="pr-n">15.000.000 PT</td><td class="cp">Solo Mítico Tierra de Nadie · 1 en toda la campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N ARMADURAS -->
+<div id="n_armaduras" class="panel">
+<div class="sec sec-n">🛡️ Armaduras — La Tierra de Nadie</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura de la Tierra de Nadie — Sin Bandera</div><div class="d">Fabricada específicamente para la Tierra de Nadie — sin PA de facción, sin marca de gremio, sin afiliación. El mejor blindaje neutral disponible en la Torre.</div></td><td><span class="tag tdiv">Divino</span></td><td>+22 CA. Resistencia a daño físico (reduce 22) y a PA de cualquier tipo de nivel Divino (reduce 16). Inmunidad a estados alterados de nivel Divino o inferior. El portador no puede ser detectado por sistemas de análisis de PA de facción — la armadura oculta el PA de todos los gremios anteriores. Pasiva: cuando el portador recibe un crítico, la armadura absorbe el 50% del daño adicional y lo convierte en PA del portador (+25 PA por crítico absorbido)</td><td class="pr-n">7.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Velo de Preservación — Principio de Vishnu <span class="excl-n">EXCL. TIERRA DE NADIE</span></div><div class="d">Una armadura ligera imbuida con el PA de Preservación de Vishnu. No protege en el sentido convencional — sostiene. El portador que debería morir, no muere. El portador que debería caer, no cae. Vishnu la autorizó porque "quien la necesita ya sabe por qué la necesita".</div></td><td><span class="tag tleg">Legendario</span></td><td>+8 CA pasivo. El portador tiene la "Preservación de Vishnu" pasiva permanente: no puede quedar por debajo del 10% de sus PG máximos por ningún ataque único de nivel Divino o inferior (el daño excedente que lo llevaría por debajo del umbral simplemente no se aplica). Una vez por combate: si el portador cae por debajo del 10%, el Velo consume 50 PA del portador y lo restaura al 30% de PG instantáneamente como reacción sin coste de acción. Vishnu puede ver al portador del Velo desde cualquier piso</td><td class="pr-n">12.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Capa de Camelot — Legado de Merlin <span class="canon">CANÓNICO</span></div><div class="d">La capa que Merlin usó cuando era el mago de la Mesa Redonda. No es la que lleva ahora — es la del tiempo de Arthur, antes de que Susanoo destruyera Camelot. Merlin la dejó en el mercado de la Tierra de Nadie "porque llevar el pasado encima pesa demasiado".</div></td><td><span class="tag tleg">Legendario</span></td><td>+10 CA. Pasiva de Camelot: el portador puede usar cualquier habilidad de PA conocida como si fuera del PA dominante de cualquier aliado en radio de 12 m (toma prestado el tipo de PA del aliado para esa habilidad). Las habilidades prestadas no cuestan PA adicional. En combate junto al Death Knight de Arthur: Arthur puede ver la capa y reacciona con reconocimiento silencioso — su lealtad al portador aumenta narrativamente. En el Kit: "objeto: legado de Camelot, PA histórico de Merlin"</td><td class="pr-n">10.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N ACCESORIOS -->
+<div id="n_accesorios" class="panel">
+<div class="sec sec-n">💍 Accesorios — La Tierra de Nadie</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Anillo de la Tierra de Nadie — Reconocimiento de Rango</div><div class="d">El único "sello" del bloque sin sellos. Un anillo sin facción que los Alto Rankers de la Tierra de Nadie reconocen como señal de que el portador llegó hasta aquí por mérito propio.</div></td><td><span class="tag tdiv">Divino</span></td><td>+15 PA máximo. El portador es reconocido como "Alto Ranker de nivel equivalente a la Tierra de Nadie" — Asura, Merlin, Vishnu y todos los Rankers del bloque lo tratan como igual. El anillo impide que cualquier sistema de PA de facción analice al portador sin su consentimiento expreso. En negociaciones: el portador no puede ser amenazado por agentes de facción de nivel Divino o inferior mientras lo lleve</td><td class="pr-n">4.000.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Ojo de Asura — El Tercer Ojo del Combatiente <span class="canon">CANÓNICO</span></div><div class="d">Asura tiene múltiples ojos que procesan el combate de forma simultánea. Este accesorio replica el principio del tercer ojo de Asura — el que ve lo que no debería poder verse durante el combate.</div></td><td><span class="tag tleg">Legendario</span></td><td>Pasiva permanente: el portador procesa el combate como Asura — no puede ser Sorprendido, todas sus reacciones son libres (no cuestan acción de reacción), y puede realizar 1 ataque adicional por ronda como bonus cuando un enemigo falla su ataque contra el portador. Activo (PA: 60, 1/combate): el tercer ojo se abre — durante 5 rondas, el portador ve cada ataque enemigo 1 turno antes de que ocurra. Ningún ataque de nivel Divino o inferior puede impactarle salvo que el portador elija dejar que lo golpee</td><td class="pr-n">10.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Marca del Preservador — Sello de Vishnu <span class="canon">CANÓNICO</span></div><div class="d">Vishnu marcó a un número de personas a lo largo de los siglos como "preservados" — aquellos cuya existencia considera necesaria para el equilibrio. Esta versión de tienda no es una marca directa de Vishnu sino una reproducción del principio a escala menor.</div></td><td><span class="tag tleg">Legendario</span></td><td>+18 PA máximo permanente. El portador tiene la "Marca del Preservador" visible en el Kit — los seres con PA de Divinidad (Asura, Merlin, Vishnu, los dioses de Olimpo y Asgard) pueden ver la marca y reaccionan con respeto involuntario. Los ataques de PA dirigidos contra el portador tienen un 15% de desviarse hacia otro objetivo (el principio de Preservación confunde el PA atacante). El propio Vishnu, al ver la Marca en el portador, reacciona con curiosidad genuina — nunca la vio en alguien que no hubiera marcado él mismo</td><td class="pr-n">12.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Inventario de la Tierra de Nadie — Sin Límite Declarado</div><div class="d">El mejor inventario disponible en toda la Torre. El Lackey lo describe como "sin límite declarado porque nunca encontré el límite".</div></td><td><span class="tag tleg">Legendario</span></td><td>Capacidad: sin límite conocido (el mayor objeto que el Sistema registró almacenado fue una montaña de PA del Piso 63 — el inventario lo sostuvo). 50 ranuras rápidas. El inventario neutraliza cualquier interacción de PA entre objetos almacenados — incluso los tres Cristales Divinos pueden guardarse juntos sin fusionarse. Invisibilidad de nivel Legendario — ningún sistema de detección conocido puede identificar su contenido. Apariencia externa: un punto en el aire</td><td class="pr-n">5.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N HABILIDADES -->
+<div id="n_habilidades" class="panel">
+<div class="sec sec-n">⚡ Habilidades — La Tierra de Nadie</div>
+<p class="nota">Las habilidades de la Tierra de Nadie son las más poderosas disponibles en tienda en toda la Torre. Sin restricciones de facción, el catálogo incluye técnicas de múltiples orígenes. Las habilidades de Asura, Merlin y Vishnu disponibles aquí son las versiones "que ellos autorizaron para venta" — una fracción de su poder real, pero una fracción que ya supera todo lo anterior.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Mil Brazos de Asura — Versión de Tienda <span class="canon">CANÓNICO</span></div><div class="d">Asura tiene múltiples brazos de PA como capacidad innata. Esta habilidad enseña la versión básica de ese principio — no los brazos reales de Asura, sino la técnica de multiplicación de PA que produce el mismo efecto de forma temporal.</div></td><td><span class="tag tleg">Legendario</span></td><td>Activo (PA: 100, 1/combate): durante 5 rondas, el portador materializa 4 brazos adicionales de PA que pueden atacar de forma independiente. Cada brazo extra: +14 a golpear, 8d10+FUE de PA puro sin tipo. Los 4 brazos actúan simultáneamente en el mismo turno del portador (sin coste de acción adicional). Los ataques de los brazos ignoran escudos y barreras de PA de nivel Divino o inferior. Al expirar: Agotamiento 2 durante 30 minutos. Asura puede ver cuando alguien usa esta habilidad — puede aparecer narrativamente si lo considera relevante</td><td class="pr-n">8.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Magia Antigua de Merlin — Acceso Básico <span class="canon">CANÓNICO</span></div><div class="d">La magia de Merlin es diferente al PA convencional de la Torre — es anterior a los sistemas de PA de los grandes gremios. Esta habilidad otorga acceso al primer nivel de ese sistema.</div></td><td><span class="tag tleg">Legendario</span></td><td>Pasiva permanente de desarrollo (3 meses para activarse completamente). Al completarse: el portador tiene acceso al Sistema de Magia Antigua de Merlin — todas sus habilidades existentes pueden ser "recodificadas" en PA de Magia Antigua (tipo sin resistencias registradas en el Sistema porque el Sistema no existía cuando se creó). Activo (PA: 80, 1/combate): el portador invoca una construcción de Magia Antigua en área de 20 m — efecto elegido de la lista: [prisión de PA que ninguna entidad de nivel Divino puede romper durante 3 rondas] o [ola de PA Antigua que hace 12d12 de daño sin tipo a todos los enemigos en el área]. Merlin puede sentir cuando alguien activa su sistema y reacciona</td><td class="pr-n">10.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Preservación de Vishnu — Primer Nivel <span class="canon">CANÓNICO</span></div><div class="d">El principio que sostiene el equilibrio de la Torre. Vishnu lo pone en tienda no por necesidad económica sino porque considera que hay personas que necesitan esta protección antes de llegar a los últimos pisos.</div></td><td><span class="tag tleg">Legendario</span></td><td>Pasiva permanente: el portador tiene el "Campo de Preservación" activo — en radio de 9 m, todos los aliados del portador tienen resistencia a PA de nivel Legendario o inferior (reduce 10). Los estados alterados de cualquier nivel no pueden durar más de 2 rondas en el portador o sus aliados dentro del campo (la Preservación los disuelve gradualmente). Activo (PA: 90, 1/combate): durante 4 rondas, el campo se intensifica — ningún ser aliado en el radio puede morir (cualquier daño que los llevaría a 0 PG los deja en 1 PG). Vishnu puede detectar al portador de su principio desde cualquier dimensión</td><td class="pr-n">12.000.000 PT</td><td class="cp">Solo Mítico Tierra de Nadie</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N HUEVOS -->
+<div id="n_huevos" class="panel">
+<div class="sec sec-n">🥚 Huevos — La Tierra de Nadie</div>
+<p class="nota">El Lackey del Piso 83 tiene tres huevos. Los dos primeros llevan el PA de criaturas que solo existen en la Tierra de Nadie — sin facción, sin linaje conocido. El tercero tiene una historia que el Lackey prefiere no contar completa.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo de la Bestia Sin Nombre <span class="excl-n">EXCL. TIERRA DE NADIE</span></div><div class="d">Una criatura que evolucionó en la Tierra de Nadie sin facción ni influencia de gremio. El Kit no puede clasificar su PA ni su tipo. El Lackey la llama "la bestia" porque nunca encontró un nombre mejor. Incubación: 21 días sin exposición a PA de facción alguna.</div></td><td><span class="tag tleg">Legendario</span></td><td>Bestia Sin Nombre: CA 32, PG 1.500. Ataque Sin Tipo +22 (10d12+22 — tipo: no clasificado, ignora todas las resistencias de nivel Legendario o inferior). Velocidad 30 m, vuelo 48 m. Aura de Ausencia: radio 12 m, los sistemas de detección de PA fallan automáticamente en el área — ni aliados ni enemigos pueden ser analizados por PA mientras el aura esté activa. Escala al 80% hasta nivel equiv. 190</td><td class="pr-n">10.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Huevo del Guardián de Asura — Versión Menor <span class="excl-n">EXCL. TIERRA DE NADIE</span></div><div class="d">Un guardián creado por Asura hace décadas para un propósito que nunca explicó. Lo dejó en el mercado de la Tierra de Nadie "cuando ya no lo necesité". Incubación: 28 días en combate activo — el portador debe luchar cada día durante la incubación.</div></td><td><span class="tag tleg">Legendario</span></td><td>Guardián de Asura Menor: CA 30, PG 1.200. Golpe de PA de Combate +22 (9d12+20 + 5d10 de PA puro). 4 ataques por acción. Multiplicación de Asura: al tercero ataque consecutivo al mismo objetivo, el cuarto es automáticamente Crítico. Inmunidad a PA de cualquier tipo de nivel Divino. Asura puede ver a esta criatura desde cualquier piso. Escala al 80% hasta nivel equiv. 180</td><td class="pr-n">12.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N MATERIALES -->
+<div id="n_materiales" class="panel">
+<div class="sec sec-n">⚒️ Materiales — La Tierra de Nadie</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Metal de la Tierra de Nadie — Lingote Sin Nombre (1 kg)</div><div class="d">El metal que los herreros de la Tierra de Nadie fabricaron sin referencia a ningún sistema de facción. El Lackey dice que Hefesto lo probó una vez y se fue sin decir nada. Eso es suficiente recomendación.</div></td><td><span class="tag tleg">Legendario</span></td><td>Auto-amplifica PA ×6.0 (en Hefesto: ×15 — el multiplicador absoluto más alto posible). Compatible con cualquier tipo de PA simultáneamente sin interferencia. Puede conducir PA de Exterior de nivel básico sin destruirse (el único metal que puede hacerlo además de la Piedra Divina Negra). Los objetos fabricados tienen la propiedad "sin tipo de facción" — no pueden ser detectados por ningún análisis de PA de facción. 3 lingotes disponibles en toda la campaña</td><td class="pr-n">10.000.000 PT por lingote</td><td class="cp">Notable o superior · 3 disponibles</td></tr>
+<tr><td><div class="n">Hilo de Magia Antigua — Madeja de Merlin <span class="canon">CANÓNICO</span></div><div class="d">El material con el que Merlin teje sus construcciones de Magia Antigua. Un fragmento de su proceso. "Útil para quien pueda usarlo", dijo cuando lo dejó en el mercado. El Lackey no sabe si eso es un requisito o una descripción.</div></td><td><span class="tag tleg">Legendario</span></td><td>Material de crafting único. Tejido en cualquier armadura: añade "Campo de Magia Antigua" permanente — los ataques de PA dirigidos a la armadura tienen un 20% de ser disueltos antes de impactar (no absorbidos — simplemente disueltos, como si no existieran). Tejido en un bastón o arma de PA: las habilidades del portador tienen el tipo de PA convertido a "PA de Magia Antigua" — sin resistencias conocidas. En Hefesto: resultado de nivel Trascendente garantizado si se combina con Metal de la Tierra de Nadie. 1 madeja disponible</td><td class="pr-n">15.000.000 PT</td><td class="cp">Solo Mítico Tierra de Nadie · 1 en toda la campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N AUDIENCIA -->
+<div id="n_audiencia" class="panel">
+<div class="sec sec-n">📞 Audiencia — Administrador Pisos 81-86</div>
+<p class="nota">El Administrador de la Tierra de Nadie es el más antiguo de todos los Administradores activos. Lleva en este bloque desde antes de que el Olimpo y Asgard existieran en su forma actual. Conoce a Asura, Merlin y Vishnu como el Administrador conoce a sus vecinos — por el tiempo que llevan compartiendo espacio.</p>
+<div class="aud-card">
+<div class="aud-title" style="color:#3B1F6E">📋 Coste de Audiencia — Administrador Pisos 81-86</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-n">10.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-n">6.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente</span><span class="aud-val-n">3.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-n">1.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo liberó al Death Knight de Arthur (Piso 56)</span><span class="aud-val-n">0 PT — Merlin solicita la audiencia</span></div>
+<div class="aud-row"><span class="aud-label">Con la Marca del Preservador de Vishnu</span><span class="aud-val-n">−3.000.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-n">Inmediato si Mítico · 3-7 días en otros casos</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador de los Pisos 81-86:</strong>
+<ul>
+<li>Información sobre Nibelung y Siegfried: el Administrador conoce el estado actual de Siegfried. Sabe si fue "perdido por Ubbo-Sathla" como ocurrió en el timeline original o si algo cambió en este timeline alterado. Es el único Administrador que tiene acceso a ese dato sin ir al Piso 91.</li>
+<li>Presentación formal con Asura, Merlin o Vishnu: no una audiencia automática, sino una introducción. Los tres conocen al Administrador. Con la introducción, el primer encuentro con cualquiera de los tres no tiene la hostilidad inicial que normalmente tienen hacia extraños.</li>
+<li>Información sobre las grietas en la Muralla del Mundo: el Administrador lleva suficiente tiempo aquí para haber visto cambios en el cielo del Piso 86 en los últimos años. Las grietas son nuevas. No sabe qué las causó. Sabe que están creciendo.</li>
+<li>Acceso al Campo de Entrenamiento del Piso 87 sin necesidad de Prueba de acceso: normalmente requiere demostrar que el grupo puede sobrevivir el entorno. Con la introducción del Administrador, el Campo acepta al grupo sin la demostración.</li>
+<li><strong>Solo Mítico:</strong> El Administrador dice algo que nunca dijo a nadie: "Vishnu me dijo hace treinta años que este bloque estaba designado. Que alguien llegaría hasta aquí con la intención de cambiar lo que ocurriría después. No me dijo quién. No me dijo cuándo. Me dijo que cuando lo supiera, lo sabría." El Administrador los mira y no dice más.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ═══════════ BLOQUE A: 87-90 ═══════════ -->
+<div id="bl_a" class="block">
+<div class="nav">
+<button class="active" onclick="showPanel('a_info','bl_a')">📋 Info</button>
+<button onclick="showPanel('a_consumibles','bl_a')">🧪 Consumibles</button>
+<button onclick="showPanel('a_armas','bl_a')">🗡️ Armas</button>
+<button onclick="showPanel('a_armaduras','bl_a')">🛡️ Armaduras</button>
+<button onclick="showPanel('a_accesorios','bl_a')">💍 Accesorios</button>
+<button onclick="showPanel('a_habilidades','bl_a')">⚡ Habilidades</button>
+<button onclick="showPanel('a_huevos','bl_a')">🥚 Huevos</button>
+<button onclick="showPanel('a_materiales','bl_a')">⚒️ Materiales</button>
+<button onclick="showPanel('a_audiencia','bl_a')">📞 Audiencia</button>
+</div>
+
+<div id="a_info" class="panel active">
+<div class="shop-banner sb-a">
+<div class="sb-title-a">⚔️ La Antesala del Techo — Pisos 87 al 90</div>
+<div class="sb-body">
+<p><strong>El Campo de Entrenamiento más poderoso de la Torre — Piso 87:</strong> Canónico: el campo de entrenamiento del Piso 87 es el más resistente de la Torre — diseñado para soportar la intensidad de entrenamiento simultáneo de múltiples Alto Rankers sin que las ondas de PA se propaguen al exterior. Ursprung de los grandes gremios lo usaron durante años. La tienda del Piso 87 es la que los Rankers visitan antes de entrar al campo — el último lugar donde comprar antes de entrenar a ese nivel.</p>
+<p><strong>El Piso 89 — La Antesala de Nibelung:</strong> El último piso antes del reino de Siegfried. El Piso 89 tiene la tienda más peculiar del bloque: el Lackey del Piso 89 es un ex-miembro de Nibelung que se quedó aquí cuando Siegfried "se perdió". Lleva esperando. El catálogo refleja esa espera — tiene objetos que claramente eran para Siegfried y que nunca fueron recogidos.</p>
+<p><strong>Las grietas en la Muralla del Mundo — Piso 90:</strong> Canónico: la Muralla del Mundo separa la Torre del exterior donde viven los Outer Gods. Desde el cielo del Piso 90, Alto Rankers con suficiente percepción pueden ver las primeras grietas. No son visibles para todos — requieren PA de nivel Legendario o la habilidad específica de percepción adecuada. El Administrador del Piso 90 las monitorea. Son recientes. Están creciendo lentamente. Y emiten una frecuencia de PA que el Kit del grupo puede registrar si se aproximan al punto exacto del Piso 90 donde son más visibles.</p>
+<p><strong>PT esperados:</strong> 8.000.000 – 20.000.000 PT. El bloque de mayor precio de toda la Torre antes del Piso 91 (Nibelung). Los objetos de Siegfried son los más raros — dejados antes de su "pérdida" y nunca recogidos.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones absolutas del bloque 87-90:</strong> Nada relacionado con Ubbo-Sathla en tienda — el Outer God durmiente bajo Nibelung no tiene objetos ni técnicas derivadas disponibles comercialmente. La Muralla del Mundo no puede ser tocada, cruzada ni analizada con objetos de tienda — el Sistema la bloquea como "estructura fundamental de la Torre". Los objetos de Siegfried que no fueron recogidos están en tienda, pero el Kit del portador los registra con nota de "propietario original: Siegfried, Nibelung — estado: desaparecido".</div>
+</div>
+
+<!-- A CONSUMIBLES -->
+<div id="a_consumibles" class="panel">
+<div class="sec sec-a">🧪 Consumibles — La Antesala del Techo</div>
+<p class="nota">Los consumibles del bloque 87-90 se dividen en dos filosofías: los del Piso 87 (preparación para entrenamiento extremo) y los del Piso 89 (preparación para lo que hay más allá de Nibelung). Los del Piso 89 son más raros — algunos llevan el nombre de Siegfried.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Elixir de Preparación Extrema — Piso 87</div><div class="d">El consumible que los Rankers toman antes de entrar al Campo de Entrenamiento del Piso 87. Maximiza la capacidad del cuerpo de soportar PA sin daño interno.</div></td><td><span class="tag tdiv">Divino</span></td><td>Durante 8 horas: el portador puede absorber ataques de PA de cualquier tipo sin sufrir daño estructural interno (solo daño externo normal). El cuerpo del portador no puede ser dañado por sobrecarga de PA — puede usar habilidades de nivel Legendario sin el riesgo de destruirse. Las habilidades del portador tienen un 25% de coste reducido durante las 8 horas. Diseñado para entrenamiento: el progreso de habilidades durante esas 8 horas es el doble de lo normal</td><td class="pr-a">5.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Tintura de Siegfried — "Para Cuando Regrese" <span class="canon">CANÓNICO</span></div><div class="d">El Lackey del Piso 89 la tenía preparada para Siegfried. Siegfried la encargó antes de adentrarse en el territorio de Nibelung y nunca regresó a recogerla. El Lackey la guarda desde entonces. "Si no regresó a por ella, quizás la necesita quien sí puede seguir adelante."</div></td><td><span class="tag tleg">Legendario</span></td><td>Consumible permanente. Efectos: +25 PA máximo permanente, +10 a todas las estadísticas, y el portador obtiene la "Voluntad de Nibelung" — una resistencia específica a las influencias de Ubbo-Sathla de nivel básico. El Kit muestra "propietario histórico: Siegfried, Nibelung" durante 24 horas antes de aceptar el nuevo portador. Al consumir, el portador siente brevemente la presencia de Siegfried — no como visión, sino como una certeza de que sigue existiendo en alguna forma. 1 por campaña</td><td class="pr-a">15.000.000 PT</td><td class="cp">Solo Mítico en Antesala del Techo · 1 por campaña</td></tr>
+<tr><td><div class="n">Esencia de la Muralla del Mundo — Fragmento de Aire <span class="excl-a">EXCL. PISO 90</span></div><div class="d">No es la Muralla en sí. Es el aire del Piso 90 más cercano a las grietas, condensado en frasco. Contiene trazas del PA de la Muralla y trazas de lo que hay al otro lado de las grietas. El Lackey lo vende con mucho cuidado.</div></td><td><span class="tag tleg">Legendario</span></td><td>Al consumir: el portador adquiere temporalmente (6 horas) la capacidad de detectar PA de Exterior en radio de 500 m — el Kit muestra el tipo y la intensidad de cualquier PA de Outer God en ese radio. También adquiere resistencia básica a PA de Exterior de nivel menor (reduce 15). Tras las 6 horas: el portador puede seguir sintiéndolas pero a menor intensidad permanentemente. El Kit lo registra como "sensibilidad adquirida al PA exterior". Esta sensibilidad es lo que permite a los jugadores detectar los movimientos de Caos Insensato en los pisos finales. 1 por persona</td><td class="pr-a">10.000.000 PT</td><td class="cp">Excelente o superior · 1 por persona</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A ARMAS -->
+<div id="a_armas" class="panel">
+<div class="sec sec-a">🗡️ Armas — La Antesala del Techo</div>
+<p class="nota">Las armas del bloque 87-90 incluyen los objetos no recogidos de Siegfried — fabricados para él antes de que desapareciera — y las armas del Piso 87 forjadas específicamente para el entrenamiento al nivel más alto disponible en tienda antes del Piso 91.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Espada de Entrenamiento Extremo — Piso 87 <span class="excl-a">EXCL. PISO 87</span></div><div class="d">Una espada fabricada en el Piso 87 para uso exclusivo en el Campo de Entrenamiento — con la potencia suficiente para que el entrenamiento tenga impacto real en Alto Rankers y la resistencia para sobrevivir ese mismo entrenamiento.</div></td><td><span class="tag tdiv">Divino</span></td><td>+14 a golpear. 10d12+FUE córtante + 6d12 de PA puro (sin tipo). Diseñada para el Piso 87: en el Campo de Entrenamiento del Piso 87, el daño de la espada es real para los constructos de entrenamiento pero no causa lesiones permanentes en personas reales. Fuera del campo: es un arma de combate real con todo el daño activo. Pasiva de Maestría: cada 5 usos en combate real, el portador gana +1 a golpear con ella de forma permanente (máximo +5 adicionales)</td><td class="pr-a">6.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Espada de Siegfried — Sin Nombre <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Siegfried es el líder de Nibelung, colega de regresión que fue "perdido por Ubbo-Sathla". Esta espada fue encargada por él antes de adentrarse en el territorio donde Ubbo-Sathla duerme. El herrero la terminó. Siegfried nunca volvió a buscarla. El Lackey del Piso 89 la tiene desde entonces. "La espada no tiene nombre. Siegfried no tuvo tiempo de dárselo."</div></td><td><span class="tag tleg">Legendario</span></td><td>+15 a golpear. 12d12+FUE córtante + 8d10 de PA de Nibelung (tipo exclusivo de la facción — el Sistema lo clasifica como "PA histórico de la saga del norte"). Pasiva de Nibelung: la espada tiene resistencia a PA de Exterior de nivel básico — los ataques de Outer Gods menores no pueden dañar la espada. Activo (PA: 100, 1/combate): la espada activa el "Último Golpe de Siegfried" — un ataque que el Kit registra como "técnica de Siegfried, estado: incompleta". El daño es 15d12+FUE sin tipo. Si Siegfried alguna vez se recupera de la influencia de Ubbo-Sathla, reconocerá esta espada</td><td class="pr-a">18.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Lanza Anti-Exterior — Primera Generación <span class="excl-a">EXCL. PISO 90</span></div><div class="d">Fabricada por un Alto Ranker que estudió las grietas de la Muralla del Mundo en el Piso 90 y desarrolló el primer prototipo de arma efectiva contra los Outer Gods menores. No es perfecta. Pero es un primer paso que ninguna otra arma de tienda da.</div></td><td><span class="tag tleg">Legendario</span></td><td>+14 a golpear. 10d10+AGI perforante + 6d10 de PA Anti-Exterior (el primer tipo de PA con efecto documentado contra Outer Gods menores — el Sistema lo registra como "PA Anti-Outer, efectividad: básica"). Contra Outer Gods menores: el daño se dobla y el objetivo no puede escapar del plano de combate durante 3 rondas. Contra Outer Gods mayores: daño normal pero sin la multiplicación (la lanza todavía no es suficiente para ellos). El PA Anti-Exterior puede ser mejorado en Hefesto con el fragmento de Exterior del Piso 83</td><td class="pr-a">15.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A ARMADURAS -->
+<div id="a_armaduras" class="panel">
+<div class="sec sec-a">🛡️ Armaduras — La Antesala del Techo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura de Nibelung — No Recogida <span class="canon">CANÓNICO</span></div><div class="d">La armadura que Siegfried encargó al mismo tiempo que la espada. Tiene el emblema de Nibelung grabado. Siegfried nunca volvió a recogerla. "Quizás quien la lleve pueda encontrarle", dice el Lackey del Piso 89, sin esperanza real en la voz.</div></td><td><span class="tag tleg">Legendario</span></td><td>+24 CA. Resistencia a daño físico (reduce 24), PA de cualquier tipo de nivel Legendario (reduce 18), y PA de Exterior de nivel básico (reduce 14 — Siegfried la diseñó para enfrentar lo que duerme bajo Nibelung). El portador tiene inmunidad al estado "Dominado" o "Controlado" por PA de Exterior de nivel básico — la influencia de Ubbo-Sathla no puede controlar al portador mientras la lleve. El Kit muestra "propietario histórico: Siegfried — destinación: recuperar"</td><td class="pr-a">16.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Escudo del Campo — Barrera Anti-PA Exterior <span class="excl-a">EXCL. PISO 90</span></div><div class="d">El primer escudo de la Torre diseñado específicamente contra PA de Exterior. Primer prototipo — imperfecto, pero funcional. Fabricado en el Piso 90 por los mismos investigadores que hicieron la Lanza Anti-Exterior.</div></td><td><span class="tag tleg">Legendario</span></td><td>+10 CA adicional (acumulable). Resistencia a PA de Exterior de nivel básico (reduce 20 — inmunidad parcial). Activo (PA: 50, 1/combate): el escudo genera una barrera de PA Anti-Exterior en radio 6 m durante 5 rondas — los Outer Gods menores en el área tienen desventaja en todos sus ataques y no pueden usar habilidades de control sobre nadie dentro de la barrera. Los Outer Gods mayores no son afectados por la barrera pero sí por la resistencia del escudo en el portador</td><td class="pr-a">12.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A ACCESORIOS -->
+<div id="a_accesorios" class="panel">
+<div class="sec sec-a">💍 Accesorios — La Antesala del Techo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Anillo de Nibelung — Legado de Siegfried <span class="canon">CANÓNICO</span></div><div class="d">El anillo de facción de Nibelung. Siegfried tenía tres — este es el de respaldo, el que dejó en depósito en el Piso 89 "por si acaso". El "por si acaso" ocurrió. El anillo sigue aquí.</div></td><td><span class="tag tleg">Legendario</span></td><td>+20 PA máximo. El portador es reconocido como "representante de Nibelung" por todos los Rankers del bloque 91. La influencia de Ubbo-Sathla sobre el portador se reduce un nivel (de Dominación a Control menor, de Control menor a Resistible). El anillo tiene un canal de PA que conecta con Siegfried — si Siegfried todavía existe en alguna forma bajo la influencia de Ubbo-Sathla, puede sentir al portador del anillo. La reacción de Siegfried es impredecible pero el anillo es la única señal que puede alcanzarle</td><td class="pr-a">14.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Lente de Detección Anti-Exterior — Prototipo <span class="excl-a">EXCL. PISO 90</span></div><div class="d">Fabricada para ver las grietas de la Muralla desde el Piso 90. Funciona fuera del Piso 90 también — pero el Campo de Detección es más amplio cuanto más cerca se esté de las grietas.</div></td><td><span class="tag tleg">Legendario</span></td><td>Pasiva permanente: el portador puede ver PA de Exterior en radio de 200 m con claridad completa (tipo, intensidad, origen aproximado). Los Outer Gods menores no pueden ocultarse del portador — el Kit los marca automáticamente como "presencia exterior detectada". Los Outer Gods mayores son visibles pero su nivel exacto no puede analizarse (demasiado poder para el prototipo). En el Piso 90 cerca de las grietas: el radio sube a 1 km y el portador puede ver el exterior de la Torre por primera vez — el Kit muestra "exterior: vacío con presencias". No más detalles</td><td class="pr-a">12.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Collar de Voluntad — Resistencia a Ubbo-Sathla <span class="excl-a">EXCL. PISO 89</span></div><div class="d">Desarrollado por los miembros de Nibelung que sobrevivieron al "episodio de Ubbo-Sathla" — los que no fueron perdidos como Siegfried. "La voluntad es lo único que funcionó", dice el Lackey del Piso 89. "Nada más."</div></td><td><span class="tag tleg">Legendario</span></td><td>+20 PA máximo. Inmunidad total a la influencia de Ubbo-Sathla de nivel básico y avanzado — incluyendo la Dominación que "perdió" a Siegfried. Contra la influencia de nivel supremo (si Ubbo-Sathla despertara completamente): el collar proporciona resistencia en vez de inmunidad (requiere SAL SAB CD 32 en vez de ser automático). Pasiva de voluntad: el portador no puede ser Charmado, Dominado ni Controlado por ningún ser de nivel Legendario o inferior — incluyendo Outer Gods de nivel no supremo</td><td class="pr-a">18.000.000 PT</td><td class="cp">Solo Mítico Antesala del Techo</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A HABILIDADES -->
+<div id="a_habilidades" class="panel">
+<div class="sec sec-a">⚡ Habilidades — La Antesala del Techo</div>
+<p class="nota">Las habilidades del bloque 87-90 se centran en dos cosas: preparar el cuerpo y la mente para lo que viene, y dar al grupo las primeras herramientas para enfrentar los Outer Gods. Son las últimas habilidades disponibles en tienda antes del Piso 91 — y las primeras que tienen efecto documentado contra entidades de PA de Exterior.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Entrenamiento Absoluto — Método del Piso 87 <span class="excl-a">EXCL. PISO 87</span></div><div class="d">La metodología de entrenamiento del Campo del Piso 87, convertida en habilidad permanente. No es una habilidad de combate — es la habilidad que hace más eficiente todo el resto.</div></td><td><span class="tag tleg">Legendario</span></td><td>Pasiva permanente: el portador aprende habilidades y técnicas al doble de velocidad que el tiempo normal de campaña. Las habilidades de nivel Legendario que normalmente tardan meses en activarse se activan en la mitad del tiempo. El progreso de estadísticas por entrenamiento tiene +50% de efectividad. En el Campo del Piso 87: el portador puede obtener el beneficio de 1 mes de entrenamiento en 1 semana de campaña narrativa</td><td class="pr-a">8.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Percepción del Exterior — Primer Umbral <span class="excl-a">EXCL. PISO 90</span></div><div class="d">La habilidad que desarrollaron los investigadores del Piso 90 al estudiar las grietas de la Muralla. Permite percibir PA de Exterior sin la Lente — directamente, con el propio PA del portador.</div></td><td><span class="tag tleg">Legendario</span></td><td>Pasiva permanente: el portador puede detectar presencias de PA de Exterior en radio de 100 m sin necesitar objetos adicionales. Los Outer Gods menores son detectados automáticamente — el Kit los marca. Los Outer Gods mayores son detectados como "presencia de escala incomprensible" — el Kit no puede dar más detalles. En combate contra Outer Gods: el portador tiene +5 a todos sus ataques y salvaciones contra ellos (la percepción de su PA permite anticipar sus movimientos aunque no comprenderlos)</td><td class="pr-a">10.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Voluntad Irrompible — La Lección de Nibelung <span class="excl-a">EXCL. PISO 89</span></div><div class="d">"Lo que perdió a Siegfried no fue la fuerza de Ubbo-Sathla. Fue que su voluntad tenía una grieta", dice el Lackey del Piso 89. Esta habilidad cierra esa grieta antes de que exista.</div></td><td><span class="tag tleg">Legendario</span></td><td>Pasiva permanente: el portador tiene voluntad irrompible — ningún efecto de Control, Dominio o alteración mental de ningún nivel puede afectarle, incluyendo los de Outer Gods de nivel no supremo. Contra el efecto de Ubbo-Sathla específicamente (el que "perdió" a Siegfried): inmunidad total independientemente del nivel del efecto. Activo (PA: 0, reacción): cuando un aliado en radio de 12 m queda bajo efecto de Control o Dominio, el portador puede extenderle la Voluntad Irrompible durante 3 rondas sin coste de PA</td><td class="pr-a">15.000.000 PT</td><td class="cp">Solo Mítico Antesala del Techo · 1 por persona</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A HUEVOS -->
+<div id="a_huevos" class="panel">
+<div class="sec sec-a">🥚 Huevos — La Antesala del Techo</div>
+<p class="nota">El bloque 87-90 tiene dos huevos disponibles en tienda. Uno del Piso 87 — fabricado para el entrenamiento extremo. Otro del Piso 89 — uno de los pocos objetos de Nibelung que Siegfried dejó en depósito. El segundo nunca fue incubado. Lleva aquí desde que Siegfried desapareció.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo del Constructo de Entrenamiento — Piso 87 <span class="excl-a">EXCL. PISO 87</span></div><div class="d">Una criatura creada específicamente para el Campo de Entrenamiento del Piso 87 — capaz de simular el nivel de combate de un Alto Ranker de nivel Legendario. Fuera del campo: es una criatura de combate real. Incubación: 14 días en el Campo de Entrenamiento del Piso 87 (obligatorio — no puede incubarse en otro lugar).</div></td><td><span class="tag tdiv">Divino</span></td><td>Constructo de Entrenamiento: CA 28, PG 1.000. Adapta sus estadísticas de ataque (+18 a golpear, 9d12+18) al 90% del nivel del portador — siempre es un 10% más débil que el portador pero nunca menos del rango Legendario. En el Campo: no causa daño permanente. Fuera del campo: daño completo. Puede copiar y reproducir cualquier técnica que vea 3 veces en combate. El portador aprende más rápido al entrenar con él. Escala perfecta al nivel del portador sin límite declarado</td><td class="pr-a">8.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Huevo de Nibelung — Guardián de Siegfried <span class="canon">CANÓNICO</span></div><div class="d">Siegfried lo dejó en depósito en el Piso 89 junto a la espada y la armadura. Es el huevo de su criatura guardiana personal — la que no llevó consigo a Nibelung "para protegerla de lo que venía". No fue incubada. Lleva décadas así. "Está bien", dice el Lackey. "Esperando."</div></td><td><span class="tag tleg">Legendario</span></td><td>Guardián de Nibelung: CA 33, PG 2.000. Zarpazo de PA de Nibelung +23 (12d12+24). Velocidad 36 m, vuelo 54 m. Resistencia a PA de Exterior (reduce 20 — Siegfried la crió para resistir lo que duerme bajo el suelo de Nibelung). Voluntad Irrompible innata: inmune a efectos de Control o Dominio de Ubbo-Sathla de cualquier nivel. Si Siegfried se recupera: la criatura lo reconoce inmediatamente. Escala al 80% hasta nivel equiv. 200 (el más alto de cualquier criatura en tienda). 1 por campaña</td><td class="pr-a">20.000.000 PT</td><td class="cp">Solo Mítico Antesala del Techo · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A MATERIALES -->
+<div id="a_materiales" class="panel">
+<div class="sec sec-a">⚒️ Materiales — La Antesala del Techo</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Metal de Nibelung — Lingote (1 kg) <span class="canon">CANÓNICO</span></div><div class="d">El metal de la facción de Siegfried. Más resistente al PA de Exterior que cualquier metal disponible anteriormente — Nibelung lo desarrolló específicamente para ese propósito. El Lackey del Piso 89 tiene el último stock.</div></td><td><span class="tag tleg">Legendario</span></td><td>Material de crafting específico para resistencia a PA de Exterior. Los objetos fabricados tienen Resistencia Anti-Exterior integrada (reduce 15 de cualquier PA de Exterior sin importar el nivel). Auto-amplifica PA ×7.0 (en Hefesto: ×18 — el mayor multiplicador de la Torre en términos de PA). Puede conducir el PA Anti-Exterior sin degradarse. En Hefesto con el Metal de la Tierra de Nadie: el resultado tiene propiedades de PA Sin Facción Y Anti-Exterior simultáneamente. 2 lingotes disponibles en toda la campaña</td><td class="pr-a">15.000.000 PT por lingote</td><td class="cp">Notable o superior · 2 disponibles</td></tr>
+<tr><td><div class="n">Fragmento de la Muralla del Mundo — Astilla <span class="excl-a">EXCL. PISO 90</span></div><div class="d">Una astilla de la Muralla que cayó cerca de una de las grietas. El Sistema la detectó como material pero no puede clasificarla. El Kit del grupo, al acercarse al fragmento, muestra "objeto: Muralla del Mundo, origen: estructura fundamental de la Torre, PA: anterior al Sistema".</div></td><td><span class="tag tabs">Trascendente</span></td><td>El material más singular de la Torre — parte de la estructura que separa el interior del exterior. En Hefesto: el herrero puede trabajarlo pero advierte que el resultado tendrá propiedades que él no puede predecir porque la Muralla no responde a los principios de PA que conoce. Lo que sí puede garantizar: el objeto resultante será el único de su tipo. El fragmento resiste cualquier PA de nivel Legendario o inferior — no puede ser destruido, dañado ni alterado por medios de ese nivel. Su único uso es en la forja de Hefesto. 1 disponible en toda la campaña</td><td class="pr-a">20.000.000 PT</td><td class="cp">Solo Mítico Antesala del Techo · 1 en toda la campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- A AUDIENCIA -->
+<div id="a_audiencia" class="panel">
+<div class="sec sec-a">📞 Audiencia — Administrador Pisos 87-90</div>
+<p class="nota">El Administrador del bloque 87-90 es el que tiene menos tiempo disponible de todos los Administradores activos — tiene demasiado que monitorear. Las grietas de la Muralla requieren atención constante. El Piso 87 requiere supervisión del Campo de Entrenamiento. Y el Piso 89 lleva décadas siendo el lugar donde el Lackey de Nibelung espera. El Administrador maneja todo esto simultáneamente.</p>
+<div class="aud-card">
+<div class="aud-title" style="color:#1A3A2A">📋 Coste de Audiencia — Administrador Pisos 87-90</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-a">15.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas</span><span class="aud-val-a">9.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente</span><span class="aud-val-a">5.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-a">2.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con el Anillo de Nibelung de Siegfried</span><span class="aud-val-a">−5.000.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene la Espada o Armadura de Siegfried</span><span class="aud-val-a">El Administrador los convoca inmediatamente sin coste</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-a">Inmediato si Mítico · 1-3 días en otros casos (el Administrador no tiene paciencia para más)</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador de los Pisos 87-90:</strong>
+<ul>
+<li>Estado exacto de las grietas de la Muralla del Mundo: cuántas hay, a qué velocidad crecen y cuándo el Administrador estima que serán visibles sin equipo especial para cualquier Ranker. También: qué detectó en el exterior a través de las grietas. "No son imágenes. Son... presencias. Y hay muchas."</li>
+<li>Información sobre Ubbo-Sathla y Nibelung: el Administrador tiene el registro completo del evento que "perdió" a Siegfried. No lo comparte voluntariamente. Si el grupo tiene el Anillo de Nibelung o los objetos de Siegfried: los comparte, incluyendo la descripción del momento exacto en que el registro de Siegfried cambió de "activo" a "indefinido" (no "muerto" — el Sistema no puede registrar su muerte).</li>
+<li>Acceso prioritario al Campo de Entrenamiento del Piso 87: normalmente hay una lista de espera de meses. Con la audiencia: acceso inmediato y una sesión de entrenamiento de 1 semana sin interferencias externas.</li>
+<li>Las coordenadas exactas de las grietas de la Muralla desde el Piso 90: no son accesibles sin el permiso del Administrador. Con las coordenadas, el grupo puede aproximarse a menos de 10 m de las grietas — suficiente para que la Lente Anti-Exterior o la Percepción del Exterior funcionen al máximo de su capacidad.</li>
+<li><strong>Solo Mítico:</strong> El Administrador les muestra el último registro de Siegfried antes de que su señal se volviera "indefinida". No son palabras ni imágenes — es un pulso de PA. El grupo puede sentirlo. El Kit intenta clasificarlo y falla. Lo que el Kit sí registra: la frecuencia del pulso de PA de Siegfried es idéntica a la frecuencia que emiten las grietas de la Muralla. El Administrador no sabe qué significa eso. "Pero es demasiada coincidencia para no significar nada."</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tiendas Pisos 81-90. Dos bloques: La Tierra de Nadie (81-86) con Asura, Merlin, Vishnu y el primer objeto de PA de Exterior en tienda, y La Antesala del Techo (87-90) con los objetos de Siegfried no recogidos, la primera Lanza Anti-Exterior y el Fragmento de la Muralla del Mundo. Próxima tienda: Pisos 91-100 — Nibelung, la Prueba del Piso 99 y el Techo de la Torre.</p>
+</div>
+
+<script>
+function showBlock(id){
+  document.querySelectorAll('.block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-main button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelectorAll('#'+id+' .panel').forEach(p=>p.classList.remove('active'));
+  const first=document.querySelector('#'+id+' .panel');
+  if(first)first.classList.add('active');
+  document.querySelectorAll('#'+id+' .nav button').forEach(b=>b.classList.remove('active'));
+  const firstBtn=document.querySelector('#'+id+' .nav button');
+  if(firstBtn)firstBtn.classList.add('active');
+}
+function showPanel(id,block){
+  document.querySelectorAll('#'+block+' .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+block+' .nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

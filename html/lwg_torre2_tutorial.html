@@ -1,0 +1,337 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.2rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:11px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1rem}
+.orn{text-align:center;font-size:14px;color:#7F77DD;margin:.6rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#3C3489;border-bottom:1px solid #AFA9EC;padding-bottom:3px;margin:1.8rem 0 .7rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-secondary);margin:1.2rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.orn{color:#AFA9EC}}
+
+/* narración en voz alta */
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.85rem 1.1rem;margin:1rem 0;font-style:italic;font-size:13.5px;color:var(--color-text-secondary);line-height:1.8}
+.read-aloud .label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7F77DD;margin-bottom:.4rem;display:block;font-style:normal}
+@media(prefers-color-scheme:dark){.read-aloud .label{color:#AFA9EC}}
+
+/* cajas de reglas */
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3C3489;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p,.rule-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+
+/* caja DM */
+.dm-box{border:1px dashed #854F0B;border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-secondary)}
+.dm-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.dm-title{color:#FAC775}}
+.dm-box p,.dm-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.dm-box ul{padding-left:1.1rem}
+.dm-box p:last-child,.dm-box li:last-child{margin-bottom:0}
+.dm-box strong{color:var(--color-text-primary)}
+
+/* caja jefe oculto */
+.boss-box{border:1.5px solid #993C1D;border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.boss-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#993C1D;margin-bottom:.5rem}
+.boss-box p,.boss-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.boss-box ul{padding-left:1.1rem}
+.boss-box p:last-child,.boss-box li:last-child{margin-bottom:0}
+.boss-box strong{color:var(--color-text-primary)}
+
+/* stat block compacto */
+.stat-block{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.sb-head{background:#FAECE7;padding:.5rem .9rem}
+@media(prefers-color-scheme:dark){.sb-head{background:#4A1B0C}}
+.sb-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#993C1D}
+@media(prefers-color-scheme:dark){.sb-name{color:#F5C4B3}}
+.sb-type{font-size:11.5px;font-style:italic;color:var(--color-text-secondary)}
+.sb-body{padding:.7rem .9rem}
+.sb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:.4rem 0}
+.sb-stat{text-align:center;background:var(--color-background-secondary);border-radius:4px;padding:.3rem .2rem}
+.sb-stat-l{font-family:'Cinzel',serif;font-size:8.5px;color:var(--color-text-tertiary);text-transform:uppercase}
+.sb-stat-v{font-size:12.5px;font-weight:700}
+.sb-row{font-size:12.5px;padding:.15rem 0;border-bottom:.5px solid var(--color-border-tertiary);line-height:1.5;color:var(--color-text-secondary)}
+.sb-row:last-child{border-bottom:none}
+.sb-row strong{color:var(--color-text-primary)}
+.sb-trait{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.35rem}
+.sb-trait strong{color:var(--color-text-primary);font-style:italic}
+
+/* condiciones ocultas */
+.oculta-box{border-left:3px solid #0F6E56;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.7rem 1rem;margin:.6rem 0}
+.oculta-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F6E56;margin-bottom:.3rem;display:block}
+.oculta-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.3rem}
+.oculta-box p:last-child{margin-bottom:0}
+.oculta-box strong{color:var(--color-text-primary)}
+
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}}
+
+.prueba-sep{display:flex;align-items:center;gap:.6rem;margin:2rem 0 .8rem}
+.prueba-sep-line{flex:1;height:.5px;background:var(--color-border-tertiary)}
+.prueba-sep-text{font-family:'Cinzel',serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3C3489;white-space:nowrap}
+@media(prefers-color-scheme:dark){.prueba-sep-text{color:#CECBF6}}
+.fn{font-size:11.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.6rem;font-style:italic}
+.prose p{margin-bottom:.8rem;font-size:14.5px}
+</style>
+
+<div class="root">
+<p class="eyebrow">Torre II · Capítulo IX · Narración completa para el DM</p>
+<div class="ch-title">El Tutorial de la Segunda Torre</div>
+<div class="ch-sub">Las cuatro Pruebas · Jefes ocultos · Texto de narración completo</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<!-- INTRO TUTORIAL -->
+<div class="read-aloud">
+<span class="label">📖 Lee esto en voz alta cuando el grupo entra al Tutorial</span>
+No hubo advertencia. No hubo puerta que cruzar ni decisión que tomar conscientemente. Un momento estabais en vuestro mundo — en vuestra vida, cualquiera que fuera — y al siguiente estáis aquí.<br><br>
+Un espacio blanco. No cegador, no frío, no amenazador. Solo... blanco. Como si alguien hubiera borrado el contexto del mundo y aún no hubiera decidido qué pintar en su lugar.<br><br>
+Ante vosotros flota un objeto del tamaño de la palma de una mano. Es un cristal de bordes perfectos, de un color que no podéis describir con exactitud — cambia según el ángulo. Se ilumina levemente al mirarlo.<br><br>
+Una voz surge de él. No es una voz que escucháis con los oídos. Es una voz que aparece directamente en vuestra mente, plana, sin emoción, con la misma calidez que tendría la lectura de un documento legal:<br><br>
+<em>"Bienvenidos a la Torre. Sois Jugadores. Este objeto es vuestro Kit de Jugador. Contiene vuestras estadísticas, vuestras misiones activas y el registro de vuestro progreso. Para activarlo, cogedlo."</em><br><br>
+Una pausa. Luego:<br><br>
+<em>"Hay cuatro Pruebas entre vosotros y el Piso 1. Superadlas. Eso es todo lo que necesitáis saber de momento."</em><br><br>
+El espacio blanco se disuelve. Y empezáis a caer.
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎲 Nota del DM — El Kit de Jugador en el Tutorial</p>
+<p>Cuando los jugadores tomen el Kit por primera vez, dales sus fichas de personaje. Las estadísticas están ahí desde el inicio — lo que <strong>no</strong> está disponible todavía es el PA. La columna de PA muestra "BLOQUEADO" hasta que se supere la Prueba T1. Las Habilidades activas no aparecen hasta la Prueba T4. El Kit muestra solo: nombre, raza, estadísticas base y la misión activa actual.</p>
+<p><strong>Misión activa al inicio:</strong> <em>"Supera la Primera Prueba."</em> Sin más descripción. Sin indicación de dónde ir. El grupo tiene que orientarse solo.</p>
+</div>
+
+<!-- ═══════════════ PRUEBA T1 ═══════════════ -->
+<div class="prueba-sep"><div class="prueba-sep-line"></div><div class="prueba-sep-text">T1 · El Abismo de los Primeros</div><div class="prueba-sep-line"></div></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem"><span class="tag td">Supervivencia</span><span class="tag tp">Sin PA</span><span class="tag tc">Eliminación parcial</span><span class="tag td">Duración: hasta el alba</span></div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada — leer al aterrizar</span>
+Caéis. No durante mucho tiempo — lo suficiente para que el estómago suba a la garganta. Luego el suelo aparece bajo vuestros pies con una brusquedad que hace crujir las rodillas.<br><br>
+Os encontráis en una llanura sin horizonte visible. El cielo no es negro ni azul — es un gris profundo, uniforme, como si alguien hubiera cubierto el mundo con una tela gruesa. No hay viento. No hay sonido excepto el de vuestra propia respiración y, en algún punto a vuestra izquierda, el de alguien más aterrizando con un golpe sordo.<br><br>
+No sois los únicos. En un radio de quizás cien metros podéis ver siluetas levantándose del suelo, sacudiéndose el polvo, mirando a su alrededor con la misma expresión de desorientación que vosotros. Decenas de ellas. Quizás más.<br><br>
+El Kit de Jugador vibra en vuestra mano. Una línea aparece en él:<br><br>
+<em>"Prueba I activa. Condición: sobrevivid hasta el alba. El alba llegará cuando el treinta por ciento de los participantes presentes hayan sido eliminados o abandonado. No se os dirá cuántos sois. No se os dirá cómo se cuenta el alba."</em><br><br>
+Entonces escucháis el primer rugido. Viene de debajo del suelo.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica de la Prueba T1</p>
+<p><strong>Escenario:</strong> Una llanura oscura de tierra compacta. Sin vegetación salvo matorrales bajos que se pueden usar como cobertura menor. La temperatura baja progresivamente — al inicio es fresca, en la tercera hora es fría de verdad (sin consecuencias mecánicas salvo narrativas, salvo que el grupo ignore totalmente el frío durante más de 4 horas, en cuyo caso 1 nivel de Agotamiento).</p>
+<p><strong>Las criaturas:</strong> Bestias de roca viva que emergen del suelo — Excavadoras de PA (tamaño Mediano, CA 12, PG 18, daño 1d6+2 por golpe). Aparecen en oleadas de 1d4 criaturas cada 30 minutos de tiempo del mundo del juego. No persiguen más allá de 30 metros de su punto de emergencia.</p>
+<p><strong>Los otros convocados:</strong> El DM puede usar 3-4 PNJs convocados como herramienta narrativa. Algunos huyen, algunos luchan torpe pero valientemente, uno está herido desde el primer minuto. El grupo puede ignorarlos, ayudarlos o usarlos — cada opción tiene consecuencias en la Condición Oculta II.</p>
+<p><strong>El alba:</strong> Cuando el DM considera que el ritmo dramático lo pide (aproximadamente tras 3-4 encuentros), el cielo comienza a aclararse lentamente. Los supervivientes sienten un calor suave y el Kit notifica: <em>"Primera Prueba superada."</em></p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta I — Restricción de método</span>
+<p>Si ningún miembro del grupo usa un ataque ofensivo durante la <strong>primera oleada</strong> (solo defensa, evasión, o alejarse), el Kit vibra con un mensaje adicional al amanecer: <em>"La Torre ha observado. Primera Marea: superada con elegancia."</em> La segunda oleada posterior a este mensaje trae una criatura menos.</p>
+<p><strong>Calificación mínima garantizada si se activa:</strong> Notable.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta II — Acción de empatía</span>
+<p>El PNJ herido desde el inicio (el DM lo llama como quiera — sugerencia: un joven de aspecto ordinario que claramente no es combatiente) morirá en la segunda oleada si el grupo no interviene. Salvarlo no es fácil — implica dividir atención y quizás recibir daño. Si el grupo lo salva <strong>y</strong> llega al alba con ese PNJ con vida, calificación Excelente automático.</p>
+<p>Este PNJ puede convertirse en un personaje recurrente de los primeros pisos si el DM lo desea — un Jugador "normal" sin potencial de Ranker que el grupo ha salvado y que les acompaña hasta que encuentra su camino propio.</p>
+</div>
+
+<div class="boss-box">
+<p class="boss-title">⚠️ Jefe oculto al fallar — El Excavador Mayor</p>
+<p>Si el grupo cae a 0 PG de forma acumulada más de una vez durante la Prueba T1 (señal de que están sufriendo más de lo normal), el DM puede activar al <strong>Excavador Mayor</strong>: una versión de tamaño Grande de las Excavadoras normales, de PA cristalizado en lugar de roca simple. No es el jefe final del Tutorial — es la Torre evaluando si el grupo puede sobrevivir algo que no esperaban.</p>
+<p><strong>Excavador Mayor:</strong> CA 14 · PG 45 · Velocidad 9 m (subterráneo 18 m) · Ataque de colmillos: +5 a golpear, 2d6+3 contundente · <em>Emerger:</em> Como acción, emerge bajo un objetivo adyacente — ese objetivo tira AGI CD 13 o queda Derribado y recibe 1d6 daño adicional.</p>
+<p>Si el grupo lo derrota, el alba llega inmediatamente. Si huye de él, la Prueba continúa normalmente pero con 1 oleada menos restante.</p>
+</div>
+
+<!-- ═══════════════ PRUEBA T2 ═══════════════ -->
+<div class="prueba-sep"><div class="prueba-sep-line"></div><div class="prueba-sep-text">T2 · La Ciudad que Respira</div><div class="prueba-sep-line"></div></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem"><span class="tag tp">Exploración</span><span class="tag td">Enigma</span><span class="tag tp">PA desbloqueado — sin Habilidades</span></div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+El Kit vibra de nuevo. Una sensación nueva recorre vuestro cuerpo desde el centro del pecho hacia las extremidades — como si algo que siempre hubiera estado ahí terminara de despertarse. Caliente. Presente. Vuestra.<br><br>
+El Kit actualiza su pantalla. Donde antes decía "BLOQUEADO" junto a PA ahora aparece un número. Pequeño. Pero ahí.<br><br>
+No hay tiempo de procesarlo porque ya estáis en otro lugar.<br><br>
+Una ciudad. Calles de piedra gris, edificios de tres y cuatro plantas con ventanas oscuras, farolas apagadas. Todo el aspecto de una ciudad dormida en plena noche. Pero hay algo en el aire — una respiración. No metafórica. Literal. Los edificios se expanden y contraen levemente, como si fueran pulmones. Las calles se ensanchan y estrechan con un ritmo suave y constante.<br><br>
+Y la ciudad está viva.<br><br>
+El Kit notifica: <em>"Segunda Prueba activa. Encontrad los cuatro Fragmentos del Umbral. Insertadlos en sus ranuras. El tiempo disponible es el de una noche."</em><br><br>
+A lo lejos, en el centro exacto de la ciudad, se eleva una torre — distinta al resto de la arquitectura, de piedra blanca pálida, con cuatro hendiduras circulares en su base, vacías. Visible desde cualquier punto. Y sin un solo camino directo hacia ella.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica de la Prueba T2</p>
+<p><strong>La ciudad:</strong> Sus calles se reorganizan cada vez que el grupo no las observa directamente — doblan una esquina y el callejón anterior ya no existe. El mapa que puedan hacer en papel es inútil a los diez minutos. La única navegación fiable es por puntos de referencia visuales altos (la torre central, una chimenea roja al noreste, un árbol muerto al suroeste).</p>
+<p><strong>Las sombras:</strong> Figuras de silueta humana que se mueven por la ciudad. No atacan de forma proactiva. Replican los movimientos del grupo con exactamente 3 segundos de retraso — si el grupo camina, ellas caminan detrás. Si el grupo se detiene, ellas se detienen. Si el grupo corre, ellas corren. Atacarlas es posible (CA 13, PG 12, daño 1d4 frío) pero cada sombra destruida hace que la ciudad se reorganice una vez extra en las siguientes 10 minutos.</p>
+<p><strong>Los cuatro Fragmentos:</strong> Cada uno está en un edificio diferente, protegido por un enigma distinto:</p>
+<ul>
+<li><strong>Fragmento Norte</strong> (en una biblioteca): Los libros están ordenados por color. El correcto es el único de color que no existe en el espectro visible normal — requiere PA activo para verlo (tirada automática si PA ≥ 1).</li>
+<li><strong>Fragmento Este</strong> (en una cocina): Tres ollas hirviendo con líquidos de PA de colores distintos. Solo uno es seguro de tocar. La pista está en el olor — requiere PER CD 12.</li>
+<li><strong>Fragmento Sur</strong> (en un jardín interior): Está enterrado. La ubicación exacta la señalan las sombras si el grupo las <em>imita</em> en lugar de ignorarlas — esto requiere que el grupo lo deduzca por cuenta propia.</li>
+<li><strong>Fragmento Oeste</strong> (en una torre secundaria): Está en el suelo, a la vista. La trampa es que hay tres objetos idénticos — el real es el que pesa diferente. Requiere INT CD 10 o FUE para comparar pesos.</li>
+</ul>
+<p><strong>Insertar los Fragmentos:</strong> Cuando el grupo llega a la torre central con los cuatro Fragmentos, las ranuras se iluminan al acercarse. Insertarlos en el orden correcto (Norte → Sur → Este → Oeste, el orden de los puntos cardinales empezando por el más frío) abre la salida. Insertarlos en orden incorrecto reinicia la posición de los edificios adyacentes — no penalización grave, solo tiempo perdido.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta I — Sin violencia</span>
+<p>Si el grupo completa la Prueba sin destruir ninguna sombra, la ciudad hace algo inusual al insertar el último Fragmento: todas las sombras se reúnen frente al grupo y realizan una reverencia. El Kit registra: <em>"Vosotros sois los primeros en recordar lo que fuimos."</em> Calificación mínima: Excelente.</p>
+<p>El DM puede revelar en este momento (o guardarlo para más tarde) que las sombras son ecos de convocados anteriores que fallaron este Tutorial — sus formas quedaron impresas en la ciudad.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta II — El quinto Fragmento</span>
+<p>Existe un quinto Fragmento que no aparece en ninguna pista convencional. Está en el sótano del edificio del Fragmento Sur — justo debajo. Para encontrarlo, el grupo debe devolver <strong>uno</strong> de los cuatro Fragmentos ya obtenidos a su lugar original antes de dirigirse a la torre central. Las sombras guiarán el camino si el grupo les ha demostrado confianza (condición oculta I activa o no haberlas atacado en ningún momento).</p>
+<p>El quinto Fragmento no tiene ranura en la torre. Queda en el inventario del grupo como objeto misterioso — su función se revela en el Piso 40 (la Biblioteca de los Dragones). <strong>Calificación: Mítico garantizado.</strong></p>
+</div>
+
+<div class="boss-box">
+<p class="boss-title">⚠️ Jefe oculto al fallar — El Eco del Primer Convocado</p>
+<p>Si el grupo destruye más de 5 sombras, la ciudad deja de reorganizarse y todas las sombras restantes convergen en un único punto formando una figura de mayor tamaño: <strong>El Eco del Primer Convocado</strong> — la amalgama de todas las sombras destruidas.</p>
+<p><strong>El Eco:</strong> CA 14 · PG 60 · Velocidad 12 m · <em>Golpe de Eco:</em> +5 a golpear, 1d8+3 frío · <em>Duplicar:</em> Una vez por turno como acción bonus, crea una copia de sí mismo con 10 PG — si la copia no es destruida ese turno, se fusiona de nuevo (el Eco recupera 5 PG). <em>Inmune</em> a daño psíquico.</p>
+<p>Derrotar al Eco no penaliza la calificación pero tampoco otorga la condición oculta de "sin violencia". El grupo puede continuar la Prueba normalmente después. El quinto Fragmento desaparece permanentemente si el Eco fue convocado.</p>
+</div>
+
+<!-- ═══════════════ PRUEBA T3 ═══════════════ -->
+<div class="prueba-sep"><div class="prueba-sep-line"></div><div class="prueba-sep-text">T3 · El Desfiladero de los Cien Pasos</div><div class="prueba-sep-line"></div></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem"><span class="tag tc">Combate</span><span class="tag td">Resistencia</span><span class="tag tp">PA activo — sin Habilidades todavía</span></div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+Esta vez no caéis. Aparecéis de pie, directamente, en la boca de un desfiladero.<br><br>
+Las paredes de roca negra se elevan a ambos lados hasta perderse en una altura que la vista no puede alcanzar. El suelo es de tierra compacta, perfectamente plana, marcada con líneas de PA luminoso que cuentan — literalmente cuentan — los pasos. El número "1" está grabado en la roca a vuestra derecha, a la altura de la cadera.<br><br>
+Al fondo del desfiladero, donde la luz se vuelve naranja, algo espera. No podéis distinguir qué. Solo que es grande.<br><br>
+El Kit notifica: <em>"Tercera Prueba activa. Cien pasos os separan de la salida. Cada paso tiene lo suyo. Avanzad."</em><br><br>
+El número "1" pulsa una vez. Y desde la pared de vuestra izquierda, a la altura de vuestras rodillas, algo salta hacia vosotros.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica del Desfiladero — Estructura de los Cien Pasos</p>
+<p>El desfiladero no requiere resolver los cien pasos uno por uno en tiempo real — eso llevaría horas y destruiría el ritmo. El DM selecciona los pasos significativos y resume el resto:</p>
+<ul>
+<li><strong>Pasos 1-9:</strong> Criaturas menores (Arañas de PA, Ratas de Roca, Murciélagos de Cristal). CD 8-10. El DM puede resolverlos en una tirada de grupo o en un combate rápido de 2-3 rondas. El propósito es enseñar el ritmo del desfiladero.</li>
+<li><strong>Pasos 10-24:</strong> Resumen narrativo. <em>"Los siguientes quince pasos os ponen a prueba de formas que ya empezáis a entender. Heridas menores. Consumo de recursos. El desfiladero sigue."</em></li>
+<li><strong>Paso 25 — El Hoyo:</strong> El suelo desaparece durante tres pasos. El grupo debe cruzar un abismo de 3 metros de ancho sobre una viga de PA que se estrecha a medida que más peso pasa por ella. AGI CD 12 o caer 6 metros (2d6 daño). Hay una ruta alternativa por la pared — requiere FUE CD 14 para escalar o INT CD 13 para encontrar los asideros ocultos.</li>
+<li><strong>Pasos 26-49:</strong> Resumen + un encuentro significativo a elección del DM (sugerencia: un grupo de tres Jugadores de Tutorial que van por delante del grupo — el DM decide si cooperan o compiten).</li>
+<li><strong>Paso 50 — El Guardián Intermedio:</strong> Un Lobo de Hierro (CA 14, PG 35, velocidad 12 m, mordisco +5 a golpear, 2d6+3 perforante). Bloquea el paso hasta ser derrotado o eludido (AGI CD 15 para pasar sin combate si el grupo actúa con coordinación).</li>
+<li><strong>Pasos 51-74:</strong> Resumen. El desfiladero se estrecha — hay pasos donde solo cabe una persona a la vez. Obliga a estrategia de cola.</li>
+<li><strong>Paso 75 — La Trampa de PA:</strong> Una red de PA invisible cruza el desfiladero al nivel de la cintura. PER CD 14 para detectarla. Si el grupo la activa: todos los que la toquen quedan Contenidos 1 turno y reciben 1d6 de daño de rayo. Una tirada de INT CD 12 permite desactivarla antes de tocarla.</li>
+<li><strong>Pasos 76-99:</strong> Resumen con tensión creciente. Los pasos están numerados en la pared — el grupo puede verlos contar hacia el cien.</li>
+<li><strong>Paso 100 — El Guardián Final:</strong> Ver abajo.</li>
+</ul>
+<p><strong>Retroceder:</strong> Por cada 10 pasos que el grupo retrocede (por muerte temporal o retirada táctica), se añaden 3 pasos al final del desfiladero. El número en la pared sigue contando hacia arriba pero la salida se aleja. El grupo lo nota cuando el marcador de pasos pasa de "100" a "103".</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta I — Sin retroceder</span>
+<p>Si el grupo completa el desfiladero sin retroceder un solo paso, en el Paso 100 el marcador pulsa en dorado en lugar de blanco. El guardián del Paso 100 tiene −20 PG respecto a su estadística base. <strong>Calificación mínima: Excelente.</strong></p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta II — Los atajos</span>
+<p>En los Pasos 33 y 67, hay fisuras en la pared derecha que parecen simples grietas. PER CD 16 para notar que tienen la profundidad incorrecta para ser decorativas. Si el grupo las examina activamente, descubre que son pasajes laterales que saltan directamente al Paso 45 (desde la grieta del 33) y al Paso 80 (desde la grieta del 67). Usar ambos atajos permite llegar al Paso 100 habiendo recorrido efectivamente unos 60 pasos. <strong>Calificación: Mítico garantizado.</strong></p>
+</div>
+
+<div class="stat-block">
+<div class="sb-head"><div class="sb-name">Lobo de Hierro del Paso 100</div><div class="sb-type">Guardián del Tutorial · Criatura de PA cristalizado · Tamaño Grande</div></div>
+<div class="sb-body">
+<div class="sb-row"><strong>Clase de Armadura</strong> 15 (escamas de PA) · <strong>PG</strong> 52 (sin condición oculta I activa) / 32 (con condición oculta I) · <strong>Velocidad</strong> 9 m</div>
+<div class="sb-grid">
+<div class="sb-stat"><div class="sb-stat-l">FUE</div><div class="sb-stat-v">18 (+4)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">AGI</div><div class="sb-stat-v">12 (+1)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">CON</div><div class="sb-stat-v">16 (+3)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">PER</div><div class="sb-stat-v">10 (+0)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">INT</div><div class="sb-stat-v">4 (−3)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">PA</div><div class="sb-stat-v">8</div></div>
+</div>
+<div class="sb-trait"><strong>Mordisco de Hierro.</strong> +6 a golpear, 2d8+4 perforante. Si impacta, el objetivo es Agarrado (escapar FUE o AGI CD 14) y queda Postrado.</div>
+<div class="sb-trait"><strong>Rugido de PA.</strong> Una vez por combate, como acción: todos en radio de 6 m realizan salvación de CON CD 13 o quedan Asustados hasta el final del próximo turno del Lobo.</div>
+<div class="sb-trait"><strong>Guardia del Umbral.</strong> Si algún personaje intenta pasar corriendo sin combatir, el Lobo realiza un ataque de oportunidad con ventaja.</div>
+</div>
+</div>
+
+<div class="boss-box">
+<p class="boss-title">⚠️ Jefe oculto al fallar — El Desfiladero Sin Fin</p>
+<p>Si el grupo retrocede más de 30 pasos en total, el desfiladero activa su modo de castigo: las paredes comienzan a acercarse lentamente (1 metro cada 5 minutos de tiempo del mundo del juego). Esto no mata directamente, pero cuando las paredes están a 3 metros de distancia entre sí, las criaturas más grandes no pueden maniobrar con ventaja — incluyendo las del grupo de mayor tamaño.<br><br>
+En este estado, un nuevo enemigo aparece en el Paso 75 en lugar de la trampa de PA: <strong>El Guardián del Acero</strong>, un constructo de PA de roca y hierro que solo puede ser dañado con PA infundido en los ataques (ataques físicos puros hacen la mitad del daño). CA 16 · PG 68 · <em>Golpe aplastante:</em> +6 a golpear, 2d10+4 contundente · <em>Resistencia a daño físico no infundido con PA.</em><br><br>
+Si el grupo lo derrota, las paredes se detienen y el resto del desfiladero se completa sin más obstáculos adicionales. La calificación máxima en este camino es Notable.</p>
+</div>
+
+<!-- ═══════════════ PRUEBA T4 ═══════════════ -->
+<div class="prueba-sep"><div class="prueba-sep-line"></div><div class="prueba-sep-text">T4 · El Nido Bajo la Torre</div><div class="prueba-sep-line"></div></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem"><span class="tag tc">Combate</span><span class="tag td">Exploración</span><span class="tag tp">Primera Habilidad activa desbloqueada</span><span class="tag tc">Jefe Oculto canónico</span></div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+El Kit pulsa tres veces seguidas al aparecer en este lugar. Algo nuevo aparece en su pantalla — una sección que antes estaba en gris ahora tiene color. "HABILIDADES". Hay una sola entrada, y está marcada como disponible para ser elegida.<br><br>
+<em>"Sistema de Habilidades desbloqueado. Podéis seleccionar una Habilidad de rango Común. Hacedlo ahora o durante los primeros cinco minutos de esta Prueba."</em><br><br>
+El lugar en que os encontráis huele a algo orgánico, húmedo, vagamente dulce. Las paredes no son de roca — son de una sustancia densa y traslúcida que pulsa con una luz rosada débil, como tejido vivo. El suelo tiene una textura que cede levemente bajo vuestros pies, como si caminarais sobre algo que respira.<br><br>
+Es una instalación. No fue construida — fue <em>crecida</em>. Y en sus pasillos, que se ramifican hacia abajo en cuatro niveles, escucháis voces. Humanas. Apagadas. Asustadas.<br><br>
+El Kit notifica: <em>"Cuarta Prueba activa. Hay supervivientes. Encontradlos."</em><br><br>
+Y entonces, desde algún punto en el nivel más profundo, algo que no debería estar aquí os mira. Vosotros no podéis saberlo todavía. Pero podéis sentirlo.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica del Nido — Estructura de cuatro niveles</p>
+<p><strong>Nivel 1 — La Entrada:</strong> Pasillos anchos, luz rosada suficiente. Dos grupos de criaturas quiméricas menores patrullan (Guardianes de Membrana: CA 11, PG 14, ataque de látigo orgánico +3, 1d6+1). Hay tres supervivientes en este nivel, en celdas de tejido que pueden abrirse con PA o con FUE CD 12. Uno de ellos es el PNJ que el grupo quizás salvó en la T1.</p>
+<p><strong>Nivel 2 — Los Corredores Activos:</strong> Los pasillos se estrechan y se ramifican. Criaturas quiméricas de tamaño Mediano (Amalgamas de Dos: dos torsos fundidos, CA 13, PG 22, +4 a golpear, 1d8+2, <em>Doble Acción:</em> puede atacar dos veces porque tiene dos pares de brazos). Cuatro supervivientes, algunos con heridas moderadas que el grupo puede estabilizar.</p>
+<p><strong>Nivel 3 — El Taller:</strong> Una cámara central con instrumentos de PA orgánico. En el centro hay un Núcleo de Quimera — un objeto pulsante del tamaño de un puño que regenera las criaturas eliminadas en niveles superiores si no es destruido (cada Núcleo activo hace que una criatura eliminada reaparezca al inicio de cada ronda del grupo en niveles 1 o 2). Destruirlo requiere acción completa + daño de PA (cualquier Habilidad o ataque infundido con PA). Tres supervivientes más, uno de los cuales lleva señales de modificación física incipiente — el grupo puede salvarlo pero tardará.</p>
+<p><strong>Nivel 4 — La Cámara Profunda:</strong> Solo accesible si el grupo desciende hasta aquí. Las puertas de tejido al nivel 4 están selladas con PA de una calidad completamente diferente a todo lo que han encontrado hasta ahora — más frío, más oscuro, de una densidad que hace que el PA de los personajes fluctúe levemente al acercarse. La cámara profunda es donde <em>algo</em> trabaja. Y ese algo los ha estado esperando.</p>
+<p><strong>Condición de victoria básica:</strong> Rescatar al menos 5 de los 10 supervivientes y salir del Nido. El número exacto de supervivientes rescatados determina la calificación base: 5-6 = Suficiente · 7-8 = Notable · 9-10 = Excelente base.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta I — El Núcleo</span>
+<p>Si el grupo encuentra y destruye el Núcleo de Quimera del Nivel 3 antes de llegar al Nivel 4, las criaturas de los niveles superiores dejan de regenerarse. Además, los supervivientes del Nivel 3 confirman que hay uno más en el Nivel 4 — el que lleva más tiempo aquí y el más transformado. <strong>Calificación: sube un grado si los supervivientes de nivel 1-3 ya alcanzaban Notable o superior.</strong></p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta II — El Décimo Superviviente</span>
+<p>El décimo superviviente está en el Nivel 4, pero ya no responde por su nombre. La transformación es parcial — todavía es humano, pero hay algo en sus ojos que no lo era antes. El grupo puede salvarlo con una tirada de PER CD 15 para encontrar lo que queda de su mente original y una tirada de PA activo (1d20 + modificador INT vs. CD 13) para romper el vínculo del Creador de Quimeras sobre él. Si lo consiguen, este superviviente tiene una marca permanente — y en el Piso 50, cuando vuelvan a cruzarse con el Creador de Quimeras, él los reconocerá. <strong>Calificación si se completa: Excelente garantizado independientemente del resto.</strong></p>
+</div>
+
+<!-- CREADOR DE QUIMERAS -->
+<div class="boss-box">
+<p class="boss-title">☠️ JEFE OCULTO — El Creador de Quimeras (Proyección de PA · Nivel 4)</p>
+<p>El Creador de Quimeras no está presente en el Tutorial de forma física. Lo que el grupo encuentra en el Nivel 4, si bajan, es una <strong>proyección de PA</strong> — una fracción mínima de su consciencia usando el Nido como antena. No puede ser derrotado permanentemente aquí. La cámara profunda tiene paredes cubiertas de notas escritas en PA solidificado — experimentos, registros, nombres de convocados anteriores. El nombre de todos los supervivientes que el grupo aún no ha rescatado está en esas paredes.</p>
+</div>
+
+<div class="stat-block">
+<div class="sb-head"><div class="sb-name">Proyección del Creador de Quimeras</div><div class="sb-type">Jefe Oculto del Tutorial · Forma menor · No puede morir aquí</div></div>
+<div class="sb-body">
+<div class="sb-row"><strong>CA</strong> 16 (campo de PA) · <strong>PG</strong> 80 (al llegar a 0 PG, la proyección se disuelve — no muere) · <strong>Velocidad</strong> 9 m, vuelo 9 m</div>
+<div class="sb-grid">
+<div class="sb-stat"><div class="sb-stat-l">FUE</div><div class="sb-stat-v">10 (+0)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">AGI</div><div class="sb-stat-v">16 (+3)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">CON</div><div class="sb-stat-v">14 (+2)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">PER</div><div class="sb-stat-v">18 (+4)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">INT</div><div class="sb-stat-v">20 (+5)</div></div>
+<div class="sb-stat"><div class="sb-stat-l">PA</div><div class="sb-stat-v">45</div></div>
+</div>
+<div class="sb-trait"><strong>Tentáculo Orgánico.</strong> +7 a golpear, alcance 3 m, 2d6+3 perforante. Si impacta, el objetivo recibe 1 punto de Corrupción (ver Capítulo VI).</div>
+<div class="sb-trait"><strong>Invocar Quimera (acción).</strong> Invoca 1d2 Amalgamas de Dos (ver Nivel 2) que aparecen en espacios adyacentes. Solo puede usarlo si el Núcleo de Quimera del Nivel 3 no fue destruido.</div>
+<div class="sb-trait"><strong>Análisis Instantáneo (reacción).</strong> Cuando un personaje usa una Habilidad activa por primera vez, la Proyección puede anularla si pasa una tirada de INT (CD = 8 + bonus de competencia del personaje). Si la anula, el PA se consume igualmente. Solo puede usarse una vez contra cada personaje.</div>
+<div class="sb-trait"><strong>Disolución al llegar a 0 PG.</strong> La Proyección no muere — se desintegra en PA residual y envía un mensaje al grupo directamente en sus Kits: <em>"Primera muestra: prometedores. Nos veremos en el Piso 50."</em></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración del cierre del Tutorial — leer cuando el grupo sale del Nido</span>
+El aire fuera del Nido es diferente. Más limpio. Con una textura que no sabíais que el aire podía tener hasta que habéis pasado tiempo respirando lo que hay dentro.<br><br>
+El Kit vibra — esta vez con una vibración larga, sostenida, que no habíais sentido antes. La pantalla muestra vuestras estadísticas actualizadas, el PA desbloqueado con su nuevo valor, las Habilidades que habéis elegido. Y al final de la lista de misiones, donde antes había solo "Supera la Cuarta Prueba", ahora hay una línea nueva:<br><br>
+<em>"Tutorial completado. Piso 1 desbloqueado. Bienvenidos a la Torre."</em><br><br>
+El espacio a vuestra derecha se abre. No como una puerta — como si el mundo decidiera de repente que ese trozo de aire era, en realidad, un pasaje. Al otro lado se ve luz. Color. El sonido distante de algo enorme y lleno de vida.<br><br>
+El olor de la piedra caliente y el aceite de antorcha llega hasta vosotros. Y con él, el rumor de una multitud.<br><br>
+El Piso 1 espera.
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎲 Tabla de Calificaciones del Tutorial</p>
+<p><strong>Suficiente:</strong> Superan las cuatro Pruebas con la condición mínima de cada una. Avanzan al Piso 1 con recursos consumidos. Sin recompensa especial.</p>
+<p><strong>Notable:</strong> Al menos dos condiciones ocultas activadas. Recompensa: objeto Plata a elección del DM relacionado con el Atributo de PA de cada personaje.</p>
+<p><strong>Excelente:</strong> Cuatro o más condiciones ocultas activadas. Recompensa: objeto Plata para cada personaje + 500 PT de inicio. El PNJ del Tutorial se convierte en aliado recurrente de los primeros pisos.</p>
+<p><strong>Mítico:</strong> Condición Oculta II de T2 (el quinto Fragmento) Y Condición Oculta II de T3 (ambos atajos) Y Condición Oculta II de T4 (el décimo superviviente). Recompensa: todo lo anterior + el Quinto Fragmento misterioso en el inventario del grupo. El Creador de Quimeras en el Piso 50 reconocerá al décimo superviviente por nombre.</p>
+</div>
+
+<p class="fn">Torre II · Tutorial completo. Continúa con los Pisos 1-12: el bloque del Olimpo, con el Gran Coliseo como primer piso y la tensión Zeus-Hefesto desde el inicio.</p>
+</div>

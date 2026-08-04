@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 94 al 90</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   TOKENS — Fantasía cian de videojuego
+══════════════════════════════════════════ */
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-glow:rgba(0,212,255,.18);
+  --cyan-soft:#00A8CC;
+  --cyan-pale:#B8F0FF;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+  --silver-dim:#3A5566;
+
+  --red:      #FF3E3E;
+  --red-dim:  #4A1010;
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --div:      #FFD873;
+  --div-dim:  #6B5420;
+  --div-glow: rgba(255,216,115,.18);
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-thick{height:2px;opacity:.35}
+
+/* ══ CABECERA ══ */
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:560px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-div{color:var(--div);border-color:var(--div-dim)}
+
+/* ══ DISCLAIMER ══ */
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+.disclaimer b.dv{color:var(--div)}
+
+/* ══ TABLA RANKING ══ */
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+/* fila de Divinidad */
+.rank-row.div-row{border-color:var(--div-dim)}
+.rank-row.div-row::before{background:var(--div)}
+.rank-row.div-row:hover, .rank-row.div-row.active-row{border-color:var(--div);background:var(--card2)}
+.rank-row.div-row:hover::before, .rank-row.div-row.active-row::before{background:var(--div)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-div{background:rgba(255,216,115,.1);color:var(--div);border-color:var(--div-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+/* ══ PANEL DE FICHA ══ */
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.div-wrap{border-top:3px solid var(--div)}
+.sheet-wrap.div-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(255,216,115,.08), transparent 70%)}
+
+/* cabecera del personaje */
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.dv{background:var(--div)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+/* tags de personaje */
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.dv{color:var(--div);border-color:var(--div-dim)}
+
+/* lore */
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+/* stats grid */
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stc.dv::before{background:var(--div);opacity:.6}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+.stc.dv .stv{color:var(--div)}
+
+/* sección */
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+.sec.dv{color:var(--div)}
+.sec.dv::before{content:'✦';color:var(--div)}
+
+/* habilidades */
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ability.dv{border-left-color:var(--div-dim)}
+.ability.dv::before{background:var(--div-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ability.dv .ab-meta{color:var(--div-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+/* items */
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+/* frases */
+.frase-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.6rem}
+.frase{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:13px;color:var(--ink-soft);
+  border-left:2px solid var(--div-dim);padding-left:.8rem;line-height:1.6;
+}
+.frase b{
+  display:block;font-family:'Share Tech Mono',monospace;font-style:normal;font-size:8.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--div-dim);margin-bottom:2px;
+}
+
+/* nota original */
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.dv{border-color:var(--div-dim);background:rgba(255,216,115,.05)}
+.nota-orig.dv b{color:var(--div)}
+
+/* bloque de camino / estilo de espada */
+.path-block{
+  background:linear-gradient(180deg,rgba(255,216,115,.04),transparent);
+  border:1px solid var(--div-dim);border-radius:4px;padding:1rem 1.2rem;margin:1rem 0;
+}
+.path-title{
+  font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--div);
+  margin-bottom:.3rem;
+}
+.path-sub{font-family:'EB Garamond',serif;font-style:italic;font-size:12px;color:var(--ink-soft);margin-bottom:.7rem}
+
+/* pie */
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══ CABECERA ══ -->
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 94 → 90 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Canónicos del manhwa</span>
+    <span class="badge badge-div">Divinidad Despertada detectada</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Continuación del registro Puestos 100–95. Los puestos 94 al 91 corresponden a Rankers canónicos de la Torre — su posición combina fuerza individual, influencia y presencia estratégica, no solo poder de combate puro. El puesto 90 presenta una entrada excepcional: <b class="dv">Divinidad Despertada confirmada.</b> El sujeto no encabeza el ranking pese a su poder porque rechaza activamente toda estructura de gremio, título o gobierno — el Buró solo puede clasificar lo que el sujeto permite ser clasificado. Sus dos estilos de espada (Runcandel y del Dios de la Guerra) han sido documentados como <b>Trasfondos de Camino</b> disponibles para jugadores que completen el vínculo narrativo adecuado. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<!-- ══ TABLA DE RANKING ══ -->
+<div class="rank-table">
+
+  <!-- 94 — SON OHGONG -->
+  <div class="rank-row" id="row94" onclick="toggleSheet('sheet94','row94')">
+    <div class="rn">94<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Son OhGong</div>
+      <div class="row-title">«El Gran Sabio, Igual a los Cielos» · El Buda Guerrero Victorioso</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio · guerra en solitario contra el Reino Celestial</span>
+        <span class="rtag rtag-pa">PA: Arcano / Rayo / Nube</span>
+        <span class="rtag rtag-tipo">Ranker independiente · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet94" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #94 · ALTO RANKER · CANÓNICO</span>
+    <h2 class="char-name">Son OhGong</h2>
+    <div class="char-epithet">«El Gran Sabio, Igual a los Cielos» · El Buda Guerrero Victorioso</div>
+    <div class="char-quote">"¿Acaso alguien en esta Torre sigue siendo capaz de hacerme sudar?"</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio mayor</span><span class="ctag">Guerra unipersonal vs. Reino Celestial</span>
+      <span class="ctag">PA: Rayo / Nube / Arcano puro</span><span class="ctag">Maestro de combate de Kim YuWon</span>
+      <span class="ctag">Adicto a la batalla</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Nadie discute su poder. Lo que se discute es por qué, teniéndolo, ocupa un puesto tan bajo. Son OhGong libra una guerra en solitario contra el Reino Celestial desde hace siglos — sin ejército, sin gremio, sin más apoyo que su propio bastón. Ha invadido el Reino Celestial él solo más de una vez, y ha sobrevivido a todas.</p>
+      <p>Duerme durante meses o años cuando se aburre. Incluso dormido, sigue haciéndose más fuerte. Entre los Rankers que Kim YuWon conoció, ninguno igualaba su instinto de combate puro — le enseñó buena parte de sus técnicas, más como maestro que como amigo, y YuWon solo logró vencerlo un puñado de veces tras cientos de combates.</p>
+      <p class="hl">El Buró es claro al respecto: solo en poder de combate, podría rivalizar con el top 5 de la Torre. Pero al carecer de influencia política, gremio o presencia estratégica organizada, su clasificación jamás reflejará su fuerza real. Es un recordatorio incómodo para los Rankers de arriba de que el ranking no siempre dice la verdad completa.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.600</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 18 m / Nube voladora 90 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🪄 Ruyi Jingu Bang</div>
+      <div class="ab-meta">PA: 30 · arma vinculada</div>
+      <div class="ab-desc">El bastón se extiende, encoge o multiplica sus impactos a voluntad. <b>7d10+FUE de contundente/arcano</b> por golpe; puede realizar hasta 3 ataques adicionales por turno gastando 10 PA cada uno. Ignora cobertura parcial.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☁️ Nube Voladora del Vacío</div>
+      <div class="ab-meta">PA: 15 · movimiento</div>
+      <div class="ab-desc">Invoca la primera nube que existió. Vuelo a 90 m por turno, puede desatar rayos al pasar: <b>6d10 eléctrico</b> a todo lo que sobrevuela. No sufre ataques de oportunidad mientras la usa.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🍑 Poder Arcano Infinito (Melocotones de la Inmortalidad)</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Su reserva de PA no se agota por medios convencionales — recupera 40 PA al inicio de cada uno de sus turnos. Inmunidad a venenos y a efectos que drenen PA.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐒 72 Transformaciones</div>
+      <div class="ab-meta">PA: 20 · acción</div>
+      <div class="ab-desc">Se transforma en cualquier criatura de tamaño similar o menor, o crea un clon con 1/4 de sus PG que actúa en el mismo turno con instrucciones simples.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">😴 El Sabio Dormido</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede pasar meses o años inactivo sin perder progreso — sigue ganando PG y PA máximos incluso dormido. Si el grupo lo despierta, su primera reacción es siempre proponer un combate.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ruyi Jingu Bang (Mítico)</b> — bastón innato; no puede ser desarmado ni robado por medios de nivel Épico o inferior</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Diadema (Legendario)</b> — reliquia del Reino Celestial que una vez lo controló; ahora la usa como trofeo, +2 SAB</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 94:</b> Poder de combate comparable al top 5 real de la Torre, pero sin gremio, sin ejército y sin interés en la política — el Buró solo puede puntuar lo que se organiza. Es la prueba viviente de que el ranking mide influencia tanto como fuerza.</div>
+  </div>
+  </div>
+
+  <!-- 93 — RAGUEL -->
+  <div class="rank-row" id="row93" onclick="toggleSheet('sheet93','row93')">
+    <div class="rn">93<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Raguel</div>
+      <div class="row-title">«El Canciller de los Cielos» · Segundo al mando del Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial</span>
+        <span class="rtag rtag-pa">PA: Autoridad Angelical / Luz</span>
+        <span class="rtag rtag-tipo">Administrador · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 520</span>
+      <span class="row-pg">PG 1.150</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet93" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #93 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Raguel</h2>
+    <div class="char-epithet">«El Canciller de los Cielos» · Segundo al mando</div>
+    <div class="char-quote">"No necesito ser el más fuerte del campo de batalla. Necesito ser quien decide cuándo termina."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial (Piso 93 — sede del gremio)</span><span class="ctag">Canciller / tesorero de guerra</span>
+      <span class="ctag">PA: Autoridad Angelical</span><span class="ctag">Combate: modesto</span><span class="ctag">Político</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El Buró lo usa como ejemplo de manual: un Ranker con capacidad de combate modesta que se mantiene en el top 100 gracias, casi exclusivamente, a su peso político. Como Canciller del Reino Celestial, administra el tesoro del gremio y controla los recursos de guerra en cada conflicto — fue él, junto al General de los Reyes Demonio, quien reguló en secreto la escala de la Gran Guerra Celestial-Demoníaca para que terminara en un punto conveniente para ambos bandos.</p>
+      <p>Su cargo lo convierte en el segundo al mando del Reino Celestial, justo debajo de Metatrón. Cuando ese equilibrio se rompió — la traición se descubrió y el General Demonio cayó — Raguel quedó en una posición donde ya no podía mover las piezas como antes, algo que el gremio entero notó.</p>
+      <p class="hl">Ningún Ranker cuestiona abiertamente su rango, aunque muchos lo consideren "bajo" para su nivel de combate real. Cuestionar a Raguel es cuestionar quién paga los ejércitos del Reino Celestial — y eso, en la Torre, pesa más que un buen golpe.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 22</span><span><b>PG</b> 1.150</span><span><b>PA</b> 520</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m</span><span><b>Bonus golpear</b> +12</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📜 Ledger Celestial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce en todo momento la ubicación, cantidad y estado de todo recurso material perteneciente al Reino Celestial. Puede redirigir tropas, suministros o refuerzos angelicales a cualquier piso del gremio 1 vez por día sin necesidad de estar presente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Autoridad del Segundo al Mando</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Los Ángeles de rango inferior no pueden actuar en su contra sin orden expresa de Metatrón. +6 a pruebas de CAR frente a cualquier miembro del Reino Celestial.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✨ Lanza de Luz Administrativa</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Alcance 24 m. <b>6d10 radiante</b>. Contra criaturas de naturaleza demoníaca o corrupta, el daño aumenta a <b>9d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Escudo de Tesorería</div>
+      <div class="ab-meta">Reacción · PA: 20</div>
+      <div class="ab-desc">Otorga +8 CA a un aliado en radio 12 m durante 1 ronda, financiado literalmente por reservas de guerra del Reino Celestial invocadas al instante.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sello del Canciller (Legendario)</b> — autentica cualquier orden como emitida por el Reino Celestial; falsificarlo es una ofensa capital angelical</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Báculo de Tasación (Raro)</b> — revela el valor exacto y el origen de cualquier objeto o recurso al tocarlo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 93:</b> Capacidad de combate modesta para su rango, pero peso político como segundo al mando de uno de los mayores gremios de la Torre. Ejemplo oficial del Buró de que la influencia puede pesar tanto como la fuerza en la clasificación.</div>
+  </div>
+  </div>
+
+  <!-- 92 — BULL DEMON KING -->
+  <div class="rank-row" id="row92" onclick="toggleSheet('sheet92','row92')">
+    <div class="rn">92<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rey Demonio Toro</div>
+      <div class="row-title">«El Gran Sabio que Pacifica los Cielos» · El Rey del Gran Poder</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio · oculto tras la Prueba del Piso 100</span>
+        <span class="rtag rtag-pa">PA: Furia / Hechicería ancestral</span>
+        <span class="rtag rtag-tipo">Ranker independiente · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 640</span>
+      <span class="row-pg">PG 1.750</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet92" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #92 · ALTO RANKER</span>
+    <h2 class="char-name">Rey Demonio Toro</h2>
+    <div class="char-epithet">«El Gran Sabio que Pacifica los Cielos» · El Rey del Gran Poder</div>
+    <div class="char-quote">"Toda vida tiene un propósito. Que el tuyo sea recordarme por qué dejé de contenerme."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio mayor</span><span class="ctag">Antiguo rival/aliado de Son OhGong</span>
+      <span class="ctag">PA: Furia ancestral / Hechicería</span><span class="ctag">Oculto tras retar la Prueba del Piso 100</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Antes de que Hércules llegara a la Torre, era considerado el hombre más fuerte que existía. Un cuerpo monstruoso, un estilo directo y sin adornos, y una reputación de "caballero" que se desmorona por completo en el instante en que empieza una pelea — cuando sus ojos se tiñen de carmesí, entra en un estado berserker que rivaliza en fuerza con el top 10 de la Torre.</p>
+      <p>Se dice que es el mejor de la Torre no solo en fuerza bruta, sino también en hechicería — su producción de maná es suficiente para abrumar a cualquier rival por volumen puro. Tras la guerra que precedió a la Prueba final de Divinidad en el Piso 100, retó esa prueba y permaneció oculto durante un largo periodo tras el intento.</p>
+      <p class="hl">Nadie sabe con certeza en qué estado regresó de esa Prueba. El Buró mantiene su puesto congelado desde entonces — es, junto a Son OhGong, de las escasas entradas del ranking donde el poder de combate real supera claramente al puesto asignado.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.750</span><span><b>PA</b> 640</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">22</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🩸 Ojos Carmesí — Estado Berserker</div>
+      <div class="ab-meta">Bonus action · 1/combate, dura hasta el fin del combate</div>
+      <div class="ab-desc">+10 FUE, +10 CON temporales. Ventaja en pruebas de FUE. No puede ser aturdido ni derribado. No distingue amigo de enemigo una vez iniciado sin una prueba de VOL/SAB exitosa (CD 24) de un aliado de confianza.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐂 Golpe del Rey del Gran Poder</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Ataque cuerpo a cuerpo: <b>10d12+FUE contundente</b>. Si el objetivo falla una SAL FUE CD 26, es lanzado 12 m y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Hechicería del Rey Toro</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Descarga de maná bruto en radio 9 m: <b>8d10 arcano</b>. SAL CON CD 26 para mitad. Su reserva de maná es tan grande que puede repetir este conjuro sin coste adicional 1 vez por combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Piel de Bestia Ancestral</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a daño contundente, cortante y perforante de origen no mágico. Durabilidad comparable a la de Hércules — no puede ser derribado por efectos de nivel Raro o inferior.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cuerno del Rey Toro (innato)</b> — no puede romperse ni ser retirado; canaliza su hechicería sin necesidad de gestos</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 92:</b> Fuerza y durabilidad que rivalizan con el top 10 real de la Torre en estado berserker, pero su desaparición tras la Prueba del Piso 100 dejó su registro congelado — el Buró no ha podido reevaluarlo desde entonces.</div>
+  </div>
+  </div>
+
+  <!-- 91 — TESEO -->
+  <div class="rank-row" id="row91" onclick="toggleSheet('sheet91','row91')">
+    <div class="rn">91<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Teseo</div>
+      <div class="row-title">«El Hijo No Reconocido del Mar» · Ranker Superior de Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Agua / Herencia divina</span>
+        <span class="rtag rtag-tipo">Ranker superior · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 500</span>
+      <span class="row-pg">PG 1.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet91" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #91 · RANKER SUPERIOR · OLIMPO</span>
+    <h2 class="char-name">Teseo</h2>
+    <div class="char-epithet">«El Hijo No Reconocido del Mar»</div>
+    <div class="char-quote">"Si peleo hasta el final, pierdo. Así que nunca peleo hasta el final."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Hijo ilegítimo de Poseidón</span>
+      <span class="ctag">Ex Director de Prueba — Piso 20</span><span class="ctag">Buscador del Cristal del Mar</span>
+      <span class="ctag">PA: Agua / Herencia divina</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hijo ilegítimo de Poseidón, uno de los Tres Grandes de Olimpo — un origen que le da influencia real, pero nunca reconocimiento pleno. Fue Director de Prueba del Piso 20 durante años, encargado en secreto por su padre de recuperar el Cristal del Mar Divino, desafiando incluso las órdenes directas de Zeus de no confrontar a los Gigantes por ese objetivo.</p>
+      <p>Se enfrentó tres veces a Suhtahr, campeón de los Gigantes, sin que ninguno de los dos lograra cerrar el combate — los Gigantes siempre se retiraban antes del golpe final. Pero Teseo sabe la verdad que nunca dice en voz alta: si esos combates hubieran llegado hasta el final, habría perdido las tres veces.</p>
+      <p class="hl">El Cristal que persigue es el mismo que el Buró de la Torre cataloga como no comerciable — objeto que ninguna tienda ha vendido jamás y que solo puede procesarse si el grupo ya lo posee. Teseo representa, dentro del ranking, la política de un Olimpo dispuesto a desobedecer a su propio rey por ese objeto.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 1.100</span><span><b>PA</b> 500</span>
+      <span><b>Mov.</b> 15 m / natación 24 m</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">28</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌊 Sangre del Mar</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Respira bajo el agua indefinidamente. En terreno acuático: +4 a golpear, +4 CA, +10 m de movimiento.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔱 Golpe de Marea</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Cono 12 m. <b>7d10 contundente + 4d10 agua</b>. SAL FUE CD 24 o el objetivo queda Derribado y arrastrado 6 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Retirada Calculada</div>
+      <div class="ab-meta">Reacción · 1/combate</div>
+      <div class="ab-desc">Cuando cae por debajo del 30% de sus PG, puede retirarse hasta 18 m sin provocar ataques de oportunidad y ganar Invisible durante 1 ronda. Sabe medir exactamente cuándo un combate ya está perdido.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad de Director de Prueba</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Como antiguo Director del Piso 20, mantiene reconocimiento administrativo en ese piso — puede alterar condiciones menores de cualquier prueba activa allí una vez por descanso largo.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Tridente Menor de Poseidón (Legendario)</b> — regalo no oficial de su padre; +12 a golpear, 8d10+FUE de agua</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Mapa del Cristal del Mar (Único)</b> — señala la ubicación aproximada del Cristal del Mar Divino en cada ciclo de la Torre; inútil para comprarlo, solo para rastrearlo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 91:</b> Influencia real como hijo de uno de los Tres Grandes de Olimpo, combate sólido pero no excepcional, y un juicio táctico que le ha permitido sobrevivir a enfrentamientos que debería haber perdido. No sube más alto porque nunca ha sido reconocido oficialmente como heredero.</div>
+  </div>
+  </div>
+
+  <!-- 90 — CHIRON RUNCANDEL (DIVINIDAD DESPERTADA) -->
+  <div class="rank-row div-row" id="row90" onclick="toggleSheet('sheet90','row90')">
+    <div class="rn" style="color:var(--div)">90<small style="color:var(--div)">Divinidad</small></div>
+    <div class="row-center">
+      <div class="row-name">Chiron Runcandel</div>
+      <div class="row-title">«El Hombre cuya Espada Alcanzó a los Dioses»</div>
+      <div class="row-tags">
+        <span class="rtag rtag-div">✦ DIVINIDAD DESPERTADA</span>
+        <span class="rtag rtag-guild">Sin gremio · Ranker errante</span>
+        <span class="rtag rtag-tipo">Espadachín divino · Neutral</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--div)">DIV 18</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet90" class="sheet-panel">
+  <div class="sheet-wrap div-wrap">
+    <span class="char-rank-badge dv">PUESTO #90 · DIVINIDAD DESPERTADA · ORIGINAL</span>
+    <h2 class="char-name">Chiron Runcandel</h2>
+    <div class="char-epithet">«El Hombre cuya Espada Alcanzó a los Dioses»</div>
+    <div class="char-quote">"Los dioses nacieron siendo dioses. Yo tuve que convertirme en uno."</div>
+    <div class="char-tags">
+      <span class="ctag dv">Humano</span><span class="ctag dv">Ranker errante</span><span class="ctag dv">Espadachín Divino</span>
+      <span class="ctag dv">Maestro de la Espada</span><span class="ctag dv">Neutral</span><span class="ctag dv">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Antes de que la mayoría de los Rankers nacieran. Antes de que los dioses comenzaran a intervenir abiertamente en la Torre. Antes incluso de que muchos Administradores ocuparan sus puestos actuales — Chiron Runcandel ya había llegado a la cima. Fue el primer humano conocido que atravesó el Piso 100 únicamente con la espada: no pidió bendiciones, no aceptó contratos divinos, no necesitó un Exterior. Solo siguió avanzando.</p>
+      <p>Cuando despertó la Divinidad, los dioses esperaban encontrar a un mortal desesperado por unirse a ellos. Encontraron algo mucho peor: un hombre que no necesitaba su aprobación. Chiron rechazó permanecer en el Reino de los Dioses y desapareció de la historia durante siglos. Los registros afirman que murió. Los dioses afirman que abandonó la Torre. Los Administradores simplemente se niegan a responder.</p>
+      <p>Sin embargo, cada cierto tiempo aparece un rumor: un mar negro lleno de monstruos muertos, un corte imposible atravesando una montaña, un dragón partido en dos sin haber visto moverse una espada, un hombre de cabello blanco leyendo tranquilamente junto a una hoguera.</p>
+      <p class="hl">Actualmente reside en el Piso 90 — no porque esté atrapado allí, sino porque es el único lugar donde, ocasionalmente, aparecen criaturas capaces de sobrevivir más de un minuto frente a él. No busca poder. No busca seguidores. No busca gobernar. Solo espera encontrar a alguien capaz de obligarlo a desenvainar en serio.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 1.900</span><span><b>Mov.</b> 18 m</span>
+      <span>Camina sobre agua, aire, sombras y energía</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc dv"><span class="stl">FUE</span><span class="stv">4.800</span></div>
+      <div class="stc dv"><span class="stl">AGI</span><span class="stv">46</span></div>
+      <div class="stc dv"><span class="stl">CON</span><span class="stv">50</span></div>
+      <div class="stc dv"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc dv"><span class="stl">PER</span><span class="stv">44</span></div>
+      <div class="stc dv"><span class="stl">VOL</span><span class="stv">52</span></div>
+      <div class="stc dv"><span class="stl">DIV</span><span class="stv">18</span></div>
+    </div>
+
+    <div class="sec dv">Divinidad Despertada</div>
+    <div class="ability dv">
+      <div class="ab-name">🌌 Divinidad Despertada</div>
+      <div class="ab-meta">Rasgo pasivo · único de Chiron</div>
+      <div class="ab-desc">Chiron superó el Piso 100 y despertó la estadística de Divinidad. <b>Todas sus habilidades poseen la propiedad Divino</b>, otorgada por el título que consiguió a lo largo de su ascenso por la Torre. Además: inmunidad absoluta a maldiciones, veneno, miedo, control mental y corrupción; resistencia extrema al fuego.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🩸 Blessed Body — Cuerpo Bendito Runcandel</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Como Runcandel de sangre pura, su cuerpo ha sido perfeccionado durante siglos. Ventaja en todas las salvaciones físicas. Regenera 25 PG al inicio de cada uno de sus turnos. Puede seguir combatiendo con miembros amputados. Ignora agotamiento, sangrado y dolor.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">👁 Ojo del Maestro</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Siempre conoce la trayectoria de un ataque, el punto débil del objetivo, la intención hostil presente y el movimiento inmediato futuro de cualquier enemigo. No puede ser sorprendido. Ventaja permanente en pruebas de Percepción.</div>
+    </div>
+
+    <div class="path-block">
+      <div class="path-title">⚔ Camino de la Espada Runcandel</div>
+      <div class="path-sub">"No existe una forma perfecta. Solo el golpe que mata." — Trasfondo de Camino disponible para jugadores.</div>
+      <div class="ability dv">
+        <div class="ab-name">Pasiva — Dominio Runcandel</div>
+        <div class="ab-desc">Cada vez que Chiron usa una técnica distinta en combate, gana 1 acumulación. Cada acumulación otorga <b>+1 a golpear, +1 al daño y +1 CA</b> (máximo 10). Al llegar a 10 acumulaciones, desbloquea automáticamente una Técnica Decisiva sin coste adicional.</div>
+      </div>
+    </div>
+
+    <div class="path-block">
+      <div class="path-title">👑 Camino de la Espada del Dios de la Guerra</div>
+      <div class="path-sub">Desarrollado tras despertar la Divinidad. Trasfondo de Camino disponible para jugadores.</div>
+      <div class="ability dv">
+        <div class="ab-name">Pasiva — Existencia Trascendental</div>
+        <div class="ab-desc">Cuando combate contra un enemigo más fuerte que él, gana <b>+2 FUE, +2 AGI y +2 CON</b>. El bonus se repite cada 3 rondas mientras el combate continúe (máximo +12 total por estadística).</div>
+      </div>
+    </div>
+
+    <div class="sec dv">Técnicas Decisivas</div>
+    <div class="ability dv">
+      <div class="ab-name">⚡ Light Speed Thrust</div>
+      <div class="ab-meta">+19 al impacto</div>
+      <div class="ab-desc"><b>8d12 perforante + 6d10 Divino</b>. Chiron se mueve a velocidad de la luz para el golpe: ignora cobertura y reacciones del objetivo.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌑 Black Cross</div>
+      <div class="ab-meta">Radio 9 m</div>
+      <div class="ab-desc">Traza una cruz negra en el espacio. <b>10d10 cortante + 8d10 Divino</b>. Los objetivos que fallen su salvación quedan Marcados.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌕 Golden Ring Eclipse</div>
+      <div class="ab-meta">Radio 18 m</div>
+      <div class="ab-desc">Un anillo de aura divina se expande. <b>8d10 fuerza + 8d10 Divino</b>. Destruye cualquier barrera de origen no divino.</div>
+    </div>
+
+    <div class="sec dv">Técnicas Secretas Runcandel</div>
+    <div class="ability dv">
+      <div class="ab-name">🌪 Storm Blade</div>
+      <div class="ab-meta">Técnica olvidada de la familia Atilla</div>
+      <div class="ab-desc">Realiza 7 cortes simultáneos. Cada corte: <b>4d10 cortante + 4d10 viento + 2d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">⚡ Light Heart</div>
+      <div class="ab-meta">4 rondas</div>
+      <div class="ab-desc">El corazón de aura perfecto. Durante 4 rondas: dos acciones por turno, +4 a golpear, +4 CA, +20 m de movimiento y resistencia a todo daño.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌊 Cascade</div>
+      <div class="ab-meta">Cono 24 m</div>
+      <div class="ab-desc">Libera ondas de aura fracturada. <b>12d8 cortante + 6d10 Divino</b>.</div>
+    </div>
+
+    <div class="sec dv">Poder de las Sombras — Legado de Solderet</div>
+    <div class="ability dv">
+      <div class="ab-name">🌑 Soul Slash</div>
+      <div class="ab-meta">+20 al impacto</div>
+      <div class="ab-desc">La espada se vuelve completamente negra. <b>10d10 oscuridad + 10d10 Divino</b>. Si el objetivo falla su SAL de VOL, recibe daño al alma y no puede ser resucitado durante 24 horas.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">✂ Shear</div>
+      <div class="ab-meta">Tras un ataque exitoso</div>
+      <div class="ab-desc">Crea una segunda hoja invisible: realiza un ataque automático adicional. <b>6d10 oscuridad + 4d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌌 First Night</div>
+      <div class="ab-meta">Salvación de VOL</div>
+      <div class="ab-desc">El objetivo queda envuelto en oscuridad absoluta. Si falla: pierde los cinco sentidos, queda Incapacitado y recibe <b>6d10 psíquico</b> por turno.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🕳 Second Night</div>
+      <div class="ab-meta">Radio 18 m · evolución de First Night</div>
+      <div class="ab-desc">Se forma un gigantesco vórtice negro. Cada ronda: <b>8d10 oscuridad + 8d10 Divino</b>. Los objetivos son arrastrados hacia el centro.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌀 Shadow Assault</div>
+      <div class="ab-meta">Hasta 36 m</div>
+      <div class="ab-desc">Se mueve entre sombras instantáneamente. No provoca ataques de oportunidad.</div>
+    </div>
+
+    <div class="sec dv">Magia</div>
+    <div class="ability dv">
+      <div class="ab-name">🌪 Wind Cut</div>
+      <div class="ab-meta">Alcance 60 m</div>
+      <div class="ab-desc"><b>8d8 viento + 4d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌫 Wind of Silence</div>
+      <div class="ab-meta">Radio 12 m · 2 rondas</div>
+      <div class="ab-desc">Silencia el área: no puede lanzarse magia ni oírse sonido alguno.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">⚡ Summon Lightning</div>
+      <div class="ab-meta"></div>
+      <div class="ab-desc">Invoca un rayo divino: <b>10d10 eléctrico + 6d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🔥 Exploding Flame</div>
+      <div class="ab-meta">Radio 9 m</div>
+      <div class="ab-desc">Mezcla de aura, magia y sombra. <b>8d10 fuego + 8d10 oscuridad + 4d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🔥 Flame Ball</div>
+      <div class="ab-meta">Conjuro de 5 estrellas</div>
+      <div class="ab-desc"><b>9d10 fuego + 4d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">📡 Terrain Detection</div>
+      <div class="ab-meta">Radio 2 km</div>
+      <div class="ab-desc">Detecta criaturas y estructuras en el área.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌬 Wind Tracking</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Sigue rastros usando el viento. No puede perder a un objetivo ya conocido.</div>
+    </div>
+
+    <div class="sec dv">Invocación Vinculada</div>
+    <div class="ability dv">
+      <div class="ab-name">🔥 Tess — El Fénix Azul Primordial</div>
+      <div class="ab-meta">CA 26 · PG 850</div>
+      <div class="ab-desc">Vínculo contractual de Chiron. Sus <b>Llamas Azules Primordiales</b> queman materia, magia y energía por igual, no dejan cenizas y generan presión sobre el entorno — los enemigos en 12 m sufren mitad de movimiento, -2 a golpear y -2 en salvaciones. <b>Blue Flame:</b> 10d10 fuego azul + 8d10 Divino, ignora resistencia al fuego. <b>Llama Devoradora:</b> SAL de CON o 12d8 fuego azul por turno, sin regeneración posible y llamas que no pueden extinguirse.</div>
+    </div>
+
+    <div class="sec dv">Acción Mítica</div>
+    <div class="ability dv">
+      <div class="ab-name">⚔ Reincarnation</div>
+      <div class="ab-meta">Solo 1 vez por combate</div>
+      <div class="ab-desc">La técnica suprema Runcandel. Chiron envaina lentamente la espada — el golpe parece absurdamente lento. Todos los enemigos en 60 m realizan una SAL de VOL con desventaja. Si fallan: <b>20d10 de daño verdadero</b> que ignora armadura, magia, aura y resistencias, y separa cuerpo y alma. Los objetivos con menos del 25% de sus PV son ejecutados. Los supervivientes pierden su regeneración y sufren -4 a golpear y -4 en salvaciones durante 3 rondas.</div>
+    </div>
+
+    <div class="sec dv">Frases</div>
+    <div class="frase-list">
+      <div class="frase"><b>Inicio</b>"Veamos si la Torre aún es capaz de producir espadachines."</div>
+      <div class="frase"><b>Al usar Soul Slash</b>"La voluntad decide quién vive."</div>
+      <div class="frase"><b>Al activar Light Heart</b>"Ahora sí... intenta sobrevivir."</div>
+      <div class="frase"><b>Al usar Reincarnation</b>"Esta es la espada que los dioses temieron."</div>
+    </div>
+
+    <div class="nota-orig dv"><b>// Nota del Buró:</b> Puesto 90 — no por límite de poder, sino por elección propia. Chiron rechaza toda estructura de gremio, título o gobierno; el Buró solo puede clasificar lo que el sujeto permite ser clasificado. Sus dos Caminos de la Espada (Runcandel y del Dios de la Guerra) quedan documentados como Trasfondos jugables para Rankers que completen el vínculo narrativo necesario con su legado.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 94 al 90 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  El puesto 90 presenta una Divinidad Despertada confirmada — caso único en este tramo del ranking.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Consejo de Dragones</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Consejo de Dragones <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISOS 38-40 · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">5 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles del Consejo de Dragones. Las fichas se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. No se han encontrado NPCs no rankeados adicionales anclados en lore propio: Arathos y Kaelos ya son los dos Dragones nombrados en el capítulo de la Biblioteca-Laberinto. Haz clic en cualquier entrada para desplegar la ficha completa.
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> El Consejo de Dragones ocupa los Pisos 38 al 40, sede de la Biblioteca-Laberinto: tres niveles de conocimiento cada vez más restringidos, desde acceso público en el Piso 38 hasta el Nivel III exclusivo del Consejo en el Piso 40. El Emperador Dragón gobierna como soberano formal, pero El Anciano del Piso 40 —el dragón con vida más antiguo— y Carpes, Consejero Supremo con vínculo directo al árbol anciano del piso, comparten un peso narrativo comparable. Kaelos escribió hace 847 años el texto «Observaciones sobre lo que Precedió», clave para entender el material no catalogado que aparece en varios pisos de la Torre. Arathos, bibliotecario del Nivel I, es quien conecta al grupo con ese conocimiento. El Consejo de Dragones no es un gran gremio de la Torre — su influencia política termina en el Piso 40, lo que explica por qué ninguno de sus miembros alcanza puestos altos pese a su poder individual.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row" id="row48" onclick="toggleSheet('sheet48','row48')">
+    <div class="rn">48<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Emperador Dragón</div>
+      <div class="row-title">«El Primero entre Escamas» · Soberano del Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Dragones (Pisos 38–40)</span>
+        <span class="rtag rtag-pa">PA: Aliento Imperial / Dominio</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.300</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet48" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #48 · ALTO RANKER · DRAGONES</span>
+    <h2 class="char-name">El Emperador Dragón</h2>
+    <div class="char-epithet">«El Primero entre Escamas» · Soberano del Consejo de Dragones</div>
+    <div class="char-quote">"El Anciano recuerda la Torre de antes. Kaelos la escribe. Arathos la archiva. Yo simplemente decido qué parte de todo eso puede salir de nuestras montañas."</div>
+    <div class="char-tags">
+      <span class="ctag">Dragones</span><span class="ctag">Soberano del Consejo</span><span class="ctag">PA: Aliento Imperial / Dominio</span>
+      <span class="ctag">Superior directo del Anciano, Kaelos y Arathos</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Por encima incluso del Anciano del Piso 40 está el Emperador Dragón, el único Dragón cuya autoridad ninguno de los otros tres nombres del Consejo ya presentes en este registro ha cuestionado jamás. Donde el Anciano recuerda, Kaelos escribe y Arathos archiva, el Emperador decide —qué conocimiento sale del Consejo, qué forasteros pueden cruzar más allá del Piso 40, y qué amenazas justifican que el Consejo entero se movilice como una sola fuerza.</p>
+      <p>Su poder de combate, cuando se manifiesta, combina la antigüedad del Anciano con una autoridad de mando que ningún otro Dragón del Consejo posee. Rara vez abandona su propio dominio, confiando en que la jerarquía que ha construido —Anciano, Kaelos, Arathos, y el resto del Consejo— gestione lo cotidiano sin necesidad de su intervención directa.</p>
+      <p class="hl">Su puesto refleja autoridad suprema sobre todo el bloque de Dragones, con una intervención tan selectiva que el Buró rara vez dispone de actividad reciente sustancial para reevaluarlo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.300</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 15 m / vuelo 33 m</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Aliento Imperial</div>
+      <div class="ab-meta">Cono 30 m · PA: 60</div>
+      <div class="ab-desc"><b>13d10 fuego</b>. SAL CON CD 32 para mitad. El calor residual inflige <b>3d10 fuego</b> adicional a quien permanezca en el área tras el impacto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Dominio sobre el Consejo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier Dragón del Consejo, incluidos el Anciano, Kaelos y Arathos, debe obedecer sus órdenes directas dentro del territorio de los Pisos 38–40.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Garras y Cola Imperial</div>
+      <div class="ab-meta">PA: 35 · 3 ataques</div>
+      <div class="ab-desc">Cada ataque: <b>9d10+FUE cortante/contundente</b>. El tercer impacto contra el mismo objetivo lo derriba automáticamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Escamas del Primero entre Escamas</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico y de fuego no mágico. Inmune a efectos de miedo y control mental.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Escamas Imperiales (Mítico)</b> — símbolo de soberanía sobre el Consejo; no puede ser retirada ni falsificada</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Consejo de Dragones, Pisos 38–40).</b> Autoridad suprema sobre todo el bloque de Dragones, con intervención directa poco frecuente por preferir gestionar a través de su jerarquía establecida.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row61" onclick="toggleSheet('sheet61','row61')">
+    <div class="rn">61<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Anciano del Piso 40</div>
+      <div class="row-title">«El Dragón más Antiguo con Vida» · Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Dragones (Pisos 38–40)</span>
+        <span class="rtag rtag-pa">PA: Aliento Primordial / Tiempo</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet61" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #61 · ALTO RANKER · DRAGONES</span>
+    <h2 class="char-name">El Anciano del Piso 40</h2>
+    <div class="char-epithet">«El Dragón más Antiguo con Vida» · Consejo de Dragones</div>
+    <div class="char-quote">"Kaelos escribe lo que observa. Arathos lo organiza. Yo soy lo único de los tres que todavía recuerda cómo se combatía antes de que hiciera falta escribir nada."</div>
+    <div class="char-tags">
+      <span class="ctag">Dragones</span><span class="ctag">Reside en el Piso 40</span><span class="ctag">Consejo de Dragones</span>
+      <span class="ctag">PA: Aliento Primordial / Tiempo</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Su nombre real es, según los propios registros de Arathos, técnicamente impronunciable para cualquier garganta que no sea dracónica —motivo por el cual incluso el Consejo se refiere a él simplemente como «el Anciano». Es, con diferencia, el Dragón de mayor poder de combate directo entre los tres nombres del Consejo que ya figuran en este registro, y el único que todavía participa activamente en pruebas del Piso 40 cuando algo realmente se lo exige.</p>
+      <p>A diferencia de Kaelos, que prefiere observar y registrar, o de Arathos, cuyo poder se mide en conocimiento antes que en combate, el Anciano recuerda una Torre anterior a que ciertos patrones empezaran a inquietar al Consejo —y prefiere, la mayor parte del tiempo, no hablar de lo que recuerda.</p>
+      <p class="hl">Su puesto refleja poder de combate de primer nivel dentro del Consejo, contenido por una reticencia casi total a intervenir fuera de su propio piso salvo que la amenaza lo justifique plenamente.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.000</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 12 m / vuelo 27 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">28</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Aliento Primordial</div>
+      <div class="ab-meta">Cono 27 m · PA: 55</div>
+      <div class="ab-desc"><b>11d10 fuego</b>. SAL CON CD 30 para mitad. El área queda calcinada, imponiendo terreno difícil durante 1 hora.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Garras del Anciano</div>
+      <div class="ab-meta">PA: 30 · 2 ataques</div>
+      <div class="ab-desc">Cada garra: <b>8d10+FUE cortante</b>. Si ambas impactan al mismo objetivo, este queda Aturdido 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Escamas de la Era Antigua</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico no mágico. Inmune a efectos de envejecimiento, veneno y enfermedad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕰️ Memoria de la Torre Antigua</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de SAB e INT sobre cualquier evento de más de 500 años de antigüedad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Escama Primordial (Único, no vendible)</b> — el Anciano nunca se ha desprendido de una de forma voluntaria</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 40, referenciado indirectamente por Arathos).</b> El Dragón de mayor poder de combate directo del Consejo, con actividad limitada por su reticencia a intervenir fuera del Piso 40.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row96" onclick="toggleSheet('sheet96','row96')">
+    <div class="rn">96<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Carpes</div>
+      <div class="row-title">«El Eterno del Bosque» · Consejero Supremo del Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Consejo de Dragones</span>
+        <span class="rtag rtag-pa">PA: Agua / Naturaleza / Dragón Celestial</span>
+        <span class="rtag rtag-tipo">Dragón Anciano</span>
+        <span class="rtag rtag-orig">✦ Original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 600</span>
+      <span class="row-pg">PG 1.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet96" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #96 · ALTO RANKER · ORIGINAL</span>
+    <h2 class="char-name">Carpes</h2>
+    <div class="char-epithet">«El Eterno del Bosque» · Consejero Supremo del Consejo de Dragones</div>
+    <div class="char-quote">"He visto construir la Torre. Vi lo que había antes de que la construyeran. Y vi lo que vendrá cuando caiga."</div>
+    <div class="char-tags">
+      <span class="ctag">Consejo de Dragones</span><span class="ctag">PA: Agua</span><span class="ctag">PA: Naturaleza</span>
+      <span class="ctag">PA: Divinidad Precursora</span><span class="ctag">Arte de los Cinco Puntos — Nivel IV</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>El dragón más antiguo del Consejo — anterior al Consejo mismo. Carpes existe desde antes de que la Torre tomara su forma actual. Ha visto a gremios nacer y morir, a dioses caer y levantarse, y a Caos Insensato moverse en las sombras desde mucho antes de que los Rankers supieran su nombre.</p>
+      <p>Es el ser que pronuncia el nombre del árbol anciano del Piso 40 en la audiencia con calificación Mítico, añadiendo: <em>"Lo reconoceréis cuando lleguéis al Piso 93."</em> Es el vínculo entre el Consejo de Dragones y el Culto Divino del Dragón de Murim. Conoce el Arte de los Cinco Puntos mejor que cualquier ser fuera del Culto.</p>
+      <p class="hl">Su escala de poder supera a cualquier dragón disponible en tienda. No alcanza puestos superiores porque el Consejo de Dragones tiene influencia limitada a sus propios pisos y no es un gremio mayor — pero su conocimiento sobre la Torre es comparable al de Mimir.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 1.400</span><span><b>PA</b> 600</span>
+      <span><b>Mov.</b> 18 m / vuelo 36 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">24</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌊 Aliento del Dragón Anciano</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc">Cono 24 m. <b>14d12 de PA de Agua + 8d10 de PA de Naturaleza + 4d10 de PA de Divinidad Precursora</b>. SAL CON CD 32 para mitad. El área queda inundada de PA de Dragón durante 3 rondas — todos los ataques en el área tienen +2d8 adicional de PA de Agua.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Arte de los Cinco Puntos — Nivel IV Completo</div>
+      <div class="ab-meta">Pasiva de técnica</div>
+      <div class="ab-desc">La versión que daña núcleos de Exteriores. No requiere PA para activarse. En cada ataque físico de Carpes: el objetivo debe realizar SAL CON CD 32 o su núcleo de PA queda dañado — pierde el 20% de su PA máximo permanentemente hasta un descanso largo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Escamas del Dragón Eterno</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia absoluta a PA de cualquier tipo de nivel Divino. Inmunidad a Fuego, Agua y Naturaleza de cualquier nivel. Los críticos contra Carpes cuentan como impactos normales.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌐 Nombre del Árbol Anciano</div>
+      <div class="ab-meta">Activo · 1/campaña</div>
+      <div class="ab-desc">Pronuncia el nombre de Caos Insensato en el idioma anterior a la Torre. El Kit de <b>todos los seres en radio 30 m</b> muestra "error de traducción: idioma anterior a la Torre". Caos Insensato, si puede percibirlo, siente el eco durante 24 horas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧠 Memoria del Dragón</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Recuerda todo lo que presenció desde el nacimiento de la Torre. 3 veces por descanso largo: puede revelar al grupo información sobre cualquier evento histórico de la Torre que ocurriera en los Pisos 38-40 o que el Consejo de Dragones presenció directamente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Escamas Propias (innatas)</b> — equivalen a armadura +25 CA permanente; no pueden ser dañadas por medios de nivel Divino</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Garras del Anciano (innatas)</b> — +20 a golpear, 12d12+FUE de PA de Dragón; el daño pasa a través de escudos de PA de nivel Épico o inferior</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vínculo con el Árbol Anciano (del Piso 40)</b> — el árbol lo reconoce como hermano de PA; puede comunicarse con él telepáticamente desde cualquier piso</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Puesto 96: FUE y CON máximas en su rango, conocimiento del Arte de los Cinco Puntos a nivel IV completo, y vínculo único con el árbol anciano del Piso 40. No alcanza puestos superiores porque el Consejo de Dragones no es un gran gremio de la Torre — su influencia termina en el Piso 40.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row77" onclick="toggleSheet('sheet77','row77')">
+    <div class="rn">77<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Kaelos</div>
+      <div class="row-title">«El Dragón de los 800 Años» · Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Dragones (Pisos 38–40)</span>
+        <span class="rtag rtag-pa">PA: Aliento Ancestral / Tiempo</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet77" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #77 · ALTO RANKER · DRAGONES</span>
+    <h2 class="char-name">Kaelos</h2>
+    <div class="char-epithet">«El Dragón de los 800 Años» · Consejo de Dragones</div>
+    <div class="char-quote">"Escribí ese texto hace 800 años esperando que alguien, algún día, llegara a entenderlo. Sigo esperando."</div>
+    <div class="char-tags">
+      <span class="ctag">Dragones</span><span class="ctag">Autor del texto de 800 años</span><span class="ctag">Consejo de Dragones</span>
+      <span class="ctag">PA: Aliento Ancestral / Tiempo</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Kaelos escribió, hace ochocientos años, el texto que Arathos custodia hoy en el Nivel II de la Biblioteca-Laberinto — un intento de documentar el patrón del material no catalogado que empezaba, ya entonces, a inquietar al Consejo de Dragones. Nadie ha logrado traducirlo por completo, ni siquiera él mismo en sus momentos más honestos.</p>
+      <p>Es, junto al anciano del Piso 40, de los pocos Dragones vivos que recuerda la Torre antes de que ciertos patrones empezaran a repetirse en pisos que no deberían tener nada en común entre sí. Prefiere observar y registrar antes que intervenir, una costumbre que el Consejo respeta pero que también limita cuánto puede hacer por él en términos de reconocimiento activo.</p>
+      <p class="hl">Su puesto refleja sabiduría y antigüedad de primer nivel, sostenidas por un poder de combate que, aunque considerable, ya no es la razón principal por la que el Consejo valora su presencia.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.850</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Aliento de los Siglos</div>
+      <div class="ab-meta">Cono 24 m · PA: 45</div>
+      <div class="ab-desc"><b>9d10 fuego + 4d10 necrótico</b> (el aliento envejece parcialmente lo que toca). SAL CON CD 28 para mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📜 Memoria de 800 Años</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de INT sobre historia de la Torre anterior a los últimos tres siglos. Puede recordar con precisión cualquier evento que haya presenciado personalmente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Escamas de Piedra Antigua</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a daño físico no mágico. Inmune a efectos de envejecimiento y a la mayoría de venenos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕰️ Fragmento de Tiempo Detenido</div>
+      <div class="ab-meta">PA: 60 · 1/día</div>
+      <div class="ab-desc">Ralentiza el tiempo en un radio de 9 m durante 1 ronda: todas las criaturas menos él actúan a la mitad de su velocidad normal.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>El Texto de los 800 Años (Único, no vendible)</b> — el propio Kaelos jamás lo entregaría por ningún precio</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Escama Suelta de Kaelos (Legendario)</b> — objeto raro que circula ocasionalmente; +4 CA si se engarza en una armadura</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 38-39, referenciado por Arathos).</b> Su puesto refleja antigüedad y sabiduría, con un poder de combate aún notable pero ya secundario frente a su valor como memoria viviente del Consejo.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row80" onclick="toggleSheet('sheet80','row80')">
+    <div class="rn">80<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Arathos</div>
+      <div class="row-title">«El Guardián del Nivel II» · Bibliotecario del Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Dragones (Pisos 38–40)</span>
+        <span class="rtag rtag-pa">PA: Conocimiento / Aliento Dracónico</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 680</span>
+      <span class="row-pg">PG 1.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet80" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #80 · ALTO RANKER · DRAGONES</span>
+    <h2 class="char-name">Arathos</h2>
+    <div class="char-epithet">«El Guardián del Nivel II» · Bibliotecario del Consejo de Dragones</div>
+    <div class="char-quote">"El conocimiento no se organiza por nombre, ni por fecha, ni por tema. Se organiza por lo que dejó atrás de sí mismo."</div>
+    <div class="char-tags">
+      <span class="ctag">Dragones</span><span class="ctag">Bibliotecario del Nivel II</span><span class="ctag">PA: Conocimiento / Aliento Dracónico</span>
+      <span class="ctag">Guardián de la Biblioteca-Laberinto</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Arathos custodia el Nivel II de la Biblioteca-Laberinto de los Dragones, la sección que ningún visitante público puede alcanzar sin guía. Su sistema de clasificación —organizado por el patrón de PA residual de cada volumen, no por nombre ni fecha ni tema— no tiene equivalente en ningún otro archivo de la Torre, y solo tiene sentido para quien, como él, puede percibir directamente esos patrones como colores.</p>
+      <p>Fue Arathos quien guio a los primeros grupos que llegaron buscando el texto de 800 años escrito por el Dragón Kaelos, y quien decide, en última instancia, qué conocimiento del Consejo se comparte y con quién. No es el Dragón más poderoso del Consejo en combate directo —esa distinción pertenece a otros, incluido el anciano del Piso 40— pero es, sin comparación, el que más sabe.</p>
+      <p class="hl">Su puesto refleja exactamente eso: un poder de combate respetable pero no excepcional, sostenido por un valor casi inconmensurable como guardián del conocimiento que el Consejo de Dragones ha decidido no dejar en manos de nadie más.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.600</span><span><b>PA</b> 680</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m</span><span><b>Bonus golpear</b> +14</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">24</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📚 Lectura de PA Residual</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Percibe el patrón de PA de cualquier objeto o texto como un color específico, permitiéndole identificar origen, edad aproximada y conexión con otros objetos de PA similar —incluido el material no catalogado que aparece en varios pisos de la Torre.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Aliento del Archivo</div>
+      <div class="ab-meta">Cono 18 m · PA: 35</div>
+      <div class="ab-desc"><b>7d10 fuego</b>. SAL DES CD 25 para mitad. No afecta a los textos ni estanterías de la Biblioteca —su aliento ha sido entrenado durante siglos para reconocerlos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Forma Dracónica Menor</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Se transforma en un dragón de tamaño Grande durante hasta 10 minutos. +8 FUE, +6 CON, garras 3d10+FUE cortante.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗺️ Guía del Laberinto</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca se pierde ni es engañado dentro de la Biblioteca-Laberinto. Puede guiar hasta a 6 personas directamente a cualquier sección que conozca, ignorando cualquier trampa o desvío del lugar.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lente de PA Residual (Raro)</b> — permite a un no-Dragón percibir temporalmente los patrones de PA que Arathos ve de forma natural</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sello del Nivel II (Único)</b> — autoriza el acceso a la sección restringida de la Biblioteca; solo Arathos puede concederlo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Pisos 38–39).</b> Su puesto refleja valor como guardián del conocimiento del Consejo, no supremacía en combate. Por encima de él, en pisos posteriores de este registro, aparecerán Dragones de mayor poder militar directo —incluido el anciano del Piso 40.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Consejo de Dragones · 5 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

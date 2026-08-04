@@ -1,0 +1,253 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7F77DD;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#7F77DD;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#3C3489;border-bottom:1px solid #AFA9EC;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.ch-num,.orn{color:#AFA9EC}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#7F77DD}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#AFA9EC}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* rarity tiers */
+.rarity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:.8rem 0}
+.rar-card{border-radius:var(--border-radius-md);padding:.6rem .8rem;text-align:center;border:.5px solid var(--color-border-tertiary)}
+.rar-name{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;margin-bottom:.2rem}
+.rar-desc{font-size:11.5px;color:var(--color-text-secondary);line-height:1.4}
+
+/* item card */
+.item-card{border-radius:var(--border-radius-lg);margin:.7rem 0;overflow:hidden;border:.5px solid var(--color-border-secondary)}
+.item-card.canon{border-left:3px solid #7F77DD}
+.item-card.nuevo{border-left:3px solid #1D9E75}
+.item-card.legendary{border-left:3px solid #C47A3A;border-color:#C47A3A}
+.item-header{display:flex;align-items:center;gap:.8rem;padding:.65rem 1rem;background:var(--color-background-secondary)}
+.item-icon{font-size:20px;flex-shrink:0}
+.item-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;margin-bottom:.15rem}
+.item-tags{display:flex;gap:4px;flex-wrap:wrap}
+.item-body{padding:.65rem 1rem;font-size:13.5px;line-height:1.65}
+.item-body p{margin-bottom:.4rem;color:var(--color-text-secondary)}
+.item-body p:last-child{margin-bottom:0}
+.item-body strong{color:var(--color-text-primary)}
+.item-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:4px;margin:.4rem 0;padding:.4rem .5rem;background:var(--color-background-primary);border-radius:var(--border-radius-md)}
+.is-item{font-size:11.5px;color:var(--color-text-secondary)}
+.is-item strong{color:var(--color-text-primary);font-size:11.5px}
+
+/* material grid */
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:.8rem 0}
+.mat-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:.65rem .85rem;background:var(--color-background-primary)}
+.mat-name{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;margin-bottom:.2rem}
+.mat-rarity{font-size:10.5px;margin-bottom:.3rem}
+.mat-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.5}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#EEEDFE;color:#3C3489;padding:5px 8px;text-align:left;border-bottom:1px solid #AFA9EC}
+@media(prefers-color-scheme:dark){.tbl th{background:#26215C;color:#CECBF6;border-bottom-color:#534AB7}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+.divider{border:none;border-top:.5px solid var(--color-border-tertiary);margin:1.8rem 0}
+</style>
+
+<div class="root">
+<p class="eyebrow">Manual del Jugador · Libro I</p>
+<p class="ch-num">Capítulo VII</p>
+<div class="ch-title">Objetos y Artefactos de la Torre</div>
+<p class="ch-sub">El sistema de objetos, materiales y artefactos legendarios</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"Estadísticas, habilidades, objetos. Los tres pilares del poder. Ningún Ranker que haya llegado lejos ha descuidado el tercero."<br><br>— Kim YuWon</p>
+
+<!-- I. SISTEMA -->
+<div class="h1">I. El Sistema de Objetos de la Torre</div>
+<div class="prose"><p>La Torre no solo otorga poder a través del nivel y las Habilidades. Sus pisos están repletos de objetos forjados con materiales únicos, imbuidos con PA residual de combates pasados, o construidos por artesanos de razas cuya maestría supera lo que cualquier Mundo de Origen podría producir. Un objeto de rango suficientemente alto puede elevar a un Jugador ordinario al nivel de un Ranker joven. Un artefacto legendario puede cambiar el curso de una guerra.</p>
+<p>El Sistema clasifica todos los objetos de la Torre en cinco rangos de rareza. Estos rangos son reconocidos universalmente: un comerciante del Piso 5 y un Ranker del Piso 90 usarán exactamente la misma escala al tasar un objeto. El rango de un objeto no depende de quién lo fabrique, sino de los materiales usados, el PA imbuido en él, y la técnica empleada en su construcción.</p></div>
+
+<div class="h2">Rangos de Rareza</div>
+<div class="rarity-grid">
+<div class="rar-card" style="background:var(--color-background-secondary)"><div class="rar-name">⬜ Común</div><div class="rar-desc">Objetos sin imbuición de PA. Funcionales, ampliamente disponibles.</div></div>
+<div class="rar-card" style="background:#EAF5EE"><div class="rar-name" style="color:#0F6E56">🟩 Plata</div><div class="rar-desc">PA imbuido básico. Propiedades menores. Accesibles en el Tramo Ascendente.</div></div>
+<div class="rar-card" style="background:#E8F0FE"><div class="rar-name" style="color:#1A56BD">🟦 Oro</div><div class="rar-desc">PA avanzado. Propiedades notables. Estándar del Tramo Alto.</div></div>
+<div class="rar-card" style="background:#EEEDFE"><div class="rar-name" style="color:#534AB7">🟪 Épico</div><div class="rar-desc">Materiales raros. PA de Ranker. Propiedades únicas por objeto.</div></div>
+<div class="rar-card" style="background:#FAEEDA"><div class="rar-name" style="color:#854F0B">🟧 Mítico</div><div class="rar-desc">Materiales únicos en el mundo. Propiedades que desafían las leyes normales.</div></div>
+</div>
+@media(prefers-color-scheme:dark){.rar-card{background:var(--color-background-secondary)!important}}
+
+<div class="rule-box">
+<p class="rb-title">Atunamiento y límite de objetos</p>
+<p><strong>Atunamiento:</strong> Los objetos de rango Oro o superior requieren atunamiento. Un Jugador puede tener atunados un máximo de objetos igual a su bonus de competencia. Los objetos Míticos cuentan como dos atunamientos.</p>
+<p><strong>Identificación:</strong> Los objetos Plata y Oro se identifican automáticamente al tocarlos si el Jugador tiene PA desbloqueado. Los objetos Épicos y Míticos requieren una tirada de INT (CD 15 / CD 22) o la habilidad de identificación de un Dracónido o Enano.</p>
+<p><strong>Deterioro:</strong> Los objetos Comunes y Plata se deterioran con el uso. Los objetos Oro y superiores son prácticamente indestructibles por medios convencionales — solo el PA de rango Épico o Mítico puede dañarlos de forma permanente.</p>
+</div>
+
+<!-- II. MATERIALES -->
+<div class="h1">II. Materiales de la Torre</div>
+<div class="prose"><p>Los objetos de rango alto no se fabrican con hierro o madera ordinarios. La Torre produce materiales únicos en sus pisos, extraídos de criaturas de gran poder, de zonas del terreno imbuidas con PA acumulado durante siglos, o directamente de los propios Cristales Divinos que la novela define como las fuentes de poder elemental más puras que existen.</p></div>
+
+<div class="mat-grid">
+<div class="mat-card">
+<div class="mat-name">⚙️ Adamantium</div>
+<div class="mat-rarity"><span class="tag tc">Épico</span></div>
+<div class="mat-desc">El único material capaz de conducir el poder de los tres Cristales Divinos sin fracturarse. Dependiendo de la maestría del artesano, la diferencia de rendimiento es como el cielo y la tierra. Los Enanos son sus mejores trabajadores.</div>
+</div>
+<div class="mat-card">
+<div class="mat-name">💎 Cristal de PA</div>
+<div class="mat-rarity"><span class="tag tp">Raro–Épico</span></div>
+<div class="mat-desc">Cristales formados por la condensación de PA residual en zonas de combate intenso. Su color varía según el Atributo dominante. Se usan para imbuir objetos o como fuente de PA auxiliar.</div>
+</div>
+<div class="mat-card">
+<div class="mat-name">🦴 Hueso de Gigante</div>
+<div class="mat-rarity"><span class="tag tp">Raro</span></div>
+<div class="mat-desc">Resistencia física sobrenatural. Las armas forjadas con hueso de Gigante ignoran la resistencia al daño contundente de criaturas de tamaño Mediano o inferior.</div>
+</div>
+<div class="mat-card">
+<div class="mat-name">🐉 Escama Dracónica</div>
+<div class="mat-rarity"><span class="tag tc">Épico</span></div>
+<div class="mat-desc">La mejor armadura natural de la Torre. Una armadura forjada con escamas dracónicas otorga resistencia mágica pasiva (ventaja en salvaciones de PA) y reduce el daño del Atributo del Dragón original.</div>
+</div>
+<div class="mat-card">
+<div class="mat-name">🌑 Sombra Cristalizada</div>
+<div class="mat-rarity"><span class="tag tc">Épico</span></div>
+<div class="mat-desc">PA de Oscuridad condensado en forma sólida. Los objetos forjados con ella ignoran resistencias a daño necrótico y pueden activar efectos de debilitamiento adicionales.</div>
+</div>
+<div class="mat-card">
+<div class="mat-name">✨ Pluma de Ángel</div>
+<div class="mat-rarity"><span class="tag tc">Épico · Rarísimo</span></div>
+<div class="mat-desc">Procedente de los pocos Ángeles Descendidos existentes. Los objetos forjados con plumas angélicas tienen propiedades anti-Vacío: infligen daño adicional a criaturas del Vacío Exterior.</div>
+</div>
+</div>
+
+<!-- III. CRISTALES DIVINOS -->
+<div class="h1">III. Los Cristales Divinos</div>
+<div class="prose"><p>Los Cristales Divinos son los materiales más poderosos de la Torre. Existen tres, cada uno representando el dominio absoluto sobre un elemento fundamental: el cielo, el mar y la oscuridad. No pueden fabricarse: solo pueden encontrarse, robarse, o obtenerse como recompensa de Pruebas de los pisos más altos. Quien controla un Cristal Divino controla, en cierta medida, la naturaleza del piso que lo alberga.</p></div>
+
+<div class="item-card legendary">
+<div class="item-header"><div class="item-icon">⚡</div><div><div class="item-name">Cristal del Cielo Divino</div><div class="item-tags"><span class="tag ta">Mítico</span><span class="tag td">Atributo: Rayo</span><span class="tag tp">Canónico</span></div></div></div>
+<div class="item-body">
+<p>Dominio absoluto sobre el cielo y la electricidad. Quien lo porta tiene control total sobre el clima de un piso y puede canalizar su energía en ataques de rayo que ignoran resistencias y armaduras.</p>
+<div class="item-stats"><div class="is-item"><strong>Propietario canónico:</strong> Zeus</div><div class="is-item"><strong>Conductor:</strong> Adamantium</div><div class="is-item"><strong>Efecto activo:</strong> Una vez por descanso largo, puede crear una tormenta eléctrica de radio 30 m durante 1 minuto (1d10 de rayo por turno a todos los enemigos en el área, sin salvación).</div></div>
+</div></div>
+
+<div class="item-card legendary">
+<div class="item-header"><div class="item-icon">🌊</div><div><div class="item-name">Cristal del Mar Divino</div><div class="item-tags"><span class="tag ta">Mítico</span><span class="tag td">Atributo: Agua</span><span class="tag tp">Canónico</span></div></div></div>
+<div class="item-body">
+<p>Dominio absoluto sobre los mares y el agua. Quien lo porta puede convocar corrientes marinas en cualquier entorno, crear oleadas de presión aplastante, y respirar y combatir bajo el agua sin penalización.</p>
+<div class="item-stats"><div class="is-item"><strong>Propietario canónico:</strong> Poseidón</div><div class="is-item"><strong>Conductor:</strong> Adamantium</div><div class="is-item"><strong>Efecto activo:</strong> Una vez por descanso largo, convoca una corriente de mar de 18 m de largo: todos los objetivos en su trayectoria realizan salvación de FUE (CD 24) o son arrastrados 9 m y quedan derribados y Contenidos durante 1 turno.</div></div>
+</div></div>
+
+<div class="item-card legendary">
+<div class="item-header"><div class="item-icon">🌑</div><div><div class="item-name">Cristal Oscuro Divino</div><div class="item-tags"><span class="tag ta">Mítico</span><span class="tag td">Atributo: Oscuridad</span><span class="tag tp">Canónico</span></div></div></div>
+<div class="item-body">
+<p>Dominio absoluto sobre la oscuridad y la muerte. Los objetos que lo incorporan pueden absorber la luz en su radio, crear zonas de oscuridad impenetrable incluso para la magia, y potenciar exponencialmente las habilidades de Oscuridad del portador.</p>
+<div class="item-stats"><div class="is-item"><strong>Propietario canónico:</strong> Hades</div><div class="is-item"><strong>Conductor:</strong> Adamantium</div><div class="is-item"><strong>Efecto activo:</strong> Una vez por descanso largo, crea una zona de Oscuridad Absoluta en radio de 12 m durante 1 minuto. Ninguna fuente de luz puede iluminar esta zona. Solo el portador puede ver con normalidad dentro de ella.</div></div>
+</div></div>
+
+<!-- IV. ARTEFACTOS LEGENDARIOS -->
+<div class="h1">IV. Artefactos Legendarios — Objetos Canónicos</div>
+<div class="prose"><p>Algunos objetos de la Torre no son simplemente herramientas de combate: son fragmentos de historia condensada. Llevan el nombre de sus forjadores o de los Rankers que los hicieron famosos. Son objetos cuya fama precede a sus portadores y cuya presencia en el campo de batalla cambia la ecuación antes de que se lance el primer dado.</p></div>
+
+<div class="item-card canon">
+<div class="item-header"><div class="item-icon">🔱</div><div><div class="item-name">Gungnir — La Lanza que Nunca Falla</div><div class="item-tags"><span class="tag ta">Mítico</span><span class="tag td">Lanza</span><span class="tag tp">Canónico · Odin</span></div></div></div>
+<div class="item-body">
+<p>La lanza de Odin. No puede ser esquivada una vez lanzada — su trayectoria se curva para seguir al objetivo. Es tanto un arma física como un canal de PA: Odin la usa para canalizar sus poderes de manipulación arcana.</p>
+<div class="item-stats"><div class="is-item"><strong>Rango:</strong> Mítico</div><div class="is-item"><strong>Material:</strong> Adamantium + madera del árbol Yggdrasil</div><div class="is-item"><strong>Atunamiento:</strong> Solo Rankers de rango 50 o superior pueden atunarla</div></div>
+<p><strong>Propiedades:</strong> Los ataques con Gungnir no pueden ser esquivados por efectos de Habilidad (Paso Fantasma, teletransportación reactiva, etc.) — el objetivo debe interponer una barrera física o recibir el golpe. Como acción bonus, puede lanzarse hasta 60 m y regresa automáticamente al portador al inicio de su próximo turno.</p>
+</div></div>
+
+<div class="item-card canon">
+<div class="item-header"><div class="item-icon">⚔️</div><div><div class="item-name">Excalibur — La Espada del Rey</div><div class="item-tags"><span class="tag ta">Mítico</span><span class="tag td">Espada larga</span><span class="tag tp">Canónico · Arturo</span></div></div></div>
+<div class="item-body">
+<p>La espada de Rey Arturo. Solo puede ser portada por quien ha sido reconocido como líder legítimo por al menos 100 Jugadores activos. En manos del portador correcto, irradia luz divina que debilita a todos los enemigos en su radio.</p>
+<div class="item-stats"><div class="is-item"><strong>Rango:</strong> Mítico</div><div class="is-item"><strong>Material:</strong> Acero celestial + PA de Luz cristalizado</div><div class="is-item"><strong>Requisito:</strong> Liderazgo reconocido (≥100 seguidores activos)</div></div>
+<p><strong>Propiedades:</strong> +3 a tiradas de ataque y daño. Daño adicional 2d6 radiante. Mientras se empuña, todos los aliados en radio de 9 m tienen ventaja en tiradas de salvación contra miedo y encantamiento. Los enemigos en radio de 4,5 m tienen desventaja en sus tiradas de ataque contra aliados del portador.</p>
+</div></div>
+
+<div class="item-card canon">
+<div class="item-header"><div class="item-icon">🐺</div><div><div class="item-name">Kyneē — El Yelmo de la Oscuridad</div><div class="item-tags"><span class="tag ta">Mítico</span><span class="tag td">Yelmo</span><span class="tag tp">Canónico · Kim YuWon</span></div></div></div>
+<div class="item-body">
+<p>El yelmo de Hades que otorga invisibilidad absoluta. En manos de Kim YuWon, su poder de intimidación sobre criaturas es tan intenso que los monstruos se apartan de su camino sin que él deba hacer nada.</p>
+<div class="item-stats"><div class="is-item"><strong>Rango:</strong> Mítico</div><div class="is-item"><strong>Material:</strong> Sombra Cristalizada + Cristal Oscuro Divino</div><div class="is-item"><strong>Atunamiento:</strong> Requiere Atributo de Oscuridad</div></div>
+<p><strong>Propiedades:</strong> El portador se vuelve completamente invisible hasta que ataca o usa una Habilidad activa. Las criaturas de nivel inferior al del portador deben realizar una tirada de SAB (CD = nivel del portador / 2) al inicio de su turno o quedar Asustadas durante 1 minuto. Esta tirada se realiza con desventaja si el portador tiene PA activo.</p>
+</div></div>
+
+<div class="item-card canon">
+<div class="item-header"><div class="item-icon">💛</div><div><div class="item-name">Corazón de Urano</div><div class="item-tags"><span class="tag ta">Mítico</span><span class="tag td">Objeto implantado</span><span class="tag tp">Canónico · Kim YuWon</span></div></div></div>
+<div class="item-body">
+<p>El corazón del fundador del Olimpo, Urano. Kim YuWon lo obtiene y lo implanta en su propio cuerpo. Actúa como un segundo corazón capaz de almacenar y liberar cantidades masivas de PA de Rayo, permitiendo absorber el Lightning Bolt de Zeus sin morir.</p>
+<div class="item-stats"><div class="is-item"><strong>Rango:</strong> Mítico · Único</div><div class="is-item"><strong>Tipo:</strong> Implante corporal (no ocupa ranura de atunamiento)</div><div class="is-item"><strong>Requisito:</strong> Nivel 60+ · CON 24+</div></div>
+<p><strong>Propiedades:</strong> Una vez por descanso largo, puede absorber completamente un ataque de daño de rayo o eléctrico de cualquier magnitud, almacenándolo. En cualquier momento posterior (sin límite de tiempo), puede liberar ese daño almacenado como acción bonus contra un único objetivo, añadiendo el doble del daño original absorbido.</p>
+</div></div>
+
+<!-- V. OBJETOS DE TRAMO -->
+<div class="h1">V. Objetos por Tramo — Guía de Disponibilidad</div>
+<table class="tbl"><thead><tr><th>Tramo</th><th>Rango disponible</th><th>Precio aproximado (puntos Torre)</th><th>Fuente habitual</th></tr></thead><tbody>
+<tr><td><strong>Tutorial (1–10)</strong></td><td>Común · Plata (raro)</td><td>10–500 PT</td><td>Recompensas de Prueba · comerciantes del piso</td></tr>
+<tr><td><strong>Ascendente (11–39)</strong></td><td>Plata · Oro (pisos altos)</td><td>500–5.000 PT</td><td>Gremios · subastas · recompensas de piso décimo</td></tr>
+<tr><td><strong>Alto (40–59)</strong></td><td>Oro · Épico (raro)</td><td>5.000–50.000 PT</td><td>Forjadores de Gremio · botín de guardián de piso</td></tr>
+<tr><td><strong>Ranker (60–99)</strong></td><td>Épico · Mítico (único)</td><td>50.000–500.000 PT</td><td>Subastas de Ranker · misiones de Alto Ranker</td></tr>
+<tr><td><strong>Cumbre (100)</strong></td><td>Mítico · Artefacto Divino</td><td>Sin precio (solo obtenibles)</td><td>Prueba del Techo · legado de Alto Ranker</td></tr>
+</tbody></table>
+
+<!-- VI. INVENTARIO DEL KIT -->
+<div class="h1">VI. El Kit de Jugador como Inventario</div>
+<div class="prose"><p>El Kit de Jugador no solo registra estadísticas y misiones: también funciona como un sistema de inventario. Los objetos pueden almacenarse en el espacio dimensional del Kit, que escala su capacidad con el rango del Jugador. Una vez registrado el PA del Jugador en la Oficina de Registros de Rango, el Kit puede acceder a su inventario de forma instantánea.</p></div>
+<div class="rule-box">
+<p class="rb-title">Capacidad de inventario del Kit</p>
+<ul>
+<li><strong>Jugador (niveles 1–59):</strong> Capacidad Baja — hasta 20 objetos de tamaño Mediano o inferior.</li>
+<li><strong>Reserva-Ranker (nivel 59):</strong> Capacidad Media — hasta 50 objetos. Los objetos Grandes cuentan como dos.</li>
+<li><strong>Ranker (nivel 60+):</strong> Capacidad Alta — hasta 200 objetos. Puede almacenar objetos de tamaño Grande como estándar.</li>
+<li><strong>Alto Ranker (Top 1.000):</strong> Capacidad Suprema — ilimitada en términos prácticos.</li>
+</ul>
+<p>Los objetos Míticos de gran tamaño (el Ruyi Jingu extendido, por ejemplo) no pueden almacenarse en el Kit independientemente de su capacidad. Requieren espacios dimensionales especiales disponibles solo en sedes de Gremio.</p>
+</div>
+
+<!-- VII. OBJETOS NUEVOS -->
+<div class="h1">VII. Objetos Nuevos para el Sistema</div>
+
+<div class="item-card nuevo">
+<div class="item-header"><div class="item-icon">💍</div><div><div class="item-name">Anillo del Observador</div><div class="item-tags"><span class="tag tp">Épico</span><span class="tag td">Joya · Pasivo</span><span class="tag tt">Nuevo</span></div></div></div>
+<div class="item-body">
+<p>Un anillo forjado con Cristal de PA azul que amplifica la percepción del portador hasta niveles sobrehumanos. Muy buscado por Cazadores y Portadores.</p>
+<p><strong>Propiedades:</strong> PER +4 mientras se porta. El portador no puede ser sorprendido. Una vez por descanso largo, puede activar <em>Visión Total</em> durante 1 minuto: ve a través de paredes, invisibilidad y ilusiones dentro de 18 m.</p>
+</div></div>
+
+<div class="item-card nuevo">
+<div class="item-header"><div class="item-icon">🧤</div><div><div class="item-name">Guantes del Combatiente Árcano</div><div class="item-tags"><span class="tag tg">Oro</span><span class="tag td">Guantes · Activo</span><span class="tag tt">Nuevo</span></div></div></div>
+<div class="item-body">
+<p>Guantes forjados con Adamantium de grado menor que canalizan PA directamente a través de los nudillos. Estándar en las forjas del Reino Marcial.</p>
+<p><strong>Propiedades:</strong> Los ataques sin arma del portador cuentan como mágicos e infligen 1d6 adicional de daño del Atributo de PA activo. El coste de PA del rasgo <em>PA en el Puño</em> del Luchador se reduce en 2 puntos mientras se portan.</p>
+</div></div>
+
+<div class="item-card nuevo">
+<div class="item-header"><div class="item-icon">📿</div><div><div class="item-name">Amuleto de Vínculo de Vasallo</div><div class="item-tags"><span class="tag tp">Épico</span><span class="tag td">Amuleto · Pasivo</span><span class="tag tt">Nuevo</span></div></div></div>
+<div class="item-body">
+<p>Un amuleto de Sombra Cristalizada diseñado específicamente para los Invocadores. Refuerza el Vínculo de PA entre el portador y sus Vasallos.</p>
+<p><strong>Propiedades:</strong> Los PG máximos de todos los Vasallos del portador aumentan en un 30%. El coste en PA del Vínculo de PA se reduce a la mitad (1 PA = 4 PG en lugar de 2). Cuando un Vasallo cae a 0 PG, el portador recibe solo la mitad del daño de rebote en lugar del total.</p>
+</div></div>
+
+<div class="item-card nuevo">
+<div class="item-header"><div class="item-icon">🛡️</div><div><div class="item-name">Escudo de Roca Viva</div><div class="item-tags"><span class="tag tp">Épico</span><span class="tag td">Escudo · Activo</span><span class="tag tt">Nuevo</span></div></div></div>
+<div class="item-body">
+<p>Forjado por los Enanos con tierra de los pisos profundos y PA de Tierra concentrado durante décadas. El escudo más resistente que puede forjarse sin materiales Míticos.</p>
+<p><strong>Propiedades:</strong> +3 a la CA. Como reacción ante un ataque de PA que impacte al portador, puede activar <em>Absorción de Tierra</em>: el escudo absorbe hasta 20 puntos de daño mágico. Una vez por descanso corto.</p>
+</div></div>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Manual del Jugador, Libro I · Capítulo VII: Objetos y Artefactos de la Torre. Los precios detallados de los objetos por piso y las tablas de botín para cada tipo de encuentro se desarrollan en la Guía del DM (Libro II).</p>
+</div>

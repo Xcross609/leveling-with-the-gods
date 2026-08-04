@@ -1,0 +1,298 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:2rem 1rem 3.5rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.4rem}
+.ch-num{font-family:'Cinzel',serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7F77DD;text-align:center;margin-bottom:.5rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.25;margin-bottom:.3rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.4rem}
+.orn{text-align:center;font-size:18px;color:#7F77DD;margin:1.2rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:#3C3489;border-bottom:1.5px solid #AFA9EC;padding-bottom:5px;margin:2.5rem 0 1rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.8rem 0 .6rem}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.ch-num,.orn{color:#AFA9EC}}
+.prose p{margin-bottom:.9rem}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:3em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#7F77DD}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#AFA9EC}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.9rem 1.2rem;margin:1.5rem 0;font-style:italic;font-size:15px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin:1.5rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.7rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p{font-size:14.5px;margin-bottom:.5rem}
+.rule-box p:last-child{margin-bottom:0}
+.rule-box ul{font-size:14.5px;padding-left:1.2rem;margin-bottom:.5rem}
+.rule-box ul li{margin-bottom:.3rem}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:1rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;background:#EEEDFE;color:#3C3489;padding:7px 10px;text-align:left;border-bottom:1px solid #AFA9EC}
+@media(prefers-color-scheme:dark){.tbl th{background:#26215C;color:#CECBF6;border-bottom-color:#534AB7}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:6px 10px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.tbl .bold{font-weight:600;font-family:'Cinzel',serif;font-size:11.5px}
+.tag{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}}
+.attr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:1.2rem 0}
+.attr-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:.7rem .9rem;background:var(--color-background-primary)}
+.attr-icon{font-size:18px;margin-bottom:.25rem}
+.attr-name{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;letter-spacing:.06em;margin-bottom:.2rem}
+.attr-effect{font-size:12.5px;color:var(--color-text-secondary);line-height:1.5}
+.attr-rare{font-size:11px;color:var(--color-text-tertiary);margin-top:.3rem;font-style:italic}
+.stat-start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:1.2rem 0}
+.ssg-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1rem;background:var(--color-background-primary)}
+.ssg-step{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7F77DD;margin-bottom:.3rem}
+@media(prefers-color-scheme:dark){.ssg-step{color:#AFA9EC}}
+.ssg-title{font-size:14px;font-weight:500;margin-bottom:.3rem}
+.ssg-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.55}
+.px-source{display:flex;align-items:flex-start;gap:10px;padding:.55rem .9rem;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);margin-bottom:6px}
+.px-icon{font-size:18px;flex-shrink:0;margin-top:.1rem}
+.px-label{font-family:'Cinzel',serif;font-size:11.5px;font-weight:600;margin-bottom:.15rem}
+.px-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.px-amount{font-size:11px;color:#7F77DD;font-family:'Cinzel',serif;margin-top:.2rem}
+@media(prefers-color-scheme:dark){.px-amount{color:#AFA9EC}}
+.fn{font-size:12.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:3rem;padding-top:.8rem;font-style:italic}
+.addendum-banner{background:var(--color-background-secondary);border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem 1.1rem;margin-bottom:2rem;text-align:center}
+.addendum-banner p{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary);margin:0}
+</style>
+
+<div class="root">
+  <p class="eyebrow">Manual del Jugador · Libro I</p>
+  <p class="ch-num">Capítulo II — Addendum</p>
+  <h1 class="ch-title">Normas de Progresión</h1>
+  <p class="ch-sub">Apartados XI · XII · XIII — Inicio, Experiencia y Atributos del Poder Árcano</p>
+  <div class="orn">✦ ✦ ✦</div>
+
+  <div class="addendum-banner">
+    <p>Estos tres apartados completan el Capítulo II antes del inicio del Capítulo III: Razas Jugables</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <h2 class="h1">XI. El Tutorial del Piso 1 — Creación e Inicio</h2>
+
+  <div class="prose">
+    <p>Antes de que un personaje tenga nivel, estadísticas o habilidades, la Torre lo somete al Tutorial. El Tutorial no es una prueba de combate: es el momento en que el Sistema registra al recién llegado, evalúa su potencial y le otorga sus primeras estadísticas. En términos de juego, el Tutorial del Piso 1 es la sesión de creación de personaje vivida en el mundo del juego.</p>
+    <p>El Tutorial ocurre en el Piso 1 y es narrado por el DM como un evento in-game. Los personajes no llegan ya formados: llegan como mortales de su Mundo de Origen y la Torre los transforma durante el Tutorial. Este proceso tiene cuatro pasos secuenciales.</p>
+  </div>
+
+  <div class="stat-start-grid">
+    <div class="ssg-card">
+      <div class="ssg-step">Paso 1</div>
+      <div class="ssg-title">Registro</div>
+      <div class="ssg-desc">El Administrador del Piso 1 registra al personaje. Se genera el Kit de Jugador. El personaje recibe su Número de Jugador. En este momento todas las estadísticas están en 8.</div>
+    </div>
+    <div class="ssg-card">
+      <div class="ssg-step">Paso 2</div>
+      <div class="ssg-title">Evaluación Base</div>
+      <div class="ssg-desc">El jugador lanza 4d6 descartando el dado más bajo, seis veces. Asigna los resultados a FUE, AGI, CON, PER, INT en el orden que prefiera. El PA comienza en 0 (bloqueado).</div>
+    </div>
+    <div class="ssg-card">
+      <div class="ssg-step">Paso 3</div>
+      <div class="ssg-title">Bonificación de Raza</div>
+      <div class="ssg-desc">La raza del personaje aplica sus modificadores de estadística. Estos se suman al resultado de los dados. También determina el PA de inicio y si este está ya desbloqueado o no.</div>
+    </div>
+    <div class="ssg-card">
+      <div class="ssg-step">Paso 4</div>
+      <div class="ssg-title">Primera Elección</div>
+      <div class="ssg-desc">El personaje elige su Clase (que determina el tipo de Habilidades que puede aprender) y, si su PA ya está desbloqueado, su primer Atributo de Poder Árcano.</div>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <p class="rb-title">Estadísticas de Inicio — Valores Base</p>
+    <p>Todos los personajes comienzan el Tutorial con las siguientes características, antes de aplicar raza o dados:</p>
+    <ul>
+      <li><strong>Nivel:</strong> 1</li>
+      <li><strong>Puntos de Golpe iniciales:</strong> según la Clase elegida + modificador de CON</li>
+      <li><strong>Bonus de Competencia:</strong> +2</li>
+      <li><strong>Poder Árcano:</strong> 0 (bloqueado) — salvo razas con PA de inicio desbloqueado</li>
+      <li><strong>Divinidad:</strong> 0 (bloqueada, aparece en gris en el Kit de Jugador)</li>
+      <li><strong>Habilidades activas:</strong> 0 — hasta que el PA se desbloquea</li>
+      <li><strong>Rango:</strong> Jugador sin número. Sin afiliación a Gremio.</li>
+    </ul>
+    <p>El PA se desbloquea automáticamente al superar la primera Prueba del Piso 1, o mediante un evento narrativo significativo durante el Tutorial a decisión del DM.</p>
+  </div>
+
+  <div class="read-aloud">
+    "El Kit de Jugador apareció en su mano. Una pantalla azul translúcida, llena de números. Miró su nombre en la parte superior. Debajo, seis estadísticas. Y en la última fila, una casilla gris que decía: Poder Árcano — [Sin desbloquear]."
+  </div>
+
+  <div class="rule-box">
+    <p class="rb-title">Norma opcional — Tutorial Ampliado</p>
+    <p>El DM puede narrar el Tutorial del Piso 1 como una mini-campaña de una o dos sesiones antes de que los personajes alcancen el nivel 2. Durante este Tutorial ampliado, los personajes no suben de nivel mediante PX: solo avanzan cuando el Administrador del Piso 1 declara que la Prueba ha sido superada. Esta opción se recomienda para grupos nuevos al sistema, ya que permite que los jugadores comprendan el Kit de Jugador, el Poder Árcano y la Ley de Prueba de forma natural.</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <h2 class="h1">XII. Fuentes de Experiencia en la Torre</h2>
+
+  <div class="prose">
+    <p>El Sistema de la Torre no mide el valor de un Jugador únicamente por los enemigos que derrota. La experiencia —los Puntos de Experiencia que elevan el nivel— fluye desde múltiples fuentes, porque la Torre reconoce que la supervivencia en sus pisos exige mucho más que fuerza bruta. Un diplomático que negocia la paz entre dos facciones de un piso merece crecer tanto como el guerrero que despeja el mismo piso a espada.</p>
+  </div>
+
+  <div class="px-source">
+    <div class="px-icon">⚔️</div>
+    <div>
+      <div class="px-label">Combate y eliminación de amenazas</div>
+      <div class="px-desc">Derrotar criaturas, guardianes de piso o antagonistas activos. La fuente más directa, pero no la más eficiente. La Torre pondera el nivel de la amenaza relativo al del Jugador.</div>
+      <div class="px-amount">PX: Variable según CD del encuentro · Multiplicador x1,5 si el enemigo supera el nivel del Jugador en 10+</div>
+    </div>
+  </div>
+
+  <div class="px-source">
+    <div class="px-icon">🏆</div>
+    <div>
+      <div class="px-label">Superación de Pruebas</div>
+      <div class="px-desc">Superar la Prueba de un piso es la fuente de PX más generosa del Sistema. La cantidad varía según la calificación obtenida: Suficiente, Notable, Excelente o Mítico.</div>
+      <div class="px-amount">PX: Base fija por piso + bonificación de calificación (x1 / x1,5 / x2 / x3)</div>
+    </div>
+  </div>
+
+  <div class="px-source">
+    <div class="px-icon">📋</div>
+    <div>
+      <div class="px-label">Misiones del Kit de Jugador</div>
+      <div class="px-desc">El Sistema genera misiones automáticamente según el contexto del piso. Pueden ser misiones de exploración, de recolección, de protección o de investigación. Son opcionales pero rentables.</div>
+      <div class="px-amount">PX: Baja o media cantidad · Se acumulan para Jugadores sistemáticos</div>
+    </div>
+  </div>
+
+  <div class="px-source">
+    <div class="px-icon">🤝</div>
+    <div>
+      <div class="px-label">Diplomacia, alianzas y logros sociales</div>
+      <div class="px-desc">Forjar una alianza con una facción, resolver un conflicto sin violencia, o establecer un acuerdo entre Gremios genera PX. La Torre valora la estabilidad política de sus pisos.</div>
+      <div class="px-amount">PX: Media o alta cantidad según la escala del acuerdo</div>
+    </div>
+  </div>
+
+  <div class="px-source">
+    <div class="px-icon">📖</div>
+    <div>
+      <div class="px-label">Aprendizaje y maestría</div>
+      <div class="px-desc">Dominar una nueva habilidad, mejorar el rango de una existente, o completar un período de entrenamiento formal con un Ranker o maestro genera una recompensa de PX puntual.</div>
+      <div class="px-amount">PX: Cantidad fija según rango de la habilidad aprendida o mejorada</div>
+    </div>
+  </div>
+
+  <div class="px-source">
+    <div class="px-icon">🌍</div>
+    <div>
+      <div class="px-label">Exploración y descubrimiento</div>
+      <div class="px-desc">Cartografiar una zona desconocida del piso, descubrir una ruina oculta, o acceder a un área que ningún Jugador ha pisado antes. La Torre recompensa la curiosidad.</div>
+      <div class="px-amount">PX: Baja cantidad · Acumulable en sesiones de exploración intensa</div>
+    </div>
+  </div>
+
+  <div class="px-source">
+    <div class="px-icon">✨</div>
+    <div>
+      <div class="px-label">Hitos narrativos (a discreción del DM)</div>
+      <div class="px-desc">Momentos de cambio significativo para el personaje: superar un trauma, cumplir una promesa, revelar un secreto crucial o tomar una decisión que cambia el curso de la campaña.</div>
+      <div class="px-amount">PX: A criterio del DM · Se recomienda usarlos con moderación para que tengan peso</div>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <p class="rb-title">Norma — PX y el Límite de Nivel por Piso</p>
+    <p>Un personaje no puede superar el nivel máximo correspondiente a su Tramo actual mientras esté en ese piso. Por ejemplo, un personaje en el Piso 15 (Tramo Ascendente) no puede superar el nivel 50 sin antes avanzar al Tramo Alto. Esta norma evita que los personajes se vuelvan invencibles en pisos inferiores mediante acumulación excesiva de PX, y refleja el canon de la novela: la Torre frena el crecimiento desmedido como parte de la Ley de Prueba.</p>
+    <p>El exceso de PX acumulado por encima del techo de nivel no se pierde: queda almacenado en el Kit de Jugador y se aplica automáticamente al subir de Tramo.</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <h2 class="h1">XIII. Atributos del Poder Árcano</h2>
+
+  <div class="prose">
+    <p>Cuando un Jugador desbloquea su Poder Árcano, la Torre no le otorga un poder genérico: le revela su <strong>Atributo</strong>. El Atributo es la naturaleza elemental o conceptual del PA del Jugador —el color de su poder, en el lenguaje de la novela. Un Atributo determina el tipo de daño de las Habilidades del personaje, sus resistencias naturales, y ciertas interacciones únicas con el entorno de la Torre.</p>
+    <p>Existen Atributos comunes, que la mayoría de Jugadores pueden manifestar, y Atributos raros, que aparecen de forma excepcional y confieren poderes únicos que los Atributos comunes no pueden replicar. Combinar dos Atributos activos simultáneamente es una hazaña que pocos Rankers dominan; combinar tres es territorio de los Alto Rankers.</p>
+  </div>
+
+  <h3 class="h2">Atributos Comunes</h3>
+  <div class="attr-grid">
+    <div class="attr-card">
+      <div class="attr-icon">🔥</div>
+      <div class="attr-name">Fuego</div>
+      <div class="attr-effect">Daño de fuego. Puede aplicar quemadura (daño continuo). Interactúa con el entorno inflamable.</div>
+      <div class="attr-rare">Común · Atributo destructivo</div>
+    </div>
+    <div class="attr-card">
+      <div class="attr-icon">⚡</div>
+      <div class="attr-name">Rayo</div>
+      <div class="attr-effect">Daño de rayo. Puede aplicar parálisis temporal. Alta velocidad de proyección.</div>
+      <div class="attr-rare">Común · Atributo de velocidad</div>
+    </div>
+    <div class="attr-card">
+      <div class="attr-icon">❄️</div>
+      <div class="attr-name">Hielo</div>
+      <div class="attr-effect">Daño de frío. Puede aplicar lentitud o congelación. Crea superficies y estructuras de hielo.</div>
+      <div class="attr-rare">Común · Atributo de control</div>
+    </div>
+    <div class="attr-card">
+      <div class="attr-icon">🌬️</div>
+      <div class="attr-name">Viento</div>
+      <div class="attr-effect">Daño contundente o cortante. Otorga movilidad aumentada. Puede desviar proyectiles.</div>
+      <div class="attr-rare">Común · Atributo de movimiento</div>
+    </div>
+    <div class="attr-card">
+      <div class="attr-icon">🪨</div>
+      <div class="attr-name">Tierra</div>
+      <div class="attr-effect">Daño contundente. Crea escudos y terreno difícil. Alta resistencia a desplazamientos.</div>
+      <div class="attr-rare">Común · Atributo defensivo</div>
+    </div>
+    <div class="attr-card">
+      <div class="attr-icon">💧</div>
+      <div class="attr-name">Agua</div>
+      <div class="attr-effect">Daño frío o contundente. Capacidad de curación menor. Control de fluidos en el entorno.</div>
+      <div class="attr-rare">Común · Atributo versátil</div>
+    </div>
+  </div>
+
+  <h3 class="h2">Atributos Raros</h3>
+  <div class="attr-grid">
+    <div class="attr-card" style="border-color:#534AB7">
+      <div class="attr-icon">🌑</div>
+      <div class="attr-name" style="color:#534AB7">Oscuridad</div>
+      <div class="attr-effect">Daño necrótico. Manipulación de sombras. Capacidad de invocar entidades menores. Interactúa con los Dioses Exteriores de forma única.</div>
+      <div class="attr-rare">Raro · Atributo de Kim YuWon · Potenciado por la influencia del Vacío</div>
+    </div>
+    <div class="attr-card" style="border-color:#534AB7">
+      <div class="attr-icon">☀️</div>
+      <div class="attr-name" style="color:#534AB7">Luz</div>
+      <div class="attr-effect">Daño radiante. Purificación de estados alterados. Revela lo oculto. Especialmente efectivo contra criaturas del Vacío Exterior.</div>
+      <div class="attr-rare">Raro · Atributo divino · Frecuente en razas celestiales</div>
+    </div>
+    <div class="attr-card" style="border-color:#534AB7">
+      <div class="attr-icon">☠️</div>
+      <div class="attr-name" style="color:#534AB7">Muerte</div>
+      <div class="attr-effect">Daño necrótico potenciado. Control limitado sobre criaturas caídas. Reduce la curación del objetivo.</div>
+      <div class="attr-rare">Raro · Dominio de Hades y entidades infernales</div>
+    </div>
+    <div class="attr-card" style="border-color:#534AB7">
+      <div class="attr-icon">🌀</div>
+      <div class="attr-name" style="color:#534AB7">Caos</div>
+      <div class="attr-effect">Daño de tipo aleatorio por tirada. Efectos impredecibles adicionales. Inmune a efectos de control de PA enemigo.</div>
+      <div class="attr-rare">Muy raro · Inestable · Asociado a entidades del Vacío</div>
+    </div>
+    <div class="attr-card" style="border-color:#534AB7">
+      <div class="attr-icon">⏳</div>
+      <div class="attr-name" style="color:#534AB7">Tiempo</div>
+      <div class="attr-effect">Manipulación menor de velocidad e iniciativa. Puede revertir el estado de un objeto. Extremadamente difícil de dominar.</div>
+      <div class="attr-rare">Muy raro · Solo conocido en Alto Rankers · No disponible al inicio</div>
+    </div>
+    <div class="attr-card" style="border-color:#534AB7">
+      <div class="attr-icon">🩸</div>
+      <div class="attr-name" style="color:#534AB7">Maldición</div>
+      <div class="attr-effect">Inflige estados alterados persistentes. Debilita estadísticas del objetivo. Difícil de resistir y de curar.</div>
+      <div class="attr-rare">Raro · Dominio de brujos y entidades antiguas</div>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <p class="rb-title">Normas de los Atributos del PA</p>
+    <p><strong>Elección de Atributo:</strong> Al desbloquear el PA, el jugador elige un Atributo de la lista de Comunes, o lanza 1d6 en la tabla de Raros si su raza tiene acceso innato a ellos. El DM puede otorgar un Atributo Raro como recompensa de la Prueba del Piso 1 en casos excepcionales, pero esto debe quedar justificado narrativamente.</p>
+    <p><strong>Segundo Atributo:</strong> Disponible al alcanzar el nivel 41 (Tramo Alto). Requiere una sesión de entrenamiento con un Ranker que domine ese Atributo, o una recompensa específica de Prueba. Combinar dos Atributos en una sola Habilidad requiere una tirada de PA (CD 18).</p>
+    <p><strong>Tercer Atributo:</strong> Solo disponible a partir del nivel 71 (Tramo Ranker). Combinar los tres simultáneamente es una acción legendaria que solo puede intentarse una vez por combate.</p>
+    <p><strong>Atributos bloqueados por raza:</strong> Algunas razas tienen afinidad natural con ciertos Atributos y resistencia innata a los opuestos. Estas restricciones se detallan en el Capítulo III.</p>
+    <p><strong>Atributos del Vacío:</strong> Caos y Tiempo no pueden elegirse libremente al inicio. Solo se desbloquean como consecuencia de eventos narrativos de gran peso —contacto con un Dios Exterior, un pacto con un Administrador, o la conclusión de una campaña épica.</p>
+  </div>
+
+  <div class="orn" style="margin-top:2.5rem">✦ ✦ ✦</div>
+  <p class="fn"><em>Leveling with the Gods</em> — Manual del Jugador, Libro I · Capítulo II completo.<br>Con estos tres apartados el Capítulo II queda cerrado. El Capítulo III: Razas Jugables puede construirse ahora sobre esta base, asignando a cada raza sus estadísticas de inicio, sus Atributos de PA naturales y sus rasgos únicos dentro del Sistema de la Torre.</p>
+</div>

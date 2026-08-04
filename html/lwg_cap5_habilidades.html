@@ -1,0 +1,406 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7F77DD;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#7F77DD;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#3C3489;border-bottom:1px solid #AFA9EC;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.6rem 0 .5rem;color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.ch-num,.orn{color:#AFA9EC}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#7F77DD}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#AFA9EC}}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul{padding-left:1.1rem}
+.rule-box p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* skill card */
+.skill-card{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem;margin:.7rem 0;background:var(--color-background-primary)}
+.skill-card.canon{border-left:3px solid #7F77DD}
+.skill-card.nuevo{border-left:3px solid #1D9E75}
+.skill-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-bottom:.4rem;flex-wrap:wrap}
+.skill-name{font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;letter-spacing:.05em}
+.skill-tags{display:flex;gap:4px;flex-wrap:wrap}
+.skill-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px;margin:.4rem 0;padding:.4rem .5rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.skill-meta-item{font-size:11.5px;color:var(--color-text-secondary)}
+.skill-meta-item strong{color:var(--color-text-primary);font-size:11.5px}
+.skill-lore{font-size:13px;font-style:italic;color:var(--color-text-tertiary);margin:.35rem 0;line-height:1.55}
+.skill-effect{font-size:13.5px;color:var(--color-text-secondary);line-height:1.6;margin-top:.3rem}
+.skill-effect strong{color:var(--color-text-primary)}
+.section-label{display:flex;align-items:center;gap:.6rem;margin:1.8rem 0 .6rem}
+.section-label-line{flex:1;height:.5px;background:var(--color-border-tertiary)}
+.section-label-text{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);white-space:nowrap}
+
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#EEEDFE;color:#3C3489;padding:5px 7px;text-align:left;border-bottom:1px solid #AFA9EC}
+@media(prefers-color-scheme:dark){.tbl th{background:#26215C;color:#CECBF6;border-bottom-color:#534AB7}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:4px 7px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+.legend{display:flex;gap:1rem;margin:.5rem 0 1.2rem;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:.4rem;font-size:12px;color:var(--color-text-secondary)}
+.legend-bar{width:3px;height:16px;border-radius:2px}
+</style>
+
+<div class="root">
+<h2 class="sr-only">Capítulo V: Habilidades del Sistema de la Torre — Manual del Jugador LwtG D&D</h2>
+<p class="eyebrow">Manual del Jugador · Libro I</p>
+<p class="ch-num">Capítulo V</p>
+<div class="ch-title">Habilidades del Sistema</div>
+<p class="ch-sub">Habilidades canónicas y nuevas — rangos, costes de PA y efectos</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"Las Habilidades son la cristalización de una voluntad tan fuerte que el Sistema de la Torre la reconoce y la codifica." — Kim YuWon</p>
+
+<div class="legend">
+<div class="legend-item"><div class="legend-bar" style="background:#7F77DD"></div>Habilidad canónica (novela)</div>
+<div class="legend-item"><div class="legend-bar" style="background:#1D9E75"></div>Habilidad nueva (sistema)</div>
+</div>
+
+<!-- NORMAS -->
+<div class="h1">I. Normas del Sistema de Habilidades</div>
+<div class="rule-box">
+<p class="rb-title">Rangos y límite de habilidades activas</p>
+<ul>
+<li><strong>Común</strong> — nivel 1+, coste 1–5 PA · <strong>Raro</strong> — nivel 20+, coste 6–15 PA</li>
+<li><strong>Épico</strong> — nivel 60+, coste 16–30 PA · <strong>Mítico</strong> — nivel 90+, coste 31+ o sin coste (innato)</li>
+<li>Límite de activas: Tutorial 3 · Ascendente 4 · Alto 5 · Ranker 6 · Cumbre 7</li>
+<li>Mejora de rango: Común→Raro 20 usos · Raro→Épico 50 usos · Épico→Mítico solo por evento narrativo</li>
+</ul>
+</div>
+
+<!-- LUCHADOR -->
+<div class="section-label"><div class="section-label-line"></div><div class="section-label-text">⚔️ Luchador</div><div class="section-label-line"></div></div>
+
+<div class="skill-card canon">
+<div class="skill-head"><div class="skill-name">Cinder Eyes — Ojos de Brasa</div><div class="skill-tags"><span class="tag tp">Raro→Épico</span><span class="tag td">Pasiva</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Luchador · Cazador</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 8 PA/turno</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 15+</div>
+</div>
+<div class="skill-lore">Los ojos del Jugador se tiñen de rojo incandescente y pueden analizar la esencia y debilidades de cualquier criatura, habilidad u objeto visible.</div>
+<div class="skill-effect">Mientras está activo: ventaja en todos los ataques contra el objetivo analizado, el DM revela sus resistencias e inmunidades. Una vez por ronda, el Jugador puede anunciar si esquivará (evita el siguiente ataque) o contraatacará (doble dados de daño).<br><strong>Golden Cinder Eyes (Épico):</strong> Análisis simultáneo de todos los enemigos visibles. Predicción contra todos los ataques de la ronda. Coste: 15 PA/turno.</div>
+</div>
+
+<div class="skill-card canon">
+<div class="skill-head"><div class="skill-name">Gigantification — Gigantificación</div><div class="skill-tags"><span class="tag tc">Épico</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Luchador · Guardián</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 20 activación + 5/turno</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 40+ · Solo de un Gigante Ranker</div>
+</div>
+<div class="skill-lore">El cuerpo adopta el physique y el poder de los Gigantes. Kim YuWon la usó junto a Cinder Eyes para derrotar al Creador de Quimeras en el Tutorial.</div>
+<div class="skill-effect">Durante la transformación (máx. nivel/10 minutos): tamaño Grande, alcance 3 m, FUE y CON +6, los dados de daño se duplican. Acción de área: golpe de tierra en radio 3 m (salvación DES CD 18 o derribados). Al terminar: 1 nivel de Agotamiento.</div>
+</div>
+
+<div class="skill-card canon">
+<div class="skill-head"><div class="skill-name">Sensory Field — Campo Sensorial</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Canal</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Luchador · Cazador · Portador</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 10 activación</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 25+ · PER 18+</div>
+</div>
+<div class="skill-lore">YuWon combina el Sensory Field con los Golden Cinder Eyes para esquivar ataques de Li Jing y ver con claridad la trayectoria exacta de su lanza.</div>
+<div class="skill-effect">Radio = nivel del Jugador en metros. No puede ser sorprendido, ventaja en salvaciones contra ataques invisibles, ve a través de invisibilidad y oscuridad dentro del radio. Cualquier intruso activa una reacción gratuita.</div>
+</div>
+
+<div class="skill-card canon">
+<div class="skill-head"><div class="skill-name">Lightning Bolt — Rayo de Zeus</div><div class="skill-tags"><span class="tag tc">Épico</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Luchador Árcano · Mago</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 25 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 50+ · Atributo Rayo</div>
+</div>
+<div class="skill-lore">El rayo de Zeus arrasó Camelot. YuWon lo obtiene de Zeus y lo absorbe con el Uranus Heart para redirigirlo contra Li Jing.</div>
+<div class="skill-effect">Línea de 30 m o impacto puntual radio 1,5 m. Salvación DES CD 20: fallo = 8d10 rayo + Aturdido 1 turno, éxito = mitad. En exteriores bajo cielo abierto: 10d10.<br><strong>Uranus Heart (Rasgo complementario):</strong> Absorbe el Lightning Bolt y lo almacena para liberar como acción bonus contra un único objetivo.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Shadow Step — Paso de Sombra</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Luchador Árcano · Cazador</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 8 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 20+ · Atributo Oscuridad</div>
+</div>
+<div class="skill-effect">Teletransportación instantánea de hasta 15 m a cualquier punto en sombra u oscuridad visible. No provoca ataques de oportunidad. Al reaparecer, el primer ataque del turno tiene ventaja + 2d6 necrótico adicional. Una vez por turno.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Battle Instinct — Instinto de Batalla</div><div class="skill-tags"><span class="tag tt">Común→Raro</span><span class="tag td">Pasiva</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Luchador · Cazador</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> Sin coste</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 5+</div>
+</div>
+<div class="skill-effect"><strong>Común:</strong> No puede ser sorprendido. Siempre actúa en la primera ronda independientemente de iniciativa.<br><strong>Raro:</strong> Además, tira iniciativa con ventaja. Si su resultado es el más alto del combate, tiene un turno gratuito antes de que el resto actúe.</div>
+</div>
+
+<!-- MAGO -->
+<div class="section-label"><div class="section-label-line"></div><div class="section-label-text">🔮 Mago</div><div class="section-label-line"></div></div>
+
+<div class="skill-card canon">
+<div class="skill-head"><div class="skill-name">Ruyi Jingu — El Bastón Sin Fin</div><div class="skill-tags"><span class="tag tk">Mítico</span><span class="tag td">Rasgo</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Luchador Artista Marcial</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> Sin coste (innato al objeto)</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 80+ · Solo por linaje o pacto con Son OhGong</div>
+</div>
+<div class="skill-lore">El bastón de Son OhGong. Se extiende infinitamente — desde el tamaño de una aguja hasta una columna que toca el cielo. Colisionó con el Lightning Bolt de Zeus y lo desvió.</div>
+<div class="skill-effect">Acción bonus: extiende el bastón hasta 60 m en cualquier dirección. Objetivos en la trayectoria: salvación DES CD 22 o 6d8 contundente + derribados. Puede atacar a cualquier objetivo en ese rango en el mismo turno. Usado para crear plataformas, bloquear pasajes o anclar estructuras.</div>
+</div>
+
+<div class="skill-card canon">
+<div class="skill-head"><div class="skill-name">Flying Nimbus — La Nube Dorada</div><div class="skill-tags"><span class="tag tk">Mítico</span><span class="tag td">Rasgo · Invocación</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Luchador · Invocador</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 10 PA invocación</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 70+ · Solo por linaje o pacto con el Reino Celestial</div>
+</div>
+<div class="skill-lore">La primera nube que existió. Capaz de desatar truenos y alcanzar velocidades que rozan los confines del espacio.</div>
+<div class="skill-effect">Montura voladora: velocidad 30 m/turno en combate. Mientras viaja en ella: inmune a daño de rayo. Una vez por turno: descarga de trueno en radio 6 m (2d12 rayo, salvación DES CD 18 mitad).</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Arcane Shatter — Fractura Arcana</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Mago Destrucción</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 12 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 25+ · PA 40+</div>
+</div>
+<div class="skill-effect">Ataque de PA (18 m). Salvación CON (CD = 8 + comp. + mod. INT): fallo = 4d8 del Atributo + destruye cualquier barrera o escudo de PA activo en el objetivo (Barreras de PA de Magos, buffs de Portador). Éxito = mitad, barreras reducidas a la mitad.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Mind Domain — Dominio Mental</div><div class="skill-tags"><span class="tag tc">Épico</span><span class="tag td">Canal</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Mago Ilusión</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 20 activación</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 55+ · INT 22+ · Inspirada en Hypnos</div>
+</div>
+<div class="skill-effect">Radio = doble del mod. INT en metros (mín. 12 m). Al inicio de cada turno enemigo dentro del radio: salvación SAB CD 18 o quedan Encantados, creyendo que el escenario del Mago es real ese turno. Inmunidad 24 h si superan la tirada.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Eternal Frost — Escarcha Eterna</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Mago · Luchador Árcano</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 14 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 30+ · Atributo Hielo</div>
+</div>
+<div class="skill-effect">Coloca hasta 3 cristales de escarcha (invisibles, PER CD 16 para detectar) en puntos dentro de 18 m. Detonan cuando un enemigo entra en 1,5 m o por acción bonus del Mago: 3d8 frío en radio 3 m + terreno difícil durante 1 minuto.</div>
+</div>
+
+<!-- INVOCADOR -->
+<div class="section-label"><div class="section-label-line"></div><div class="section-label-text">🌀 Invocador</div><div class="section-label-line"></div></div>
+
+<div class="skill-card canon">
+<div class="skill-head"><div class="skill-name">Undead Summon — Invocación de No-Muertos</div><div class="skill-tags"><span class="tag tc">Épico</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Invocador · Luchador Árcano</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 30 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 50+ · Atributo Oscuridad o Muerte</div>
+</div>
+<div class="skill-lore">Kim YuWon convierte a Ares en su No-Muerto tras derrotarlo. El No-Muerto conserva parte del poder que tenía en vida.</div>
+<div class="skill-effect">Inmediatamente tras reducir un enemigo a 0 PG: gasta 30 PA. El enemigo tira CON (CD = 10 + nivel/2): fallo = resucita como No-Muerto permanente con 60% de sus estadísticas y todas sus Habilidades pasivas. Límite: 1 No-Muerto por cada 20 niveles del Jugador.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Void Tendril — Tentáculo del Vacío</div><div class="skill-tags"><span class="tag tc">Épico</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Invocador Sombras · Mago</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 18 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 55+ · Atributo Oscuridad o Caos · Contacto previo con el Vacío</div>
+</div>
+<div class="skill-effect">Tentáculo en cualquier punto a 12 m. Por acción bonus: ataca a un objetivo adyacente (+comp. + mod. INT, 4d8 necrótico). Salvación SAB CD 17 o quedan Asustados 1 turno. Duración: hasta 1 minuto. Riesgo: si se pierde concentración, el tentáculo ataca al propio Jugador antes de desaparecer.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Chimera Bind — Atadura de Quimera</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Invocador Forjador de Quimeras</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 10 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 30+ · Subclase Forjador requerida</div>
+</div>
+<div class="skill-effect">Acción: fusiona dos Vasallos activos en una Quimera. PG combinados de ambos, ataques del Vasallo de mayor daño, Habilidades pasivas de ambos. Duración: nivel/10 rondas. Al terminar, ambos Vasallos reaparecen con la mitad de sus PG originales.</div>
+</div>
+
+<!-- GUARDIÁN -->
+<div class="section-label"><div class="section-label-line"></div><div class="section-label-text">🛡️ Guardián</div><div class="section-label-line"></div></div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Iron Fortress — Fortaleza de Hierro</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Guardián Bastión</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 8 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 20+ · CON 20+</div>
+</div>
+<div class="skill-effect">Acción bonus. Activo durante turnos = mod. CON. Reduce el daño de todos los ataques recibidos en una cantidad fija igual al nivel del Jugador (máx. 30 pts). Se aplica antes de resistencias normales. Compatible con resistencias de raza.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Seismic Slam — Golpe Sísmico</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Guardián Vanguardia · Luchador</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 10 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 25+ · FUE 20+</div>
+</div>
+<div class="skill-effect">Acción. Golpe en el suelo: cono de 9 m. Salvación FUE (CD = 8 + comp. + mod. FUE): fallo = 3d6 contundente + Derribado + desplazado 3 m. Éxito = mitad, no Derribado. El área queda como terreno difícil 1 minuto.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Soul Shield — Escudo del Alma</div><div class="skill-tags"><span class="tag tc">Épico</span><span class="tag td">Reacción</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Guardián · Portador</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 15 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 50+ · CON 24+</div>
+</div>
+<div class="skill-effect">Reacción ante un ataque de área que afecte a aliados en radio de 6 m. Proyecta una cúpula: aliados reducen el daño recibido en 50%. El Guardián recibe el 25% del daño total que sus aliados habrían sufrido sin reducción (sin poder aplicar sus propias resistencias a esa porción).</div>
+</div>
+
+<!-- CAZADOR -->
+<div class="section-label"><div class="section-label-line"></div><div class="section-label-text">🗡️ Cazador</div><div class="section-label-line"></div></div>
+
+<div class="skill-card canon">
+<div class="skill-head"><div class="skill-name">Arctic Steel Sword / Ice Crystals</div><div class="skill-tags"><span class="tag tp">Raro / Común</span><span class="tag td">Rasgo / Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Cazador · Luchador</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> Rasgo (sin coste) / 6 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 10+ · Atributo Hielo</div>
+</div>
+<div class="skill-lore">Habilidades del entorno del Tutorial. El Arctic Steel Sword y los Ice Crystals son el equipo estándar de los jugadores especializados en Hielo durante los primeros pisos.</div>
+<div class="skill-effect"><strong>Arctic Steel Sword:</strong> Arma infundida permanentemente con Hielo. +1d6 frío por ataque. Puede aplicar Ralentizado (velocidad reducida a la mitad, salvación CON CD 14).<br><strong>Ice Crystals:</strong> Cono de 6 m o 3 objetivos distintos, 2d6 frío cada uno. Si los tres impactan al mismo objetivo: Congelado (no puede moverse, salvación CON CD 16 al inicio de su turno).</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Phantom Step — Paso Fantasma</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Cazador Asesino · Yokai</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 9 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 25+ · AGI 20+</div>
+</div>
+<div class="skill-effect">Acción bonus. Se mueve a velocidad completa sin provocar ataques de oportunidad y crea 2 imágenes fantasma en puntos del recorrido (duran hasta su próximo turno). Cuando le atacan: tira 1d3 — en 1 o 2 impacta a una imagen (destruida); en 3 impacta al Jugador real. Con 1 imagen: 1d2.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Killing Intent — Intención de Muerte</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Pasiva activación</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Cazador · Luchador</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 5 PA activación</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 20+ · PER 18+</div>
+</div>
+<div class="skill-effect">Acción bonus: dirige la Killing Intent a un objetivo visible. Salvación SAB (CD = 10 + mod. PER): fallo = desventaja en todos sus ataques contra el Jugador durante 1 minuto + velocidad reducida 3 m. Éxito = inmune durante 24 h.</div>
+</div>
+
+<!-- PORTADOR -->
+<div class="section-label"><div class="section-label-line"></div><div class="section-label-text">✨ Portador</div><div class="section-label-line"></div></div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Divine Pulse — Pulso Divino</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Activa</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Portador Sanador · Ángel Descendido</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 12 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 25+ · Atributo Luz</div>
+</div>
+<div class="skill-effect">Radio de 9 m centrado en el Portador. Aliados dentro recuperan PG (2d8 + mod. PER). Enemigos dentro reciben daño radiante (2d8). Criaturas del Vacío y No-Muertos: doble de daño. Una sola activación afecta a toda el área simultáneamente.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Resonance — Resonancia</div><div class="skill-tags"><span class="tag tc">Épico</span><span class="tag td">Canal</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Portador Oráculo</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 20 activación</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 60+ · PER 24+</div>
+</div>
+<div class="skill-effect">Sincroniza su PA con todos los aliados (hasta 10 minutos). Reacción: puede absorber hasta la mitad del daño que reciba cualquier aliado en radio 18 m. Acción bonus 1/turno: transfiere PA sin límite de distancia (dentro del radio). Si el Portador cae a 0 PG mientras canaliza: todos los aliados conectados recuperan 2d10 PG.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Blessing of the Tower — Bendición de la Torre</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Ritual</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Universal</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 15 PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 30+ · Al menos 10 Pruebas de piso superadas</div>
+</div>
+<div class="skill-effect">Ritual de 10 minutos. El objetivo bendecido durante 24 h suma el bonus de competencia a todas las salvaciones, tiene ventaja en iniciativa, y la calificación de su próxima Prueba de piso sube un grado (Suficiente→Notable→Excelente→Mítico). Solo una Bendición activa por Portador.</div>
+</div>
+
+<!-- UNIVERSALES -->
+<div class="section-label"><div class="section-label-line"></div><div class="section-label-text">★ Universales</div><div class="section-label-line"></div></div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Mana Skin — Piel de PA</div><div class="skill-tags"><span class="tag tt">Común</span><span class="tag td">Pasiva activación</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Universal</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> 3 PA/turno</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 10+ · PA desbloqueado</div>
+</div>
+<div class="skill-effect">Reduce el daño de ataques mágicos en 3 puntos mientras está activa. Al nv.30: reducción 5. Al nv.60: reducción 8.</div>
+</div>
+
+<div class="skill-card nuevo">
+<div class="skill-head"><div class="skill-name">Aura of Power — Aura de Poder</div><div class="skill-tags"><span class="tag tp">Raro</span><span class="tag td">Pasiva</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Universal</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> Sin coste</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 50+ · Al menos 1 Habilidad Épica</div>
+</div>
+<div class="skill-effect">Emite un Aura perceptible para cualquier ser con PA activo en radio de 9 m. Ventaja en Intimidación y en iniciativa contra oponentes con 10+ niveles de diferencia por debajo.</div>
+</div>
+
+<div class="skill-card canon">
+<div class="skill-head"><div class="skill-name">Clock Movement — Movimiento del Reloj</div><div class="skill-tags"><span class="tag tk">Mítico</span><span class="tag td">Rasgo único</span></div></div>
+<div class="skill-meta">
+<div class="skill-meta-item"><strong>Clase:</strong> Universal (solo uno puede poseerla)</div>
+<div class="skill-meta-item"><strong>Coste PA:</strong> Reserva total de PA</div>
+<div class="skill-meta-item"><strong>Nivel:</strong> 90+ · Solo por sacrificio de Cronos o pacto equivalente</div>
+</div>
+<div class="skill-lore">La habilidad que le permitió a Kim YuWon viajar al pasado. El motivo de toda la novela.</div>
+<div class="skill-effect">El DM y el grupo deciden conjuntamente su activación. Consume toda la Reserva de PA del Jugador y requiere Tramo Cumbre (nv.96+). El resultado es narrativo: el Jugador puede "reiniciar" un evento de la campaña con la memoria de lo ocurrido. El DM arbitra el alcance del cambio. No puede usarse en combate convencional.</div>
+</div>
+
+<!-- TABLA REFERENCIA -->
+<div class="h1" style="margin-top:2rem">II. Tabla de Referencia Rápida</div>
+<table class="tbl"><thead><tr><th>Habilidad</th><th>Fuente</th><th>Rango</th><th>Tipo</th><th>Clase</th><th>PA</th><th>Nv.</th></tr></thead><tbody>
+<tr><td>Cinder Eyes</td><td><span class="tag tp">Canon</span></td><td>Raro→Épico</td><td>Pasiva</td><td>Lucha/Caza</td><td>8/t</td><td>15</td></tr>
+<tr><td>Gigantification</td><td><span class="tag tp">Canon</span></td><td>Épico</td><td>Activa</td><td>Lucha/Guard</td><td>20+5/t</td><td>40</td></tr>
+<tr><td>Sensory Field</td><td><span class="tag tp">Canon</span></td><td>Raro</td><td>Canal</td><td>Lucha/Caza</td><td>10</td><td>25</td></tr>
+<tr><td>Lightning Bolt</td><td><span class="tag tp">Canon</span></td><td>Épico</td><td>Activa</td><td>Lucha/Mago</td><td>25</td><td>50</td></tr>
+<tr><td>Ruyi Jingu</td><td><span class="tag tp">Canon</span></td><td>Mítico</td><td>Rasgo</td><td>Luchador</td><td>—</td><td>80</td></tr>
+<tr><td>Flying Nimbus</td><td><span class="tag tp">Canon</span></td><td>Mítico</td><td>Rasgo</td><td>Lucha/Inv</td><td>10</td><td>70</td></tr>
+<tr><td>Undead Summon</td><td><span class="tag tp">Canon</span></td><td>Épico</td><td>Activa</td><td>Inv/Lucha</td><td>30</td><td>50</td></tr>
+<tr><td>Arctic Steel Sword</td><td><span class="tag tp">Canon</span></td><td>Raro</td><td>Rasgo</td><td>Caza/Lucha</td><td>—</td><td>10</td></tr>
+<tr><td>Ice Crystals</td><td><span class="tag tp">Canon</span></td><td>Común</td><td>Activa</td><td>Caza/Lucha</td><td>6</td><td>10</td></tr>
+<tr><td>Clock Movement</td><td><span class="tag tp">Canon</span></td><td>Mítico</td><td>Rasgo único</td><td>Universal</td><td>Total</td><td>90</td></tr>
+<tr><td>Shadow Step</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Activa</td><td>Lucha/Caza</td><td>8</td><td>20</td></tr>
+<tr><td>Battle Instinct</td><td><span class="tag tt">Nueva</span></td><td>Común→Raro</td><td>Pasiva</td><td>Lucha/Caza</td><td>—</td><td>5</td></tr>
+<tr><td>Arcane Shatter</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Activa</td><td>Mago</td><td>12</td><td>25</td></tr>
+<tr><td>Mind Domain</td><td><span class="tag tt">Nueva</span></td><td>Épico</td><td>Canal</td><td>Mago</td><td>20</td><td>55</td></tr>
+<tr><td>Eternal Frost</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Activa</td><td>Mago/Lucha</td><td>14</td><td>30</td></tr>
+<tr><td>Void Tendril</td><td><span class="tag tt">Nueva</span></td><td>Épico</td><td>Activa</td><td>Inv/Mago</td><td>18</td><td>55</td></tr>
+<tr><td>Chimera Bind</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Activa</td><td>Invocador</td><td>10</td><td>30</td></tr>
+<tr><td>Iron Fortress</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Activa</td><td>Guardián</td><td>8</td><td>20</td></tr>
+<tr><td>Seismic Slam</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Activa</td><td>Guard/Lucha</td><td>10</td><td>25</td></tr>
+<tr><td>Soul Shield</td><td><span class="tag tt">Nueva</span></td><td>Épico</td><td>Reacción</td><td>Guard/Port</td><td>15</td><td>50</td></tr>
+<tr><td>Phantom Step</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Activa</td><td>Caza/Yokai</td><td>9</td><td>25</td></tr>
+<tr><td>Killing Intent</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Pasiva</td><td>Caza/Lucha</td><td>5</td><td>20</td></tr>
+<tr><td>Divine Pulse</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Activa</td><td>Port/Ángel</td><td>12</td><td>25</td></tr>
+<tr><td>Resonance</td><td><span class="tag tt">Nueva</span></td><td>Épico</td><td>Canal</td><td>Portador</td><td>20</td><td>60</td></tr>
+<tr><td>Blessing of Tower</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Ritual</td><td>Universal</td><td>15</td><td>30</td></tr>
+<tr><td>Mana Skin</td><td><span class="tag tt">Nueva</span></td><td>Común</td><td>Pasiva</td><td>Universal</td><td>3/t</td><td>10</td></tr>
+<tr><td>Aura of Power</td><td><span class="tag tt">Nueva</span></td><td>Raro</td><td>Pasiva</td><td>Universal</td><td>—</td><td>50</td></tr>
+</tbody></table>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Manual del Jugador, Libro I · Capítulo V: Habilidades del Sistema de la Torre. Las Habilidades Míticas de Mito y las Habilidades específicas de subclase se desarrollan en la Guía del DM (Libro II). Las Facciones y Gremios en el Capítulo VI.</p>
+</div>

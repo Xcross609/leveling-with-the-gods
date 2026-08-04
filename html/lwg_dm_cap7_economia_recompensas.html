@@ -1,0 +1,175 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#0F6E56;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#0F6E56;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#0F6E56;border-bottom:1px solid #E1F5EE;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#9FE1CB;border-bottom-color:#04342C}.ch-num,.orn{color:#9FE1CB}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#0F6E56}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#9FE1CB}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #0F6E56;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F6E56;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#9FE1CB}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#E1F5EE;color:#0F6E56;padding:5px 8px;text-align:left;border-bottom:1px solid #9FE1CB}
+@media(prefers-color-scheme:dark){.tbl th{background:#04342C;color:#9FE1CB;border-bottom-color:#0F6E56}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+
+/* fuente de puntos cards */
+.fuente-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:.8rem 0}
+.fuente-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;background:var(--color-background-primary)}
+.fuente-icon{font-size:18px;margin-bottom:.25rem}
+.fuente-name{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.2rem}
+.fuente-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+
+/* tienda exponencial visual */
+.tienda-section{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem;margin:1rem 0;border:.5px solid var(--color-border-tertiary)}
+.tienda-row{display:flex;align-items:center;gap:.8rem;padding:.5rem 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.tienda-row:last-child{border-bottom:none}
+.tienda-pt{font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:#0F6E56;min-width:90px}
+@media(prefers-color-scheme:dark){.tienda-pt{color:#9FE1CB}}
+.tienda-desc{font-size:12.5px;color:var(--color-text-secondary)}
+
+/* mercado negro */
+.mercado-card{border:1px solid #4A1B0C;border-radius:var(--border-radius-lg);overflow:hidden;margin:1rem 0}
+.mercado-header{background:#2A1409;padding:.7rem 1rem;font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:#F5C4B3;letter-spacing:.06em}
+.mercado-body{padding:.8rem 1rem;background:var(--color-background-primary);font-size:13.5px;line-height:1.65;color:var(--color-text-secondary)}
+.mercado-body p{margin-bottom:.5rem}
+.mercado-body p:last-child{margin-bottom:0}
+.mercado-body strong{color:var(--color-text-primary)}
+
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+.tier-div{display:flex;align-items:center;gap:.6rem;margin:1.8rem 0 .7rem}
+.tier-div-line{flex:1;height:.5px;background:var(--color-border-tertiary)}
+.tier-div-text{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);white-space:nowrap}
+</style>
+
+<div class="root">
+<p class="eyebrow">Guía del Dungeon Master · Libro II</p>
+<p class="ch-num">Capítulo VII</p>
+<div class="ch-title">Economía y Recompensas</div>
+<p class="ch-sub">Puntos Torre · Tablas de botín · Servicios de Gremio · El mercado negro</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"Se dice que, si tienes suficientes Puntos en la Torre, puedes convertirte en un dios. No es una exageración poética. Es, literalmente, cómo funciona el sistema."<br><br>— Glosario del Archivo de Administradores</p>
+
+<!-- I. PUNTOS TORRE -->
+<div class="h1">I. Los Puntos Torre como Moneda Universal</div>
+<div class="prose">
+<p>Los <strong>Puntos Torre (PT)</strong> son la moneda universal de la Torre, reconocida en los cien pisos sin importar el Gremio, la facción o el mundo de origen de cada zona. A diferencia del oro o las gemas de un mundo de fantasía convencional, los Puntos Torre son tan valiosos como el poder mismo: con suficientes PT, un Jugador puede comprar objetos, Habilidades y entrenamiento capaces de cerrar la brecha que separa a un Jugador débil de un Ranker — incluso sin haber subido un solo nivel. Es la razón detrás del dicho que recorre toda la Torre: <em>con suficientes Puntos, puedes convertirte en un dios.</em></p>
+<p>Este capítulo reemplaza cualquier sistema de moneda estándar de D&D 2024. Todo precio, salario, recompensa o soborno en esta campaña se mide en Puntos Torre.</p>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Puntos Flotantes vs. Puntos Torre</p>
+<p>No confundir los <strong>Puntos Torre (PT)</strong>, la moneda económica, con los <strong>Puntos Flotantes</strong> de estadística del Manual del Jugador (Cap. VIII), que son puntos de progresión de personaje sin valor comercial. Un Jugador puede tener miles de PT y cero Puntos Flotantes sin asignar, o viceversa — son recursos completamente independientes.</p>
+</div>
+
+<!-- II. FUENTES -->
+<div class="h1">II. Fuentes de Puntos Torre</div>
+<div class="fuente-grid">
+<div class="fuente-card"><div class="fuente-icon">⚔️</div><div class="fuente-name">Pruebas</div><div class="fuente-desc">La fuente principal en niveles bajos. Cantidades significativas, pero siempre con riesgo de vida — no es la opción preferida por jugadores prudentes salvo necesidad.</div></div>
+<div class="fuente-card"><div class="fuente-icon">🔨</div><div class="fuente-name">Labor</div><div class="fuente-desc">Vender objetos, fabricar usando Habilidades de artesanía, ofrecer servicios. Más lento pero más seguro que las Pruebas.</div></div>
+<div class="fuente-card"><div class="fuente-icon">🏛️</div><div class="fuente-name">Gremios</div><div class="fuente-desc">Fundar o gestionar un territorio como Asgard u Olimpo y cobrar tributo en forma de tasas de protección. Requiere mucho trabajo previo pero genera ingresos pasivos masivos.</div></div>
+<div class="fuente-card"><div class="fuente-icon">🎰</div><div class="fuente-name">Apuestas y torneos</div><div class="fuente-desc">Comunes en pisos con presencia de Gremios competitivos (Capítulo III). Alto riesgo, alta recompensa potencial.</div></div>
+</div>
+
+<!-- III. TIENDA DE PUNTOS -->
+<div class="h1">III. La Tienda de Puntos — Precios Exponenciales</div>
+<div class="prose"><p>A diferencia de una tienda convencional de D&D donde los precios escalan de forma razonablemente lineal, la Tienda de Puntos de la Torre solo muestra al Jugador aquello que puede permitirse comprar con sus PT actuales. Cuanto más sube la etiqueta de precio, más exponencialmente mejoran los objetos disponibles. Esto significa que un Jugador con un excedente extraordinario de Puntos puede acceder a Habilidades y objetos que ningún otro Jugador de su nivel ha visto jamás — simplemente porque nadie más ha acumulado tantos puntos.</p></div>
+
+<div class="tienda-section">
+<div class="tienda-row"><div class="tienda-pt">1 – 500 PT</div><div class="tienda-desc">Objetos Comunes, raciones, reparaciones, alojamiento básico (1-5 PT/noche en pisos bajos).</div></div>
+<div class="tienda-row"><div class="tienda-pt">500 – 5.000 PT</div><div class="tienda-desc">Objetos Plata, entrenamiento de Habilidades Comunes, alojamiento de calidad media.</div></div>
+<div class="tienda-row"><div class="tienda-pt">5.000 – 20.000 PT</div><div class="tienda-desc">Objetos Oro, Habilidades Raras, servicios de Gremio de nivel medio.</div></div>
+<div class="tienda-row"><div class="tienda-pt">20.000 – 100.000 PT</div><div class="tienda-desc">El umbral donde aparecen las primeras Habilidades que sorprenden incluso a Rankers experimentados. Objetos Épicos comunes. Muy pocos Jugadores alcanzan este nivel de acumulación.</div></div>
+<div class="tienda-row"><div class="tienda-pt">100.000+ PT</div><div class="tienda-desc">Territorio de Alto Ranker. Objetos Míticos ocasionales, acceso a subastas privadas de Gremio Supremo, posibilidad de "comprar" influencia política directa.</div></div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Visibilidad asimétrica de la Tienda</p>
+<p>El DM debería tratar la Tienda de Puntos como un catálogo dinámico: solo muestra al Jugador los objetos que puede pagar. Esto genera un incentivo narrativo natural para ahorrar — un Jugador que gasta cada PT que gana nunca verá lo que existe en los umbrales superiores. Esta opacidad es intencional y refleja el canon: nadie sabía qué vendía la Tienda en el umbral de 20.000 PT porque nadie había alcanzado esa cifra antes.</p>
+</div>
+
+<!-- IV. TABLAS DE BOTIN -->
+<div class="h1">IV. Tablas de Botín por Tramo</div>
+<div class="prose"><p>Estas tablas sustituyen al sistema de recompensa de tesoro estándar de D&D 2024, calibradas a la escala de Puntos Torre y a los rangos de objeto del Manual del Jugador (Cap. VII).</p></div>
+
+<table class="tbl"><thead><tr><th>Tramo</th><th>PT por encuentro estándar</th><th>PT por Prueba de piso décimo</th><th>Rango de objeto típico</th></tr></thead><tbody>
+<tr><td>Tutorial (1-10)</td><td>10 – 80 PT</td><td>200 – 800 PT</td><td>Común · Plata ocasional</td></tr>
+<tr><td>Ascendente (11-39)</td><td>100 – 600 PT</td><td>1.500 – 6.000 PT</td><td>Plata · Oro ocasional</td></tr>
+<tr><td>Alto (40-59)</td><td>800 – 4.000 PT</td><td>8.000 – 30.000 PT</td><td>Oro · Épico ocasional</td></tr>
+<tr><td>Ranker (60-99)</td><td>5.000 – 30.000 PT</td><td>40.000 – 150.000 PT</td><td>Épico · Mítico ocasional</td></tr>
+<tr><td>Cumbre (100)</td><td>No aplica (narrativo)</td><td>Sin precio — recompensa única</td><td>Mítico · Artefacto Divino</td></tr>
+</tbody></table>
+
+<div class="rule-box">
+<p class="rb-title">Multiplicadores por calificación de Prueba</p>
+<p>Aplica los multiplicadores del Capítulo V de esta Guía sobre el valor de PT de la tabla anterior: Suficiente ×1 · Notable ×1,5 · Excelente ×2 · Mítico ×3. Estos PT se suman a la recompensa de objeto, no la sustituyen.</p>
+</div>
+
+<!-- V. SERVICIOS DE GREMIO -->
+<div class="h1">V. Precios de Servicios de Gremio</div>
+<table class="tbl"><thead><tr><th>Servicio</th><th>Precio base (Reputación 0)</th><th>Con Alianza (+3/+4)</th><th>Con Hermandad (+5)</th></tr></thead><tbody>
+<tr><td>Entrenamiento de Habilidad Común</td><td>500 PT</td><td>300 PT</td><td>Gratis</td></tr>
+<tr><td>Entrenamiento de Habilidad Rara</td><td>5.000 PT</td><td>3.000 PT</td><td>1.000 PT</td></tr>
+<tr><td>Identificación de objeto Épico/Mítico</td><td>1.000 PT</td><td>400 PT</td><td>Gratis</td></tr>
+<tr><td>Reforjado de objeto Oro</td><td>2.000 PT</td><td>1.200 PT</td><td>600 PT</td></tr>
+<tr><td>Información sobre un piso (no explorado)</td><td>800 PT</td><td>300 PT</td><td>Gratis</td></tr>
+<tr><td>Hospedaje de élite (1 noche)</td><td>200 PT</td><td>100 PT</td><td>Gratis</td></tr>
+<tr><td>Transporte privado entre pisos del Gremio</td><td>1.500 PT</td><td>500 PT</td><td>Gratis</td></tr>
+</tbody></table>
+
+<!-- VI. MERCADO NEGRO -->
+<div class="h1">VI. El Mercado Negro de la Torre</div>
+<div class="prose"><p>No todo lo que se vende en la Torre pasa por los canales oficiales de un Gremio o de la Tienda de Puntos. En los márgenes de cada piso —y especialmente en los pisos donde la presencia de un Gremio Supremo es débil— operan mercados clandestinos que comercian con objetos prohibidos, información robada, e incluso acceso a entidades del Vacío Exterior con fines experimentales.</p></div>
+
+<div class="mercado-card">
+<div class="mercado-header">⚠️ El Mercado Negro — Norma de Uso para el DM</div>
+<div class="mercado-body">
+<p><strong>Qué se vende:</strong> Objetos de rango robado o de origen dudoso a precio reducido (60-80% del valor de Tienda). Habilidades prohibidas por algún Gremio. Información de espionaje (Capítulo III) sin pasar por canales oficiales. En los mercados más oscuros, acceso a experimentación con fragmentos de Energía Exterior — extremadamente peligroso y siempre ilegal según las Leyes de la Torre.</p>
+<p><strong>Riesgo de Penalización:</strong> Comprar en el Mercado Negro no es, en sí mismo, una violación de la Ley de la Torre —los Administradores son neutrales (Capítulo II) y no prohíben el comercio per se. Sin embargo, el origen de los objetos vendidos a menudo sí lo es: un objeto robado de un Gremio puede acarrear consecuencias si el Gremio descubre quién lo compró.</p>
+<p><strong>Acceso:</strong> El Mercado Negro no aparece en el Kit de Jugador de forma convencional. Requiere un contacto, una contraseña, o una tirada de PER o Investigación (CD escalada según el Tramo, Capítulo IV) para localizar su entrada en un piso dado.</p>
+<p><strong>Recomendación de uso:</strong> El Mercado Negro es una herramienta narrativa, no solo económica. Úsalo para introducir objetos que el grupo no debería poder comprar legalmente, para crear ganchos de campaña (¿de dónde viene este objeto robado?), y para dar textura a los pisos donde el control de los Gremios Supremos es débil.</p>
+</div>
+</div>
+
+<!-- VII. ASIGNACION ALEATORIA -->
+<div class="h1">VII. Por qué las Recompensas de Piso son más Valiosas que Cazar</div>
+<div class="prose"><p>El Manual del Jugador (Cap. VIII) establece que las estadísticas se ganan de forma aleatoria al subir de nivel. Esto tiene una consecuencia económica directa que el DM debería entender y comunicar a sus jugadores: a partir del Tramo Alto, subir de nivel mediante combate convencional se vuelve cada vez más ineficiente comparado con superar Pruebas de piso. Mientras que subir un nivel solo otorga el dado de progresión correspondiente, superar una Prueba puede otorgar objetos, PT y hasta Puntos Flotantes de forma mucho más generosa y controlable.</p></div>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Incentivo de diseño de campaña</p>
+<p>El DM debería diseñar la economía de su campaña asumiendo que los grupos experimentados priorizarán Pruebas de piso sobre la caza de monstruos sueltos a partir del nivel 60 (inicio del Tramo Ranker). Esto es canónico y deliberado: refuerza el diseño de Pruebas (Capítulo V) como el verdadero corazón del juego, en lugar de relegar las Pruebas a un mero trámite entre sesiones de combate repetitivo.</p>
+</div>
+
+<!-- VIII. TABLA RAPIDA -->
+<div class="h1">VIII. Tabla de Referencia Rápida — Costes de Vida</div>
+<table class="tbl"><thead><tr><th>Gasto cotidiano</th><th>Coste en PT</th></tr></thead><tbody>
+<tr><td>Comida básica (1 día, piso bajo)</td><td>1-3 PT</td></tr>
+<tr><td>Alojamiento estándar (1 noche, piso bajo)</td><td>5-15 PT</td></tr>
+<tr><td>Alojamiento de élite (1 noche, piso alto)</td><td>200+ PT</td></tr>
+<tr><td>Reparación de arma o armadura Común</td><td>10-50 PT</td></tr>
+<tr><td>Transporte entre pisos (canal oficial de Torre)</td><td>50-300 PT según distancia de Tramo</td></tr>
+<tr><td>Soborno menor a un guardia o funcionario</td><td>100-1.000 PT según el Tramo</td></tr>
+</tbody></table>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Guía del Dungeon Master, Libro II · Capítulo VII: Economía y Recompensas. El Capítulo VIII desarrolla la narración y el tono de la Torre: cómo interpretar a los PNJs canónicos, gestionar el tiempo entre pisos y construir arcos de campaña de 100 niveles.</p>
+</div>

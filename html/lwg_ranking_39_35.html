@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 39 al 35</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 39 → 35 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Genosha · Titanes · Elfos · Asgard</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo suma a Storm y Cíclope al consejo de Magneto en Genosha, presenta a Rea, Titánide y madre de los Doce Olímpicos —con una relación abiertamente rota con Kronos—, y a la Guardiana del Amanecer, comandante militar del Rey del Amanecer Eterno, en paralelo directo al General de las Raíces de la Reina de los Elfos Oscuros. Cierra con Baldur de Asgard, cuyo puesto en este registro coincide exactamente con el número que los propios archivos de Asgard le atribuyen. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 39 — STORM -->
+  <div class="rank-row" id="row39" onclick="toggleSheet('sheet39','row39')">
+    <div class="rn">39<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Storm</div>
+      <div class="row-title">«Ororo» · Consejo de Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · consejo de Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Control Climático</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 880</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet39" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #39 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Storm</h2>
+    <div class="char-epithet">«Ororo» · Consejo de Genosha</div>
+    <div class="char-quote">"Emma lee tu mente. Yo simplemente decido si el cielo sobre tu cabeza va a colaborar contigo hoy."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Miembro del consejo de Magneto</span><span class="ctag">PA: sin clasificar — Control Climático</span>
+      <span class="ctag">Venerada casi como figura religiosa antes de llegar a Genosha</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Storm se sienta en el consejo de Magneto junto a Emma Frost, aunque su estilo de liderazgo no podría ser más distinto: donde Emma negocia y calcula, Ororo simplemente actúa con una autoridad natural que ni siquiera ella misma parece buscar activamente. Su control sobre el clima —clasificado, como toda mutación de Genosha, como «Atributo: sin clasificar»— le permite alterar el entorno de un combate entero antes de que este realmente comience.</p>
+      <p>Antes de llegar a Genosha, en su mundo de origen, fue venerada casi como una deidad menor por comunidades que dependían de la lluvia que ella podía invocar. Esa experiencia moldea cómo ejerce autoridad ahora: nunca impone, pero rara vez necesita hacerlo —la gente tiende a seguir a quien puede, literalmente, cambiar el cielo.</p>
+      <p class="hl">Su puesto refleja poder de área devastador combinado con un peso político real dentro de Genosha, ligeramente por debajo del de Emma Frost por preferir la acción directa a la negociación prolongada.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.700</span><span><b>PA</b> 880</span>
+      <span><b>Mov.</b> 12 m / vuelo 33 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">⛈️ Tormenta Total</div>
+      <div class="ab-meta">Radio 30 m · PA: 55</div>
+      <div class="ab-desc"><b>9d10 eléctrico + 5d10 contundente</b> (granizo y viento). SAL CON CD 29 para mitad. El área queda con visibilidad reducida durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌪️ Tornado de Contención</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Un objetivo en 18 m queda Atrapado en un tornado vertical. SAL FUE CD 28 o queda Suspendido e Incapacitado durante 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✈️ Vuelo con el Viento</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Vuelo a 33 m mientras haya viento disponible (casi siempre, salvo en espacios completamente sellados).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌩️ Rayo Dirigido</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Alcance 45 m. <b>8d10 eléctrico</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Diadema de Enfoque Climático (Raro)</b> — mejora la precisión de sus efectos de área, reduciendo el riesgo de dañar a aliados</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Poder de área devastador y peso político real dentro de Genosha, ligeramente por debajo de Emma Frost en la jerarquía informal del consejo.</div>
+  </div>
+  </div>
+
+  <!-- 38 — REA -->
+  <div class="rank-row" id="row38" onclick="toggleSheet('sheet38','row38')">
+    <div class="rn">38<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rea</div>
+      <div class="row-title">«La Madre de los Doce» · Titánide, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titánide</span>
+        <span class="rtag rtag-pa">PA: Fertilidad Primordial / Montaña</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 800</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet38" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #38 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Rea</h2>
+    <div class="char-epithet">«La Madre de los Doce» · Titánide, sin gremio</div>
+    <div class="char-quote">"Kronos mató a un dios del mar sin dudarlo. Yo escondí a mis propios hijos de él para que no hiciera lo mismo con ellos. Que eso te diga todo lo que necesitas saber."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titánide</span><span class="ctag">Madre de los Doce Olímpicos</span><span class="ctag">PA: Fertilidad Primordial / Montaña</span>
+      <span class="ctag">Relación rota con Kronos</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Rea es Titánide, tan anterior a Olimpo como el propio Kronos, pero su historia dentro de la Torre ha tomado un camino radicalmente distinto al de su antiguo consorte. Fue ella quien, según el mito que Olimpo sigue reconociendo como fundacional, protegió a sus hijos —los futuros Doce Olímpicos— de Kronos, asegurando que sobrevivieran para eventualmente ocupar los tronos que hoy conocemos.</p>
+      <p>No pertenece a Olimpo formalmente, pero su relación con la mayoría de los Doce es de calidez genuina, especialmente con Zeus, Hera y Deméter. Con Kronos —contenido en algún lugar de la Torre bajo vigilancia de gremios mayores— no ha hablado, según los registros, en un tiempo que ella misma ha dejado de contar.</p>
+      <p class="hl">Su puesto refleja poder primordial de nivel Titán, sin la beligerancia activa de Kronos y sin el anclaje institucional de un gremio propio que el Buró pueda usar para clasificarla con mayor precisión.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 2.100</span><span><b>PA</b> 800</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⛰️ Refugio de la Montaña</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Crea una cueva o refugio de piedra sólida de hasta 12 m de diámetro en cuestión de segundos; suficientemente resistente para bloquear casi cualquier búsqueda mágica desde el exterior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌾 Bendición de la Fertilidad</div>
+      <div class="ab-meta">Radio 12 m · PA: 35</div>
+      <div class="ab-desc">Los aliados en el área regeneran <b>5d10 PG</b> y eliminan una condición de agotamiento.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦁 Guardianes de Piedra Viva</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Invoca 2 Guardianes de Piedra (CA 20, PG 160, ataque +14, 4d10+8 contundente) que protegen a un objetivo elegido.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico no mágico. Inmune a envejecimiento y enfermedad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Rea no ha portado objetos identificables desde que Olimpo tiene registro de su presencia en la Torre</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 38:</b> Poder primordial de nivel Titán sin la beligerancia activa de Kronos, y sin el anclaje institucional de un gremio propio que facilite al Buró una clasificación más precisa.</div>
+  </div>
+  </div>
+
+  <!-- 37 — CÍCLOPE -->
+  <div class="rank-row" id="row37" onclick="toggleSheet('sheet37','row37')">
+    <div class="rn">37<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Cíclope</div>
+      <div class="row-title">«Scott Summers» · Comandante de Campo de Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · comandante bajo Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Rayos de Fuerza</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.750</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet37" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #37 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Cíclope</h2>
+    <div class="char-epithet">«Scott Summers» · Comandante de Campo de Genosha</div>
+    <div class="char-quote">"Storm decide el clima. Emma decide la política. Yo decido dónde se para cada persona en el campo de batalla, y por qué eso importa más de lo que crees."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Comandante de Campo bajo Magneto</span><span class="ctag">PA: sin clasificar — Rayos de Fuerza</span>
+      <span class="ctag">Estratega militar disciplinado</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Cíclope comanda las fuerzas de campo de Genosha con una disciplina táctica que complementa, más que compite con, la autoridad política de Emma Frost y Storm dentro del consejo de Magneto. Su visión —literalmente, un rayo de fuerza concentrada que emana de sus ojos sin control salvo a través de una visera especial— es tan destructiva como precisa, capaz de derribar objetivos a gran distancia con un margen de error mínimo.</p>
+      <p>A diferencia de Wolverine, que actúa por cuenta propia, Cíclope opera siempre dentro de una cadena de mando clara, algo que Magneto valora especialmente en él: es la garantía de que, cuando Genosha necesita movilizar una fuerza organizada, hay alguien capaz de coordinarla sin fisuras.</p>
+      <p class="hl">Su puesto refleja poder ofensivo de precisión excepcional y disciplina de mando, ligeramente por debajo de Storm y Emma Frost en peso político directo dentro del consejo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.750</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">👁️ Rayo de Fuerza Óptico</div>
+      <div class="ab-meta">Línea 45 m · PA: 35</div>
+      <div class="ab-desc"><b>9d10 fuerza</b>. Puede ajustar la intensidad para no matar, reduciendo el daño a la mitad a voluntad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎯 Barrido de Fuerza</div>
+      <div class="ab-meta">Cono 24 m · PA: 45</div>
+      <div class="ab-desc"><b>7d10 fuerza</b>. SAL DES CD 27 para mitad. Todos los objetivos en el área quedan Derribados si fallan por 8 o más.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🥽 Visera de Contención</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Le permite controlar por completo su rayo óptico; sin ella, su visión es un rayo de fuerza incontrolable y constante.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📋 Mando de Campo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Los aliados de Genosha bajo su mando directo ganan +2 a golpear mientras sigan sus órdenes tácticas explícitas.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Visera de Cuarzo Rubí (Único)</b> — objeto personal irremplazable; sin ella no puede combatir con precisión</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Precisión ofensiva excepcional y disciplina de mando, ligeramente por debajo de Storm y Emma Frost en peso político dentro del consejo de Genosha.</div>
+  </div>
+  </div>
+
+  <!-- 36 — LA GUARDIANA DEL AMANECER -->
+  <div class="rank-row" id="row36" onclick="toggleSheet('sheet36','row36')">
+    <div class="rn">36<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">La Guardiana del Amanecer</div>
+      <div class="row-title">«La Espada del Rey» · Elfos</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos (Piso 34 — Bosque del Amanecer)</span>
+        <span class="rtag rtag-pa">PA: Luz de Guerra / Memoria Viva</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet36" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #36 · ALTO RANKER · ELFOS</span>
+    <h2 class="char-name">La Guardiana del Amanecer</h2>
+    <div class="char-epithet">«La Espada del Rey» · Elfos</div>
+    <div class="char-quote">"El General de las Raíces protege a su Reina desde la sombra. Yo protejo a mi Rey desde la primera luz. Ninguno de los dos necesitamos saber cuál método es mejor."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos</span><span class="ctag">Comandante militar del Rey del Amanecer Eterno</span><span class="ctag">PA: Luz de Guerra / Memoria Viva</span>
+      <span class="ctag">Paralelo directo del General de las Raíces</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Así como el General de las Raíces protege a la Reina de la Noche Sin Fin, la Guardiana del Amanecer cumple exactamente el mismo rol para el Rey del Amanecer Eterno —una simetría que ninguna de las dos cortes élficas ha comentado jamás abiertamente, pero que ambas conocen bien. Comanda a los guardianes del Bosque del Amanecer con una autoridad que solo el propio Rey supera.</p>
+      <p>Su vínculo con Vaelindra, la Archivista del Cruce, es de colaboración constante: la Guardiana defiende lo que Vaelindra registra, y ambas entienden que la seguridad del bloque élfico depende de que ninguna de sus funciones falle. Su luz de guerra —una variante marcial de la Primera Luz que el Rey emplea en su forma más pura— es capaz de cegar a un ejército entero antes de que este cruce la frontera del Piso 34.</p>
+      <p class="hl">Su puesto refleja poder militar de primer nivel, en paralelo casi exacto con el General de las Raíces, y limitado por las mismas razones estructurales que afectan a toda la corte del Amanecer Eterno.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.800</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Luz de Guerra del Alba</div>
+      <div class="ab-meta">Radio 18 m · PA: 45</div>
+      <div class="ab-desc"><b>8d10 radiante</b>. SAL CON CD 28 para mitad. Los objetivos que fallen quedan Cegados 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏹 Doble Disparo del Alba</div>
+      <div class="ab-meta">PA: 30 · 2 ataques</div>
+      <div class="ab-desc">Cada flecha: <b>6d10+DES perforante + 3d10 radiante</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌳 Voz de las Raíces del Amanecer</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede consultar la memoria de cualquier árbol del bosque del Rey para detectar amenazas antes de que se acerquen lo suficiente para atacar.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Autoridad de Campo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede movilizar a cualquier guardián del bosque del Rey sin necesidad de su autorización previa, siempre que la amenaza sea inmediata.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Arco Gemelo del Alba (Legendario)</b> — insignia de su cargo; solo puede empuñarlo quien el Rey reconozca como su Guardiana</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 34), en paralelo directo con el General de las Raíces (Puesto 46).</b> Poder militar de primer nivel, limitado por la misma opacidad estructural de toda corte élfica.</div>
+  </div>
+  </div>
+
+  <!-- 35 — BALDUR -->
+  <div class="rank-row" id="row35" onclick="toggleSheet('sheet35','row35')">
+    <div class="rn">35<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Baldur</div>
+      <div class="row-title">«El Amado de Asgard» · Hijo de Odín</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Luz / Invulnerabilidad Jurada</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet35" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #35 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Baldur</h2>
+    <div class="char-epithet">«El Amado de Asgard» · Hijo de Odín</div>
+    <div class="char-quote">"Toda Asgard juró que nada podría herirme. Toda Asgard, salvo una cosa que nadie pensó en preguntar."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Hijo de Odín</span><span class="ctag">PA: Luz / Invulnerabilidad Jurada</span>
+      <span class="ctag">El más querido de todo Asgard</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Baldur es, sin discusión posible dentro de Asgard, el más querido de todos sus habitantes —tan amado que Frigg, según el mito que Asgard sigue reconociendo como fundacional, hizo jurar a casi todas las cosas del mundo que jamás le harían daño. Esa invulnerabilidad casi absoluta, sumada a su propia luz y carisma naturales, lo convierte en un símbolo de estabilidad que el propio Odín cultiva deliberadamente.</p>
+      <p>Su relación con Loki es cordial en la superficie, aunque una tensión antigua persiste bajo ella —una tensión que Loki nunca ha explicado del todo y que Baldur prefiere no forzar. Su relación con Thor es de hermandad genuina, sin la rivalidad que a veces existe entre herederos al mismo trono.</p>
+      <p class="hl">Su puesto en este registro coincide, de forma poco habitual, exactamente con el número que los propios archivos internos de Asgard le asignan —una rareza estadística que el Buró atribuye a la estabilidad casi perfecta de su reputación, que no varía de una evaluación a otra.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.700</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 15 m / vuelo 24 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">46</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">✨ Juramento del Mundo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a daño físico convencional (cortante, contundente, perforante) de origen no mágico. Vulnerable únicamente a daño de fuentes que "nadie pensó en jurar" — a discreción del DJ, algo tan improbable como para justificar la excepción narrativamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Resplandor del Amado</div>
+      <div class="ab-meta">Radio 15 m · PA: 35</div>
+      <div class="ab-desc"><b>7d10 radiante</b>. Los aliados en el área ganan +2 a golpear mientras dure el resplandor (1 ronda).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Carisma que Detiene Guerras</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Puede intentar detener un combate en curso mediante negociación directa. SAL CAR del oponente CD 26 o accede a una tregua temporal.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Golpe Luminoso</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc"><b>7d10+FUE radiante</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Baldur no necesita armadura ni armas convencionales dado su Juramento del Mundo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 35:</b> Invulnerabilidad casi absoluta y carisma de primer nivel dentro de Asgard. Su número de puesto coincide exactamente con el que los archivos internos de Asgard le atribuyen — coincidencia que el Buró documenta sin explicación adicional.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 39 al 35 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Treinta y cuatro nombres restantes antes del Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

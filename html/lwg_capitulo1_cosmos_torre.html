@@ -1,0 +1,505 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body, .book-root {
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.book-root {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+/* ── Chapter header ── */
+.chapter-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  margin-bottom: 0.4rem;
+}
+
+.chapter-number {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7F77DD;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-title {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+  margin-bottom: 0.3rem;
+}
+
+.chapter-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
+  margin-bottom: 1.5rem;
+}
+
+.divider-ornament {
+  text-align: center;
+  font-size: 18px;
+  color: #7F77DD;
+  margin: 1.2rem 0;
+  letter-spacing: 0.4em;
+}
+
+.chapter-intro {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+}
+
+/* ── Section headings ── */
+.section-h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #3C3489;
+  border-bottom: 1.5px solid #AFA9EC;
+  padding-bottom: 6px;
+  margin: 2.5rem 0 1rem;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .section-h1 { color: #CECBF6; border-bottom-color: #534AB7; }
+  .chapter-number { color: #AFA9EC; }
+  .divider-ornament { color: #AFA9EC; }
+}
+
+.section-h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 1.8rem 0 0.6rem;
+}
+
+/* ── Body text ── */
+.prose p { margin-bottom: 0.9rem; }
+
+.prose p:first-of-type::first-letter {
+  font-family: 'Cinzel', serif;
+  font-size: 3em;
+  font-weight: 700;
+  line-height: 0.8;
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  color: #7F77DD;
+}
+
+@media (prefers-color-scheme: dark) {
+  .prose p:first-of-type::first-letter { color: #AFA9EC; }
+}
+
+/* ── Sidebar / quote block (D&D style read-aloud) ── */
+.read-aloud {
+  background: var(--color-background-secondary);
+  border-left: 3px solid #7F77DD;
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  padding: 0.9rem 1.2rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ── Rule box ── */
+.rule-box {
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  background: var(--color-background-primary);
+}
+
+.rule-box-title {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #534AB7;
+  margin-bottom: 0.6rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rule-box-title { color: #CECBF6; }
+}
+
+.rule-box p { font-size: 14.5px; margin-bottom: 0.5rem; color: var(--color-text-primary); }
+.rule-box p:last-child { margin-bottom: 0; }
+
+/* ── Tier table ── */
+.tier-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 1rem 0; }
+.tier-table th {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: #EEEDFE;
+  color: #3C3489;
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid #AFA9EC;
+}
+@media (prefers-color-scheme: dark) {
+  .tier-table th { background: #26215C; color: #CECBF6; border-bottom-color: #534AB7; }
+  .tier-table tr:nth-child(even) td { background: #1a1a2e; }
+}
+.tier-table td { padding: 7px 12px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: top; }
+.tier-table tr:nth-child(even) td { background: var(--color-background-secondary); }
+.tier-table .tier-name { font-family: 'Cinzel', serif; font-weight: 600; font-size: 12.5px; }
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.05em;
+}
+.tag-purple { background: #EEEDFE; color: #3C3489; }
+.tag-teal   { background: #E1F5EE; color: #0F6E56; }
+.tag-amber  { background: #FAEEDA; color: #854F0B; }
+.tag-coral  { background: #FAECE7; color: #993C1D; }
+.tag-pink   { background: #FBEAF0; color: #993556; }
+@media (prefers-color-scheme: dark) {
+  .tag-purple { background: #26215C; color: #CECBF6; }
+  .tag-teal   { background: #04342C; color: #9FE1CB; }
+  .tag-amber  { background: #412402; color: #FAC775; }
+  .tag-coral  { background: #4A1B0C; color: #F5C4B3; }
+  .tag-pink   { background: #4B1528; color: #F4C0D1; }
+}
+
+/* ── Cosmos diagram ── */
+.cosmos-diagram {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  border: 0.5px solid var(--color-border-tertiary);
+  overflow: hidden;
+  margin: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Footer note ── */
+.footnote {
+  font-size: 12.5px;
+  color: var(--color-text-tertiary);
+  border-top: 0.5px solid var(--color-border-tertiary);
+  margin-top: 3rem;
+  padding-top: 0.8rem;
+  font-style: italic;
+}
+</style>
+
+<h2 class="sr-only">Capítulo I: El Cosmos y la Torre — Manual del Jugador de Leveling with the Gods para D&D</h2>
+
+<div class="book-root">
+
+  <p class="chapter-eyebrow">Manual del Jugador · Libro I</p>
+  <p class="chapter-number">Capítulo I</p>
+  <h1 class="chapter-title">El Cosmos y la Torre</h1>
+  <p class="chapter-subtitle">La estructura del universo y las leyes que lo gobiernan</p>
+  <div class="divider-ornament">✦ ✦ ✦</div>
+
+  <p class="chapter-intro">"Existen aquellos que se llaman a sí mismos dioses dentro de la Torre. El Grande Sabio, Igual al Cielo. Los tres hermanos del Olimpo. Los señores del Asgard. Todos ellos se proclaman dioses, y quizás lo son. Pero ninguno de ellos puede siquiera rozar el verdadero poder que acecha en el Vacío exterior."<br><br>— Kim YuWon, Ranker, Piso 100</p>
+
+  <!-- ═══════════════════════════════ SECCIÓN 1 ═══════════════════════════════ -->
+  <h2 class="section-h1">I. El Tejido del Universo</h2>
+
+  <div class="prose">
+    <p>El universo de <em>Leveling with the Gods</em> no es un plano único ni una esfera de reinos flotantes. Es una arquitectura cósmica precisa, ordenada por fuerzas cuya naturaleza los mortales apenas comprenden. Antes de que cualquier Jugador pise el primer piso de la Torre, el Dungeon Master debe conocer esta arquitectura en su totalidad, pues es la ley de hierro sobre la que descansa toda campaña.</p>
+
+    <p>El cosmos se divide en tres capas fundamentales: el <strong>Vacío Exterior</strong>, la <strong>Torre</strong> y los <strong>Mundos de Origen</strong>. Todo lo que existe —dioses, monstruos, héroes y mortales— ocupa uno de estos tres espacios. Y el equilibrio entre ellos es, en última instancia, lo que cada campaña, consciente o inconscientemente, defiende o amenaza.</p>
+  </div>
+
+  <!-- DIAGRAMA COSMOS SVG -->
+  <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;margin:1.5rem 0;border-radius:12px;border:0.5px solid var(--color-border-tertiary);display:block;" role="img" aria-label="Diagrama de las tres capas del cosmos: Vacío Exterior, la Torre y los Mundos de Origen">
+    <title>El Cosmos — Tres Capas</title>
+    <defs>
+      <radialGradient id="voidBg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#1a1040"/>
+        <stop offset="100%" stop-color="#080514"/>
+      </radialGradient>
+    </defs>
+    <!-- Fondo vacío -->
+    <rect width="680" height="300" fill="url(#voidBg)"/>
+    <!-- Estrellas -->
+    <circle cx="40" cy="30" r="1" fill="#ffffff" opacity="0.4"/>
+    <circle cx="110" cy="55" r="1.2" fill="#ffffff" opacity="0.3"/>
+    <circle cx="600" cy="25" r="1" fill="#ffffff" opacity="0.5"/>
+    <circle cx="650" cy="80" r="0.8" fill="#ffffff" opacity="0.3"/>
+    <circle cx="30" cy="180" r="1" fill="#ffffff" opacity="0.4"/>
+    <circle cx="655" cy="200" r="1.2" fill="#ffffff" opacity="0.3"/>
+    <circle cx="70" cy="260" r="0.9" fill="#ffffff" opacity="0.5"/>
+    <circle cx="620" cy="270" r="1" fill="#ffffff" opacity="0.4"/>
+    <circle cx="160" cy="20" r="0.7" fill="#ffffff" opacity="0.3"/>
+    <circle cx="520" cy="40" r="1" fill="#ffffff" opacity="0.4"/>
+    <!-- Tentáculos sugeridos del Vacío -->
+    <path d="M 0 80 Q 60 120 20 180" stroke="#534AB7" stroke-width="0.8" fill="none" opacity="0.4"/>
+    <path d="M 680 60 Q 620 110 660 170" stroke="#534AB7" stroke-width="0.8" fill="none" opacity="0.4"/>
+    <path d="M 100 300 Q 130 240 80 200" stroke="#534AB7" stroke-width="0.6" fill="none" opacity="0.3"/>
+    <path d="M 580 300 Q 550 250 600 210" stroke="#534AB7" stroke-width="0.6" fill="none" opacity="0.3"/>
+
+    <!-- TORRE central -->
+    <rect x="290" y="20" width="100" height="260" rx="6" fill="#1D1840" stroke="#7F77DD" stroke-width="1.2"/>
+    <!-- Pisos de la Torre (líneas) -->
+    <line x1="290" y1="46" x2="390" y2="46" stroke="#534AB7" stroke-width="0.4" opacity="0.6"/>
+    <line x1="290" y1="72" x2="390" y2="72" stroke="#534AB7" stroke-width="0.4" opacity="0.6"/>
+    <line x1="290" y1="98" x2="390" y2="98" stroke="#534AB7" stroke-width="0.4" opacity="0.6"/>
+    <line x1="290" y1="124" x2="390" y2="124" stroke="#534AB7" stroke-width="0.4" opacity="0.6"/>
+    <line x1="290" y1="150" x2="390" y2="150" stroke="#534AB7" stroke-width="0.5" opacity="0.8"/>
+    <line x1="290" y1="176" x2="390" y2="176" stroke="#534AB7" stroke-width="0.4" opacity="0.6"/>
+    <line x1="290" y1="202" x2="390" y2="202" stroke="#534AB7" stroke-width="0.4" opacity="0.6"/>
+    <line x1="290" y1="228" x2="390" y2="228" stroke="#534AB7" stroke-width="0.4" opacity="0.6"/>
+    <!-- Etiquetas pisos Torre -->
+    <text x="340" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#CECBF6" font-style="italic">Piso 100 — Techo</text>
+    <text x="340" y="160" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#AFA9EC">Piso 50</text>
+    <text x="340" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#CECBF6" font-style="italic">Piso 1 — Tutorial</text>
+    <!-- Título Torre -->
+    <text x="340" y="13" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#7F77DD" font-weight="bold" letter-spacing="1">LA TORRE</text>
+
+    <!-- MUNDOS DE ORIGEN — izquierda -->
+    <ellipse cx="130" cy="220" rx="80" ry="50" fill="#0a1a0a" stroke="#1D9E75" stroke-width="0.8" opacity="0.9"/>
+    <text x="130" y="215" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#5DCAA5">Mundos</text>
+    <text x="130" y="228" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#5DCAA5">de Origen</text>
+    <text x="130" y="245" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#1D9E75" font-style="italic">Tierra y otros mundos</text>
+    <!-- Flecha Mundos → Torre -->
+    <path d="M 210 210 Q 250 195 289 200" stroke="#1D9E75" stroke-width="1" fill="none" marker-end="url(#arrowGreen)" opacity="0.7"/>
+    <text x="247" y="192" font-family="Georgia,serif" font-size="7" fill="#5DCAA5" font-style="italic">convocados</text>
+
+    <!-- OUTER REALM — derecha -->
+    <ellipse cx="555" cy="80" rx="90" ry="55" fill="#1a0505" stroke="#D85A30" stroke-width="0.8" opacity="0.9"/>
+    <text x="555" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#F0997B">El Otro Reino</text>
+    <text x="555" y="85" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#F0997B">(Vacío Exterior)</text>
+    <text x="555" y="100" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#D85A30" font-style="italic">Dioses Exteriores</text>
+    <!-- Flecha Vacío → Torre (amenaza) -->
+    <path d="M 464 85 Q 430 90 391 110" stroke="#D85A30" stroke-width="1.2" fill="none" stroke-dasharray="4,3" opacity="0.7"/>
+    <text x="418" y="82" font-family="Georgia,serif" font-size="7" fill="#F0997B" font-style="italic">amenaza</text>
+
+    <!-- ADMINISTRADORES — barra superior Torre -->
+    <rect x="310" y="22" width="60" height="16" rx="3" fill="#26215C" stroke="#7F77DD" stroke-width="0.8"/>
+    <text x="340" y="33" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#CECBF6">Administradores</text>
+
+    <!-- Leyenda -->
+    <rect x="10" y="10" width="8" height="8" rx="1" fill="#1D9E75"/>
+    <text x="22" y="18" font-family="Georgia,serif" font-size="7.5" fill="#9FE1CB">Mundos mortales</text>
+    <rect x="10" y="22" width="8" height="8" rx="1" fill="#D85A30"/>
+    <text x="22" y="30" font-family="Georgia,serif" font-size="7.5" fill="#F0997B">Vacío / Amenaza</text>
+    <rect x="10" y="34" width="8" height="8" rx="1" fill="#7F77DD"/>
+    <text x="22" y="42" font-family="Georgia,serif" font-size="7.5" fill="#CECBF6">La Torre</text>
+  </svg>
+
+  <!-- ═══════════════════════════════ SECCIÓN 2 ═══════════════════════════════ -->
+  <h2 class="section-h1">II. El Vacío Exterior y el Otro Reino</h2>
+
+  <div class="prose">
+    <p>Más allá del Techo de la Torre existe el <strong>Vacío Exterior</strong>, también llamado el Otro Reino. No es un lugar al que se viaje deliberadamente; es la frontera donde la realidad ordenada deja de existir. Aquí moran los <em>Dioses Exteriores</em>: entidades de poder inconmensurable, indiferentes a la existencia de la Torre y de cuanto hay en ella.</p>
+
+    <p>Los Dioses Exteriores no poseen forma, motivación ni filosofía comprensible. Son fuerzas cósmicas cuya mera presencia corroe la realidad. El más conocido en los registros de la Torre es el llamado <em>Caos Insensato</em>, aunque los Administradores advierten que usar ese nombre en voz alta puede atraer atención indeseada. Los Rankers de mayor rango saben la verdad que los demás ignoran: incluso los más poderosos dioses dentro de la Torre —Zeus, Odín, Brahma— son mortales ante las entidades del Vacío.</p>
+  </div>
+
+  <div class="read-aloud">
+    "Hay dioses en la Torre. Muchos de ellos. Y hay algo fuera de la Torre que haría que todos esos dioses parecieran niños asustados en la oscuridad." — Registros de un Administrador, clasificación Sigma
+  </div>
+
+  <div class="rule-box">
+    <p class="rule-box-title">Regla del DM — El Vacío en campaña</p>
+    <p>El Vacío Exterior es el antagonista cósmico último. Los DM no deben usarlo como enemigo directo salvo en campañas de nivel máximo (Pisos 90–100). Antes de ese umbral, los Dioses Exteriores deben sentirse como una presencia, no como un encuentro. Un tentáculo que aparece brevemente, una transmisión corrompida en el Kit de Jugador, rumores que ningún Ranker quiere confirmar.</p>
+    <p>Un Dios Exterior como encuentro directo equivale a una Categoría de Desafío sin número. No se vencen: se escapan, se contienen, o se negocia con ellos a un coste terrible.</p>
+  </div>
+
+  <!-- ═══════════════════════════════ SECCIÓN 3 ═══════════════════════════════ -->
+  <h2 class="section-h1">III. Los Mundos de Origen</h2>
+
+  <div class="prose">
+    <p>La Torre no construye sus propios Jugadores: los recluta. Cuando la Torre desciende sobre un mundo —un planeta, una dimensión, un universo— sus habitantes son convocados a participar en el Tutorial. Este proceso ocurre sin previo aviso y sin consentimiento. Un día el mundo existe bajo sus propias leyes; al día siguiente, la Torre aparece en el horizonte y sus puertas se abren.</p>
+
+    <p>Los mundos de origen más conocidos en los registros de la Torre son la <strong>Tierra</strong> (el mundo del que procede Kim YuWon), así como los mundos míticos de los que emergieron originalmente las grandes facciones. Sin embargo, en términos de juego, cada mesa de D&D puede establecer su propio mundo de origen: puede ser un mundo de fantasía clásica, un mundo sci-fi, o incluso el mundo real. La Torre los acepta a todos por igual.</p>
+  </div>
+
+  <!-- ═══════════════════════════════ SECCIÓN 4 ═══════════════════════════════ -->
+  <h2 class="section-h1">IV. La Torre — Estructura y Leyes</h2>
+
+  <div class="prose">
+    <p>La Torre es el escenario central. No es un edificio en el sentido convencional: es una estructura cósmica de proporciones que superan el tamaño de la Tierra varias veces. Cada uno de sus cien pisos alberga un mundo completo —continentes, océanos, civilizaciones, ecosistemas— gobernado por sus propias condiciones y sus propias pruebas.</p>
+  </div>
+
+  <h3 class="section-h2">Los Administradores</h3>
+  <div class="prose">
+    <p>La Torre no es caótica. Está gobernada por los <strong>Administradores</strong>, entidades de naturaleza desconocida que hacen cumplir las Leyes de la Torre. Un Administrador puede intervenir en cualquier piso, en cualquier momento, si las leyes son violadas. No tienen bandos ni favoritismos. No pueden ser sobornados ni derrotados mediante combate convencional. Son la Torre hecha voluntad.</p>
+  </div>
+
+  <div class="rule-box">
+    <p class="rule-box-title">Las Leyes Fundamentales de la Torre</p>
+    <p><strong>Ley de Penalización:</strong> Un Jugador o Ranker de piso superior que use poder excesivo en un piso inferior recibe una Penalización. La escala de Penalización va de restricción de poderes hasta intervención directa de un Administrador.</p>
+    <p><strong>Ley de Prueba:</strong> Cada piso tiene una Prueba. Un Jugador no puede avanzar al siguiente piso sin superar la Prueba del piso actual. Esta ley no tiene excepciones conocidas.</p>
+    <p><strong>Ley de Rango:</strong> Todo ser en la Torre tiene un Rango. El Rango no es solo un número: es reconocimiento, poder legal y posición social. Los Rankers no deben atacar Jugadores sin provocación; hacerlo invoca la Penalización automáticamente.</p>
+    <p><strong>Ley de Protección de Pisos Inferiores:</strong> Los pisos bajos son el semillero del futuro de la Torre. Destruirlos equivale a atacar la Torre misma. Los Administradores protegen esta ley con especial rigor.</p>
+  </div>
+
+  <!-- ═══════════════════════════════ SECCIÓN 5 ═══════════════════════════════ -->
+  <h2 class="section-h1">V. Estructura de los Pisos — Los Cinco Tramos</h2>
+
+  <div class="prose">
+    <p>Los cien pisos de la Torre no son iguales entre sí. Se agrupan en cinco <strong>Tramos</strong>, cada uno con características propias en cuanto a poder, peligro y estatus social de sus habitantes. Todo personaje jugador comienza su ascenso desde el Tramo Primero, el Tutorial, y avanza hacia arriba a medida que gana niveles.</p>
+  </div>
+
+  <table class="tier-table">
+    <thead>
+      <tr>
+        <th>Tramo</th>
+        <th>Pisos</th>
+        <th>Nivel D&D</th>
+        <th>Estatus</th>
+        <th>Descripción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tier-name">Primero<br><span class="tag tag-teal">Tutorial</span></td>
+        <td>1–10</td>
+        <td>Nv. 1–20</td>
+        <td>Jugador</td>
+        <td>El bautismo de fuego. La mayoría no llega al Piso 10. Aquí las reglas de la Torre son absolutas y los Administradores vigilan de cerca.</td>
+      </tr>
+      <tr>
+        <td class="tier-name">Segundo<br><span class="tag tag-purple">Ascendente</span></td>
+        <td>11–39</td>
+        <td>Nv. 21–50</td>
+        <td>Jugador</td>
+        <td>Pisos de exploración y facción. Los Gremios comienzan a reclutar. Las pruebas requieren cooperación y estrategia. La magia divina se vuelve accesible.</td>
+      </tr>
+      <tr>
+        <td class="tier-name">Tercero<br><span class="tag tag-amber">Alto</span></td>
+        <td>40–59</td>
+        <td>Nv. 51–70</td>
+        <td>Reserva Ranker</td>
+        <td>Los reinos de los Gremios poderosos. Asgard, el Reino Celestial y otros dominios empiezan aquí. Los Jugadores de este tramo son llamados Reserva-Ranker.</td>
+      </tr>
+      <tr>
+        <td class="tier-name">Cuarto<br><span class="tag tag-coral">Ranker</span></td>
+        <td>60–99</td>
+        <td>Nv. 71–95</td>
+        <td>Ranker</td>
+        <td>El dominio de los Semi-Dioses. Haber alcanzado el Piso 60 ya convierte a un ser en leyenda. Los grandes Gremios gobiernan aquí. La Divinidad comienza a manifestarse.</td>
+      </tr>
+      <tr>
+        <td class="tier-name">Quinto<br><span class="tag tag-pink">Cumbre</span></td>
+        <td>100</td>
+        <td>Nv. 96–100</td>
+        <td>Alto Ranker</td>
+        <td>El Techo de la Torre. Solo los seres que han forjado un Mito alcanzan este piso. Aquí se obtiene la Divinidad completa y el acceso al Otro Reino.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════════════════════════════ SECCIÓN 6 ═══════════════════════════════ -->
+  <h2 class="section-h1">VI. El Sistema de Niveles — Niveles 1 al 100</h2>
+
+  <div class="prose">
+    <p>En este juego, el nivel máximo de un personaje es el <strong>100</strong>, no el 20 del D&D estándar. Cada nivel representa no solo crecimiento en poder, sino también en estatus, reconocimiento y presencia mítica dentro de la Torre.</p>
+    <p>La progresión se divide en bloques de veinte niveles que corresponden a los cinco Tramos. El ritmo de avance de nivel es deliberadamente más lento que en D&D estándar: un personaje que llega al nivel 50 ya es un ser fuera de lo ordinario, y uno que toca el nivel 100 es, por definición, divino.</p>
+  </div>
+
+  <div class="rule-box">
+    <p class="rule-box-title">Regla especial — La Estadística de Divinidad</p>
+    <p>La <strong>Divinidad</strong> es una séptima estadística exclusiva de este sistema, junto a FUE, DES, CON, INT, SAB y CAR. No se obtiene simplemente por alcanzar el nivel 100: se obtiene al <em>superar el Piso 100</em>, la prueba definitiva de la Torre.</p>
+    <p>Un personaje puede estar en el nivel 100 sin poseer Divinidad. La Divinidad es la recompensa de la Prueba del Piso 100, no de acumular experiencia suficiente. Es posible alcanzar el nivel 100 a través del combate, el estudio y el poder, pero la Divinidad solo la otorga la Torre al Jugador que supera su cumbre.</p>
+    <p>La Divinidad comienza en 0 y puede crecer hasta 20 a lo largo del juego posterior al Piso 100. Actúa como modificador en tiradas de percepción cósmica, resistencia a los Dioses Exteriores y en la manifestación de Poderes Míticos.</p>
+  </div>
+
+  <!-- ═══════════════════════════════ SECCIÓN 7 ═══════════════════════════════ -->
+  <h2 class="section-h1">VII. Los Reinos dentro de la Torre — Guía para el DM</h2>
+
+  <div class="prose">
+    <p>Uno de los principios fundamentales de este sistema es que cada DM construye su propia Torre. La novela establece los pilares —los Tramos, las Leyes, el Vacío, los Administradores— pero los mundos específicos de cada piso son territorio del DM. Esta sección establece la <strong>arquitectura canónica</strong> que toda Torre debe respetar, y las <strong>zonas de creación libre</strong> donde el DM tiene carta blanca.</p>
+  </div>
+
+  <h3 class="section-h2">Lo que toda Torre debe tener (canónico)</h3>
+  <div class="rule-box">
+    <p class="rule-box-title">Elementos Canónicos Inamovibles</p>
+    <p>· Un <strong>Tutorial</strong> en el Piso 1 gestionado por un Administrador. La prueba del Piso 1 debe ser superada individualmente o en grupo reducido; es el filtro que elimina a los no aptos.</p>
+    <p>· Cada <strong>décimo piso</strong> (10, 20, 30…) tiene una prueba de mayor dificultad y recompensas proporcionalmente mayores. El Piso 50 y el Piso 100 son los dos umbrales de mayor importancia cósmica.</p>
+    <p>· Existen al menos <strong>tres Grandes Gremios</strong> con dominio sobre varios pisos del Tramo Alto y del Tramo Ranker. Estos Gremios tienen conflictos entre sí y constituyen el entramado político de la Torre.</p>
+    <p>· El <strong>Piso 100</strong> no es un mundo habitable: es la Prueba Final, un espacio fuera del tiempo donde el Jugador afronta una manifestación de la voluntad de la Torre.</p>
+    <p>· El <strong>Kit de Jugador</strong> existe en toda Torre: es el objeto que registra estadísticas, otorga misiones y permite comunicación dentro del mismo piso.</p>
+  </div>
+
+  <h3 class="section-h2">Lo que el DM puede crear libremente</h3>
+  <div class="rule-box">
+    <p class="rule-box-title">Zonas de Creación Libre</p>
+    <p>· El <strong>mundo específico de cada piso</strong>: geografía, fauna, civilizaciones, clima, magia local y estética. El Piso 10 canónico es el Reino Marcial; en tu Torre puede ser un archipiélago de islas flotantes o una ciudad subterránea.</p>
+    <p>· El <strong>contenido exacto de cada Prueba</strong>: las pruebas pueden ser combates, enigmas, diplomacia, exploración o cualquier combinación. Solo el esquema general (superar el piso para avanzar) es obligatorio.</p>
+    <p>· Los <strong>Grandes Gremios</strong> de tu Torre: puedes usar los canónicos (Olimpo, Asgard, Reino Celestial) o crear los tuyos propios con sus propias mitologías. Lo importante es que al menos uno de ellos sea aliado potencial y otro sea antagonista probable.</p>
+    <p>· Las <strong>razas nativas</strong> de cada piso: la Torre llama a criaturas de innumerables mundos. Los Residentes nativos de un piso no son Jugadores; son parte del mundo del piso.</p>
+    <p>· El <strong>Mundo de Origen</strong> de los personajes jugadores: puede ser la Tierra, un reino de fantasía, o cualquier mundo que el grupo decida. La Torre convoca sin distinción de origen.</p>
+  </div>
+
+  <!-- ═══════════════════════════════ SECCIÓN 8 ═══════════════════════════════ -->
+  <h2 class="section-h1">VIII. Ejemplo de Torre — La Torre Canónica</h2>
+
+  <div class="prose">
+    <p>A continuación se ofrece una referencia rápida de los pisos canónicos conocidos de la novela. El DM puede usarlos como base de su Torre o adaptarlos libremente. Los pisos no mencionados son oportunidades de creación.</p>
+  </div>
+
+  <table class="tier-table">
+    <thead>
+      <tr><th>Piso(s)</th><th>Nombre / Mundo</th><th>Característica principal</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>El Tutorial</td><td>Mundo vasto de exploración y supervivencia. Prueba diseñada por el Administrador.</td></tr>
+      <tr><td>10</td><td>El Reino Marcial</td><td>Continente de artes marciales. La prueba es elegir una escuela y superarla.</td></tr>
+      <tr><td>50</td><td>El Reino Celestial</td><td>Piso sagrado, dominio de los Tres Tesoros. Centro político del tramo alto.</td></tr>
+      <tr><td>60–65</td><td>Asgard</td><td>El reino más populoso. Cinco pisos gobernados por el Gremio de Asgard bajo Odín.</td></tr>
+      <tr><td>Varios</td><td>Olimpo</td><td>Gremio de los tres hermanos: Zeus, Poseidón, Hades. Uno de los más influyentes.</td></tr>
+      <tr><td>100</td><td>El Techo</td><td>La Prueba Final. Superar este piso otorga el título de Ranker y desbloquea la Divinidad.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="divider-ornament" style="margin-top:2.5rem;">✦ ✦ ✦</div>
+
+  <p class="footnote">
+    <em>Leveling with the Gods</em> — Manual del Jugador, Libro I · Capítulo I: El Cosmos y la Torre.<br>
+    Este documento es material de referencia para Dungeon Masters y jugadores. El contenido es compatible con las reglas de D&D 2024 y está diseñado para escalar con el sistema de 100 niveles descrito en este capítulo. Las reglas de los Grandes Gremios, el Sistema de Estadísticas de la Torre y las Razas Jugables se desarrollan en capítulos posteriores.
+  </p>
+
+</div>

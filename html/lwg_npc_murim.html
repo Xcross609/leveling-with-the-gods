@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Murim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Murim <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISOS 23-32 · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">10 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles de Murim: los que ya tienen ficha en el Buró de Clasificación y los que aparecen en la trama sin estar rankeados. Las fichas de los Rankers se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. Haz clic en cualquier entrada para desplegar la ficha completa.
+  <br><br><i>⚠️ Aviso de continuidad: el registro contiene dos nombres muy similares — <b>Pung Baeklim</b> (puesto 78, «Señor Celestial del Puño», uno de los Cuatro Señores Celestiales según la propia cita de El Demonio Celestial) y <b>Poong Baek-Rim</b> (puesto 97, «El Rey del Puño», descrito como «Kwon Cheonju del Culto»). Ambos representan un maestro de puño del mismo Culto con nombres casi idénticos — podría ser una variante de romanización del mismo personaje escrita en dos sesiones distintas, o dos maestros de puño diferentes dentro de la jerarquía del Culto. Los mantengo como dos fichas separadas tal cual constan en sus registros de origen, pero XCross puede indicarme si hay que fusionarlos o diferenciarlos mejor.</i>
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> Murim ocupa los Pisos 23 al 32 y está dividido entre dos estructuras de poder rivales que comparten el mismo territorio: la Alianza Marcial, que habla El Señor de Guerra de Murim, y el Culto del Demonio Celestial, fundado generaciones atrás por El Demonio Celestial —cuyo Qi fundacional es la fuente original de toda técnica del Culto. La Familia Namgoong, con Namgoong Jinwoon como patriarca, opera con relativa independencia de ambas facciones. Los Cuatro Señores Celestiales del Culto (Shin Mugeuk, Pung Baeklim, y otros aún sin ficha propia) y los Cuatro Grandes Maestros de las escuelas independientes (La Montaña, El Viento, El Delta, El Susurro) completan la jerarquía marcial visible del bloque.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row" id="row33" onclick="toggleSheet('sheet33','row33')">
+    <div class="rn">33<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Señor de Guerra de Murim</div>
+      <div class="row-title">«El que Habla por Todos los Clanes» · Alianza Marcial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Alianza Marcial</span>
+        <span class="rtag rtag-pa">PA: Qi / Autoridad de Alianza</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 820</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet33" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #33 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">El Señor de Guerra de Murim</h2>
+    <div class="char-epithet">«El que Habla por Todos los Clanes» · Alianza Marcial</div>
+    <div class="char-quote">"Cuatro escuelas, un Culto, y clanes que no aceptan mandato de nadie. Aun así, cuando Murim habla con Olimpo, habla con mi voz. Que eso te diga lo difícil que fue llegar aquí."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Señor de Guerra de la Alianza Marcial</span><span class="ctag">PA: Qi / Autoridad de Alianza</span>
+      <span class="ctag">Shin Mugeuk es su candidato a sucesor no oficial</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Por encima de las cuatro escuelas de clanes y del Culto Divino del Demonio Celestial está el Señor de Guerra de la Alianza Marcial, el único cargo capaz de unificar —al menos formalmente— la voz de todo Murim frente al resto de los grandes gremios de la Torre. No es necesariamente el combatiente más fuerte del bloque marcial en un instante dado, pero sí quien ha demostrado la capacidad de mantener unidos a clanes que, por naturaleza, prefieren no responder ante nadie.</p>
+      <p>Es un secreto a voces dentro de Murim que Shin Mugeuk, Primero de los Cuatro Señores Celestiales, es el candidato con más apoyo para heredar el cargo cuando el actual Señor de Guerra decida —o se vea obligado a— dejarlo. El actual titular lo sabe, y hasta ahora no ha mostrado ninguna prisa por acelerar esa transición.</p>
+      <p class="hl">Su puesto refleja poder de combate sólido, respaldado por una autoridad unificadora sobre todo el bloque marcial que ningún Gran Maestro de escuela individual posee por sí solo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.950</span><span><b>PA</b> 820</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Qi de la Alianza Unida</div>
+      <div class="ab-meta">Radio 24 m · Pasiva</div>
+      <div class="ab-desc">Cualquier Ranker de Murim aliado en el área gana +2 a golpear y +2 en salvaciones mientras el Señor de Guerra permanezca consciente en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Técnica de las Cuatro Escuelas</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Combina elementos de la Roca, el Viento, los Dos Ríos y el Susurro en un solo golpe: <b>9d10+FUE de tipo variable (elige uno por impacto)</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad de Alianza</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede convocar formalmente a representantes de cualquier clan o escuela de Murim para una asamblea de emergencia; ningún clan reconocido puede negarse sin romper el pacto de la Alianza.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Veterano de Mil Combates</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en salvaciones contra miedo y desmoralización. Nunca pierde la iniciativa por sorpresa.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sello del Señor de Guerra (Legendario)</b> — insignia del cargo; se transmite formalmente al sucesor reconocido por la Alianza</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook.</b> Autoridad unificadora sobre todo el bloque marcial de Murim, cargo que Shin Mugeuk (Puesto 88) aspira a heredar sin que exista todavía una fecha de transición confirmada.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row7" onclick="toggleSheet('sheet7','row7')">
+    <div class="rn">7<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">El Demonio Celestial</div>
+      <div class="row-title">«El Fundador del Culto» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Culto Divino del Demonio Celestial</span>
+        <span class="rtag rtag-pa">PA: Qi Fundacional / Voluntad del Culto</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.000</span>
+      <span class="row-pg">PG 2.350</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet7" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #7 · CÚSPIDE · MURIM</span>
+    <h2 class="char-name">El Demonio Celestial</h2>
+    <div class="char-epithet">«El Fundador del Culto» · Murim</div>
+    <div class="char-quote">"Shin Mugeuk y Pung Baeklim son mis Señores Celestiales. El Señor de Guerra habla por toda la Alianza. Yo soy la razón por la que el Culto que ambos representan existe."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Fundador del Culto Divino del Demonio Celestial</span><span class="ctag">PA: Qi Fundacional</span>
+      <span class="ctag">Superior directo de los Cuatro Señores Celestiales</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El Demonio Celestial fundó, generaciones atrás, el Culto que hoy lideran los Cuatro Señores Celestiales —incluidos Shin Mugeuk y Pung Baeklim, ya presentes en este registro. Su Qi fundacional es la fuente original de la que deriva toda técnica del Culto, incluida la Semilla del Demonio que El Susurro emplea como su técnica más avanzada.</p>
+      <p>Rara vez interviene directamente en asuntos del Culto que ya no gestionen sus Señores Celestiales, prefiriendo una supervisión distante que solo rompe cuando algo amenaza la existencia misma de lo que fundó. Su relación con el Señor de Guerra de la Alianza Marcial es de respeto formal, ninguno de los dos subordinado al otro pero ambos reconociendo la autoridad del otro dentro de su propio ámbito.</p>
+      <p class="hl">Su puesto refleja poder fundacional de cúspide sobre todo el Culto Divino del Demonio Celestial, con una intervención tan infrecuente que el Buró apenas dispone de actividad de combate reciente que evaluar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.350</span><span><b>PA</b> 1.000</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +23</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🖤 Qi Fundacional del Culto</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc"><b>13d10 de tipo variable (cortante, oscuridad o psíquico, a elección)</b>. Contra discípulos del Culto de rango inferior, ignora toda resistencia.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👁️ Autoridad Fundacional</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier discípulo del Culto Divino del Demonio Celestial, incluidos los Cuatro Señores, obedece sus órdenes directas sin excepción.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌑 Técnica de las Cuatro Escuelas Unificadas</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Combina el estilo de la Roca, el Viento, los Dos Ríos y el Susurro en una única forma perfecta: <b>10d10+FUE de tipo variable</b> y aplica un efecto secundario de una de las cuatro escuelas a elección.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Voluntad Inquebrantable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a miedo y control mental. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — el Demonio Celestial no porta objetos; su propio Qi es su única arma reconocida</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 7:</b> Poder fundacional de cúspide sobre todo el Culto Divino del Demonio Celestial, con intervención directa tan infrecuente que el Buró apenas dispone de actividad reciente que evaluar.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row100" onclick="toggleSheet('sheet100','row100')">
+    <div class="rn">100<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Namgoong Jinwoon</div>
+      <div class="row-title">«El Patriarca del Linaje Espada» · Jefe de la Familia Namgoong</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio mayor</span>
+        <span class="rtag rtag-pa">PA: Espada / Qi</span>
+        <span class="rtag rtag-tipo">Ranker humano · Murim</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 420</span>
+      <span class="row-pg">PG 850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet100" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #100 · ALTO RANKER</span>
+    <h2 class="char-name">Namgoong Jinwoon</h2>
+    <div class="char-epithet">«El Patriarca del Linaje Espada»</div>
+    <div class="char-quote">"El linaje no es sangre. Es la voluntad de quien empuña la espada sabiendo lo que hay al otro lado."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio mayor</span><span class="ctag">Murim</span><span class="ctag">PA: Espada avanzado</span>
+      <span class="ctag">PA: Qi Celestial</span><span class="ctag">Político de Murim</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El jefe de la Familia Namgoong, la mayor facción de Murim excluyendo el Culto del Demonio Celestial. Estableció una familia que estuvo al borde de la extinción y la convirtió en la cumbre del arte marcial con espada de toda la Torre.</p>
+      <p>Su posición en el ranking refleja tanto su poder personal como su influencia política en el bloque de Murim. Lleva décadas enfrentando la corrupción interna de las facciones y actualmente trabaja para reunificar el mundo marcial. Invitó al Culto del Demonio Celestial, sellado durante siglos, a unirse al grupo de Murim — una decisión que nadie antes había tenido el valor de tomar.</p>
+      <p class="hl">Su hijo Namgoong Hoon también sube la Torre, lo que pone en tensión su rol como padre y su responsabilidad como Patriarca en tiempos donde el mundo marcial empieza a mirar hacia arriba.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 850</span><span><b>PA</b> 420</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">20</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Arte Espada del Linaje — Nivel Maestro</div>
+      <div class="ab-meta">PA: 35 · 6 impactos en 1 turno</div>
+      <div class="ab-desc">Técnica de corte que ignora PA defensivo de nivel Raro o inferior. El sexto impacto consecutivo contra el mismo objetivo detona una explosión de Qi puro: <b>6d12 de Qi</b> en radio 2 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌊 Qi del Patriarca</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">+8 PA por ronda. Transmite parte del Qi a aliados de Murim en radio 6 m (+3 PA/ronda). Los aliados con técnicas de Murim tienen +2 a golpear mientras el Patriarca esté activo en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏛️ Dominio del Campo de Batalla</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">+4 a golpear y CA cuando hay aliados de Murim en radio 12 m. En el bloque de Murim, los Señores Celestiales y otros Rankers del bloque reconocen la autoridad del Patriarca — no atacarán al grupo en presencia suya sin causa justificada.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Golpe de Vacío Avanzado</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Ignora todas las armaduras físicas. Daño puro de Qi: <b>8d10+DES</b>. El objetivo realiza SAL CON CD 26 o pierde 20 PA adicionales (el Vacío drena el Qi del objetivo).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Voluntad del Linaje</div>
+      <div class="ab-meta">Reacción · 1/combate</div>
+      <div class="ab-desc">Cuando un aliado de la familia Namgoong cae a 0 PG, el Patriarca entra en estado de <b>Furia Controlada</b>: doble de ataques durante 3 rondas, +6 a golpear, y los ataques ignoran resistencias de nivel Raro o inferior.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sable del Linaje Namgoong (Legendario)</b> — forjado hace 500 años; +14 a golpear, 10d12+FUE de Qi</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Armadura de Laca del Patriarca (Divino)</b> — +17 CA, sin penalización de movimiento ni Sigilo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de Qi Celestial (Raro)</b> — del bloque de Murim; +3 FUE y +3 AGI permanentes</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 100:</b> Poder personal considerable + liderazgo de la familia más poderosa de Murim excluyendo el Culto. Sin afiliación a un gran gremio de la Torre, lo que limita su influencia global — pero su base política en Murim es la más sólida de cualquier Ranker independiente del bloque.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row88" onclick="toggleSheet('sheet88','row88')">
+    <div class="rn">88<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Shin Mugeuk</div>
+      <div class="row-title">«El Señor Celestial de la Espada» · Primero de los Cuatro Señores</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Culto Divino del Demonio Celestial</span>
+        <span class="rtag rtag-pa">PA: Espada / Qi</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.550</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet88" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #88 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">Shin Mugeuk</h2>
+    <div class="char-epithet">«El Señor Celestial de la Espada» (Geom Cheonju)</div>
+    <div class="char-quote">"En Murim, todo el mundo tiene un maestro. Yo dejé de tenerlo hace mucho tiempo."</div>
+    <div class="char-tags">
+      <span class="ctag">Culto Divino del Demonio Celestial</span><span class="ctag">Primero de los Cuatro Señores Celestiales</span>
+      <span class="ctag">PA: Espada / Qi</span><span class="ctag">Candidato a Señor de Guerra de la Alianza Marcial</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El más fuerte y el más antiguo de los Cuatro Señores Celestiales del Culto Divino del Demonio Celestial — el «Heaven's First Gate» que durante siglos se mantuvo cerrado al resto de Murim. Aunque los cuatro Señores son técnicamente iguales en rango, Shin Mugeuk es la excepción no oficial: su rango real ya roza el nivel de Alto Ranker, y se le menciona abiertamente como el próximo candidato a Señor de Guerra de toda la Alianza Marcial.</p>
+      <p>Tras la reunificación del Culto con el mundo de Murim, el estatus general de los discípulos del Culto ascendió — y Shin Mugeuk, como su espada más afilada, fue quien más se benefició de ese reconocimiento. Su técnica de espada es considerada, incluso fuera del Culto, una de las más peligrosas de toda la Torre.</p>
+      <p class="hl">No busca el trono de la Alianza por ambición personal, sino porque considera que es la única manera de que Murim hable con una sola voz frente a los grandes gremios de arriba. Su relación con Namgoong Jinwoon (puesto 100) es de respeto tenso — ambos representan visiones distintas de cómo debería gobernarse el mundo marcial.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.550</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Espada del Primer Portal Celestial</div>
+      <div class="ab-meta">PA: 35 · 5 impactos en 1 turno</div>
+      <div class="ab-desc">Técnica exclusiva del Culto. <b>8d10+DES cortante</b> por impacto. El quinto impacto consecutivo contra el mismo objetivo ignora resistencia física de nivel Épico o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Qi del Señor Celestial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">+10 PA por ronda. Los discípulos del Culto en radio 15 m ganan +3 a golpear mientras Shin Mugeuk permanezca activo en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Corte del Portal Ardiente</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Cono 18 m. <b>9d10 cortante + 5d10 Qi</b>. SAL CON CD 28 para mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧘 Vacío de la Espada</div>
+      <div class="ab-meta">Reacción</div>
+      <div class="ab-desc">Cuando es atacado, puede convertirse en un instante en un "vacío" que ignora el golpe por completo, siempre que el atacante sea de nivel Raro o inferior en su técnica.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espada del Primer Portal (Legendario)</b> — forjada por el propio Culto; +15 a golpear, 10d10+DES de Qi</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Túnica de Dragón del Señor Celestial (Raro)</b> — insignia de los Cuatro Señores; +3 CON, +3 SAB permanentes</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 88:</b> Poder de combate en la frontera del Alto Rango y liderazgo indiscutido entre los Cuatro Señores Celestiales. No asciende más porque su influencia, aunque enorme dentro de Murim, aún no se proyecta fuera del bloque marcial.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row78" onclick="toggleSheet('sheet78','row78')">
+    <div class="rn">78<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Pung Baeklim</div>
+      <div class="row-title">«El Señor del Puño» · Cuarto de los Señores Celestiales</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Culto Divino del Demonio Celestial</span>
+        <span class="rtag rtag-pa">PA: Qi / Puño</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 640</span>
+      <span class="row-pg">PG 1.450</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet78" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #78 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">Pung Baeklim</h2>
+    <div class="char-epithet">«El Señor del Puño» · Cuarto de los Señores Celestiales</div>
+    <div class="char-quote">"La espada corta lo que toca. Mi puño recuerda lo que golpeó."</div>
+    <div class="char-tags">
+      <span class="ctag">Culto Divino del Demonio Celestial</span><span class="ctag">Cuarto de los Cuatro Señores Celestiales</span>
+      <span class="ctag">PA: Qi / Puño</span><span class="ctag">Rival amistoso de Shin Mugeuk</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>De los Cuatro Señores Celestiales del Culto, Pung Baeklim es el último en el orden formal y el primero en cualquier discusión sobre daño puro por golpe. Donde Shin Mugeuk corta, él destruye: su estilo de puño no busca la elegancia de la espada, sino la certeza absoluta de que nada sigue de pie tras el impacto.</p>
+      <p>Mantiene con Shin Mugeuk una rivalidad sin rencor —ambos han medido fuerzas en privado más veces de las que el Culto admite oficialmente, y ninguno ha ganado de forma definitiva. Esa rivalidad, lejos de dividir a los Cuatro Señores, es parte de lo que mantiene al Culto entrenando al límite generación tras generación.</p>
+      <p class="hl">Su puesto, ligeramente por debajo del de Mugeuk, refleja una jerarquía interna del Culto más que una diferencia real de poder — algo que Pung Baeklim acepta con más buen humor del que cualquiera esperaría de un maestro de Murim.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.450</span><span><b>PA</b> 640</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">24</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👊 Puño del Vacío Celestial</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE contundente</b>. Si el objetivo falla SAL CON CD 27, sufre daño interno adicional: <b>3d10</b> al inicio de sus próximos 2 turnos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌋 Cien Puños de Qi</div>
+      <div class="ab-meta">PA: 45 · 5 impactos</div>
+      <div class="ab-desc">Cada impacto: <b>5d10+FUE contundente</b>. El quinto impacto derriba automáticamente si conecta.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo de Piedra Celestial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a daño contundente, cortante y perforante no mágico. No puede ser derribado por efectos de nivel Épico o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🥋 Rivalidad Sana</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Gana +2 a golpear y +2 en salvaciones cuando combate junto a o contra otro Señor Celestial.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vendas del Puño Ancestral (Legendario)</b> — potencian el daño contundente de sus técnicas; nunca se desgastan</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Túnica de Dragón del Señor Celestial (Raro)</b> — insignia de los Cuatro Señores; +3 CON, +3 FUE permanentes</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 78:</b> Poder de combate a la par del de Shin Mugeuk, con un puesto ligeramente inferior que refleja jerarquía interna del Culto, no una diferencia real de fuerza.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row97" onclick="toggleSheet('sheet97','row97')">
+    <div class="rn">97<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Poong Baek-Rim</div>
+      <div class="row-title">«El Rey del Puño» · Kwon Cheonju del Culto del Demonio Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Culto del Demonio Celestial</span>
+        <span class="rtag rtag-pa">PA: Qi de Puño / Celestial</span>
+        <span class="rtag rtag-tipo">Ranker humano · Murim</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 500</span>
+      <span class="row-pg">PG 1.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet97" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #97 · ALTO RANKER · CULTO DEMONIO CELESTIAL</span>
+    <h2 class="char-name">Poong Baek-Rim</h2>
+    <div class="char-epithet">«El Rey del Puño» · Kwon Cheonju del Culto del Demonio Celestial</div>
+    <div class="char-quote">"No necesito una espada. Soy el arma."</div>
+    <div class="char-tags">
+      <span class="ctag">Culto del Demonio Celestial</span><span class="ctag">PA: Qi de Puño</span><span class="ctag">PA: Celestial Interno</span>
+      <span class="ctag">Kwon Cheonju</span><span class="ctag">Arte Marcial Cinco Puntos (Culto)</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El Kwon Cheonju (Señor del Puño) del Culto del Demonio Celestial. Su Qi de Puño fue considerado el más poderoso de Murim antes de que Hércules apareciera en el ranking — y Poong Baek-Rim nunca olvidó ese desplazamiento.</p>
+      <p>Kim YuWon lo enfrentó en los eventos previos a la historia principal. El combate reveló algo que pocos Alto Rankers de Murim quieren admitir: que la fuerza bruta sin versatilidad tiene un techo, y que ese techo puede ser alcanzado por alguien con suficiente técnica.</p>
+      <p class="hl">Su posición en el ranking refleja FUE y CON excepcionales y el respaldo del Culto del Demonio Celestial, la facción marcial más hermética y poderosa de toda la Torre. No alcanza puestos superiores por falta de influencia fuera del bloque marcial.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 23 <em>(Qi activo: 28)</em></span><span><b>PG</b> 1.100</span><span><b>PA</b> 500</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +18 desarmado</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">18</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👊 Puño Celestial del Demonio</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un golpe cargado de Qi que hace <b>14d10+FUE</b> de Qi puro. SAL CON CD 30 o el objetivo queda Aturdido 2 rondas. Si el objetivo ya estaba Aturdido: el golpe lo lanza <b>18 m hacia atrás</b> con daño de impacto adicional.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Cuerpo de Qi — Nivel Supremo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">+15 PG por ronda en combate. Inmunidad a estados alterados de nivel Raro o inferior. La capa de Qi protege el cuerpo constantemente — los ataques físicos de nivel Plata o inferior no pueden penetrarla.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Arte Marcial Cinco Puntos — Nivel III (Culto)</div>
+      <div class="ab-meta">Pasiva de técnica</div>
+      <div class="ab-desc">Versión interna del Culto. <b>+4d12 de daño a núcleos de PA</b> en cada impacto. A nivel III, el Qi puede desviar ataques de PA hacia el atacante como reacción (PA: 18, 2 usos por ronda).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Tormenta de Puños</div>
+      <div class="ab-meta">PA: 60 · 1/combate</div>
+      <div class="ab-desc"><b>8 ataques</b> en 1 turno, +16 c/u, 4d10+FUE c/u. Al 8.º golpe consecutivo al mismo objetivo: explosión de Qi de <b>5d12</b> en radio 3 m. Los aliados en el área pueden elegir ser inmunes.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏔️ Voluntad Indestructible</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede morir de un único golpe mientras tenga más del 10% de sus PG. El cuerpo resiste el golpe mortal quedando en 1 PG. Solo puede activarse 2 veces por combate.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Guanteletes del Rey del Puño (Legendario)</b> — +16 a golpear desarmado, +6d10 de Qi puro; el metal absorbe el impacto y lo devuelve al objetivo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Armadura Interna del Culto (Divino)</b> — +20 CA; solo es visible para quienes tienen SAB 24+ o Análisis de Primera Vista</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de Qi Celestial — Nivel Máximo (Legendario)</b> — PA máximo +20; los aliados de Murim detectan su presencia en radio 500 m</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 97:</b> FUE y CON excepcionales, arte marcial del Culto a nivel supremo, e influencia del Culto del Demonio Celestial en el bloque de Murim. No alcanza posiciones superiores por la falta de influencia fuera del bloque marcial y por la naturaleza hermética del Culto.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row67" onclick="toggleSheet('sheet67','row67')">
+    <div class="rn">67<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">La Montaña</div>
+      <div class="row-title">«Gran Maestro de la Roca Inamovible» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Escuela de la Roca Inamovible</span>
+        <span class="rtag rtag-pa">PA: Piedra / Qi</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 620</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet67" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #67 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">La Montaña</h2>
+    <div class="char-epithet">«Gran Maestro de la Roca Inamovible» · Murim</div>
+    <div class="char-quote">"El viento pasa. El agua fluye. La montaña sigue estando ahí cuando ambos se han ido."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Escuela de la Roca Inamovible</span><span class="ctag">Único Gran Maestro de su clan</span>
+      <span class="ctag">PA: Piedra / Qi</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Solo puede haber un Gran Maestro de la Escuela de la Roca Inamovible a la vez, y quien ostenta ese título hoy ha derrotado a todos los que lo han desafiado desde que lo alcanzó derrotando a su propio predecesor. Su filosofía de combate es la más simple de las cuatro escuelas de Murim y, precisamente por eso, la más difícil de superar: no esquiva, no cede terreno, no negocia con el impacto. Absorbe, resiste, y responde.</p>
+      <p>Los discípulos que llegan a su clan rara vez lo ven moverse más de un par de metros en un combate completo. No hace falta. Cualquier corriente, cualquier viento, cualquier río de Murim eventualmente se encuentra con una montaña, y una montaña no tiene ninguna prisa.</p>
+      <p class="hl">Su puesto en el ranking refleja durabilidad y control territorial absolutos dentro de su clan, con un perfil de combate ofensivo modesto que rara vez necesita mostrar toda su fuerza para ganar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 1.900</span><span><b>PA</b> 620</span>
+      <span><b>Mov.</b> 9 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">20</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🪨 Inmovible</div>
+      <div class="ab-meta">Pasiva definitiva de la escuela</div>
+      <div class="ab-desc">No puede ser empujado, derribado, teletransportado contra su voluntad ni desplazado por ningún efecto de PA. Cuando un enemigo intenta moverlo por medios físicos, este recibe <b>2d10 contundente</b> de rebote automático.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⛰️ Golpe de Montaña</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>10d10+FUE contundente</b>. SAL FUE CD 28 o el objetivo es derribado y desplazado 6 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧱 Piel de Piedra</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia permanente a daño contundente. Al llegar a 0 PG por primera vez en un combate, SAL CON CD 20 para quedar en 1 PG en su lugar (1/descanso largo).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏔️ Raíz del Clan</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras permanezca dentro del territorio de su Escuela, gana +4 CA y ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Guanteletes de la Roca Original (Legendario)</b> — insignia del Gran Maestro; se transmite al sucesor tras el combate de sucesión</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (sistema de clanes de Murim).</b> Su puesto refleja durabilidad absoluta con un perfil ofensivo modesto — rara vez necesita mostrar más fuerza de la estrictamente necesaria para ganar.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row62" onclick="toggleSheet('sheet62','row62')">
+    <div class="rn">62<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Viento</div>
+      <div class="row-title">«Gran Maestro del Viento del Sur» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Escuela del Viento del Sur</span>
+        <span class="rtag rtag-pa">PA: Viento / Qi</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 680</span>
+      <span class="row-pg">PG 1.450</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet62" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #62 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">El Viento</h2>
+    <div class="char-epithet">«Gran Maestro del Viento del Sur» · Murim</div>
+    <div class="char-quote">"La Montaña espera a que todo llegue a ella. Yo ya estoy detrás de ti antes de que termines de preguntarte dónde estoy."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Escuela del Viento del Sur</span><span class="ctag">Único Gran Maestro de su clan</span>
+      <span class="ctag">PA: Viento / Qi</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Donde la Escuela de la Roca Inamovible enseña a resistir, la Escuela del Viento del Sur enseña a no estar nunca donde el golpe cae. El Gran Maestro actual alcanzó el título derrotando a su predecesor con una única técnica que, según cuentan quienes lo presenciaron, nadie más en la sala llegó a ver completa: un instante de vacío en el que, simplemente, dejó de estar donde debería haber estado.</p>
+      <p>Mantiene con La Montaña una rivalidad filosófica más que personal —ambos representan extremos opuestos de cómo Murim entiende la supervivencia en combate, y ambos han medido esa diferencia en privado sin que ninguno logre imponerse de forma definitiva sobre el otro.</p>
+      <p class="hl">Su puesto refleja velocidad y evasión de nivel superior, con un perfil de daño directo más modesto que compensa evitando por completo la necesidad de encajar un golpe.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 1.450</span><span><b>PA</b> 680</span>
+      <span><b>Mov.</b> 24 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">24</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌀 Instante de Vacío</div>
+      <div class="ab-meta">Reacción · 1/combate · sin coste de PA</div>
+      <div class="ab-desc">Ante cualquier ataque que le impacte, desaparece del punto de impacto y reaparece hasta 9 m de distancia — el ataque falla automáticamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌪️ Danza del Tifón</div>
+      <div class="ab-meta">1/descanso largo</div>
+      <div class="ab-desc">Durante 1 minuto, +12 m de velocidad y ventaja en todas las tiradas de DES. Los ataques de oportunidad contra él tienen desventaja.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🍃 Ráfaga de Mil Cortes</div>
+      <div class="ab-meta">PA: 40 · 6 impactos</div>
+      <div class="ab-desc">Cada impacto: <b>4d10+DES cortante</b>. Requiere estar en movimiento (haberse desplazado al menos 6 m este turno).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Velo de Viento</div>
+      <div class="ab-meta">Reacción</div>
+      <div class="ab-desc">La primera vez que un enemigo lo ataca en cada turno, reduce el daño físico a la mitad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cintas del Viento Original (Legendario)</b> — insignia del Gran Maestro; potencian el alcance del Instante de Vacío a 15 m</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (sistema de clanes de Murim).</b> Su puesto refleja velocidad y evasión superiores, en paralelo directo y rivalidad filosófica con La Montaña (Puesto 67).</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row57" onclick="toggleSheet('sheet57','row57')">
+    <div class="rn">57<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Delta</div>
+      <div class="row-title">«Gran Maestro de los Dos Ríos» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Escuela de los Dos Ríos</span>
+        <span class="rtag rtag-pa">PA: Agua / Qi</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.550</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet57" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #57 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">El Delta</h2>
+    <div class="char-epithet">«Gran Maestro de los Dos Ríos» · Murim</div>
+    <div class="char-quote">"La Montaña resiste. El Viento evita. Yo simplemente encuentro el camino entre ambos, porque todo camino, tarde o temprano, termina llevando al mismo mar."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Escuela de los Dos Ríos</span><span class="ctag">Único Gran Maestro de su clan</span>
+      <span class="ctag">PA: Agua / Qi</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>La Escuela de los Dos Ríos enseña adaptabilidad por encima de cualquier otra virtud: ni la resistencia absoluta de la Roca ni la evasión absoluta del Viento, sino la capacidad de fluir hacia la forma que cada combate exige. El Delta actual alcanzó su título demostrando algo que ningún otro Gran Maestro de Murim ha repetido desde entonces: derrotó en el mismo día a un aspirante que peleaba como la Roca y a otro que peleaba como el Viento, adaptando su propio estilo a cada uno en tiempo real.</p>
+      <p>Mantiene una relación cordial con La Montaña y con El Viento —los tres Grandes Maestros coinciden en que sus escuelas, juntas, representan una comprensión más completa de Murim que cualquiera de ellas por separado, aunque ninguno lo diría en voz alta delante de sus propios discípulos.</p>
+      <p class="hl">Su puesto refleja versatilidad de combate de primer nivel, ligeramente por encima de sus dos homólogos gracias a una capacidad de adaptación que ningún estilo fijo puede igualar del todo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.550</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 15 m / natación 30 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌊 Estilo de los Dos Ríos</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al inicio de cada uno de sus turnos, elige: modo Roca (resistencia a daño físico, -4 m movimiento) o modo Viento (+8 m movimiento, ventaja en salvaciones de DES). Puede cambiar de modo una vez por turno como acción libre.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💧 Corriente Cruzada</div>
+      <div class="ab-meta">PA: 35 · 3 impactos</div>
+      <div class="ab-desc">Cada impacto: <b>5d10+FUE contundente/cortante</b>, alternando entre golpe firme y corte fluido según el modo activo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Confluencia</div>
+      <div class="ab-meta">PA: 45 · 1/combate</div>
+      <div class="ab-desc">Activa ambos modos simultáneamente durante 1 ronda: resistencia física y +8 m de movimiento a la vez.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧘 Lectura del Cauce</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en pruebas de SAB para predecir el estilo de combate de un oponente tras verlo actuar una sola vez.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de los Dos Ríos (Legendario)</b> — insignia del Gran Maestro; permite cambiar de modo sin gastar la acción libre disponible ese turno</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (sistema de clanes de Murim).</b> Versatilidad de combate de primer nivel, ligeramente por encima de La Montaña y El Viento gracias a su capacidad de adaptación.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row52" onclick="toggleSheet('sheet52','row52')">
+    <div class="rn">52<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Susurro</div>
+      <div class="row-title">«Maestro del Culto del Susurro Vacío» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Culto del Susurro Vacío</span>
+        <span class="rtag rtag-pa">PA: Miedo / Semilla del Demonio</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.650</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet52" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #52 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">El Susurro</h2>
+    <div class="char-epithet">«Maestro del Culto del Susurro Vacío» · Murim</div>
+    <div class="char-quote">"La Montaña resiste el golpe. El Viento lo evita. El Delta fluye alrededor. Yo simplemente hago que dejes de estar seguro de que ese golpe iba dirigido a ti."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Culto del Susurro Vacío</span><span class="ctag">Único Maestro del Culto</span>
+      <span class="ctag">PA: Miedo / Semilla del Demonio</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>De las cuatro escuelas de Murim reconocidas por el Buró, el Culto del Susurro Vacío es la que menos discípulos revela abiertamente y la que más rumores genera. Su camino de progresión —Observador, Explorador, Conocedor, Sabio, y finalmente Maestro del Culto— culmina en una habilidad que ni la Roca, ni el Viento, ni los Dos Ríos poseen: la Semilla del Demonio, una técnica que planta duda y miedo directamente en la mente de un enemigo hasta que ese miedo empieza a actuar por cuenta propia.</p>
+      <p>El Buró ha investigado en más de una ocasión si el Culto mantiene algún vínculo con el Gremio de los Demonios, dado el nombre de su técnica más avanzada. El propio Maestro del Culto se ha limitado, cada vez, a sonreír y no responder —una respuesta que, para quienes lo conocen, es en sí misma la confirmación más cercana que jamás obtendrán.</p>
+      <p class="hl">Su puesto refleja un dominio del miedo y la manipulación psicológica que ninguna otra escuela de Murim ha logrado replicar, unido a un secretismo que limita cuánto puede el Buró confirmar realmente sobre su poder.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.650</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👁️ Lectura del Miedo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce instintivamente el miedo más profundo de cualquier criatura con la que combate durante más de 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📢 Amplificar el Miedo</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Un objetivo en 12 m que ya esté Atemorizado sufre <b>6d10 psíquico</b> adicional y desventaja en su próxima tirada de ataque.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌑 Semilla del Demonio</div>
+      <div class="ab-meta">PA: 50 · técnica máxima del Culto</div>
+      <div class="ab-desc">Un objetivo en 9 m realiza SAL SAB CD 29. Si falla, planta una duda persistente: durante los próximos 3 turnos, el objetivo debe tirar 1d4 al inicio de su turno — con un 1, ataca a la criatura más cercana, amiga o enemiga, creyendo genuinamente que es una amenaza.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕳️ Paso entre Susurros</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Se vuelve indetectable por sonido y vista durante 1 ronda mientras no ataque. Ideal para reposicionarse sin ser percibido.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Máscara del Susurro Vacío (Legendario)</b> — insignia del Maestro del Culto; oculta su verdadera expresión incluso al examinarlo de cerca</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (sistema de clanes de Murim).</b> Dominio del miedo y la manipulación psicológica sin equivalente en las otras tres escuelas, limitado en reconocimiento por el secretismo que el propio Culto cultiva.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Murim · 10 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

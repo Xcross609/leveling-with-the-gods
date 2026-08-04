@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 29 al 25</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --dark:     #B84BE8;
+  --dark-dim: #4A1A5A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-dark{color:var(--dark);border-color:var(--dark-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+.disclaimer b.dk{color:var(--dark)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rank-row.dk-row{border-color:var(--dark-dim)}
+.rank-row.dk-row::before{background:var(--dark)}
+.rank-row.dk-row:hover, .rank-row.dk-row.active-row{border-color:var(--dark);background:var(--card2)}
+.rank-row.dk-row:hover::before, .rank-row.dk-row.active-row::before{background:var(--dark)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-dark{background:rgba(184,75,232,.1);color:var(--dark);border-color:var(--dark-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.dk-wrap{border-top:3px solid var(--dark)}
+.sheet-wrap.dk-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(184,75,232,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.dk{background:var(--dark)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.dk-wrap .char-quote{border-left-color:var(--dark-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.dk{color:var(--dark);border-color:var(--dark-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.dk{border-left-color:var(--dark-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+.stats-core b.dk{color:var(--dark)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stc.dk::before{background:var(--dark);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+.stc.dk .stv{color:var(--dark)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+.sec.dk{color:var(--dark)}
+.sec.dk::before{content:'✦';color:var(--dark)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ability.dk{border-left-color:var(--dark-dim)}
+.ability.dk::before{background:var(--dark-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ability.dk .ab-meta{color:var(--dark-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.dk{border-color:var(--dark-dim);background:rgba(184,75,232,.05)}
+.nota-orig.dk b{color:var(--dark)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 29 → 25 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Asgard · Veda · Elfos Oscuros · Egipto</span>
+    <span class="badge badge-dark">Origen no clasificado</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo presenta a Frigg, madre de Baldur y esposa de Odín; a un caso que el propio Buró clasifica como <b class="dk">irregular</b> —un Ángel que ya no puede llamarse a sí mismo parte del Reino Celestial ni tampoco Demonio, y que ninguno de los dos gremios reclama oficialmente—; a Lakshmi, esposa de Vishnu y diosa de la fortuna en Veda; a la Vidente de la Noche Sin Fin, tercera figura de la corte de la Reina de los Elfos Oscuros en aparecer en este registro; y a Set, rival directo de Osiris dentro del propio panteón egipcio. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 29 — FRIGG -->
+  <div class="rank-row" id="row29" onclick="toggleSheet('sheet29','row29')">
+    <div class="rn">29<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Frigg</div>
+      <div class="row-title">«La Reina de Asgard» · Esposa de Odín</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Destino / Hogar</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 870</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet29" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #29 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Frigg</h2>
+    <div class="char-epithet">«La Reina de Asgard» · Esposa de Odín</div>
+    <div class="char-quote">"Hice jurar a casi todas las cosas del mundo que no herirían a mi hijo. Casi todas. Pregúntale a Loki qué piensa de esa palabra."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Reina, esposa de Odín</span><span class="ctag">PA: Destino / Hogar</span>
+      <span class="ctag">Madre de Baldur</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Frigg gobierna Asgard junto a Odín con una autoridad que rara vez se manifiesta en combate abierto, pero que ningún miembro de la familia real cuestiona en asuntos del hogar y del destino. Fue ella quien, según el mito fundacional, hizo jurar a prácticamente todas las cosas del mundo que jamás herirían a Baldur —un juramento que sostiene, hasta hoy, la invulnerabilidad de su hijo.</p>
+      <p>Su capacidad para ver fragmentos del destino rivaliza con la de Odín mismo, aunque ella rara vez comparte lo que ve con la misma franqueza que su esposo. Su relación con Loki es de cautela mutua desde hace tiempo —una tensión que ninguno de los dos ha explicado abiertamente, pero que ambos parecen recordar con la misma claridad.</p>
+      <p class="hl">Su puesto refleja poder relacionado con el destino y la protección de primer nivel, aplicado casi siempre en formas defensivas y domésticas que el Buró rara vez puede medir con precisión de combate.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 870</span>
+      <span><b>Mov.</b> 12 m / vuelo (capa de halcón) 24 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🧵 Hilo del Destino</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 29. Si falla, su próxima acción resulta en el peor resultado posible razonable (a discreción del DJ), como si el destino mismo conspirara contra él.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏰 Bendición del Hogar</div>
+      <div class="ab-meta">Radio 15 m · PA: 40</div>
+      <div class="ab-desc">Los aliados en el área regeneran <b>7d10 PG</b> y ganan resistencia a una condición negativa a elección de Frigg durante 1 hora.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦅 Capa de Plumas de Halcón</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en halcón o vuela a 24 m en su forma normal.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Fragmentos que No Comparte</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce parte del destino probable de cualquier criatura con la que interactúe directamente, información que decide compartir o no a su entera discreción.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Capa de Plumas de Halcón (Legendario)</b> — la misma que Freya también posee; ambas comparten el diseño original</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 29:</b> Poder relacionado con el destino y la protección de primer nivel, aplicado casi siempre en formas defensivas que el Buró rara vez puede medir con precisión de combate.</div>
+  </div>
+  </div>
+
+  <!-- 28 — CASO IRREGULAR -->
+  <div class="rank-row dk-row" id="row28" onclick="toggleSheet('sheet28','row28')">
+    <div class="rn" style="color:var(--dark)">28<small style="color:var(--dark)">Sin gremio de origen</small></div>
+    <div class="row-center">
+      <div class="row-name">Caso Irregular #028</div>
+      <div class="row-title">«El que Ningún Registro Reclama» · Origen no clasificado</div>
+      <div class="row-tags">
+        <span class="rtag rtag-dark">Ni Reino Celestial ni Infierno lo reclaman oficialmente</span>
+        <span class="rtag rtag-pa">PA: Luz Corrompida / Caída</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--dark)">PA 850</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet28" class="sheet-panel">
+  <div class="sheet-wrap dk-wrap">
+    <span class="char-rank-badge dk">PUESTO #28 · ALTO RANKER · ORIGEN NO CLASIFICADO</span>
+    <h2 class="char-name">Caso Irregular #028</h2>
+    <div class="char-epithet">«El que Ningún Registro Reclama» · Origen no clasificado</div>
+    <div class="char-quote">"Metatrón dice que ya no soy suyo. Diablo dice que nunca fui suyo. Los dos tienen razón, y a mí ya casi ni me importa."</div>
+    <div class="char-tags">
+      <span class="ctag dk">Ni Reino Celestial ni Infierno lo reclaman</span><span class="ctag dk">Ex-Ángel</span>
+      <span class="ctag dk">PA: Luz Corrompida / Caída</span><span class="ctag dk">Portador de rasgos de ambos orígenes</span><span class="ctag dk">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>El Buró mantiene su expediente bajo el nombre neutral de «Caso Irregular #028» porque ningún otro nombre ha sido confirmado, y porque su clasificación de origen sigue, técnicamente, abierta. Fue Ángel del Reino Celestial en algún momento —eso es innegable, dado el rastro de PA de luz que aún conserva—, pero un evento que ningún registro público detalla del todo lo apartó de esa jerarquía sin, sin embargo, convertirlo en Demonio reconocido por el Gremio de los Demonios.</p>
+      <p>Metatrón lo considera, oficialmente, fuera de la jurisdicción del Reino Celestial. Diablo, por su parte, jamás le ha ofrecido un título ni reconocimiento dentro del sistema de los Doce Reyes. El resultado es una entidad que combina propiedades de luz y de corrupción de forma que ninguno de los dos gremios logra explicar completamente, y que ambos, por razones distintas, prefieren no reclamar.</p>
+      <p class="hl">Su puesto refleja poder considerable de origen ambiguo, sin ningún gremio dispuesto a respaldarlo formalmente ante el Buró — una situación que él mismo, según los pocos testimonios disponibles, ya no parece encontrar particularmente urgente resolver.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="dk">CA</b> 28</span><span><b class="dk">PG</b> 1.950</span><span><b class="dk">PA</b> 850</span>
+      <span><b class="dk">Mov.</b> 12 m / vuelo 24 m (alas parcialmente ennegrecidas)</span><span><b class="dk">Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc dk"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc dk"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc dk"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc dk"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc dk"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc dk"><span class="stl">CAR</span><span class="stv">28</span></div>
+    </div>
+    <div class="sec dk">Habilidades Principales</div>
+    <div class="ability dk">
+      <div class="ab-name">🌓 Lanza de Luz Corrompida</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>8d10 radiante + 4d10 oscuridad</b> — el mismo golpe inflige ambos tipos de daño simultáneamente, algo que ningún clérigo de ninguno de los dos gremios ha logrado replicar.</div>
+    </div>
+    <div class="ability dk">
+      <div class="ab-name">🖤 Ala Rota, Ala Entera</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia tanto a daño radiante como a daño de oscuridad. Ninguna de las dos resistencias interfiere con la otra.</div>
+    </div>
+    <div class="ability dk">
+      <div class="ab-name">⚖️ Sin Bando</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser detectado ni afectado por hechizos que identifiquen específicamente alineamiento angelical o demoníaco.</div>
+    </div>
+    <div class="ability dk">
+      <div class="ab-name">🌫️ Presencia Inestable</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Se vuelve parcialmente incorpóreo durante 1 ronda, ignorando el siguiente ataque físico que reciba.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — el Buró no ha podido confirmar la posesión de ningún objeto vinculado</div></div>
+    </div>
+    <div class="nota-orig dk"><b>// Razón del puesto 28:</b> Poder considerable de origen ambiguo, sin gremio dispuesto a respaldarlo formalmente ante el Buró. Caso abierto desde su primera aparición registrada.</div>
+  </div>
+  </div>
+
+  <!-- 27 — LAKSHMI -->
+  <div class="rank-row" id="row27" onclick="toggleSheet('sheet27','row27')">
+    <div class="rn">27<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Lakshmi</div>
+      <div class="row-title">«La Diosa de la Fortuna» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Fortuna / Prosperidad</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 880</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet27" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #27 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Lakshmi</h2>
+    <div class="char-epithet">«La Diosa de la Fortuna» · Veda</div>
+    <div class="char-quote">"Ganesha te quita el obstáculo. Yo decido si, una vez quitado, encuentras algo bueno al otro lado."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Esposa de Vishnu</span><span class="ctag">PA: Fortuna / Prosperidad</span>
+      <span class="ctag">Consorte del fundador del gremio</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Lakshmi es la consorte de Vishnu, fundador de Veda y Alto Ranker número uno de toda la Torre —una posición que, lejos de eclipsarla, la sitúa en un lugar de influencia casi sin comparación dentro del propio gremio. Su dominio sobre la fortuna y la prosperidad determina, de formas que Veda rara vez discute abiertamente, qué proyectos del gremio florecen y cuáles se marchitan sin razón aparente.</p>
+      <p>Su relación con Ganesha es de colaboración constante: él remueve o coloca obstáculos, ella decide qué encuentra quien los cruza. Juntos forman, dentro de Veda, un sistema de causa y consecuencia que ningún Ranker del gremio se atreve a intentar manipular abiertamente.</p>
+      <p class="hl">Su puesto refleja una influencia de primer nivel sobre la prosperidad de todo un gremio mayor, con un poder de combate directo real pero secundario frente a esa misma influencia.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.850</span><span><b>PA</b> 880</span>
+      <span><b>Mov.</b> 12 m / vuelo (loto) 21 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">48</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🪷 Bendición de la Fortuna</div>
+      <div class="ab-meta">Radio 15 m · PA: 45</div>
+      <div class="ab-desc">Hasta 6 aliados ganan ventaja en su próxima tirada de ataque, salvación o prueba de habilidad, a elección de cada uno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌊 Ola de Prosperidad</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>7d10 fuerza</b> a un objetivo en 18 m. Si el objetivo ha causado ruina económica o robo grave (a discreción del DJ), el daño aumenta a <b>10d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✨ Toque Dorado</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede convertir un objeto pequeño en oro puro una vez por descanso largo, sin coste de PA.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🪷 Loto Flotante</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Vuela a 21 m sobre un loto de luz; ignora terreno difícil por completo.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Loto Dorado (Mítico)</b> — símbolo de su dominio; jamás se marchita</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 27:</b> Influencia de primer nivel sobre la prosperidad de todo el gremio de Veda, con poder de combate directo real pero secundario frente a esa influencia.</div>
+  </div>
+  </div>
+
+  <!-- 26 — LA VIDENTE DE LA NOCHE SIN FIN -->
+  <div class="rank-row" id="row26" onclick="toggleSheet('sheet26','row26')">
+    <div class="rn">26<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">La Vidente de la Noche Sin Fin</div>
+      <div class="row-title">«Los Ojos de la Reina» · Elfos Oscuros</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos Oscuros (Piso 36)</span>
+        <span class="rtag rtag-pa">PA: Presagio / Sombra Profunda</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 830</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet26" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #26 · ALTO RANKER · ELFOS OSCUROS</span>
+    <h2 class="char-name">La Vidente de la Noche Sin Fin</h2>
+    <div class="char-epithet">«Los Ojos de la Reina» · Elfos Oscuros</div>
+    <div class="char-quote">"El General protege el cuerpo de nuestra Reina. Yo protejo su futuro. De los dos trabajos, el mío es el que nunca termina."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos Oscuros</span><span class="ctag">Vidente personal de la Reina</span><span class="ctag">PA: Presagio / Sombra Profunda</span>
+      <span class="ctag">Nombre no público, igual que el resto de la corte</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Tercera figura de la corte de la Reina en aparecer en este registro, tras la propia soberana y el General de las Raíces, la Vidente cumple un rol que ninguna otra corte élfica de la Torre replica exactamente igual: interpreta los presagios que emergen de las raíces más profundas del árbol de la Reina, las mismas que descienden más allá de lo que el Piso 36 debería permitir físicamente.</p>
+      <p>Su relación con la Reina es de confianza absoluta y silenciosa —rara vez habla en presencia de otros, dejando que sea la propia soberana quien decida qué presagios compartir y con quién. Sigue, como el resto de su corte, la costumbre de no revelar su nombre verdadero a nadie que no haya ganado esa confianza.</p>
+      <p class="hl">Su puesto refleja poder de presagio y manipulación de sombra profunda de primer nivel, limitado en reconocimiento por el mismo secretismo estructural que rodea a toda la corte de la Noche Sin Fin.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.700</span><span><b>PA</b> 830</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔮 Presagio de la Raíz Profunda</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Revela un evento futuro probable relacionado con una amenaza a la corte de la Reina. La información es veraz, pero siempre fragmentaria.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌑 Sombra Profunda</div>
+      <div class="ab-meta">Radio 18 m · PA: 40</div>
+      <div class="ab-desc">Extingue toda luz mágica y no mágica en el área. Los enemigos sin visión en la oscuridad sufren desventaja en ataques.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕳️ Golpe desde el Presagio</div>
+      <div class="ab-meta">PA: 30 · requiere presagio activo de este combate</div>
+      <div class="ab-desc"><b>8d10 psíquico + 4d10 oscuridad</b>. Solo puede usarse contra un objetivo cuya acción fue predicha por Presagio de la Raíz Profunda este mismo combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👁️ Ojos que No Duermen</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca puede ser sorprendida. Ventaja permanente en pruebas de Percepción dentro del territorio de la Reina.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Velo de la Raíz Profunda (Legendario)</b> — potencia todos sus presagios; jamás se lo retira en público</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 36).</b> Poder de presagio y sombra de primer nivel, limitado en reconocimiento por el mismo secretismo estructural de toda la corte de la Noche Sin Fin.</div>
+  </div>
+  </div>
+
+  <!-- 25 — SET -->
+  <div class="rank-row" id="row25" onclick="toggleSheet('sheet25','row25')">
+    <div class="rn">25<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Set</div>
+      <div class="row-title">«El Señor del Caos y la Tormenta» · Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Caos / Tormenta del Desierto</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.050</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet25" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #25 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Set</h2>
+    <div class="char-epithet">«El Señor del Caos y la Tormenta» · Egipto</div>
+    <div class="char-quote">"Osiris ordena. Yo recuerdo que el orden es más frágil de lo que Egipto quiere admitir. No soy el villano de esta historia. Solo soy el que no deja que se olvide."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Rival directo de Osiris dentro del panteón</span><span class="ctag">PA: Caos / Tormenta del Desierto</span>
+      <span class="ctag">No hostil abiertamente, pero tampoco aliado</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Set no es, dentro del bloque egipcio, un enemigo declarado de Osiris o de Ra —pero tampoco un aliado cómodo. Su relación con ambos está definida por una tensión mitológica antigua que Egipto ha aprendido a gestionar sin resolver del todo: Set representa el caos y la tormenta del desierto, fuerzas que Egipto necesita reconocer sin dejar que dominen su territorio.</p>
+      <p>Su poder de combate es considerable, potenciado precisamente por entornos caóticos o tormentosos donde otros Rankers de Egipto pierden efectividad. El Buró lo mantiene bajo observación constante, no por hostilidad confirmada, sino porque su historia mitológica hace que nadie en el bloque egipcio esté dispuesto a descartar del todo la posibilidad de un conflicto futuro.</p>
+      <p class="hl">Su puesto refleja poder considerable dentro de Egipto, moderado por una relación de tensión no resuelta con el resto del panteón que limita su participación en asuntos conjuntos del bloque.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 2.050</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌪️ Tormenta del Desierto</div>
+      <div class="ab-meta">Radio 18 m · PA: 50</div>
+      <div class="ab-desc"><b>10d10 contundente/perforante</b> (arena a alta velocidad). SAL CON CD 29 para mitad. Reduce visibilidad al mínimo durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Poder del Caos</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">En entornos de tormenta o caos activo, gana +3 a golpear y +3 CA.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Lanza del Fuera de Orden</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE perforante</b>. Ignora resistencias otorgadas por efectos de "orden" o estructura mágica formal.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐫 Bestia del Desierto</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Se transforma en una criatura del desierto de fuerza descomunal durante 5 rondas: +8 FUE, +6 CON, mordisco 4d10+FUE perforante.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cetro Was (Legendario)</b> — símbolo de su dominio sobre el caos y la tormenta</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 25:</b> Poder considerable dentro de Egipto, moderado por una relación de tensión mitológica no resuelta con el resto del panteón, que limita su participación en asuntos conjuntos del bloque.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 29 al 25 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Veinticuatro nombres restantes antes del Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#7F1D1D;margin:.4rem 0;letter-spacing:.4em}
+.nav-main{display:flex;gap:3px;margin:.6rem 0 .4rem;border-bottom:2px solid var(--color-border-secondary);padding-bottom:.4rem;flex-wrap:wrap}
+.nav-main button{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;border:.5px solid var(--color-border-secondary);border-bottom:none;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav-main button.active{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-main button.btn-t.active{border-color:#475569;color:#475569}
+.nav-main button.btn-d.active{border-color:#7F1D1D;color:#7F1D1D}
+@media(prefers-color-scheme:dark){.nav-main button.btn-t.active{color:#CBD5E1}.nav-main button.btn-d.active{color:#FCA5A5}}
+.block{display:none}.block.active{display:block}
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:.5px solid var(--color-border-secondary)}
+.nav button{font-family:'Cinzel',serif;font-size:7.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.panel{display:none}.panel.active{display:block}
+.shop-banner{border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0 .9rem}
+.sb-t{background:var(--color-background-secondary);border-left:4px solid #475569}
+.sb-d{background:var(--color-background-secondary);border-left:4px solid #7F1D1D}
+.sb-title-t{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#475569;margin-bottom:.2rem}
+.sb-title-d{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#7F1D1D;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.sb-title-t{color:#CBD5E1}.sb-title-d{color:#FCA5A5}}
+.sb-body{font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+.t{width:100%;border-collapse:collapse;font-size:11px;margin:.4rem 0 .9rem}
+.t th{font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:.09em;text-transform:uppercase;padding:4px 6px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:5px 6px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{opacity:.88}
+.n{font-weight:700;color:var(--color-text-primary);font-size:11.5px}
+.d{color:var(--color-text-secondary);font-size:10px;margin-top:2px;line-height:1.4}
+.pr-t{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#475569}
+.pr-d{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#7F1D1D}
+@media(prefers-color-scheme:dark){.pr-t{color:#CBD5E1}.pr-d{color:#FCA5A5}}
+.cp{font-size:9px;font-style:italic;color:var(--color-text-tertiary)}
+.tag{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.to{background:#FAEEDA;color:#854F0B}
+.tr2{background:#E8F0FE;color:#1A56BD}
+.trr{background:#F3E8FF;color:#7C3AED}
+.tep{background:#FDF2F8;color:#9D174D}
+.tdiv{background:#FFF7ED;color:#92400E;border:.5px solid #FCD34D}
+@media(prefers-color-scheme:dark){.to{background:#412402;color:#FAC775}.tr2{background:#0D2451;color:#93B8F5}.trr{background:#2E1065;color:#D8B4FE}.tep{background:#500724;color:#F9A8D4}.tdiv{background:#1C0A00;color:#FCD34D;border-color:#92400E}}
+.canon{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FEE2E2;color:#7F1D1D;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl-t{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#F1F5F9;color:#475569;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}.excl{background:#450A0A;color:#FCA5A5}.excl-t{background:#1E293B;color:#CBD5E1}}
+.sec{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .3rem;padding-bottom:2px;border-bottom:.5px solid}
+.sec-t{color:#475569;border-color:#94A3B8}
+.sec-d{color:#7F1D1D;border-color:#FCA5A5}
+@media(prefers-color-scheme:dark){.sec-t{color:#CBD5E1;border-color:#334155}.sec-d{color:#FCA5A5;border-color:#450A0A}}
+.nota{font-size:10px;color:var(--color-text-tertiary);font-style:italic;margin:.2rem 0 .5rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.4rem .7rem;font-size:10.5px;color:var(--color-text-secondary);margin:.3rem 0 .6rem;line-height:1.5}
+.alerta strong{color:var(--color-text-primary)}
+.alerta ul{padding-left:1.1rem;margin-top:.2rem}
+.alerta li{font-size:10px;margin-bottom:.15rem}
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;margin:.5rem 0}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.25rem 0;font-size:11px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary);flex:1;font-size:10.5px}
+.aud-val-t{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#475569;white-space:nowrap}
+.aud-val-d{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#7F1D1D;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val-t{color:#CBD5E1}.aud-val-d{color:#FCA5A5}}
+.fn{font-size:9.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tiendas de los Pisos 51 al 60</div>
+<div class="ch-sub">Dos bloques · La Sombra del Cielo (51-56) · El Reino Demoniaco (57-60)</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav-main">
+<button class="btn-t active" onclick="showBlock('bl_t')">🌫️ La Sombra del Cielo — Pisos 51-56</button>
+<button class="btn-d" onclick="showBlock('bl_d')">🔥 El Reino Demoniaco — Pisos 57-60</button>
+</div>
+
+<!-- ═══════════ BLOQUE T: PISOS 51-56 ═══════════ -->
+<div id="bl_t" class="block active">
+<div class="nav">
+<button class="active" onclick="showPanel('t_info','bl_t')">📋 Info</button>
+<button onclick="showPanel('t_consumibles','bl_t')">🧪 Consumibles</button>
+<button onclick="showPanel('t_armas','bl_t')">🗡️ Armas</button>
+<button onclick="showPanel('t_armaduras','bl_t')">🛡️ Armaduras</button>
+<button onclick="showPanel('t_accesorios','bl_t')">💍 Accesorios</button>
+<button onclick="showPanel('t_habilidades','bl_t')">⚡ Habilidades</button>
+<button onclick="showPanel('t_huevos','bl_t')">🥚 Huevos</button>
+<button onclick="showPanel('t_materiales','bl_t')">⚒️ Materiales</button>
+<button onclick="showPanel('t_audiencia','bl_t')">📞 Audiencia</button>
+</div>
+
+<div id="t_info" class="panel active">
+<div class="shop-banner sb-t">
+<div class="sb-title-t">🌫️ La Sombra del Cielo — Pisos 51 al 56</div>
+<div class="sb-body">
+<p><strong>El tramo más extraño de la Torre:</strong> Después del Piso 50, el Reino Celestial termina — pero su influencia no desaparece de inmediato. Los Pisos 51-56 son un espacio narrativo sin gremio dominante. Son pisos "libres" donde conviven Rankers independientes, faccionarios sin sede, grupos que cayeron del Cielo después de la guerra y nunca encontraron otro lugar donde ir. El Administrador del bloque es el más neutral de la Torre: no tiene alianzas declaradas y comercia con cualquiera.</p>
+<p><strong>El Piso 56 — La Frontera de los Caídos:</strong> El último piso antes del Reino Demoniaco. Los Rankers que perdieron su afiliación celestial tras el colapso de su bloque terminan aquí con frecuencia. El Lackey del Piso 56 tiene el catálogo más variado del bloque: compra objetos de otras tiendas y los revende, con un conocimiento enciclopédico de todo lo que circula por la Torre hasta este punto.</p>
+<p><strong>El Dungeon Oculto de Susanoo — Piso 56 canónico:</strong> En este tramo existe un Dungeon Oculto vinculado a Susanoo. Dentro: el Death Knight de Arthur, rey de Camelot, asesinado hace ~1000 años por Susanoo bajo influencia de Caos Insensato. Arthur fue el primer dominó que empujó Caos Insensato para desencadenar Tomachia. Su Death Knight guarda una espada — y puede ser liberado si el grupo demuestra que entiende lo que le pasó.</p>
+<p><strong>PT esperados:</strong> 600.000 – 1.200.000 PT. Tramo Alto Ranker consolidado. El multiplicador ×4 está completamente activo. Los objetos más baratos del bloque son más caros que los más caros del bloque del Piso 49.</p>
+</div>
+</div>
+<div class="alerta"><strong>Nota canónica del Dungeon de Susanoo:</strong> El Death Knight de Arthur no puede ser comprado en tienda — es un encuentro narrativo del Dungeon. Si el grupo lo libera, Arthur puede convertirse en un aliado temporal (y en el contexto del sourcebook, posiblemente permanente si el grupo construye la relación correcta). La espada que guarda tampoco está en tienda: es la recompensa del Dungeon Oculto.</div>
+</div>
+
+<!-- T CONSUMIBLES -->
+<div id="t_consumibles" class="panel">
+<div class="sec sec-t">🧪 Consumibles — La Sombra del Cielo</div>
+<p class="nota">Los consumibles de este bloque son los más eclécticos de la Torre. El Lackey del Piso 56 tiene proveedores de todos los bloques anteriores y acceso a formulaciones que ningún otro Lackey tiene. Es el único bloque donde pueden comprarse algunos consumibles de ediciones anteriores agotadas.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Gran Elixir de Transición — Ranker</div><div class="d">El consumible de curación estándar del bloque. Formulado para el tramo Alto Ranker — más potente que cualquier versión anterior.</div></td><td><span class="tag tep">Épico</span></td><td>Recupera todos los PG y 120 PA. Elimina todos los estados de rango Épico o inferior. Efecto sostenido: durante 1 hora el portador regenera 6 PG y 4 PA por ronda (incluso en combate). No acumulable con otros Elixires del mismo nivel</td><td class="pr-t">80.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Tintura del Olvido Celestial <span class="excl-t">EXCLUSIVO 51-56</span></div><div class="d">Preparada por un alquimista que abandonó el Reino Celestial antes del evento del Piso 50. "Para quien necesite que el Cielo deje de rastrearlo."</div></td><td><span class="tag tep">Épico</span></td><td>Elimina temporalmente (72 horas) todas las Marcas del Kit relacionadas con el Reino Celestial — incluyendo el registro de la Moneda del Pago Celestial, el Collar del Reconocimiento y cualquier rastro de "Reconocido por el Cielo". El Jade Emperador o Li Jing no pueden detectar al portador durante ese tiempo. Tras las 72 horas, las Marcas regresan pero el registro de movimientos de esas 72 horas no queda en el archivo del Reino Celestial</td><td class="pr-t">120.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Píldora de Ruptura de Límite <span class="excl-t">EXCLUSIVO 51-56</span></div><div class="d">La versión definitiva de los consumibles de amplificación de PA. El Lackey del Piso 56 tiene acceso a una formulación que supera todo lo anterior.</div></td><td><span class="tag tep">Épico</span></td><td>Durante 8 rondas: el PA máximo del portador aumenta en +150 temporales, el coste de todas las habilidades se reduce en 20 PA, y el portador puede usar habilidades de rango Divino durante esas rondas si las tiene. Al expirar: Agotamiento 3 durante 30 minutos. 1 por persona por bloque</td><td class="pr-t">200.000 PT</td><td class="cp">Notable o superior · 1 por persona</td></tr>
+<tr><td><div class="n">Cura de Rango Caído — Poción de Segunda Oportunidad</div><div class="d">Desarrollada para los Rankers que perdieron sus afiliaciones tras el colapso del bloque celestial. El Lackey la llama "la poción que nunca debería ser necesaria".</div></td><td><span class="tag tep">Épico</span></td><td>Elimina permanentemente cualquier efecto de "rango reducido" causado por corrupción de PA, experimentos del Creador de Quimeras, o efectos de Outer de nivel básico. Si el portador tenía habilidades bloqueadas por estos efectos: las recupera. Si el portador nunca fue afectado: actúa como recuperación total de PG y PA. No puede revertir descensos de rango voluntarios o debidos a combate</td><td class="pr-t">150.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Fragancia de Neutralidad — Bloqueo de Facción</div><div class="d">Aplicada sobre el portador, borra temporalmente cualquier señal de afiliación de facción del Kit. Útil en el tramo donde dos de los gremios más grandes se disputan territorio.</div></td><td><span class="tag tep">Épico</span></td><td>Durante 48 horas: el Kit del portador no muestra afiliación de facción alguna para NPCs o Jugadores que lo analicen. Todas las Marcas (Genosha, Dragón Celestial, etc.) quedan ocultas pero no eliminadas. Útil para entrar al Reino Demoniaco sin que los demonios detecten marcas de PA de Luz Celestial. El efecto tiene un 10% de fallar ante entidades de rango Alto Ranker o superior que usen técnicas avanzadas de detección</td><td class="pr-t">90.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- T ARMAS -->
+<div id="t_armas" class="panel">
+<div class="sec sec-t">🗡️ Armas — La Sombra del Cielo</div>
+<p class="nota">Las armas de este bloque son las más variadas de la Torre. No tienen un tipo de PA dominante — el bloque sin facción significa que el catálogo mezcla PA de Luz residual del Cielo, PA de Oscuridad de los grupos caídos, y PA neutro de los Rankers independientes que fundaron el bloque.</p>
+<div class="sec sec-t">Rango Épico — Arsenal General</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Espada del Ranker Independiente — Sin Nombre</div><div class="d">Forjada por un maestro herrero que huyó del Reino Celestial. La espada no tiene PA de facción integrado — es puramente del herrero. El Lackey dice que "es la espada más honesta que ha visto".</div></td><td><span class="tag tep">Épico</span></td><td>+10 a golpear. 6d10+18 córtante + 4d8 de PA Puro (sin tipo — el Sistema no lo clasifica, lo que significa que no tiene resistencias conocidas). Adaptación: la espada absorbe el PA del portador y añade ese tipo a sus ataques (+1d8 del PA dominante del portador por golpe). Sin penalización de alineación de PA — funciona igual con PA de Luz, Oscuridad, Fuego, Agua, o cualquier tipo</td><td class="pr-t">400.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Bastón de la Memoria de Camelot <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Arthur fue el rey de Camelot, maestro de la Mesa Redonda. Su bastón ceremonial — no su arma principal — terminó en este bloque después de que Susanoo tomara su vida. El Lackey lo compró a un Ranker que "prefirió no revelar cómo lo obtuvo".</div></td><td><span class="tag tep">Épico</span></td><td>+9 a golpear con habilidades. 5d8+INT de PA de Caballería (PA de Luz antiguo, anterior a la estructura del Reino Celestial — el Sistema lo clasifica como "PA histórico no asignado"). Pasiva de Mesa Redonda: si hay 2+ aliados en combate, cada aliado en radio de 12 m tiene +2 a golpear y +2 a CA. Activo (PA: 60): convoca la "Voluntad de Camelot" — un campo de PA de Caballería en radio 15 m que anula efectos de Miedo y Dominio durante 5 rondas. El Death Knight de Arthur reacciona a este bastón</td><td class="pr-t">600.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Lanza de los Caídos del Cielo <span class="excl-t">EXCLUSIVO 51-56</span></div><div class="d">Fabricada con metal de Luz Celestial del Piso 41, recuperada de los Rankers que cayeron del Cielo y terminaron en el Piso 51-56. Todavía lleva el PA del bloque celestial pero sin la marca protocolar del Reino.</div></td><td><span class="tag tep">Épico</span></td><td>+10 a golpear. 6d8+AGI perforante + 4d10 de PA de Luz Celestial Residual. El PA Residual es ligeramente menos poderoso que el PA Celestial puro pero tiene una propiedad que el Celestial no: ignora las armaduras de PA del Reino Celestial (por paradoja de origen — el PA del Cielo disuelve los escudos del Cielo). Los NPCs del bloque de Asgard reconocen el PA Residual como "PA de Caído" y tienen una reacción narrativa específica</td><td class="pr-t">500.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+<div class="sec sec-t">Divino — Teórico (1 disponible en toda la campaña)</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Fragmento de Espada Antigua — "Lo que Quedó" <span class="excl-t">EXCLUSIVO 51-56</span></div><div class="d">El Lackey del Piso 56 tiene este fragmento desde hace siglos. No sabe de dónde viene. El Sistema lo clasifica como "artefacto de era anterior a la estructura actual de la Torre". El PA que emite es diferente a cualquier tipo registrado.</div></td><td><span class="tag tdiv">Divino</span></td><td>Un fragmento de hoja de 15 cm. No es funcional como arma de combate convencional. Sin embargo: empuñado durante una habilidad activa, el portador puede añadir 5d12 de PA "anterior a la Torre" al daño — el tipo no tiene resistencias conocidas en el Sistema porque el Sistema no existía cuando se forjó. El Piso 40 mencionó este tipo de PA. El árbol anciano del Piso 40 reaccionaría a este objeto. El Lackey nunca lo usó. "Le da dolor de cabeza al mirarlo demasiado tiempo"</td><td class="pr-t">1.200.000 PT</td><td class="cp">Solo Mítico Piso 55 o 56 · 1 en toda la campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- T ARMADURAS -->
+<div id="t_armaduras" class="panel">
+<div class="sec sec-t">🛡️ Armaduras — La Sombra del Cielo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura del Alto Ranker Independiente</div><div class="d">La armadura más cara y completa del bloque — diseñada por un Alto Ranker que pasó décadas en el tramo 51-56 sin afiliación y la forjó para sobrevivir en ese vacío político.</div></td><td><span class="tag tep">Épico</span></td><td>+14 CA. Resistencia a daño físico (reduce 14) y a PA de cualquier tipo de nivel Épico (reduce 10). Pasiva de Independencia: el portador no puede ser Controlado o Dominado por ninguna habilidad de rango Épico o inferior — la armadura genera un campo de rechazo de control. Aura de Neutralidad: los NPCs de facciones opuestas (ej. un General del Cielo y un Demonio) que estén en radio de 6 m del portador tienen un 30% menos de probabilidad de atacarse mutuamente</td><td class="pr-t">700.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Capa de los Caídos — Memoria de Facción</div><div class="d">Una capa con fragmentos de insignias de múltiples facciones cosidas en el interior. Quien la lleva no pertenece a ninguna y tiene el PA de todas.</div></td><td><span class="tag tep">Épico</span></td><td>+5 CA. Pasiva de Memoria: el portador puede activar hasta 2 "Recuerdos de Facción" por combate — cada uno le da acceso durante 3 rondas a una propiedad de PA de cualquier facción que haya encontrado en la campaña (PA de Luz Celestial, PA Magnético, PA de Naturaleza, etc.). El cambio es instantáneo y puede hacerse como bonus. Los recuerdos disponibles dependen de los bloques que el grupo haya visitado</td><td class="pr-t">450.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Escudo de la Mesa Redonda — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la Mesa Redonda tenía sus propios estándares de equipo — ni del Olimpo ni del Cielo, propios. Esta réplica fue fabricada por un miembro de la Mesa Redonda que sobrevivió al ataque de Susanoo hace 1000 años y terminó en este bloque.</div></td><td><span class="tag tep">Épico</span></td><td>+8 CA pasivo (acumulable con armaduras). Resistencia a todos los ataques de PA de Oscuridad (reduce 12). Activo (PA: 50, reacción): cuando un aliado adyacente recibiría daño, el portador puede interponer el escudo — absorbe hasta 150 puntos de daño del ataque. El escudo se regenera al inicio de cada turno del portador. El Death Knight de Arthur reconoce este escudo y reacciona narrativamente al verlo</td><td class="pr-t">550.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- T ACCESORIOS -->
+<div id="t_accesorios" class="panel">
+<div class="sec sec-t">💍 Accesorios — La Sombra del Cielo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Anillo del Observador Neutral</div><div class="d">El accesorio más popular del bloque entre los Jugadores que no quieren que ninguna facción los detecte mientras transitan por pisos políticamente complicados.</div></td><td><span class="tag tep">Épico</span></td><td>+8 PA máximo. Pasiva: el Kit del portador no revela afiliaciones de facción a análisis de PA externos de nivel Épico o inferior. Los Alto Rankers de facciones como el Olimpo, el Cielo o el Reino Demoniaco no pueden rastrear al portador por PA de facción. No oculta el PA individual del portador — solo la bandera de facción</td><td class="pr-t">200.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Gema de Memoria Colectiva — Rankers Caídos <span class="excl-t">EXCLUSIVO 51-56</span></div><div class="d">Una gema formada con los fragmentos de PA de los Rankers que cayeron del Cielo y se asentaron en este bloque. Contiene fragmentos de sus memorias y su conocimiento.</div></td><td><span class="tag tep">Épico</span></td><td>+6 PA máximo. 3 veces por descanso largo: el portador puede "consultar" la gema — accede a fragmentos de conocimiento de los Rankers caídos del bloque. El DM provee información sobre los pisos 41-56 desde la perspectiva de los Rankers que lo vivieron (no información sobre el futuro, pero sí contexto narrativo y técnico que el grupo no obtendría de otra forma). La gema reacciona a la presencia del Dungeon Oculto de Susanoo</td><td class="pr-t">350.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Inventario del Alto Ranker Itinerante</div><div class="d">El mejor inventario disponible en tienda hasta este punto. Diseñado para el Alto Ranker que no tiene base y necesita cargar todo lo que tiene.</div></td><td><span class="tag tep">Épico</span></td><td>Capacidad 5.000 kg sin peso. 20 ranuras rápidas. Sistema de organización por PA (agrupa objetos por tipo de PA automáticamente). Blindaje de detección: los objetos almacenados no emiten señales de PA al exterior — el inventario entero es invisible para la detección. Módulo de alquimia integrado: puede combinar dos consumibles simples en uno compuesto (pierde algo de potencia de cada uno pero ahorra espacio). El Lackey del Piso 56 lo diseñó él mismo</td><td class="pr-t">300.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Colgante del Pacto de la Mesa Redonda <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los caballeros de la Mesa Redonda usaban un colgante de reconocimiento mutuo. Este es uno de los pocos que sobrevivieron al ataque de Susanoo. El Lackey lo tiene catalogado como "objeto de valor histórico incalculable".</div></td><td><span class="tag tep">Épico</span></td><td>+5 CA. El Death Knight de Arthur reconoce este colgante como símbolo de Camelot y su reacción en el Dungeon Oculto cambia: en vez de atacar, pregunta. El portador tiene ventaja en todas las tiradas sociales relacionadas con Camelot, Arthur y los ex-caballeros de la Mesa Redonda. En el contexto de Merlin (si el grupo lo encuentra en bloques superiores): Merlin reacciona a este colgante con sorpresa y puede revelar información sobre el ataque de Susanoo</td><td class="pr-t">800.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- T HABILIDADES -->
+<div id="t_habilidades" class="panel">
+<div class="sec sec-t">⚡ Habilidades — La Sombra del Cielo</div>
+<p class="nota">Las habilidades del bloque 51-56 son las más eclécticas de la Torre: sin facción dominante, el catálogo recoge técnicas de múltiples linajes que los Rankers independientes del bloque desarrollaron. Primer bloque con habilidades de rango Divino en el catálogo (sin stock disponible — el Lackey las lista pero no las tiene).</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Dominio del PA — Absorción Total</div><div class="d">La habilidad más demandada en el tramo independiente: controlar el PA propio con precisión absoluta.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva permanente: el portador pierde 0 PA por movimiento, hablar o acciones pasivas. El coste de PA de habilidades ya aprendidas se reduce en 20%. Activo (PA: 20): durante 5 rondas, el portador puede "recuperar" el PA gastado en un ataque que no impactó al objetivo (hasta 30 PA por ataque fallido, máximo 1 vez por ronda). Los ataques del portador no tienen pérdida de PA residual en el entorno</td><td class="pr-t">450.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Arte de la Espada — Estilo del Umbral <span class="excl-t">EXCLUSIVO 51-56</span></div><div class="d">Desarrollado en el tramo sin facción por un espadachín que pasó décadas aquí. El "Umbral" se refiere al espacio entre facciones — la técnica usa esa neutralidad como ventaja.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva: los ataques del portador con espadas ignoran el tipo de PA del objetivo — el daño se aplica siempre como PA Puro (sin tipo, sin resistencias). Los efectos de aura y campo del objetivo no reducen los ataques del portador. Activo (PA: 50): durante 3 rondas, el portador entra en el "estado del Umbral" — sus ataques pasan a través de cualquier barrera o escudo de PA de nivel Épico o inferior como si no existieran</td><td class="pr-t">600.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Invocación del Caído — Eco de Ranker</div><div class="d">Una técnica desarrollada colectivamente por los Rankers independientes del bloque. Invoca el eco de un Ranker que murió en los pisos que el portador ya recorrió.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 80, 1 por combate): invoca un constructo de PA con la forma del último Ranker Notable o superior que el grupo derrotó en una Prueba. El constructo tiene el 50% del poder del Ranker original, actúa en el turno del portador y dura 4 rondas. Si el grupo no derrotó ningún Ranker en Prueba: invoca el eco del Death Knight de Arthur si lo liberaron — en ese caso tiene el 70% del poder original</td><td class="pr-t">700.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Ruptura del Límite — Cuerpo de Alto Ranker</div><div class="d">La versión de habilidad pasiva del consumible de ruptura. Permanente, pero requiere meses de adaptación.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva permanente (tarda 3 meses de campaña en activarse completamente): +20 PA máximo permanente, +4 a todas las estadísticas físicas, y el portador puede sostener la carga máxima de PA durante el doble de tiempo sin sufrir daño por sobrecarga. Al completarse: el Kit muestra "Cuerpo de Alto Ranker: adaptación completada". El portador puede ahora usar habilidades de rango Divino sin destruir su cuerpo si las encuentra</td><td class="pr-t">800.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- T HUEVOS -->
+<div id="t_huevos" class="panel">
+<div class="sec sec-t">🥚 Huevos — La Sombra del Cielo</div>
+<p class="nota">Las criaturas del bloque 51-56 son las más variadas de la Torre por el mismo motivo que todo lo demás en este tramo: sin facción, sin restricciones de linaje. El Lackey tiene acceso a huevos de múltiples bloques anteriores y a algunas especies que solo existen en este espacio neutral.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo del Guardián de la Frontera — Sin Facción</div><div class="d">Una criatura que evolucionó en el espacio neutral de los Pisos 51-56. Sin PA de facción — solo PA propio. Incubación: 14 días en espacio neutral (sin objetos de PA de facción en radio de 3 m).</div></td><td><span class="tag tep">Épico</span></td><td>Guardián Neutral: CA 26, PG 550. Zarpazo de PA Puro +18 (6d10+15 — tipo no clasificado, sin resistencias). Velocidad 24 m, vuelo 36 m. Pasiva: ningún sistema de detección de facción puede identificar al Guardián — invisible para el análisis de PA de Olimpo, Cielo y Reino Demoniaco. Puede cambiar de forma visual a voluntad del portador (no cambia de PA). Escala al 80% hasta nivel equiv. 115</td><td class="pr-t">600.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Huevo del Caballo de los Caídos <span class="excl-t">EXCLUSIVO 51-56</span></div><div class="d">Un corcel de PA de Luz Celestial Residual — de las caballerizas de los pisos 41-48, cuyos animales quedaron libres tras el colapso de parte del bloque. Incubación: 10 días.</div></td><td><span class="tag tep">Épico</span></td><td>Corcel de los Caídos: CA 22, PG 300. Casco de PA de Luz +14 (4d10+12). Velocidad terrestre 36 m, vuelo 54 m. El corcel puede correr sobre superficies de nube y superficies de aire solidificado con PA. En el Reino Demoniaco: la Luz Celestial Residual hace que los demonios menores lo eviten. Los Rankers de Asgard lo reconocen como "corcel de guerra". Escala al 80% hasta nivel equiv. 100</td><td class="pr-t">350.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- T MATERIALES -->
+<div id="t_materiales" class="panel">
+<div class="sec sec-t">⚒️ Materiales — La Sombra del Cielo</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Metal de Luz Celestial Residual — Lingote (1 kg)</div><div class="d">Metal del bloque 41-48 que perdió la Marca del protocolo Celestial al quedar en manos de los Rankers Caídos. El PA de Luz sigue ahí — pero sin la bandera del Reino.</div></td><td><span class="tag tep">Épico</span></td><td>Material más económico que el Metal de Luz Celestial puro (Piso 41-48) pero con el 80% de su conducción de PA. Sin Marca del Reino Celestial en el objeto fabricado. En Hefesto: puede combinarse con metal demoníaco sin rechazo de PA (el PA Residual no tiene la rigidez del PA Celestial puro — es más adaptable)</td><td class="pr-t">150.000 PT por lingote</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Polvo de Neutralidad — PA Sin Tipo (frasco)</div><div class="d">Extraído de las zonas más neutras del bloque 51-56. El PA en este polvo es literalmente sin clasificación — el Sistema lo registra como "energía potencial no asignada".</div></td><td><span class="tag tep">Épico</span></td><td>Aplicado en crafting: el objeto resultante tiene ataques de PA Puro (sin tipo, sin resistencias). En Hefesto: permite combinar dos materiales de PA incompatible sin rechazo (el Polvo actúa como amortiguador). Como reactivo alquímico: duplica la duración de cualquier consumible. 5 aplicaciones por frasco</td><td class="pr-t">200.000 PT por frasco</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Fragmento de Piedra de Camelot <span class="canon">CANÓNICO</span></div><div class="d">Un fragmento de la piedra donde Arthur clavó Excalibur. No es Excalibur — es la piedra. Un Caballero de la Mesa Redonda lo trajo al Piso 56 antes de morir. El Lackey lo tiene en una vitrina separada.</div></td><td><span class="tag tep">Épico</span></td><td>Material de crafting único: incrustado en cualquier arma de rango Épico, añade la propiedad "Legitimidad del Elegido" — el arma solo puede ser empuñada por el portador que la recibió (o a quien el portador la entregue voluntariamente). Para todos los demás: el arma pesa 500 kg. En Hefesto con cualquier material: el resultado tiene la propiedad de "arma vinculada al portador" garantizada. El Death Knight de Arthur reacciona a este fragmento</td><td class="pr-t">900.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- T AUDIENCIA -->
+<div id="t_audiencia" class="panel">
+<div class="sec sec-t">📞 Audiencia — Administrador Pisos 51-56</div>
+<div class="aud-card">
+<div class="aud-title" style="color:#475569">📋 Coste de Audiencia — Administrador Pisos 51-56</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-t">1.200.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-t">800.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en alguna Prueba</span><span class="aud-val-t">500.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-t">200.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo liberó al Death Knight de Arthur</span><span class="aud-val-t">−300.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene el Colgante del Pacto de la Mesa Redonda</span><span class="aud-val-t">−200.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-t">3-7 días</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer:</strong>
+<ul>
+<li>Historia completa del ataque de Susanoo a Arthur hace ~1000 años: por orden de Caos Insensato, Susanoo mató al Rey de Camelot para desencadenar la guerra de Tomachia. El Administrador tiene los registros completos — fue el Administrador del bloque en aquel momento.</li>
+<li>Información de acceso al Dungeon Oculto de Susanoo del Piso 56: la ubicación exacta, la contraseña de acceso y el estado actual del Death Knight de Arthur.</li>
+<li>Contexto sobre el tramo del Reino Demoniaco: los Reyes Demonios no atacan a los Jugadores por principio — la jerarquía demoníaca respeta la fuerza. El grupo que llega al Piso 57 con "Cuerpo de Alto Ranker" certificado en el Kit es tratado como igual menor. Sin ese certificado, son presa.</li>
+<li><strong>Solo Mítico:</strong> El Administrador revela la única conexión conocida entre Caos Insensato y el Reino Demoniaco: Belial, el Rey Demonio de los Doppelgängers, recibió una semilla de Caos Insensato hace mucho tiempo. El Belial que el grupo encontrará en el bloque demoníaco puede ser la semilla o puede ser el Belial que la resistió — el Administrador no lo sabe con certeza. Lo que sí sabe: la semilla de Caos Insensato en los demonios se manifiesta como un impulso de "copiar" en lugar de "ser". Para Belial, ese impulso ya existía — lo que hace imposible distinguir si está corrompido.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ═══════════ BLOQUE D: PISOS 57-60 ═══════════ -->
+<div id="bl_d" class="block">
+<div class="nav">
+<button class="active" onclick="showPanel('d_info','bl_d')">📋 Info</button>
+<button onclick="showPanel('d_consumibles','bl_d')">🧪 Consumibles</button>
+<button onclick="showPanel('d_armas','bl_d')">🗡️ Armas</button>
+<button onclick="showPanel('d_armaduras','bl_d')">🛡️ Armaduras</button>
+<button onclick="showPanel('d_accesorios','bl_d')">💍 Accesorios</button>
+<button onclick="showPanel('d_habilidades','bl_d')">⚡ Habilidades</button>
+<button onclick="showPanel('d_huevos','bl_d')">🥚 Huevos</button>
+<button onclick="showPanel('d_materiales','bl_d')">⚒️ Materiales</button>
+<button onclick="showPanel('d_audiencia','bl_d')">📞 Audiencia</button>
+</div>
+
+<div id="d_info" class="panel active">
+<div class="shop-banner sb-d">
+<div class="sb-title-d">🔥 El Reino Demoniaco — Pisos 57 al 60</div>
+<div class="sb-body">
+<p><strong>El gremio más poderoso después del Olimpo y el Cielo:</strong> El Reino Demoniaco (Demon King Guild) es un gremio compuesto exclusivamente por demonios. Son tan poderosos que pueden enfrentarse al Olimpo y al Reino Celestial simultáneamente. La jerarquía no es política — es de rango puro. El Demonio de mayor rango en la sala tiene la razón. Siempre.</p>
+<p><strong>Los Reyes Demonios conocidos:</strong> Baal (el más poderoso en fuerza bruta), Diablo (rango 14 Alto Ranker, el más activo en los pisos menores), Belial (rey de los Doppelgängers, señor de la mentira — posible semilla de Caos Insensato), Asmodeus (muerto por Shub-Niggurath en la guerra futura), Beémot (cuerpo tan grande como una isla). El grupo encontrará representantes de todos en este bloque.</p>
+<p><strong>Filosofía comercial:</strong> Los demonios comercian, pero no ofrecen descuentos por simpatía. Lo que respetan es la fuerza y la ambición. Un grupo que llegó hasta aquí habiendo destruido el control del Jade Emperador, liberado a Son OhGong, y sobrevivido la Prueba del Piso 50 es un grupo que los demonios consideran "digno de existir". Eso tiene valor en su sistema de precios — una reducción del 15% automática si el Kit del grupo muestra el Registro del Piso 50.</p>
+<p><strong>PT esperados:</strong> 800.000 – 2.000.000 PT. El salto de precio más pronunciado de toda la Torre. El multiplicador Alto Ranker ×4 más el recargo de "territorio demoniaco" convierte incluso los consumibles básicos en objetos carísimos. El catálogo es impresionante — y exclusivo.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones del Reino Demoniaco:</strong> Los demonios no venden nada relacionado con el PA de Luz Celestial o el PA de Divinidad convencional — tienen una alergia de PA física a esos tipos que hace que los objetos "quemen" en sus manos. Tampoco venden técnicas de las escuelas marciales (el Sistema sigue bloqueándolas) ni recompensas especiales de eventos. <strong>Nota de Belial:</strong> cualquier acuerdo comercial con Belial tiene un 30% de probabilidad de incluir una cláusula oculta que el grupo no detecta inicialmente. El Lackey del bloque de Belial lo dice explícitamente. "Es su naturaleza. No es personal."</div>
+</div>
+
+<!-- D CONSUMIBLES -->
+<div id="d_consumibles" class="panel">
+<div class="sec sec-d">🧪 Consumibles — Reino Demoniaco</div>
+<p class="nota">Los consumibles de los demonios son los más brutos y efectivos de la Torre. Sin refinamiento, sin elegancia — todo potencia bruta. El efecto secundario de cada uno es real y el Lackey nunca lo oculta. "Los demonios no mienten sobre las consecuencias. Solo sobre las causas."</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Sangre del Rey Demonio — Ampolla de Baal</div><div class="d">Sangre real de Baal, el más poderoso en fuerza bruta del Reino Demoniaco. Negra con venas rojas. El olor es a azufre y hierro quemado.</div></td><td><span class="tag tep">Épico</span></td><td>Recupera todos los PG y todo el PA. Durante 5 rondas: FUE del portador +20, cada ataque físico inflige +5d10 de PA Demoníaco adicional y el portador no puede ser Derribado, Empujado o Aturdido por ningún efecto de nivel Épico o inferior. Al expirar: Agotamiento 2 durante 2 horas. El Kit muestra "PA demoníaco residual: temporal" durante 24 horas — los demonios del bloque lo reconocen. 1 por grupo</td><td class="pr-d">300.000 PT</td><td class="cp">Notable o superior · 1 por grupo</td></tr>
+<tr><td><div class="n">Elixir de la Llama Infernal — Diablo</div><div class="d">El PA de fuego de Diablo no es fuego convencional. Es la llama que los demonios producen internamente — diferente al PA de Fuego de los Dragones o al de los bloques anteriores.</div></td><td><span class="tag tep">Épico</span></td><td>Recupera todos los PG y 150 PA. Durante 3 rondas: todos los ataques del portador infligen +6d12 de Llama Infernal adicional (tipo no clasificado como PA de Fuego — ignora las resistencias al Fuego porque no es Fuego). Al expirar: el portador emite Llama Infernal residual por 1 hora — los demonios del bloque lo tratan como "visitante marcado por Diablo" (positivo en el contexto demoniaco)</td><td class="pr-d">250.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Espejo de Belial — Ilusión Perfecta <span class="excl">EXCL. BELIAL</span></div><div class="d">Un consumible de ilusión fabricado por los artesanos de Belial. "La ilusión que Belial hace dura lo que dura. La que hace este espejo dura lo que el portador quiere." El Lackey del bloque de Belial explica esto con cierto orgullo.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (no consumible inmediato — uso único que tarda 1 turno en activarse): el portador puede crear una ilusión perfecta de cualquier persona, objeto o entorno que haya visto en persona. La ilusión resiste análisis de PA de nivel Épico o inferior. Duración: hasta 1 hora o hasta que el portador sea herido. Los Doppelgängers de Belial no pueden distinguir la ilusión de la realidad — lo que es especialmente útil si el grupo necesita engañar a los propios demonios</td><td class="pr-d">400.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Carne de Beémot — Regeneración Absoluta</div><div class="d">Un trozo de la carne de Beémot. Los demonios del bloque lo ofrecen como el consumible curativo más potente que existe "en cualquier tienda de la Torre" — y en este caso la afirmación tiene base.</div></td><td><span class="tag tep">Épico</span></td><td>Recupera todos los PG, todos los PA, y elimina todos los estados alterados de cualquier nivel sin excepción, incluyendo efectos de Outer de nivel básico y las maldiciones de Caos Insensato de nivel menor. Durante 10 rondas: el portador regenera 15 PG y 10 PA por ronda. La carne de Beémot no puede ser neutralizada por ningún antídoto — una vez consumida, el proceso no se puede revertir. 1 por campaña disponible en tienda</td><td class="pr-d">500.000 PT</td><td class="cp">Excelente o superior · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- D ARMAS -->
+<div id="d_armas" class="panel">
+<div class="sec sec-d">🗡️ Armas — Reino Demoniaco</div>
+<p class="nota">Las armas de los demonios tienen PA Demoníaco — un tipo que el Sistema clasifica diferente al PA de Oscuridad convencional. El PA Demoníaco no tiene las mismas debilidades que el PA de Oscuridad: no es vulnerable a la Luz Celestial. Es un tipo de PA propio, antiguo, y más primario que los tipos de las facciones organizadas.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Garra del Rey Demonio — Forjada</div><div class="d">Una garra real de un Rey Demonio menor, procesada como arma por los artesanos del bloque. No de Baal — de uno de sus subordinados directos. Pero la diferencia de poder con objetos del bloque anterior es abismal.</div></td><td><span class="tag tep">Épico</span></td><td>+11 a golpear. 7d10+20 córtante + 5d8 de PA Demoníaco. Activo (PA: 45): el portador hace rugir la garra — todos los enemigos en radio 12 m realizan SAL SAB CD 26 o quedan Aterrorizados 3 rondas. Los demonios del bloque están inmunes a este efecto pero lo reconocen como señal de jerarquía. Los ataques de la garra abren heridas que regeneran 0 PG por ronda hasta ser tratadas con PA de Curación de nivel Épico específico</td><td class="pr-d">800.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Espada Llameante de Diablo — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Diablo es el Rey Demonio de rango 14 Alto Ranker y el más activo en combate directo. Su espada llameante es su arma definitoria. La réplica captura el 20% de su potencia — pero ese 20% es devastador.</div></td><td><span class="tag tep">Épico</span></td><td>+11 a golpear. 6d12+18 córtante + 5d10 de Llama Infernal. La Llama Infernal no puede ser apagada por medios convencionales — solo PA de Agua de nivel Épico o superior puede extinguirla. Propiedades: (1) Combate Voraz: en cada turno en que el portador mata a un enemigo, recupera 20 PA. (2) El PA del portador no puede ser drenado por habilidades de Absorción de nivel Épico o inferior mientras empuñe esta espada</td><td class="pr-d">1.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Daga de los Mil Rostros — Belial <span class="excl">EXCL. BELIAL</span></div><div class="d">Canónico: Belial es el rey de los Doppelgängers y señor de la mentira. Su daga tiene la propiedad de asumir la forma de cualquier objeto que el portador haya visto. No es ilusión — el PA de la daga se reconfigura.</div></td><td><span class="tag tep">Épico</span></td><td>+10 a golpear. Daño base: 4d8+12 perforante + 4d6 de PA de Engaño (tipo demoníaco específico — el objetivo que recibe este daño tiene dificultad para distinguir realidad de ilusión durante 2 rondas). La daga puede asumir la forma de cualquier objeto del tamaño de una daga hasta el tamaño de una espada en 1 acción bonus. El PA de Engaño acumulado (3 impactos) puede causar que el objetivo ataque a sus propios aliados 1 ronda (SAL SAB CD 25 para evitar)</td><td class="pr-d">900.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- D ARMADURAS -->
+<div id="d_armaduras" class="panel">
+<div class="sec sec-d">🛡️ Armaduras — Reino Demoniaco</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura del Rey Demoniaco — Escamas de Beémot</div><div class="d">Las escamas del cuerpo de Beémot son casi indestructibles. Procesadas como armadura por los artesanos del bloque, producen la armadura más dura disponible en tienda hasta Asgard.</div></td><td><span class="tag tep">Épico</span></td><td>+16 CA. Resistencia a daño físico (reduce 18), PA de Fuego (reduce 15), PA de Oscuridad (reduce 12). El portador no puede ser lanzado a más de 3 m por efectos de empuje de nivel Épico o inferior. Pasiva de Masa: el portador cuenta como dos tamaños mayor para efectos de bloqueo y agarre. Las criaturas del Reino Demoniaco de nivel Oro o inferior no se acercarán al portador que vista esta armadura</td><td class="pr-d">1.200.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Capa de las Sombras Demoníacas <span class="excl">EXCL. REINO</span></div><div class="d">Fabricada con la "sombra solidificada" de un demonio mayor. No es un material convencional — el PA Demoníaco de la sombra es diferente al PA de Oscuridad.</div></td><td><span class="tag tep">Épico</span></td><td>+7 CA. Pasiva de Sombra Demoníaca: el portador puede fundirse con cualquier sombra proyectada en su entorno — moverse a través de las sombras como si fueran pasajes (hasta 30 m por acción bonus). Las sombras creadas por PA de Luz no bloquean este movimiento. Activo (PA: 35): el portador desaparece completamente en la sombra más cercana durante 3 rondas, siendo completamente indetectable salvo por PA de Divinidad real (no precursora)</td><td class="pr-d">700.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- D ACCESORIOS -->
+<div id="d_accesorios" class="panel">
+<div class="sec sec-d">💍 Accesorios — Reino Demoniaco</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Sello del Pacto Demoníaco</div><div class="d">El sello que formaliza un pacto con un demonio del bloque. No es un accesorio de combate — es político. Pero tiene propiedades de PA asociadas al pacto.</div></td><td><span class="tag tep">Épico</span></td><td>+6 PA máximo. El portador tiene una "deuda de pacto" con el demonio del sello — si el demonio invoca el pacto, el portador debe cumplir 1 favor de nivel proporcional al rango del demonio (el Lackey especifica que el favor no puede implicar trición a aliados del portador). A cambio: el demonio aporta al portador acceso a sus dominios y protección en el bloque. Los Reyes Demonios no harán pactos directos — solo sus generales. Baal es la excepción</td><td class="pr-d">500.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Ojo de Belial — Detección de Mentiras <span class="excl">EXCL. BELIAL</span></div><div class="d">Canónico: Belial es el señor de la mentira — lo que significa que entiende la verdad mejor que nadie. Este ojo procesa el PA de Engaño para hacer lo opuesto a lo que Belial hace: detectar en vez de ocultar.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva permanente: el portador ve a través de todas las ilusiones de PA de nivel Épico o inferior. Los Doppelgängers de Belial son inmediatamente identificados en radio de 12 m (el Kit los marca como "Doppelgänger activo"). Las mentiras de NPCs son visibles como distorsiones de PA (el Ojo de Archivista Élfico ve lo mismo pero en menos profundidad — este detecta también las medias verdades). El propio Belial es inmune a este ojo</td><td class="pr-d">800.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Anillo de Jerarquía Demoníaca</div><div class="d">El equivalente demoniaco de un título nobiliario. El portador lleva el anillo y los demonios del bloque lo leen como "compatible con nuestra jerarquía".</div></td><td><span class="tag tep">Épico</span></td><td>+8 PA máximo. Pasiva: los demonios del bloque 57-60 no atacarán primero al portador. El portador puede reclamar el "Derecho de Duelo" — cualquier demonio que lo desafíe debe enfrentarse al portador en combate individual antes de invocar refuerzos. En el Piso 60 (frontera con Asgard): los generales de Asgard reconocen el anillo como señal de que el portador tiene alianzas demoníacas — y lo tratan con más seriedad de lo normal</td><td class="pr-d">600.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- D HABILIDADES -->
+<div id="d_habilidades" class="panel">
+<div class="sec sec-d">⚡ Habilidades — Reino Demoniaco</div>
+<p class="nota">Las habilidades de los demonios son las más "brutas" de toda la Torre — sin sutileza, sin precisión elegante, todo potencia y volumen de daño. Son también las primeras habilidades que tienen el PA Demoníaco como tipo de daño independiente. El PA Demoníaco no tiene debilidades registradas en el Sistema.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Llama Infernal — Versión de Combate</div><div class="d">La habilidad de fuego de Diablo adaptada para portadores sin PA de Fuego nativo. "El fuego de los demonios no quema — consume." La diferencia es que el fuego que quema puede apagarse. El que consume, no.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 65): cono de 18 m, 10d10+INT de Llama Infernal. SAL AGI CD 26 para mitad. La Llama Infernal no puede ser apagada salvo con PA de Agua de nivel Épico. Los que fallen la salvación quedan Ardiendo Internamente (pierden 3d10 de Llama Infernal por ronda durante 5 rondas — no visible externamente, no hay llama que apagar). 1 uso por combate</td><td class="pr-d">700.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Transformación Demoníaca — Parcial</div><div class="d">La versión controlada de la transformación que los demonios activan en combate. "Parcial" porque la total es un proceso que requiere ser demonio por naturaleza.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 70): durante 5 rondas, el portador activa una transformación parcial — FUE +12, CON +10, PG temporales +200, talla aumenta a tamaño Grande, alcance de ataques físicos +1.5 m. Los ataques físicos del portador infligen +4d10 de PA Demoníaco. Al expirar: Agotamiento 2 durante 1 hora. El Kit muestra "estado: transformación demoníaca activa" — los demonios del bloque tratan al portador como igual durante esas rondas. 2 usos por combate</td><td class="pr-d">900.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Dominio de las Sombras Demoníacas <span class="excl">EXCL. REINO</span></div><div class="d">El control de las sombras con PA Demoníaco — diferente al PA de Oscuridad convencional. Las sombras que controla esta habilidad no son proyecciones de luz: son fragmentos de la dimensión demoníaca solidificados.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva + Activo. Pasiva: el portador puede ver en oscuridad completa hasta 90 m y las sombras en su entorno son aliadas — alertan de movimiento en radio de 30 m. Activo (PA: 55): el portador puede solidificar sombras en un área de 12 m de radio durante 3 rondas. Las sombras solidificadas pueden atrapar (Agarrar automático, SAL FUE CD 26 para escapar) o usarse como escudos de PA (absorben hasta 120 de daño). Los seres de PA de Luz tienen desventaja en el área</td><td class="pr-d">800.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Arte de los Mil Rostros — Doppelgänger Básico <span class="excl">EXCL. BELIAL</span></div><div class="d">Canónico: Belial es el rey de los Doppelgängers. Esta habilidad enseña el principio básico de la transformación de Belial — no convierte al portador en Doppelgänger, sino que le da acceso a la técnica de copia.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 50): el portador puede copiar la apariencia física, voz y PA superficial de cualquier ser que haya tocado en los últimos 24 horas. La copia resiste análisis de PA de nivel Raro o inferior. Los demonios de Belial tienen un 30% de detectar la copia. Duración: hasta 2 horas o hasta que el portador use una habilidad activa de PA (el PA interno revela el original). Si el portador tiene el Ojo de Belial: puede mantener la copia incluso usando habilidades activas (PA adicional: 20 por habilidad)</td><td class="pr-d">1.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- D HUEVOS -->
+<div id="d_huevos" class="panel">
+<div class="sec sec-d">🥚 Huevos — Reino Demoniaco</div>
+<p class="nota">Las criaturas del Reino Demoniaco son las más agresivas de la Torre hasta este punto. Sus huevos requieren rituales de incubación específicos y no pueden incubarse con objetos de PA de Luz en radio de 10 m. Los demonios que nacen de tienda no tienen la misma escala que los Reyes Demonios — pero superan ampliamente a cualquier criatura de bloques anteriores.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo del Demonio Mayor — Linaje de Fuego</div><div class="d">Un huevo del linaje de los demonios de Fuego vinculados a Diablo. No es un hijo de Diablo — es un demonio nacido de su misma estirpe. Incubación: 21 días en entorno de Fuego activo (el Lackey provee un brasero ritual a 50.000 PT adicionales).</div></td><td><span class="tag tep">Épico</span></td><td>Demonio Mayor de Fuego: CA 26, PG 600. Zarpazo de Fuego +19 (7d10+16 + 5d10 de Llama Infernal). Vuelo 36 m. Aliento de Llama Infernal (cono 15 m, 10d12 de Llama Infernal, SAL AGI CD 27 para mitad, los que fallen quedan Ardiendo Internamente). Resistencia a PA de Fuego (inmunidad) y PA de Oscuridad (reduce 15). El demonio obedece al portador pero tiene su propia jerarquía — no obedecerá órdenes que considera "indignas de un demonio". Escala al 80% hasta nivel equiv. 120</td><td class="pr-d">1.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Huevo del Doppelgänger de Belial — Línea Pura <span class="excl">EXCL. BELIAL</span></div><div class="d">Un Doppelgänger de la línea pura de Belial — sin corrupción de Caos Insensato (el Lackey de Belial lo garantiza explícitamente, aunque con su característica media sonrisa). Incubación: 14 días. El portador debe presentar su imagen real frente al huevo cada día.</div></td><td><span class="tag tep">Épico</span></td><td>Doppelgänger de Línea Pura: CA 24, PG 500. Ataque de copia +18 (5d8+14 + 3d8 de PA de Engaño). Velocidad 27 m. Capacidad de copia: puede asumir la forma y el PA superficial de cualquier ser que haya tocado. En forma copiada: sus estadísticas de combate no cambian pero el análisis de PA de nivel Épico o inferior no puede detectar la diferencia. El portador puede comunicarse con él telepáticamente. El propio Belial lo reconoce instantáneamente. Escala al 80% hasta nivel equiv. 115</td><td class="pr-d">1.200.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- D MATERIALES -->
+<div id="d_materiales" class="panel">
+<div class="sec sec-d">⚒️ Materiales — Reino Demoniaco</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Metal Demoníaco — Lingote (1 kg)</div><div class="d">El material de los herreros del Reino Demoniaco. Negro rojizo, emite calor constante. Absorbe PA sin límite aparente.</div></td><td><span class="tag tep">Épico</span></td><td>Material para armas y armaduras de rango Divino. Los objetos fabricados tienen PA Demoníaco integrado: +4d8 de PA Demoníaco por ataque (armas) o resistencia a PA de Oscuridad y PA de Fuego (reduce 15 cada uno, armaduras). En Hefesto con Metal de Luz Celestial Residual del Piso 51-56: los dos PA no se rechazan (gracias al PA Residual) y el resultado tiene propiedades de PA Demoníaco y de Luz simultáneamente — una combinación que normalmente es imposible</td><td class="pr-d">400.000 PT por lingote</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Núcleo de Llama Infernal — Cristal</div><div class="d">El núcleo de PA de Llama Infernal de un demonio menor del linaje de Diablo. Extraído sin matar al demonio (el proceso es doloroso para el demonio pero no mortal, explica el Lackey sin más comentario).</div></td><td><span class="tag tep">Épico</span></td><td>Incrustado en cualquier arma de rango Épico o superior: el arma gana la propiedad de Llama Infernal permanente — +3d10 de Llama Infernal en cada ataque sin coste de PA adicional. El PA Demoníaco del núcleo es compatible con cualquier tipo de PA del portador. En Hefesto con Adamantium Celestial: resultado garantizado de rango Divino con PA Demoníaco y PA de Divinidad integrados simultáneamente</td><td class="pr-d">600.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Sombra Solidificada de Belial — Fragmento <span class="excl">EXCL. BELIAL</span></div><div class="d">Un fragmento de la sombra de Belial solidificado. No es mágico en el sentido convencional — el PA de Engaño de Belial solidificado tiene propiedades que ningún material de la Torre comparte.</div></td><td><span class="tag tep">Épico</span></td><td>Aplicado en crafting: el objeto resultante puede cambiar de forma visual instantáneamente (asumir cualquier apariencia hasta cambiar de tipo de objeto — una espada puede parecer un bastón, un anillo puede parecer una moneda). El cambio no altera las propiedades de PA del objeto — solo su apariencia. Los análisis de PA de nivel Raro o inferior no pueden ver a través de la ilusión. En Hefesto: el herrero puede combinar este material con cualquier otro para crear un objeto con propiedades de ilusión integrada de fábrica</td><td class="pr-d">800.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- D AUDIENCIA -->
+<div id="d_audiencia" class="panel">
+<div class="sec sec-d">📞 Audiencia — Consejo de Reyes Demonios</div>
+<p class="nota">Los demonios no tienen un Administrador estándar — tienen el Consejo de Reyes Demonios, que actúa de forma colectiva. Una audiencia convoca a los representantes de los Reyes disponibles. Baal y Beémot raramente asisten. Diablo casi siempre. Belial siempre — aunque "Belial" puede ser cualquiera de sus Doppelgängers.</p>
+<div class="aud-card">
+<div class="aud-title" style="color:#7F1D1D">📋 Coste de Audiencia — Consejo de Reyes Demonios</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-d">2.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-d">1.200.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente</span><span class="aud-val-d">700.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-d">300.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene el Registro del Piso 50 (847 nombres)</span><span class="aud-val-d">−300.000 PT (los demonios respetan ese documento)</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene el Anillo de Jerarquía Demoníaca</span><span class="aud-val-d">−200.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-d">Inmediato si Mítico · 3-14 días en otros casos</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Consejo de Reyes Demonios:</strong>
+<ul>
+<li>Información sobre el estado de Asgard antes de que el grupo llegue: Odin sabe de la existencia del grupo (los demonios y Asgard comparten cierta inteligencia sobre Jugadores prometedores). Lo que Odin no sabe: qué hizo exactamente el grupo en el Piso 50.</li>
+<li>Acceso a la sección clasificada del catálogo de Belial: objetos de ilusión de nivel Divino que no están en el catálogo estándar. Los demonios de Belial los retiran si hay "política inconveniente" — pero el Consejo puede autorizar el acceso.</li>
+<li>Advertencia sobre Asgard: los demonios tienen información de que Michael y el gremio "El Cielo" intentaron tomar Asgard durante el Ragnarok. Si el grupo llega a Asgard en un momento en que esa tensión sea alta, encontrará una situación política más complicada de lo que esperan. El Consejo advierte de esto sin costo adicional si el grupo pregunta.</li>
+<li><strong>Solo Mítico:</strong> Diablo revela algo que los demonios saben y nadie más admite: Belial recibió una semilla de Caos Insensato hace cientos de años. No está corrompido — resistió la semilla y la absorbió. Lo que la semilla dejó fue un impulso de "copiar" amplificado. Belial ya era el rey de los Doppelgängers. Con la semilla resistida: lo que Belial copia ahora incluye los Nombres — y eso es algo que ni Caos Insensato esperaba. "Belial es el único ser en la Torre que puede copiar un Nombre de Exterior. Y lo sabe."</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tiendas Pisos 51-60. Dos bloques: La Sombra del Cielo (51-56) con la tienda más ecléctica de la Torre y el Dungeon Oculto de Susanoo, y El Reino Demoniaco (57-60) con los objetos más poderosos del tramo y el primer contacto con los Reyes Demonios. Próxima tienda: Pisos 61-75 — Asgard.</p>
+</div>
+
+<script>
+function showBlock(id){
+  document.querySelectorAll('.block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-main button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelectorAll('#'+id+' .panel').forEach(p=>p.classList.remove('active'));
+  const first=document.querySelector('#'+id+' .panel');
+  if(first)first.classList.add('active');
+  document.querySelectorAll('#'+id+' .nav button').forEach(b=>b.classList.remove('active'));
+  const firstBtn=document.querySelector('#'+id+' .nav button');
+  if(firstBtn)firstBtn.classList.add('active');
+}
+function showPanel(id,block){
+  document.querySelectorAll('#'+block+' .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+block+' .nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

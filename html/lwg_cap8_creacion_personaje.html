@@ -1,0 +1,383 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7F77DD;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#7F77DD;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#3C3489;border-bottom:1px solid #AFA9EC;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.ch-num,.orn{color:#AFA9EC}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#7F77DD}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#AFA9EC}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* origen cards */
+.origen-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.8rem 0}
+@media(max-width:500px){.origen-grid{grid-template-columns:1fr}}
+.origen-card{border-radius:var(--border-radius-lg);overflow:hidden;border:.5px solid var(--color-border-secondary)}
+.origen-card.foraneo{border-top:3px solid #7F77DD}
+.origen-card.nativo{border-top:3px solid #1D9E75}
+.origen-header{padding:.65rem 1rem;font-family:'Cinzel',serif;font-size:12.5px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:.5rem}
+.origen-header.foraneo{background:#EEEDFE;color:#3C3489}
+.origen-header.nativo{background:#EAF5EE;color:#0F6E56}
+@media(prefers-color-scheme:dark){.origen-header.foraneo{background:#26215C;color:#CECBF6}.origen-header.nativo{background:#04342C;color:#9FE1CB}}
+.origen-body{padding:.7rem 1rem;font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.origen-body strong{color:var(--color-text-primary)}
+.origen-body ul{padding-left:1rem;margin-top:.3rem}
+.origen-body li{margin-bottom:.25rem}
+
+/* paso cards */
+.paso-list{display:flex;flex-direction:column;gap:8px;margin:.8rem 0}
+.paso-item{display:flex;gap:.9rem;padding:.75rem 1rem;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);background:var(--color-background-primary);align-items:flex-start}
+.paso-num{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:#7F77DD;flex-shrink:0;min-width:28px;line-height:1.1;margin-top:.1rem}
+@media(prefers-color-scheme:dark){.paso-num{color:#AFA9EC}}
+.paso-body{}
+.paso-title{font-family:'Cinzel',serif;font-size:12.5px;font-weight:700;letter-spacing:.05em;margin-bottom:.25rem}
+.paso-desc{font-size:13.5px;color:var(--color-text-secondary);line-height:1.6}
+.paso-desc strong{color:var(--color-text-primary)}
+.paso-desc ul{padding-left:1rem;margin-top:.3rem}
+.paso-desc li{margin-bottom:.25rem}
+
+/* stat sheet */
+.stat-sheet{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.ss-header{background:#EEEDFE;padding:.5rem 1rem;font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3C3489}
+@media(prefers-color-scheme:dark){.ss-header{background:#26215C;color:#CECBF6}}
+.ss-body{padding:.7rem 1rem;display:grid;grid-template-columns:1fr 1fr;gap:.3rem .8rem}
+.ss-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:.15rem 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.ss-row:last-child{border-bottom:none}
+.ss-label{color:var(--color-text-secondary)}
+.ss-val{font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--color-text-primary)}
+
+/* dado visual */
+.dado-section{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem;margin:.8rem 0;border:.5px solid var(--color-border-tertiary)}
+.dado-title{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:.6rem}
+.dado-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.dado-card{background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:.6rem .8rem;border:.5px solid var(--color-border-tertiary)}
+.dado-tramo{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:.2rem}
+.dado-formula{font-size:15px;font-weight:600;font-family:'Cinzel',serif;margin-bottom:.2rem}
+.dado-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.45}
+
+/* level up table */
+.lvlup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:.8rem 0}
+.lvlup-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;background:var(--color-background-primary)}
+.lvlup-nivel{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:.2rem}
+.lvlup-title{font-family:'Cinzel',serif;font-size:12.5px;font-weight:700;margin-bottom:.3rem}
+.lvlup-list{font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;padding-left:.9rem}
+.lvlup-list li{margin-bottom:.2rem}
+
+/* ejemplo ficha */
+.ficha{border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.ficha-header{background:#EEEDFE;padding:.6rem 1rem;display:flex;justify-content:space-between;align-items:center}
+@media(prefers-color-scheme:dark){.ficha-header{background:#26215C}}
+.ficha-nombre{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#3C3489}
+@media(prefers-color-scheme:dark){.ficha-nombre{color:#CECBF6}}
+.ficha-body{padding:.8rem 1rem;display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem}
+@media(max-width:500px){.ficha-body{grid-template-columns:1fr}}
+.ficha-row{display:flex;justify-content:space-between;font-size:13px;padding:.2rem 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.ficha-row:last-child{border-bottom:none}
+.ficha-label{color:var(--color-text-secondary)}
+.ficha-val{font-weight:500;font-family:'Cinzel',serif;font-size:12.5px}
+.ficha-nota{grid-column:1/-1;font-size:12.5px;font-style:italic;color:var(--color-text-tertiary);padding-top:.3rem}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#EEEDFE;color:#3C3489;padding:5px 8px;text-align:left;border-bottom:1px solid #AFA9EC}
+@media(prefers-color-scheme:dark){.tbl th{background:#26215C;color:#CECBF6;border-bottom-color:#534AB7}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Manual del Jugador · Libro I</p>
+<p class="ch-num">Capítulo VIII</p>
+<div class="ch-title">Creación de Personaje</div>
+<p class="ch-sub">Origen, estadísticas de inicio y progresión aleatoria de nivel</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"Nadie entra a la Torre siendo nadie. Traes contigo todo lo que eres. De dónde vienes. Lo que has vivido. Y la Torre toma eso como punto de partida — no como destino."<br><br>— Administrador del Piso 1</p>
+
+<!-- I. ORIGEN -->
+<div class="h1">I. El Origen — Nacido de la Torre o Foráneo</div>
+<div class="prose"><p>Antes de elegir raza, clase o estadísticas, todo personaje debe responder una pregunta fundamental: ¿de dónde viene? En la Torre, el origen de un Jugador no es solo un dato biográfico — es una diferencia mecánica real. Un ser nacido dentro de la Torre ha crecido bajo sus leyes desde el primer día. Un ser convocado desde un mundo exterior llega como extraño, con ventajas e ignorancias propias de alguien que nunca ha visto un Kit de Jugador hasta el día del Tutorial.</p>
+<p>El Sistema de la Torre reconoce exactamente dos categorías de origen. Cada una tiene modificadores de inicio, ventajas únicas y desventajas narrativas que el Jugador debe asumir como parte de su historia.</p></div>
+
+<div class="origen-grid">
+<div class="origen-card foraneo">
+<div class="origen-header foraneo">🌍 Convocado de Mundo Exterior</div>
+<div class="origen-body">
+<p>Llegaste de un mundo fuera de la Torre. No conocías sus leyes, sus Gremios ni su Sistema hasta el día del Tutorial. Eres nuevo, pero sin los condicionamientos que la Torre impone desde la infancia.</p>
+<strong>Ventajas de inicio:</strong>
+<ul>
+<li>+2 puntos flotantes adicionales para distribuir en estadísticas durante el Tutorial</li>
+<li>El Jugador elige libremente su Atributo de PA (sin restricciones de sublinaje)</li>
+<li>Bono narrativo: ventaja en tiradas de INT para resolver Pruebas de forma no convencional (soluciones que los nativos nunca considerarían)</li>
+</ul>
+<strong>Desventajas:</strong>
+<ul>
+<li>Desventaja en la primera tirada de Reputación con cualquier Gremio hasta que el grupo tenga al menos un nativo como aliado</li>
+<li>No conoce las reglas sociales de la Torre: el DM puede aplicar desventaja en situaciones de protocolo con Rankers en los primeros pisos</li>
+</ul>
+</div>
+</div>
+
+<div class="origen-card nativo">
+<div class="origen-header nativo">🏛️ Nacido de la Torre</div>
+<div class="origen-body">
+<p>Naciste y creciste dentro de la Torre. Conoces sus leyes, sus facciones y sus peligros desde niño. Eres un producto del Sistema — y el Sistema, en cierta medida, te conoce a ti.</p>
+<strong>Ventajas de inicio:</strong>
+<ul>
+<li>Competencia automática en Kits de Jugador: identifica objetos Plata y Oro sin tirada</li>
+<li>Conocimiento de la Torre: una vez por sesión, puede pedir al DM información sobre la política, historia o geografía de un piso como si tuviera éxito automático en una tirada de Historia</li>
+<li>+1 a la Reputación inicial con cualquier Gremio activo en los pisos donde creció</li>
+</ul>
+<strong>Desventajas:</strong>
+<ul>
+<li>El Sistema te conoce. Los Administradores y los Gremios tienen acceso a tu historial desde el nacimiento. No puedes ocultar tu pasado en la Torre con facilidad</li>
+<li>Sin los 2 puntos flotantes adicionales del foráneo</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Origen y raza — compatibilidad</p>
+<p>Las razas nativas de la Torre (Elfo, Elfo Oscuro, Enano) son por defecto <strong>nacidos de la Torre</strong> salvo que el jugador justifique narrativamente una procedencia exterior. Las razas convocadas (Humano, Yokai, Gigante de ciertos mundos) pueden ser de cualquier origen. Los Dracónidos y los Ángeles Descendidos son casi siempre foráneos — su rareza dentro de la Torre hace que sus familias suelan provenir de mundos exteriores.</p>
+</div>
+
+<!-- II. PASOS DE CREACION -->
+<div class="h1">II. Los Seis Pasos de Creación de Personaje</div>
+<div class="prose"><p>La creación de personaje sigue siempre el mismo orden. Cada paso depende del anterior: elegir el origen antes de las estadísticas, la raza antes de la clase, y la clase antes de las Habilidades. No se puede saltear ningún paso, aunque el DM puede adaptar el Paso 1 (origen) para grupos que prefieran comenzar directamente en el Tutorial sin trasfondo previo.</p></div>
+
+<div class="paso-list">
+
+<div class="paso-item">
+<div class="paso-num">1</div>
+<div class="paso-body">
+<div class="paso-title">Elegir Origen</div>
+<div class="paso-desc">¿Convocado de Mundo Exterior o Nacido de la Torre? Esta elección determina los modificadores de inicio del Paso 3 y define el trasfondo narrativo del personaje. El jugador debe describir brevemente: de qué mundo viene (si es foráneo), o en qué piso creció (si es nativo).</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">2</div>
+<div class="paso-body">
+<div class="paso-title">Elegir Raza</div>
+<div class="paso-desc">Consultar el Capítulo III. La raza determina los modificadores de estadística que se añaden en el Paso 3, el PA inicial, los Atributos disponibles, los rasgos raciales y los idiomas. Recuerda que algunas razas tienen sublinajes (Elfo de la Torre / Elfo Oscuro) que deben elegirse en este paso.</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">3</div>
+<div class="paso-body">
+<div class="paso-title">Asignar Estadísticas Base</div>
+<div class="paso-desc">Este es el paso más importante. Se realiza en tres subfases:
+<ul>
+<li><strong>Subfase A — Tirada de dados:</strong> Tira 4d6 descartando el resultado más bajo, seis veces. Asigna cada resultado a una de las cinco estadísticas base (FUE, AGI, CON, PER, INT) en el orden que prefieras.</li>
+<li><strong>Subfase B — Modificadores de raza:</strong> Suma los modificadores de tu raza a los valores obtenidos en la Subfase A.</li>
+<li><strong>Subfase C — Puntos de origen:</strong> Si eres Convocado, añade 2 puntos flotantes adicionales a cualquier estadística (máx. +2 en una sola). Si eres Nativo, no recibes puntos adicionales pero sí los beneficios de conocimiento descritos en el Paso 1.</li>
+</ul>
+El resultado final es tu bloque de estadísticas de nivel 1, antes de cualquier mejora posterior.
+</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">4</div>
+<div class="paso-body">
+<div class="paso-title">Elegir Clase</div>
+<div class="paso-desc">Consultar el Capítulo IV. La clase determina el Dado de Golpe, las competencias iniciales (armas, armaduras), y el tipo de Habilidades que podrás aprender con facilidad. <strong>La clase no se elige hasta que el PA está desbloqueado</strong> — narrativamente esto ocurre al superar la primera Prueba del Piso 1. El DM puede gestionar esto como el primer hito narrativo de la primera sesión.</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">5</div>
+<div class="paso-body">
+<div class="paso-title">Desbloquear el PA y elegir Atributo</div>
+<div class="paso-desc">Si tu raza tiene PA desbloqueado desde el inicio (Demonio, Dracónido, Yokai, Ángel Descendido, Elfo de la Torre, Elfo Oscuro), elige tu Atributo de PA en este momento. Si tu raza tiene PA bloqueado (Humano, Gigante, Enano), el PA se desbloquea al superar la primera Prueba del Piso 1 — en ese momento, como parte de la narrativa del Tutorial, el jugador elige su Atributo de PA. Los Convocados de Mundo Exterior eligen libremente cualquier Atributo Común. Los Nativos de la Torre tienen sus Atributos disponibles limitados por sublinaje racial (ver Capítulo III).</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">6</div>
+<div class="paso-body">
+<div class="paso-title">Detalles finales</div>
+<div class="paso-desc">
+<ul>
+<li><strong>Puntos de Golpe iniciales:</strong> Máximo del Dado de Golpe de tu clase + modificador de CON</li>
+<li><strong>Bonus de Competencia:</strong> +2 (todos los personajes de nivel 1)</li>
+<li><strong>Habilidades activas:</strong> 0 hasta que el PA se desbloquea. Al desbloquearse, el DM puede otorgar una Habilidad Común de inicio a elección del jugador</li>
+<li><strong>Inventario del Kit:</strong> Capacidad Baja (20 objetos de tamaño Mediano)</li>
+<li><strong>Idiomas:</strong> Común + los idiomas de tu raza</li>
+<li><strong>Equipo de inicio:</strong> El DM otorga equipo según la clase y el origen (los foráneos llegan con objetos de su mundo; los nativos tienen acceso a equipo estándar de los primeros pisos)</li>
+</ul>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- III. FICHA EJEMPLO -->
+<div class="h1">III. Ejemplo de Ficha Completada — Nivel 1</div>
+
+<div class="ficha">
+<div class="ficha-header">
+<span class="ficha-nombre">Kael — Humano Convocado · Luchador Árcano</span>
+<span class="tag tp">Nivel 1</span>
+</div>
+<div class="ficha-body">
+<div class="ficha-row"><span class="ficha-label">Origen</span><span class="ficha-val">Convocado (Tierra)</span></div>
+<div class="ficha-row"><span class="ficha-label">Raza</span><span class="ficha-val">Humano</span></div>
+<div class="ficha-row"><span class="ficha-label">Clase</span><span class="ficha-val">Luchador</span></div>
+<div class="ficha-row"><span class="ficha-label">Subclase</span><span class="ficha-val">— (se elige al nv.20)</span></div>
+<div class="ficha-row"><span class="ficha-label">FUE</span><span class="ficha-val">14 (tirada 12 + 2 libre)</span></div>
+<div class="ficha-row"><span class="ficha-label">AGI</span><span class="ficha-val">16 (tirada 16)</span></div>
+<div class="ficha-row"><span class="ficha-label">CON</span><span class="ficha-val">13 (tirada 13)</span></div>
+<div class="ficha-row"><span class="ficha-label">PER</span><span class="ficha-val">11 (tirada 11)</span></div>
+<div class="ficha-row"><span class="ficha-label">INT</span><span class="ficha-val">10 (tirada 10)</span></div>
+<div class="ficha-row"><span class="ficha-label">PA</span><span class="ficha-val">0 → Bloqueado</span></div>
+<div class="ficha-row"><span class="ficha-label">Divinidad</span><span class="ficha-val">0 → Bloqueada</span></div>
+<div class="ficha-row"><span class="ficha-label">PG máximos</span><span class="ficha-val">10 + 1 (mod. CON) = 11</span></div>
+<div class="ficha-row"><span class="ficha-label">Bonus Comp.</span><span class="ficha-val">+2</span></div>
+<div class="ficha-row"><span class="ficha-label">Rango Torre</span><span class="ficha-val">Jugador sin número</span></div>
+<div class="ficha-nota">Nota: Al superar la primera Prueba del Piso 1, Kael desbloquea el PA y elige Oscuridad como Atributo. En ese momento también elige la clase Luchador y recibe 1 Habilidad Común de inicio.</div>
+</div>
+</div>
+
+<!-- IV. PROGRESION ALEATORIA -->
+<div class="h1">IV. Progresión Aleatoria de Estadísticas al Subir de Nivel</div>
+<div class="prose"><p>En D&D estándar, los personajes mejoran de forma controlada al subir de nivel. En este sistema, la Torre no es predecible. El crecimiento de un Jugador no es uniforme ni garantizado — hay noches en que el entrenamiento no rinde, y hay pruebas que desencadenan un salto repentino en el poder del cuerpo. Para reflejar esto, el sistema usa <strong>dados de progresión aleatorios</strong> que se lanzan al subir de nivel, cuyos resultados determinan cuántos puntos de estadística recibe el Jugador ese nivel.</p>
+<p>Esta aleatoriedad no es caótica: está enmarcada por el Tramo en que se encuentra el personaje. Los dados son más grandes en los Tramos altos porque el cuerpo del Jugador, ya fortalecido, puede absorber mayor poder de golpe. Y siempre hay un mínimo garantizado para evitar niveles completamente vacíos.</p></div>
+
+<div class="dado-section">
+<div class="dado-title">Dados de Progresión por Tramo</div>
+<div class="dado-grid">
+<div class="dado-card">
+<div class="dado-tramo">Tutorial · Nv. 1–10</div>
+<div class="dado-formula">1d4 + 1</div>
+<div class="dado-desc">Mínimo 2 pts, máximo 5 pts por nivel. El cuerpo apenas comienza a despertar.</div>
+</div>
+<div class="dado-card">
+<div class="dado-tramo">Ascendente · Nv. 11–39</div>
+<div class="dado-formula">1d6 + 1</div>
+<div class="dado-desc">Mínimo 2 pts, máximo 7 pts. Los Gremios ya empiezan a notar la diferencia.</div>
+</div>
+<div class="dado-card">
+<div class="dado-tramo">Alto · Nv. 40–59</div>
+<div class="dado-formula">1d6 + 2</div>
+<div class="dado-desc">Mínimo 3 pts, máximo 8 pts. Saltos de poder notables comienzan a manifestarse.</div>
+</div>
+<div class="dado-card">
+<div class="dado-tramo">Ranker · Nv. 60–99</div>
+<div class="dado-formula">1d8 + 2</div>
+<div class="dado-desc">Mínimo 3 pts, máximo 10 pts. El crecimiento es explosivo e impredecible.</div>
+</div>
+<div class="dado-card">
+<div class="dado-tramo">Cumbre · Nv. 100</div>
+<div class="dado-formula">1d10 + 4</div>
+<div class="dado-desc">Mínimo 5 pts, máximo 14 pts. El nivel del Techo. Solo una vez.</div>
+</div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Cómo distribuir los puntos obtenidos</p>
+<p>Al subir de nivel, el jugador lanza el dado correspondiente a su Tramo. Los puntos obtenidos pueden distribuirse libremente entre FUE, AGI, CON, PER e INT — <strong>nunca en PA ni en Divinidad</strong>, que tienen sus propias fuentes de crecimiento.</p>
+<p><strong>Límite por estadística en un mismo nivel:</strong> No se pueden asignar más de la mitad de los puntos obtenidos a una sola estadística. Ejemplo: si el jugador obtiene 6 puntos, puede asignar como máximo 3 a la misma estadística.</p>
+<p><strong>Puntos flotantes:</strong> Los puntos no asignados en el momento de subir de nivel no se pierden. Quedan registrados en el Kit de Jugador como Puntos Flotantes y pueden asignarse en cualquier momento fuera de combate.</p>
+<p><strong>Techo de estadística por Tramo:</strong> Ninguna estadística base puede superar 99 mientras el personaje esté en el Tramo Ranker o inferior. Al superar el Piso 100 y desbloquear la Divinidad, este techo desaparece.</p>
+</div>
+
+<!-- V. QUE OCURRE AL SUBIR NIVEL -->
+<div class="h1">V. Qué ocurre exactamente al subir de nivel</div>
+<div class="prose"><p>Subir de nivel en este sistema no es un momento administrativo entre sesiones. Es un evento que el Sistema de la Torre registra en tiempo real y que tiene consecuencias inmediatas en el mundo del juego: el Kit de Jugador notifica al personaje, su PA puede aumentar levemente, y los Administradores del piso actual actualizan su archivo. El DM puede narrar este momento como un instante de poder físico visible — una luz tenue en las estadísticas del Kit, un calor en el cuerpo, una sensación de que algo dentro ha cambiado de forma permanente.</p></div>
+
+<div class="lvlup-grid">
+<div class="lvlup-card">
+<div class="lvlup-nivel">Siempre al subir de nivel</div>
+<div class="lvlup-title">Automático · Sin tirada</div>
+<ul class="lvlup-list">
+<li>Tirar el dado de progresión del Tramo</li>
+<li>Distribuir puntos de estadística (o acumularlos como Flotantes)</li>
+<li>PG máximos: lanzar el Dado de Golpe de la clase + mod. CON y sumar el resultado</li>
+<li>Bonus de Competencia actualizado si corresponde</li>
+<li>Kit de Jugador actualizado automáticamente</li>
+</ul>
+</div>
+<div class="lvlup-card">
+<div class="lvlup-nivel">En niveles múltiplo de 10</div>
+<div class="lvlup-title">Hitos de Tramo</div>
+<ul class="lvlup-list">
+<li>Prueba de piso décimo obligatoria antes de continuar</li>
+<li>Recompensa adicional de Prueba (objeto de rango superior)</li>
+<li>Posibilidad de mejorar el rango de una Habilidad existente</li>
+<li>El DM puede otorgar un evento narrativo especial (contacto de Gremio, revelación de historia)</li>
+</ul>
+</div>
+<div class="lvlup-card">
+<div class="lvlup-nivel">Al nivel 20 (fin del Tutorial)</div>
+<div class="lvlup-title">Primera Subclase</div>
+<ul class="lvlup-list">
+<li>El jugador elige su Primera Subclase</li>
+<li>PA en el Puño del Luchador pasa a 2d6</li>
+<li>Primer Atributo adicional disponible (si la clase lo permite)</li>
+<li>El Gremio del grupo (si tienen) reconoce el salto de rango internamente</li>
+</ul>
+</div>
+<div class="lvlup-card">
+<div class="lvlup-nivel">Al nivel 60 (Ranker)</div>
+<div class="lvlup-title">Segunda Subclase + Título</div>
+<ul class="lvlup-list">
+<li>El jugador elige su Segunda Subclase</li>
+<li>Título oficial de Ranker: el Kit de Jugador asigna un número de rango</li>
+<li>Longevidad: el personaje deja de envejecer</li>
+<li>Inicio del Mito personal (narrativo)</li>
+<li>Posibilidad de fundar un Gremio propio</li>
+</ul>
+</div>
+</div>
+
+<!-- VI. CRECIMIENTO DEL PA -->
+<div class="h1">VI. Crecimiento del Poder Árcano</div>
+<div class="prose"><p>El PA no crece con los dados de progresión normales. Tiene su propio sistema de crecimiento, más escaso y más significativo. Cada punto de PA obtenido fuera de los dados de nivel es un regalo — del Sistema, de un Ranker, de un objeto especial, o del propio cuerpo del personaje al superar sus límites en una Prueba extraordinaria.</p></div>
+
+<div class="rule-box">
+<p class="rb-title">Fuentes de crecimiento del PA</p>
+<ul>
+<li><strong>Recompensa de Prueba de piso décimo (calificación Notable o superior):</strong> +1d4 PA</li>
+<li><strong>Recompensa de Prueba de piso décimo (calificación Mítico):</strong> +1d6 PA</li>
+<li><strong>Objeto especial de la Torre (Cristal de PA, artefacto de imbuición):</strong> +1 a +5 PA según rango del objeto</li>
+<li><strong>Entrenamiento intensivo con un Ranker superior:</strong> +1 PA (requiere una semana en el mundo del juego + tirada de INT CD 18)</li>
+<li><strong>Evento narrativo mayor (pacto, revelación de linaje, contacto con el Vacío):</strong> A discreción del DM, entre +1 y +10 PA</li>
+<li><strong>Rasgo racial del Dracónido (Corazón Árcano):</strong> El doble de puntos en cualquier evento de crecimiento de PA</li>
+</ul>
+<p><strong>Recordatorio:</strong> El PA no puede asignarse con los dados de progresión de nivel. Esta restricción es inamovible y refleja el canon de la novela: el PA es un don, no una habilidad que se entrene con el tiempo.</p>
+</div>
+
+<!-- VII. TABLA RESUMEN CREACION -->
+<div class="h1">VII. Tabla Resumen — Creación de Personaje</div>
+<table class="tbl"><thead><tr><th>Paso</th><th>Decisión</th><th>Resultado mecánico</th><th>Capítulo de referencia</th></tr></thead><tbody>
+<tr><td><strong>1</strong></td><td>Elegir Origen</td><td>+2 pts flotantes (Foráneo) · conocimiento Torre (Nativo)</td><td>Cap. VIII §I</td></tr>
+<tr><td><strong>2</strong></td><td>Elegir Raza</td><td>Modificadores de estadística · PA inicial · rasgos</td><td>Cap. III</td></tr>
+<tr><td><strong>3</strong></td><td>Asignar estadísticas</td><td>4d6 (descartar el menor) × 5 + raza + origen</td><td>Cap. VIII §II</td></tr>
+<tr><td><strong>4</strong></td><td>Elegir Clase</td><td>Dado de Golpe · competencias · tipo de Habilidades</td><td>Cap. IV</td></tr>
+<tr><td><strong>5</strong></td><td>Desbloquear PA y Atributo</td><td>Atributo de PA disponible · primera Habilidad Común</td><td>Cap. II §XIII</td></tr>
+<tr><td><strong>6</strong></td><td>Detalles finales</td><td>PG · Bonus Comp. · inventario · equipo · idiomas</td><td>Cap. VIII §II</td></tr>
+</tbody></table>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Manual del Jugador, Libro I · Capítulo VIII: Creación de Personaje. El Capítulo IX cierra el Manual del Jugador con las normas de juego en mesa: el flujo de una sesión, las Pruebas de piso y el combate en el Sistema de la Torre.</p>
+</div>

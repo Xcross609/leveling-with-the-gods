@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Reino Celestial</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Reino Celestial <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISOS 42-55 · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">10 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles del Reino Celestial: los que ya tienen ficha en el Buró de Clasificación y los que aparecen en la trama sin estar rankeados. Las fichas de los Rankers se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. Los NPC no rankeados están marcados en gris y documentados a partir del propio lore del proyecto (Torre II, Pisos 41-55). Haz clic en cualquier entrada para desplegar la ficha completa.
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> El Reino Celestial ocupa los Pisos 42 al 55 y es, junto con Olimpo y Veda, uno de los tres grandes bloques religiosos originales — y el más rígidamente burocrático de los tres. El Jade Emperador gobierna desde el trono ceremonial del Piso 51, pero jamás se dirige a nadie directamente: Li Jing gestiona la administración diaria desde el Palacio del Piso 45, y Metatrón ejerce como Canciller y rostro público del gremio ante la Torre. El Protocolo de Visitantes de doce páginas no es decorativo — tiene efecto mecánico real sobre cualquier grupo que atraviese el bloque.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <!-- NR1 — EL JADE EMPERADOR -->
+  <div class="rank-row" id="rcrownr1" onclick="toggleSheet('rcsheetnr1','rcrownr1')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeado</small></div>
+    <div class="row-center">
+      <div class="row-name">El Jade Emperador</div>
+      <div class="row-title">«El Trono del Cielo» · Fundador y gobernante del Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+        <span class="rtag rtag-void">Vínculo con Caos Insensato</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">Piso 51</span>
+      <span class="row-pg">Trono</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="rcsheetnr1" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DEL REGISTRO DEL BURÓ</span>
+    <h2 class="char-name">El Jade Emperador</h2>
+    <div class="char-epithet">«El Trono del Cielo»</div>
+    <div class="char-quote">"Bienvenidos al Reino Celestial. Se les ha asignado rango de visitantes de Nivel Tres. Su cumplimiento del protocolo no es opcional."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Reino Celestial · Piso 51 (trono)</span><span class="ctag vd">Fundador del gremio</span><span class="ctag vd">Corrupción pasiva por Caos Insensato</span>
+    </div>
+    <div class="lore vd">
+      <p>El Jade Emperador nunca aparece en el registro del Buró de Clasificación por la misma razón que nadie se dirige a él directamente dentro de su propio gremio: todo pasa por intermediarios. Metatrón ejerce como Canciller de los Cielos y segundo al mando en la práctica pública, pero el trono real —y la última palabra sobre quién entra y quién desaparece de los registros de la Torre— es exclusivamente suyo.</p>
+      <p class="hl">Canónico: el Jade Emperador está conectado a Caos Insensato. No es un agente consciente de él — Caos Insensato ha influido en sus decisiones durante décadas de una forma que ni el propio Emperador reconocería como influencia externa. Su corrupción gradual de los Tres Niños Preciosos, su alianza tácita con el Creador de Quimeras y su decisión de sellar a Son OhGong bajo la Montaña de los Cinco Elementos en lugar de matarlo tienen la lógica de alguien que toma decisiones aparentemente estratégicas que, acumuladas, debilitan a la Torre en puntos muy específicos.</p>
+      <p>No ataca directamente — las Leyes de la Torre se lo impiden en la mayoría de contextos sin incurrir en una Penalización mayor. Su poder real se ejerce a través del protocolo, la burocracia y el control absoluto de la información: quien lo desafía no muere en combate, desaparece de los registros.</p>
+    </div>
+    <div class="sec vd">Rasgos</div>
+    <div class="ability vd">
+      <div class="ab-name">📜 El Protocolo como Arma</div>
+      <div class="ab-meta">Rasgo social — no es una habilidad de combate</div>
+      <div class="ab-desc">El Reino Celestial impone un Protocolo de Visitantes con efecto mecánico real (reverencias obligatorias, prohibición de PA de Oscuridad en interiores, prohibición de combate sin declaración previa, acceso solo mediante intermediario). Violarlo acumula faltas que penalizan la Reputación del grupo con el gremio sin que se dispare ni un solo ataque.</div>
+    </div>
+    <div class="ability vd">
+      <div class="ab-name">🌫️ Fluctuación Ajena</div>
+      <div class="ab-meta">Momento narrativo, no repetible a voluntad</div>
+      <div class="ab-desc">En momentos de alta tensión política, el PA del Jade Emperador puede fluctuar de una forma que ni él mismo puede explicar — es Caos Insensato actuando a través de él, generalmente para impedirle decir algo. El propio Emperador queda visiblemente confundido durante ese instante antes de recuperar la compostura.</div>
+    </div>
+    <div class="nota-orig vd"><b>// Nota del Buró:</b> No consta evaluación porque el Jade Emperador jamás ha aceptado ni permitido una. Su gremio controla qué información sobre él sale del bloque del Reino Celestial — «los asuntos del Cielo no se discuten fuera del Cielo» es regla de protocolo, no sugerencia.</div>
+  </div>
+  </div>
+
+  <!-- NR2 — LI JING -->
+  <div class="rank-row" id="rcrownr2" onclick="toggleSheet('rcsheetnr2','rcrownr2')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeado</small></div>
+    <div class="row-center">
+      <div class="row-name">Li Jing</div>
+      <div class="row-title">«El Rey Celestial Portador de la Pagoda» · El segundo hombre del Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">Piso 45</span>
+      <span class="row-pg">Palacio</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="rcsheetnr2" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DEL REGISTRO DEL BURÓ</span>
+    <h2 class="char-name">Li Jing</h2>
+    <div class="char-epithet">«El Rey Celestial Portador de la Pagoda»</div>
+    <div class="char-quote">"No necesito intermediarios para hablar con nadie. Controlar quién me habla a mí directamente — esa es la parte que sí gestiono con cuidado."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Reino Celestial · Piso 45</span><span class="ctag vd">Co-fundador del gremio</span><span class="ctag vd">Administración diaria del bloque</span>
+    </div>
+    <div class="lore vd">
+      <p>Li Jing es todo lo que el Jade Emperador no es en presencia pública: visible, accesible, directo. Co-fundó el Reino Celestial junto al Emperador y gestiona desde el Palacio del Canciller —el verdadero centro de poder operativo del gremio, distinto del trono ceremonial del Piso 51— la administración diaria de los pisos 42 al 55.</p>
+      <p class="hl">Es el único canal oficial para obtener autorización de acceso a los Pisos 49 y 50. No existe otro camino: quien quiera llegar al Piso 50 negocia primero con Li Jing, y lo que él pide a cambio varía según lo que cada grupo tenga que le resulte útil — información, objetos, o una misión que el Reino Celestial no puede permitirse encargar directamente sin comprometerse políticamente.</p>
+    </div>
+    <div class="nota-orig vd"><b>// Nota del Buró:</b> Su exposición pública lo distingue de Metatrón y del Jade Emperador, pero su alianza sigue siendo con el gremio, no con visitantes — no espera lealtad de un grupo, negocia con quien tenga algo que él quiera.</div>
+  </div>
+  </div>
+
+  <!-- NR3 — TSUKUYOMI -->
+  <div class="rank-row" id="row58" onclick="toggleSheet('sheet58','row58')">
+    <div class="rn">58<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Metatrón</div>
+      <div class="row-title">«La Voz del Trono» · Líder del Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Autoridad Absoluta / Luz</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 880</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet58" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #58 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Metatrón</h2>
+    <div class="char-epithet">«La Voz del Trono» · Líder del Reino Celestial</div>
+    <div class="char-quote">"Raguel administra en mi nombre. Sariel comanda en mi nombre. Uriel supervisa en mi nombre. Yo simplemente recuerdo, en todo momento, de quién es ese nombre."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Líder Supremo</span><span class="ctag">PA: Autoridad Absoluta / Luz</span>
+      <span class="ctag">Superior directo de Raguel, Sariel y Uriel</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Metatrón ocupa la cúspide del Reino Celestial, la autoridad final ante la que Raguel, Sariel y Uriel responden sin excepción. No es el Ángel más visible en el campo de batalla —esa función la delega deliberadamente en Sariel— ni el más activo en la administración diaria —eso es trabajo de Raguel—, pero ninguna decisión de peso dentro del gremio se toma sin que, en última instancia, lleve su aprobación tácita o explícita.</p>
+      <p>Su poder de combate, aunque rara vez demostrado, es del nivel que se espera de quien gobierna el gremio angelical con más peso institucional de la Torre. Cuando interviene personalmente, es porque la estructura de mando que él mismo diseñó —Raguel, Sariel, Uriel, y todo lo que hay debajo— ha llegado a su límite.</p>
+      <p class="hl">Su puesto refleja autoridad absoluta sobre uno de los mayores gremios de la Torre, con una intervención directa tan infrecuente que el Buró rara vez tiene actividad reciente que evaluarle.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 1.950</span><span><b>PA</b> 880</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">44</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📜 Voz del Trono</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier orden emitida en su nombre por Raguel, Sariel o Uriel puede ser confirmada o revocada por él instantáneamente, sin importar la distancia.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Juicio de Luz Absoluta</div>
+      <div class="ab-meta">Radio 24 m · PA: 60</div>
+      <div class="ab-desc"><b>12d10 radiante</b>. SAL CON CD 32 para mitad. Los no-muertos y demonios que fallen quedan Cegados y Aturdidos 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Legión Completa</div>
+      <div class="ab-meta">PA: 70 · 1/día</div>
+      <div class="ab-desc">Invoca a toda la jerarquía disponible del Reino Celestial en el área durante 1 ronda: 6 Ángeles menores (CA 18, PG 90, 3d10+6 radiante cada uno) aparecen y actúan de inmediato.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Presencia Inquebrantable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a miedo, encantamiento y control mental. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de la Voz del Trono (Mítico)</b> — símbolo de autoridad absoluta del Reino Celestial; no puede ser retirada por la fuerza</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 58:</b> Autoridad absoluta sobre el Reino Celestial, con intervención directa tan poco frecuente que el Buró apenas puede evaluar actividad reciente más allá de lo estructural.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row93" onclick="toggleSheet('sheet93','row93')">
+    <div class="rn">93<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Raguel</div>
+      <div class="row-title">«El Canciller de los Cielos» · Segundo al mando del Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial</span>
+        <span class="rtag rtag-pa">PA: Autoridad Angelical / Luz</span>
+        <span class="rtag rtag-tipo">Administrador · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 520</span>
+      <span class="row-pg">PG 1.150</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet93" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #93 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Raguel</h2>
+    <div class="char-epithet">«El Canciller de los Cielos» · Segundo al mando</div>
+    <div class="char-quote">"No necesito ser el más fuerte del campo de batalla. Necesito ser quien decide cuándo termina."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial (Piso 93 — sede del gremio)</span><span class="ctag">Canciller / tesorero de guerra</span>
+      <span class="ctag">PA: Autoridad Angelical</span><span class="ctag">Combate: modesto</span><span class="ctag">Político</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El Buró lo usa como ejemplo de manual: un Ranker con capacidad de combate modesta que se mantiene en el top 100 gracias, casi exclusivamente, a su peso político. Como Canciller del Reino Celestial, administra el tesoro del gremio y controla los recursos de guerra en cada conflicto — fue él, junto al General de los Reyes Demonio, quien reguló en secreto la escala de la Gran Guerra Celestial-Demoníaca para que terminara en un punto conveniente para ambos bandos.</p>
+      <p>Su cargo lo convierte en el segundo al mando del Reino Celestial, justo debajo de Metatrón. Cuando ese equilibrio se rompió — la traición se descubrió y el General Demonio cayó — Raguel quedó en una posición donde ya no podía mover las piezas como antes, algo que el gremio entero notó.</p>
+      <p class="hl">Ningún Ranker cuestiona abiertamente su rango, aunque muchos lo consideren "bajo" para su nivel de combate real. Cuestionar a Raguel es cuestionar quién paga los ejércitos del Reino Celestial — y eso, en la Torre, pesa más que un buen golpe.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 22</span><span><b>PG</b> 1.150</span><span><b>PA</b> 520</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m</span><span><b>Bonus golpear</b> +12</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📜 Ledger Celestial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce en todo momento la ubicación, cantidad y estado de todo recurso material perteneciente al Reino Celestial. Puede redirigir tropas, suministros o refuerzos angelicales a cualquier piso del gremio 1 vez por día sin necesidad de estar presente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Autoridad del Segundo al Mando</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Los Ángeles de rango inferior no pueden actuar en su contra sin orden expresa de Metatrón. +6 a pruebas de CAR frente a cualquier miembro del Reino Celestial.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✨ Lanza de Luz Administrativa</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Alcance 24 m. <b>6d10 radiante</b>. Contra criaturas de naturaleza demoníaca o corrupta, el daño aumenta a <b>9d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Escudo de Tesorería</div>
+      <div class="ab-meta">Reacción · PA: 20</div>
+      <div class="ab-desc">Otorga +8 CA a un aliado en radio 12 m durante 1 ronda, financiado literalmente por reservas de guerra del Reino Celestial invocadas al instante.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sello del Canciller (Legendario)</b> — autentica cualquier orden como emitida por el Reino Celestial; falsificarlo es una ofensa capital angelical</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Báculo de Tasación (Raro)</b> — revela el valor exacto y el origen de cualquier objeto o recurso al tocarlo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 93:</b> Capacidad de combate modesta para su rango, pero peso político como segundo al mando de uno de los mayores gremios de la Torre. Ejemplo oficial del Buró de que la influencia puede pesar tanto como la fuerza en la clasificación.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row71" onclick="toggleSheet('sheet71','row71')">
+    <div class="rn">71<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Uriel</div>
+      <div class="row-title">«La Arcángel de la Supervisión» · Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Luz / Autoridad Angelical Superior</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 760</span>
+      <span class="row-pg">PG 1.650</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet71" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #71 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Uriel</h2>
+    <div class="char-epithet">«La Arcángel de la Supervisión» · Reino Celestial</div>
+    <div class="char-quote">"Raguel cuenta el oro. Sariel cuenta las bajas. Yo me aseguro de que ambos sigan contando lo mismo."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Arcángel de la Supervisión — bajo Metatrón</span>
+      <span class="ctag">PA: Luz / Autoridad Angelical Superior</span><span class="ctag">Supervisa a Raguel y Sariel</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Por encima de la cancillería de Raguel y del mando de campo de Sariel está Uriel, la Arcángel encargada de que ambas ramas del Reino Celestial —la política y la militar— sigan alineadas con la voluntad de Metatrón. No administra recursos ni comanda tropas directamente; su autoridad consiste en poder revisar, cuestionar y, si es necesario, revertir las decisiones de cualquiera de los dos.</p>
+      <p>Es, dentro del Reino Celestial, la figura más cercana a un contrapeso interno: ni Raguel ni Sariel han logrado nunca ocultarle una decisión importante, y ambos han aprendido a consultarla antes de actuar en asuntos que puedan afectar al otro. Su relación con ambos es cordial pero deliberadamente distante —la supervisión pierde valor si se vuelve amistad.</p>
+      <p class="hl">Su puesto la sitúa por encima de los dos, reflejando una autoridad de supervisión que solo responde ante Metatrón mismo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.650</span><span><b>PA</b> 760</span>
+      <span><b>Mov.</b> 12 m / vuelo 27 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👁️ Visión de la Supervisión</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede observar, a voluntad, cualquier acción tomada en nombre oficial del Reino Celestial en los últimos 7 días, sin importar dónde ocurrió.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✋ Veto Angelical</div>
+      <div class="ab-meta">PA: 45 · 1/día</div>
+      <div class="ab-desc">Puede anular una orden o decisión tomada por cualquier Ángel de rango inferior al suyo, incluidos Raguel y Sariel, siempre que Metatrón no la haya autorizado personalmente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Lanza de Luz Superior</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>7d10 radiante</b>. Alcance 30 m. Contra objetivos que hayan actuado contra el Reino Celestial recientemente, el daño aumenta a <b>10d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Presencia Imparcial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en todas las salvaciones contra encantamiento o manipulación emocional. No puede ser sobornada por medios convencionales.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espejo de la Supervisión (Legendario)</b> — permite revisar eventos pasados relacionados con el Reino Celestial sin necesidad de testigos</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Autoridad de supervisión por encima de Raguel y Sariel, respondiendo solo ante Metatrón. No asciende más porque su rol es, por diseño, de contrapeso interno, no de liderazgo visible.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row76" onclick="toggleSheet('sheet76','row76')">
+    <div class="rn">76<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Sariel</div>
+      <div class="row-title">«La Comandante de la Legión de Fuego» · Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Luz / Fuego Sagrado</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet76" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #76 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Sariel</h2>
+    <div class="char-epithet">«La Comandante de la Legión de Fuego» · Reino Celestial</div>
+    <div class="char-quote">"Raguel cuenta el oro de la guerra. Yo cuento los cuerpos que esa guerra no necesitó."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Comandante militar bajo Metatrón</span><span class="ctag">PA: Luz / Fuego Sagrado</span>
+      <span class="ctag">Rival profesional de Raguel</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Mientras Raguel administra los recursos del Reino Celestial desde su cancillería, Sariel comanda a quienes esos recursos financian. Su Legión de Fuego es la fuerza de choque angelical que se despliega cuando la diplomacia de Raguel llega a su límite — y ambos saben, sin decirlo nunca en voz alta, que uno depende completamente del otro para que el Reino Celestial funcione.</p>
+      <p>No tiene el peso político de Raguel ni pretende tenerlo. Su autoridad se gana en el campo, no en la sala del trono, y los Ángeles bajo su mando la siguen porque nunca ha ordenado un ataque que ella misma no habría liderado en primera línea.</p>
+      <p class="hl">Su puesto refleja poder militar considerable, contenido por la misma estructura jerárquica que la coloca, oficialmente, por debajo de la administración política de su propio gremio.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.500</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Lanza de Fuego Sagrado</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>8d10 radiante + 4d10 fuego</b>. Contra criaturas de naturaleza demoníaca o corrupta, el daño aumenta a <b>+4d10 adicional</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Formación de la Legión</div>
+      <div class="ab-meta">Radio 15 m · Pasiva</div>
+      <div class="ab-desc">Los Ángeles aliados bajo su mando ganan +3 CA y +3 a golpear mientras Sariel permanezca consciente en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Estandarte Encendido</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Radio 12 m. <b>7d10 radiante</b>. SAL CON CD 26 para mitad. Los no-muertos y demonios que fallen quedan Cegados 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Primera Línea</div>
+      <div class="ab-meta">Reacción</div>
+      <div class="ab-desc">Puede interponerse ante un ataque dirigido a un aliado en radio 6 m, recibiendo el daño en su lugar.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lanza de la Legión de Fuego (Legendario)</b> — arma de mando; solo puede ser empuñada por quien lidere la Legión activamente</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Estandarte de Sariel (Raro)</b> — potencia la Formación de la Legión en +1 adicional a golpear y CA</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Representa el brazo militar del Reino Celestial frente al brazo administrativo de Raguel. No asciende más porque, dentro de su propio gremio, el mando político sigue estando por encima del mando de campo.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row31" onclick="toggleSheet('sheet31','row31')">
+    <div class="rn">31<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Gabriel</div>
+      <div class="row-title">«El Portador de Anuncios» · Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Anuncio / Trompeta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 870</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet31" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #31 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Gabriel</h2>
+    <div class="char-epithet">«El Portador de Anuncios» · Reino Celestial</div>
+    <div class="char-quote">"Uriel supervisa lo que ya ocurrió. Yo anuncio lo que está a punto de ocurrir. Para cuando escuches mi trompeta, ya es demasiado tarde para prepararte del todo."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Arcángel de los Grandes Anuncios</span><span class="ctag">PA: Anuncio / Trompeta</span>
+      <span class="ctag">Colega directo de Uriel, Sariel y Raguel</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Gabriel completa, junto a Raguel, Sariel y Uriel, el núcleo de arcángeles que el resto de la Torre asocia de inmediato con el Reino Celestial. Su función es anunciar —eventos de gran peso, decisiones de Metatrón, movilizaciones de la Legión de Fuego— con una autoridad que ningún Ángel de rango inferior cuestiona jamás.</p>
+      <p>Su trompeta, cuando suena en combate, no es solo ceremonial: puede desestabilizar formaciones enemigas enteras con la sola fuerza de su sonido. Mantiene con Uriel una relación de colaboración cercana —ambos operan en terrenos de información e influencia, aunque con funciones claramente diferenciadas dentro de la jerarquía angelical.</p>
+      <p class="hl">Su puesto refleja poder de área y autoridad institucional de primer nivel dentro del Reino Celestial, en un rango prácticamente equiparable al de Uriel.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.850</span><span><b>PA</b> 870</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📯 Trompeta del Gran Anuncio</div>
+      <div class="ab-meta">Radio 30 m · PA: 55</div>
+      <div class="ab-desc"><b>10d10 sónico</b>. SAL CON CD 30 para mitad. Los objetivos que fallen quedan Aturdidos 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📢 Anuncio Instantáneo</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Transmite un mensaje a cualquier miembro del Reino Celestial en la Torre, sin importar la distancia, con la certeza de que será escuchado de inmediato.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Lanza de Luz</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>8d10 radiante</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Presencia que Ordena</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Los Ángeles de rango inferior en pánico o desorden dentro de 15 m recuperan la compostura automáticamente al verlo actuar.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Trompeta del Gran Anuncio (Mítico)</b> — no puede ser robada ni sonar en manos de nadie más</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 31:</b> Poder de área y autoridad institucional de primer nivel dentro del Reino Celestial, en un rango prácticamente equiparable al de Uriel (Puesto 71).</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row19" onclick="toggleSheet('sheet19','row19')">
+    <div class="rn">19<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Miguel</div>
+      <div class="row-title">«El Comandante de las Huestes» · Reino Celestial (independiente)</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial — fuera de la cadena de mando de Metatrón</span>
+        <span class="rtag rtag-pa">PA: Espada de Guerra Santa / Autoridad Militar Absoluta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 2.300</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet19" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #19 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Miguel</h2>
+    <div class="char-epithet">«El Comandante de las Huestes» · Reino Celestial (independiente)</div>
+    <div class="char-quote">"Metatrón administra el Reino Celestial. Yo defendí los cielos antes de que existiera nada que administrar. Cuando de verdad hace falta, no le pido permiso a nadie."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Fuera de la cadena de mando administrativa de Metatrón</span>
+      <span class="ctag">PA: Espada de Guerra Santa</span><span class="ctag">Comandante original de las huestes celestiales</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Miguel es, según los registros más antiguos que el propio Reino Celestial conserva, el comandante original de sus huestes —una posición anterior a la estructura administrativa que Metatrón dirige hoy junto a Raguel, Sariel, Uriel, Gabriel y Rafael. No responde formalmente ante ninguno de ellos, aunque tampoco actúa en conflicto abierto con la jerarquía actual: simplemente opera en un plano de autoridad militar que ninguno de los arcángeles administrativos ha reclamado jamás disputarle.</p>
+      <p>Interviene directamente solo cuando una amenaza pone en riesgo genuino la existencia del propio Reino Celestial, algo que ha ocurrido con muy poca frecuencia en la historia reciente de la Torre. Su relación con Metatrón es de respeto mutuo sin subordinación —dos autoridades paralelas que rara vez necesitan coordinar nada entre sí.</p>
+      <p class="hl">Su puesto refleja poder militar de un nivel casi sin comparación dentro del Reino Celestial, moderado únicamente por una intervención tan infrecuente que el Buró apenas dispone de actividad reciente para evaluarlo con mayor precisión.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.300</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 15 m / vuelo 33 m</span><span><b>Bonus golpear</b> +23</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Espada de Guerra Santa</div>
+      <div class="ab-meta">PA: 45 · arma vinculada</div>
+      <div class="ab-desc"><b>11d10+FUE radiante</b>. Contra criaturas de naturaleza demoníaca o corrupta, el daño aumenta a <b>15d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Autoridad Militar Absoluta</div>
+      <div class="ab-meta">Radio 36 m · Pasiva</div>
+      <div class="ab-desc">Cualquier fuerza angelical en el área, sin importar su rango o cadena de mando habitual, obedece sus órdenes de combate directas cuando interviene personalmente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✨ Descenso de las Huestes</div>
+      <div class="ab-meta">PA: 70 · 1/día</div>
+      <div class="ab-desc">Convoca a toda hueste angelical disponible en un radio de varios kilómetros para movilizarse de inmediato hacia su posición.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo Inquebrantable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a miedo, encantamiento y control mental. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espada de Guerra Santa (Mítico)</b> — no puede ser retirada ni empuñada por nadie más</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 19:</b> Poder militar de un nivel casi sin comparación dentro del Reino Celestial, moderado únicamente por una intervención tan infrecuente que el Buró apenas dispone de actividad reciente que evaluar.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row22" onclick="toggleSheet('sheet22','row22')">
+    <div class="rn">22<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rafael</div>
+      <div class="row-title">«El Sanador de la Legión» · Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Sanación / Luz Restauradora</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet22" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #22 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Rafael</h2>
+    <div class="char-epithet">«El Sanador de la Legión» · Reino Celestial</div>
+    <div class="char-quote">"Gabriel anuncia la batalla. Sariel la libra. Yo simplemente me aseguro de que, al final del día, la Legión de Fuego siga teniendo a quién enviar mañana."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Arcángel de la Sanación</span><span class="ctag">PA: Sanación / Luz Restauradora</span>
+      <span class="ctag">Sostiene a la Legión de Fuego de Sariel</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Rafael completa, junto a Raguel, Sariel, Uriel y Gabriel, el círculo de arcángeles reconocibles del Reino Celestial en este registro. Su función es sostener: la Legión de Fuego de Sariel depende de su capacidad de sanación para mantenerse operativa campaña tras campaña, y ningún plan militar angelical de peso se ejecuta sin su presencia cercana o su respaldo confirmado.</p>
+      <p>Su relación con Sariel es de confianza casi total —ella lidera la ofensiva sabiendo que Rafael sostiene la retaguardia, una división de funciones que ninguna de las dos ha necesitado renegociar en generaciones. Su poder ofensivo es menor que el de la propia Sariel, pero su capacidad de mantener a un ejército entero en pie compensa esa diferencia con creces.</p>
+      <p class="hl">Su puesto refleja capacidad de sanación de primer nivel dentro de una de las estructuras militares más grandes de la Torre, con un poder ofensivo directo secundario frente a esa función de sostén.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m / vuelo 27 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">✨ Sanación de la Legión</div>
+      <div class="ab-meta">Radio 30 m · PA: 55</div>
+      <div class="ab-desc">Hasta 10 aliados regeneran <b>8d10 PG</b> y eliminan una condición negativa cada uno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Restauración Completa</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc">Restaura por completo a un aliado caído hace menos de 1 minuto, siempre que su cuerpo esté presente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔆 Luz que Sostiene</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al final de cada uno de sus turnos, un aliado en radio 15 m elegido por Rafael regenera 3d10 PG adicionales.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Lanza de Luz Menor</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc"><b>6d10 radiante</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Báculo de la Sanación Eterna (Legendario)</b> — potencia todos sus efectos de restauración</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 22:</b> Capacidad de sanación de primer nivel dentro de la estructura militar del Reino Celestial, con poder ofensivo directo secundario frente a esa función de sostén de la Legión de Fuego.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="rcrownr3" onclick="toggleSheet('rcsheetnr3','rcrownr3')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeado</small></div>
+    <div class="row-center">
+      <div class="row-name">Tsukuyomi</div>
+      <div class="row-title">«Dios de la Luna» · Uno de los Tres Niños Preciosos</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+        <span class="rtag rtag-pa">Luz Lunar</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">Piso 44</span>
+      <span class="row-pg">NE 62</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="rcsheetnr3" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DEL TOP 100</span>
+    <h2 class="char-name">Tsukuyomi</h2>
+    <div class="char-epithet">«Dios de la Luna»</div>
+    <div class="char-quote">(No habla a menos que le hablen directamente. Cuando lo hace, elige cada palabra.)</div>
+    <div class="char-tags">
+      <span class="ctag vd">Reino Celestial · Piso 44</span><span class="ctag vd">Uno de los Tres Niños Preciosos</span><span class="ctag vd">Nivel equivalente 62</span>
+    </div>
+    <div class="lore vd">
+      <p>Tsukuyomi, Amaterasu y Susanoo fueron compañeros de ascenso que subieron juntos desde el inicio y ganaron el control del Piso 44 por mérito propio — su poder combinado, junto con sus Tesoros Sagrados, es comparable al del propio Olimpo. En algún punto de su historia, el Jade Emperador los corrompió: no de forma violenta, sino gradual. Dejaron de ser guerreros independientes para convertirse en guardianes del Reino Celestial.</p>
+      <p class="hl">Tsukuyomi es el más silencioso de los tres, y el más difícil de leer: no habla a menos que se dirijan a él directamente, y mientras Amaterasu conduce la conversación con el protocolo del Reino Celestial, sus ojos siguen evaluando en silencio a quien tiene delante (PER CD 14 para notarlo). En algún momento de la interacción, puede pedir al grupo que responda sin mentir a la misma pregunta que hará después la Administradora del Piso 95: <em>«¿Por qué seguís subiendo?»</em></p>
+    </div>
+    <div class="sec vd">Rasgo</div>
+    <div class="ability vd">
+      <div class="ab-name">🌙 Luz Lunar</div>
+      <div class="ab-meta">PA — Nivel equivalente 62</div>
+      <div class="ab-desc">Sus efectos combinan confusión y atracción gravitacional, en contraste directo con el daño Radiante ofensivo de su hermana Amaterasu.</div>
+    </div>
+    <div class="nota-orig vd"><b>// Nota del Buró:</b> A diferencia de Amaterasu y Susanoo, Tsukuyomi no figura en el registro de Rankers — su perfil de combate directo es el menos documentado de los tres hermanos, coherente con su rol de observador silencioso.</div>
+  </div>
+  </div>
+
+  <div class="territory-note" style="margin-top:1.2rem">
+    <b>Figuras vinculadas que NO pertenecen a este territorio.</b> Amaterasu y Susanoo son, funcionalmente, guardianes corrompidos del Jade Emperador en el Piso 44 — pero el Buró los clasifica oficialmente como <em>«Sin gremio»</em>, y sus fichas completas se copiarán en el compendio de Titanes / Sin gremio. Son OhGong es el antagonista histórico sellado bajo la Montaña de los Cinco Elementos en el Piso 50 por orden del Jade Emperador; también está clasificado «Sin gremio · guerra en solitario contra el Reino Celestial» y su ficha completa aparecerá en ese mismo compendio.
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Reino Celestial · 10 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

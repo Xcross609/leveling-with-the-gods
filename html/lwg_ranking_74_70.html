@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 74 al 70</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --inf:      #FF3B3B;
+  --inf-dim:  #5A1414;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-inf{color:var(--inf);border-color:var(--inf-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+.disclaimer b.iv{color:var(--inf)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rank-row.inf-row{border-color:var(--inf-dim)}
+.rank-row.inf-row::before{background:var(--inf)}
+.rank-row.inf-row:hover, .rank-row.inf-row.active-row{border-color:var(--inf);background:var(--card2)}
+.rank-row.inf-row:hover::before, .rank-row.inf-row.active-row::before{background:var(--inf)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-inf{background:rgba(255,59,59,.1);color:var(--inf);border-color:var(--inf-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.inf-wrap{border-top:3px solid var(--inf)}
+.sheet-wrap.inf-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(255,59,59,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.iv{background:var(--inf)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.inf-wrap .char-quote{border-left-color:var(--inf-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.iv{color:var(--inf);border-color:var(--inf-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.iv{border-left-color:var(--inf-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+.stats-core b.iv{color:var(--inf)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stc.iv::before{background:var(--inf);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+.stc.iv .stv{color:var(--inf)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+.sec.iv{color:var(--inf)}
+.sec.iv::before{content:'🜏';color:var(--inf)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ability.iv{border-left-color:var(--inf-dim)}
+.ability.iv::before{background:var(--inf-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ability.iv .ab-meta{color:var(--inf-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item.iv .item-dot{background:var(--inf-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.iv{border-color:var(--inf-dim);background:rgba(255,59,59,.05)}
+.nota-orig.iv b{color:var(--inf)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 74 → 70 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Olimpo · Egipto · Cielos · Genosha</span>
+    <span class="badge badge-inf">Gremio de los Demonios</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Segundo bloque de la serie 79–65. Este tramo trae al forjador de Olimpo tras el arma de Kaynus, a la figura que Kaynus mismo reconoce como superior — <b class="iv">Diablo, Líder Supremo del Gremio de los Demonios</b> —, al juez que da sentido al cargo de Sejem-Ka en Egipto, a la comandante angelical que supervisa tanto a Raguel como a Sariel, y a Gambit, segundo mutante de Genosha con nombre propio en este registro. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 74 — HEFESTO -->
+  <div class="rank-row" id="row74" onclick="toggleSheet('sheet74','row74')">
+    <div class="rn">74<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hefesto</div>
+      <div class="row-title">«El Forjador de Olimpo» · Herrero de los Doce</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Forja / Fuego</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.550</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet74" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #74 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Hefesto</h2>
+    <div class="char-epithet">«El Forjador de Olimpo» · Herrero de los Doce</div>
+    <div class="char-quote">"No pregunto para quién es el arma antes de forjarla. Pregunto qué necesita matar, y con eso me basta."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Forjador de armas divinas</span><span class="ctag">PA: Forja / Fuego</span>
+      <span class="ctag">Comercia fuera de la política olímpica</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Ningún arma legendaria de Olimpo sale de otra forja que no sea la suya, y esa exclusividad le da un poder que ningún otro dios olímpico puede replicar: Hefesto no necesita ganar guerras, porque cada bando que las libra probablemente empuña algo que él hizo. Trabaja en su fragua bajo el Piso 12 con una disciplina que no tiene tiempo para la política de los Doce, y esa distancia deliberada es, en parte, la razón de su bajo perfil fuera de Olimpo.</p>
+      <p>Se sabe, dentro de círculos muy reducidos, que ha forjado piezas para clientes fuera del propio gremio olímpico cuando el encargo le resulta suficientemente interesante técnicamente —independientemente de a qué gremio pertenezca quien paga. La guadaña que hoy porta Kaynus, Duodécimo Rey Demonio del Infierno, salió de su fragua en circunstancias que Hefesto se niega a discutir, y que Olimpo prefiere no investigar demasiado a fondo.</p>
+      <p class="hl">Su puesto en el ranking refleja esa misma discreción: poder de creación sin parangón, casi ningún interés en el poder de combate directo o en la política olímpica que le permitiría escalar mucho más arriba.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 1.550</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 9 m (cojera) / vuelo 15 m con trono mecánico</span><span><b>Bonus golpear</b> +14</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">22</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Forja Instantánea</div>
+      <div class="ab-meta">PA: 50 · fuera de combate</div>
+      <div class="ab-desc">Puede forjar un objeto mágico de rareza Rara o inferior en cuestión de minutos, siempre que tenga los materiales base. Objetos Legendarios o superiores requieren días y un encargo que le resulte interesante.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🤖 Autómatas de Bronce</div>
+      <div class="ab-meta">PA: 40 · hasta 2/combate</div>
+      <div class="ab-desc">Invoca un Autómata de Bronce (CA 20, PG 180, ataque +14, 4d10+8 contundente) que actúa en su turno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚙️ Trono Mecánico</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Su trono articulado le permite volar a 15 m e ignora la desventaja de movimiento por su cojera. No puede ser derribado mientras esté sentado en él.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔨 Golpe del Yunque</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>7d10+FUE contundente + 3d10 fuego</b>. Contra objetos y construcciones, el daño se duplica.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Martillo de la Fragua Original (Mítico)</b> — herramienta con la que forjó la mayoría de las armas legendarias de Olimpo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Red de Bronce Irrompible (Legendario)</b> — inmoviliza a cualquier objetivo de tamaño Grande o menor sin posibilidad de escape física</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 74:</b> Poder de creación sin igual en toda la Torre, contenido por un desinterés casi total en el combate directo y la política de Olimpo. Su influencia real —cuántas armas legendarias de la Torre llevan su firma— no tiene equivalente en esta tabla.</div>
+  </div>
+  </div>
+
+  <!-- 73 — DIABLO -->
+  <div class="rank-row inf-row" id="row73" onclick="toggleSheet('sheet73','row73')">
+    <div class="rn" style="color:var(--inf)">73<small style="color:var(--inf)">Rey Demonio Supremo</small></div>
+    <div class="row-center">
+      <div class="row-name">Diablo</div>
+      <div class="row-title">«El Primer Rey Demonio» · Líder Supremo del Gremio de los Demonios</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno (Pisos 57–62)</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Oscuridad total</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 950</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet73" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #73 · ALTO RANKER · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Diablo</h2>
+    <div class="char-epithet">«El Primer Rey Demonio» · Líder Supremo del Gremio de los Demonios</div>
+    <div class="char-quote">"Kaynus juega con sus presas porque puede permitírselo. Yo no juego. Yo termino las cosas."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Líder Supremo — primer Rey Demonio</span>
+      <span class="ctag iv">Energía Demoníaca: Oscuridad total</span><span class="ctag iv">Superior directo de Kaynus</span><span class="ctag iv">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Diablo es, sin discusión posible dentro del gremio, el Rey Demonio más fuerte de los doce que sostienen ese título — el único al que Kaynus reconoce abiertamente como superior, sin resentimiento ni ambición de reemplazarlo. Donde Kaynus estudia a sus enemigos pieza por pieza antes de decidir cuándo termina la diversión, Diablo no tiene ese lujo ni ese interés: su filosofía de combate es simple y absoluta, terminar cualquier conflicto en el menor tiempo posible, sin espectáculo.</p>
+      <p>Gobierna el Infierno con una autoridad que nadie dentro del gremio ha cuestionado con éxito en generaciones, y su rango de Buró —notablemente bajo para alguien de su poder real— es, según el propio Buró admite, resultado directo de la política de no cooperación que el Gremio de los Demonios mantiene con la institución. Diablo no lo considera un problema. Para él, ser subestimado por instituciones ajenas al Infierno es, simplemente, una ventaja más.</p>
+      <p class="hl">Su relación con Kaynus es de respeto mutuo poco común entre demonios de alto rango: Diablo confía en él lo suficiente como para dejarle el control cotidiano del gremio, y Kaynus no ha mostrado jamás intención de disputarle el trono.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 29</span><span><b class="iv">PG</b> 2.100</span><span><b class="iv">Energía Demoníaca</b> 950</span>
+      <span><b class="iv">Mov.</b> 15 m</span><span><b class="iv">Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">48</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec iv">Título: Primer Rey Demonio</div>
+    <div class="ability iv">
+      <div class="ab-name">👑 Autoridad Absoluta del Infierno</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Todo Demonio del gremio, incluidos los otros once Reyes Demonio, está obligado a obedecer sus órdenes directas sin necesidad de invocar el mecanismo de desafío cada diez años. Es el único título que no puede perderse por desafío de un solo oponente — requiere el desafío simultáneo de al menos tres Reyes Demonio para ser cuestionado.</div>
+    </div>
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🖤 Oscuridad Absoluta</div>
+      <div class="ab-meta">Energía Demoníaca: 50</div>
+      <div class="ab-desc">Radio 15 m. <b>10d10 oscuridad + 6d10 verdadero</b>. SAL CON CD 30 para mitad. Ignora resistencia a oscuridad de nivel Épico o inferior.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">⚔️ Golpe que Termina las Cosas</div>
+      <div class="ab-meta">Energía Demoníaca: 40 · +22 al impacto</div>
+      <div class="ab-desc"><b>12d10 daño verdadero</b>. Ignora armadura, magia y resistencias. Si el objetivo cae por debajo del 20% de sus PG, muere sin salvación posible.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🩸 Sangre del Primer Rey</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Regenera 30 PG al inicio de cada uno de sus turnos. Inmune a miedo y control mental. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Corona del Primer Rey (Mítico)</b> — no puede ser retirada por la fuerza; símbolo de la Autoridad Absoluta del Infierno</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Razón del puesto 73:</b> El poder real de Diablo supera con holgura el de casi cualquier otro nombre de este registro hasta ahora. Su rango bajo es deliberado: el Gremio de los Demonios, empezando por su propio líder, prefiere que el resto de la Torre lo subestime.</div>
+  </div>
+  </div>
+
+  <!-- 72 — ANUBIS -->
+  <div class="rank-row" id="row72" onclick="toggleSheet('sheet72','row72')">
+    <div class="rn">72<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Anubis</div>
+      <div class="row-title">«El Juez de las Almas» · Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Muerte / Juicio</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 740</span>
+      <span class="row-pg">PG 1.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet72" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #72 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Anubis</h2>
+    <div class="char-epithet">«El Juez de las Almas» · Egipto</div>
+    <div class="char-quote">"Sejem-Ka pesa los corazones en mi nombre porque yo no puedo estar en cada balanza a la vez. Pero la sentencia siempre es mía."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Juez de las Almas</span><span class="ctag">PA: Muerte / Juicio</span>
+      <span class="ctag">Patrón de Sejem-Ka</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Anubis es la autoridad última tras cada juicio que se ejecuta en los Pisos 14 al 17 — Sejem-Ka es su balanza andante, su instrumento en el mundo de los vivos, pero la sentencia final, cuando un caso realmente importa, siempre pasa por él. No interviene en cada juicio individual porque no necesita hacerlo: ha diseñado el sistema para que casi nunca haga falta.</p>
+      <p>Rara vez abandona el reino que administra para intervenir directamente en asuntos de la Torre, lo que mantiene su presencia activa en el ranking en un nivel modesto para su poder real. Cuando lo hace, es porque algo ha roto el equilibrio del Juicio de Ma'at de una forma que ni Sejem-Ka ni el resto de su jerarquía pueden corregir por sí solos.</p>
+      <p class="hl">Su puesto refleja exactamente eso: autoridad absoluta sobre un sistema que rara vez necesita su intervención directa, y por tanto rara vez se traduce en actividad medible por el Buró.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.600</span><span><b>PA</b> 740</span>
+      <span><b>Mov.</b> 12 m / vuelo 18 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Sentencia Final</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 30. Si falla, sufre <b>10d10 necrótico</b> y, si está por debajo del 30% de sus PG, muere sin posibilidad de resucitar durante 7 días.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐺 Manada de Chacales del Más Allá</div>
+      <div class="ab-meta">PA: 35 · hasta 3/combate</div>
+      <div class="ab-desc">Invoca un Chacal del Más Allá (CA 21, PG 150, ataque +13, 4d10+7 necrótico) por cada uso.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕯️ Autoridad sobre el Juicio</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede anular o confirmar cualquier sentencia dictada por Sejem-Ka u otro Guardián del Juicio en el bloque egipcio, incluso a distancia.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌘 Paso entre los Mundos</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Se desplaza instantáneamente hasta 36 m a través del plano de los muertos. No provoca ataques de oportunidad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ankh del Juicio Absoluto (Mítico)</b> — símbolo de su autoridad; no puede ser robado ni falsificado</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 72:</b> Autoridad absoluta sobre el sistema de juicio egipcio, con intervención directa tan infrecuente que el Buró apenas tiene actividad reciente que evaluar. Su rango sube o baja poco de una revisión a otra por esa misma razón.</div>
+  </div>
+  </div>
+
+  <!-- 71 — URIEL -->
+  <div class="rank-row" id="row71" onclick="toggleSheet('sheet71','row71')">
+    <div class="rn">71<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Uriel</div>
+      <div class="row-title">«La Arcángel de la Supervisión» · Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Luz / Autoridad Angelical Superior</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 760</span>
+      <span class="row-pg">PG 1.650</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet71" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #71 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Uriel</h2>
+    <div class="char-epithet">«La Arcángel de la Supervisión» · Reino Celestial</div>
+    <div class="char-quote">"Raguel cuenta el oro. Sariel cuenta las bajas. Yo me aseguro de que ambos sigan contando lo mismo."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Arcángel de la Supervisión — bajo Metatrón</span>
+      <span class="ctag">PA: Luz / Autoridad Angelical Superior</span><span class="ctag">Supervisa a Raguel y Sariel</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Por encima de la cancillería de Raguel y del mando de campo de Sariel está Uriel, la Arcángel encargada de que ambas ramas del Reino Celestial —la política y la militar— sigan alineadas con la voluntad de Metatrón. No administra recursos ni comanda tropas directamente; su autoridad consiste en poder revisar, cuestionar y, si es necesario, revertir las decisiones de cualquiera de los dos.</p>
+      <p>Es, dentro del Reino Celestial, la figura más cercana a un contrapeso interno: ni Raguel ni Sariel han logrado nunca ocultarle una decisión importante, y ambos han aprendido a consultarla antes de actuar en asuntos que puedan afectar al otro. Su relación con ambos es cordial pero deliberadamente distante —la supervisión pierde valor si se vuelve amistad.</p>
+      <p class="hl">Su puesto la sitúa por encima de los dos, reflejando una autoridad de supervisión que solo responde ante Metatrón mismo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.650</span><span><b>PA</b> 760</span>
+      <span><b>Mov.</b> 12 m / vuelo 27 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👁️ Visión de la Supervisión</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede observar, a voluntad, cualquier acción tomada en nombre oficial del Reino Celestial en los últimos 7 días, sin importar dónde ocurrió.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✋ Veto Angelical</div>
+      <div class="ab-meta">PA: 45 · 1/día</div>
+      <div class="ab-desc">Puede anular una orden o decisión tomada por cualquier Ángel de rango inferior al suyo, incluidos Raguel y Sariel, siempre que Metatrón no la haya autorizado personalmente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Lanza de Luz Superior</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>7d10 radiante</b>. Alcance 30 m. Contra objetivos que hayan actuado contra el Reino Celestial recientemente, el daño aumenta a <b>10d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Presencia Imparcial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en todas las salvaciones contra encantamiento o manipulación emocional. No puede ser sobornada por medios convencionales.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espejo de la Supervisión (Legendario)</b> — permite revisar eventos pasados relacionados con el Reino Celestial sin necesidad de testigos</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Autoridad de supervisión por encima de Raguel y Sariel, respondiendo solo ante Metatrón. No asciende más porque su rol es, por diseño, de contrapeso interno, no de liderazgo visible.</div>
+  </div>
+  </div>
+
+  <!-- 70 — GAMBIT -->
+  <div class="rank-row" id="row70" onclick="toggleSheet('sheet70','row70')">
+    <div class="rn">70<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Gambit</div>
+      <div class="row-title">«El Ladrón de Cartas» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · círculo cercano de Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Carga Cinética</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 690</span>
+      <span class="row-pg">PG 1.350</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet70" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #70 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Gambit</h2>
+    <div class="char-epithet">«El Ladrón de Cartas» · Genosha</div>
+    <div class="char-quote">"Cincuenta y dos cartas, cherí. Solo necesito que mires la que no es la que va a explotar."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Círculo cercano de Magneto</span><span class="ctag">PA: sin clasificar — Carga Cinética</span>
+      <span class="ctag">Antiguo ladrón profesional</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>El nivel equivalente de Gambit ya consta en los archivos del Piso 35, por debajo del de Rogue —una diferencia de la que él mismo bromea sin ningún resentimiento, señalando que su don nunca fue "pegar más fuerte" sino "hacer que cualquier cosa pegue más fuerte". Puede cargar cualquier objeto pequeño con energía cinética potencial y detonarlo al contacto o a voluntad, y prefiere hacerlo con una baraja de naipes que lleva encima incluso cuando no espera pelear.</p>
+      <p>Antes de Genosha fue ladrón profesional en su mundo de origen, un pasado que nunca ha ocultado y que, según él, lo entrenó mejor para leer intenciones ajenas que cualquier entrenamiento formal de combate. Es, junto a Rogue y Coloso, de los pocos habitantes de Genosha que Magneto deja moverse libremente fuera del Piso 35 sin escolta ni supervisión.</p>
+      <p class="hl">Su puesto por delante de Coloso y Rogue confirma que, en la propia jerarquía informal de Genosha, su don resulta —bien aplicado— más versátil en combate abierto que la fuerza bruta o la absorción de contacto.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.350</span><span><b>PA</b> 690</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">💥 Carga Cinética</div>
+      <div class="ab-meta">PA: 20 · por objeto cargado</div>
+      <div class="ab-desc">Imbuye un objeto pequeño con energía potencial. Al lanzarlo o detonarlo a voluntad: <b>7d10 fuerza</b> en radio 4 m. Puede tener hasta 6 objetos cargados a la vez.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🃏 Baraja Explosiva</div>
+      <div class="ab-meta">PA: 40 · acción</div>
+      <div class="ab-desc">Lanza hasta 5 naipes cargados en un cono de 12 m. Cada uno: <b>4d10 fuerza</b>. SAL DES CD 25 para mitad por cada naipe.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎴 Bastón Cargado</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Su bastón extensible, cargado al máximo: <b>6d10+DES contundente + 4d10 fuerza</b> en un único golpe.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕵️ Instinto de Ladrón</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en pruebas de Sigilo, Juego de Manos y Percepción de intenciones hostiles. Puede desactivar trampas mecánicas simples sin herramientas.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Baraja de Gambit (Único)</b> — 52 naipes reforzados diseñados para retener carga cinética sin degradarse</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Bastón Extensible de Genosha (Raro)</b> — se extiende hasta 2 m; canaliza carga cinética sin gestos adicionales</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Nivel equivalente ya registrado en el Piso 35 (68); este puesto lo traduce a la clasificación general, por delante tanto de Coloso como de Rogue.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 74 al 70 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Segundo bloque de la serie 79–65. Continuación: Puestos 69 al 65.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

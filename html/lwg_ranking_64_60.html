@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 64 al 60</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 64 → 60 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Egipto · Olimpo · Murim · Dragones · Genosha</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo trae a Osiris, señor de Egipto y patrón directo de Anubis; a Atenea, la cara estratégica de Olimpo frente al Ares del puesto 69; a El Viento, Gran Maestro de la Escuela del Viento del Sur de Murim; al Anciano del Piso 40, el Dragón de mayor poder de combate directo del Consejo; y a Emma Frost, primera telépata de Genosha en este registro. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 64 — OSIRIS -->
+  <div class="rank-row" id="row64" onclick="toggleSheet('sheet64','row64')">
+    <div class="rn">64<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Osiris</div>
+      <div class="row-title">«El Señor de Egipto» · Soberano del bloque egipcio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Resurrección / Tierra Fértil</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 800</span>
+      <span class="row-pg">PG 1.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet64" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #64 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Osiris</h2>
+    <div class="char-epithet">«El Señor de Egipto» · Soberano del bloque egipcio</div>
+    <div class="char-quote">"Anubis juzga a los muertos. Yo me encargo de que, incluso muertos, sigan siendo míos."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Soberano del bloque egipcio</span><span class="ctag">PA: Resurrección / Tierra Fértil</span>
+      <span class="ctag">Patrón directo de Anubis</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Osiris gobierna Egipto con una autoridad que ni siquiera Anubis, su propio hijo en el mito y su Juez de las Almas en la práctica administrativa, cuestiona jamás. Su poder está ligado a la muerte y al renacimiento en igual medida: se dice que ha "muerto" y regresado más veces de las que cualquier registro de la Torre puede confirmar, cada vez un poco distinto, cada vez igual de al mando.</p>
+      <p>A diferencia de Anubis, que rara vez abandona su rol de juicio, Osiris interviene directamente cuando la estabilidad de todo el bloque egipcio está en juego —algo que ocurre con más frecuencia de la que Egipto admite ante el resto de la Torre, dada su posición fronteriza constante entre Murim, Veda y el resto de gremios mayores.</p>
+      <p class="hl">Su puesto refleja soberanía absoluta y un poder de resurrección sin parangón, atado a un territorio que rara vez necesita defender con la fuerza porque nadie se atreve a probarlo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.800</span><span><b>PA</b> 800</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌾 Tierra Fértil del Renacimiento</div>
+      <div class="ab-meta">Radio 18 m · PA: 45</div>
+      <div class="ab-desc">Cura a los aliados <b>6d10 PG</b> y elimina una condición negativa cada uno. Los no-muertos hostiles en el área sufren <b>8d10 radiante</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚱️ Muerte que No Termina</div>
+      <div class="ab-meta">Reacción · 1/día</div>
+      <div class="ab-desc">Cuando cae a 0 PG, en lugar de morir queda en estasis durante 1d4 rondas y luego regresa con la mitad de sus PG máximos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Cetro del Juicio de la Tierra</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10 radiante</b>. Contra usurpadores de tumbas o profanadores declarados, el daño aumenta a <b>12d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad sobre el Bloque</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier decisión de Anubis o Sejem-Ka puede ser revisada y, si Osiris lo considera necesario, revertida.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cetro y Mayal del Señor de Egipto (Mítico)</b> — símbolo de soberanía absoluta; no puede ser robado ni falsificado</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 64:</b> Soberanía absoluta del bloque egipcio y poder de resurrección sin igual, con una intervención directa poco frecuente que limita su actividad medible ante el Buró.</div>
+  </div>
+  </div>
+
+  <!-- 63 — ATENEA -->
+  <div class="rank-row" id="row63" onclick="toggleSheet('sheet63','row63')">
+    <div class="rn">63<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Atenea</div>
+      <div class="row-title">«La Estratega de Olimpo» · Diosa de la Guerra Justa</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Estrategia / Luz</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 820</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet63" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #63 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Atenea</h2>
+    <div class="char-epithet">«La Estratega de Olimpo» · Diosa de la Guerra Justa</div>
+    <div class="char-quote">"Ares gana la batalla de hoy. Yo me aseguro de que valga la pena haberla luchado."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Diosa de la Sabiduría y la Guerra Justa</span><span class="ctag">PA: Estrategia / Luz</span>
+      <span class="ctag">Consultada antes de cada campaña olímpica</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Donde Ares se alimenta del caos de la batalla, Atenea la diseña antes de que empiece. Ningún gran conflicto de Olimpo se decide sin su consulta previa, y su historial de campañas ganadas sin necesidad de perder más de lo estrictamente necesario es, dentro de los Doce, casi legendario incluso para estándares divinos.</p>
+      <p>Su relación con Ares es de respeto profesional distante —ambos representan visiones opuestas de la guerra, y ambos han aprendido, con siglos de práctica, a no dejar que esa diferencia se convierta en enemistad activa. Zeus la escucha más que a la mayoría de los otros Doce, aunque la decisión final, formalmente, siempre sea suya.</p>
+      <p class="hl">Su puesto refleja poder de combate real respaldado por una influencia estratégica que pocos en Olimpo pueden igualar, contenida únicamente por preferir influir en las decisiones de otros antes que ocupar ella misma el trono.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 1.700</span><span><b>PA</b> 820</span>
+      <span><b>Mov.</b> 12 m / vuelo 18 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Égida</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Radio 12 m. Los aliados ganan +5 CA y ventaja en salvaciones contra miedo durante 3 rondas. Los enemigos que la miren directamente sin protección quedan Atemorizados 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Lanza de la Guerra Justa</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>8d10+INT perforante</b>. Ignora resistencias de criaturas que hayan iniciado el conflicto de forma injustificada (a discreción del DJ).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧠 Visión Estratégica</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al inicio de cada combate, conoce la debilidad táctica de un enemigo (a discreción del DJ) y puede compartirla con hasta 4 aliados.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦉 Ojo de la Lechuza</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Invoca una lechuza espía que puede observar un área a hasta 1 km de distancia durante 1 hora.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Égida (Legendario)</b> — escudo forjado por Hefesto; potencia todos los efectos defensivos de Atenea</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lanza de la Guerra Justa (Legendario)</b> — otra pieza salida de la fragua de Hefesto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 63:</b> Poder e influencia estratégica de primer nivel dentro de Olimpo, contenidos por preferencia personal de influir antes que gobernar directamente.</div>
+  </div>
+  </div>
+
+  <!-- 62 — EL VIENTO -->
+  <div class="rank-row" id="row62" onclick="toggleSheet('sheet62','row62')">
+    <div class="rn">62<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Viento</div>
+      <div class="row-title">«Gran Maestro del Viento del Sur» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Escuela del Viento del Sur</span>
+        <span class="rtag rtag-pa">PA: Viento / Qi</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 680</span>
+      <span class="row-pg">PG 1.450</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet62" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #62 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">El Viento</h2>
+    <div class="char-epithet">«Gran Maestro del Viento del Sur» · Murim</div>
+    <div class="char-quote">"La Montaña espera a que todo llegue a ella. Yo ya estoy detrás de ti antes de que termines de preguntarte dónde estoy."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Escuela del Viento del Sur</span><span class="ctag">Único Gran Maestro de su clan</span>
+      <span class="ctag">PA: Viento / Qi</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Donde la Escuela de la Roca Inamovible enseña a resistir, la Escuela del Viento del Sur enseña a no estar nunca donde el golpe cae. El Gran Maestro actual alcanzó el título derrotando a su predecesor con una única técnica que, según cuentan quienes lo presenciaron, nadie más en la sala llegó a ver completa: un instante de vacío en el que, simplemente, dejó de estar donde debería haber estado.</p>
+      <p>Mantiene con La Montaña una rivalidad filosófica más que personal —ambos representan extremos opuestos de cómo Murim entiende la supervivencia en combate, y ambos han medido esa diferencia en privado sin que ninguno logre imponerse de forma definitiva sobre el otro.</p>
+      <p class="hl">Su puesto refleja velocidad y evasión de nivel superior, con un perfil de daño directo más modesto que compensa evitando por completo la necesidad de encajar un golpe.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 1.450</span><span><b>PA</b> 680</span>
+      <span><b>Mov.</b> 24 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">24</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌀 Instante de Vacío</div>
+      <div class="ab-meta">Reacción · 1/combate · sin coste de PA</div>
+      <div class="ab-desc">Ante cualquier ataque que le impacte, desaparece del punto de impacto y reaparece hasta 9 m de distancia — el ataque falla automáticamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌪️ Danza del Tifón</div>
+      <div class="ab-meta">1/descanso largo</div>
+      <div class="ab-desc">Durante 1 minuto, +12 m de velocidad y ventaja en todas las tiradas de DES. Los ataques de oportunidad contra él tienen desventaja.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🍃 Ráfaga de Mil Cortes</div>
+      <div class="ab-meta">PA: 40 · 6 impactos</div>
+      <div class="ab-desc">Cada impacto: <b>4d10+DES cortante</b>. Requiere estar en movimiento (haberse desplazado al menos 6 m este turno).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Velo de Viento</div>
+      <div class="ab-meta">Reacción</div>
+      <div class="ab-desc">La primera vez que un enemigo lo ataca en cada turno, reduce el daño físico a la mitad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cintas del Viento Original (Legendario)</b> — insignia del Gran Maestro; potencian el alcance del Instante de Vacío a 15 m</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (sistema de clanes de Murim).</b> Su puesto refleja velocidad y evasión superiores, en paralelo directo y rivalidad filosófica con La Montaña (Puesto 67).</div>
+  </div>
+  </div>
+
+  <!-- 61 — EL ANCIANO DEL PISO 40 -->
+  <div class="rank-row" id="row61" onclick="toggleSheet('sheet61','row61')">
+    <div class="rn">61<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Anciano del Piso 40</div>
+      <div class="row-title">«El Dragón más Antiguo con Vida» · Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Dragones (Pisos 38–40)</span>
+        <span class="rtag rtag-pa">PA: Aliento Primordial / Tiempo</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet61" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #61 · ALTO RANKER · DRAGONES</span>
+    <h2 class="char-name">El Anciano del Piso 40</h2>
+    <div class="char-epithet">«El Dragón más Antiguo con Vida» · Consejo de Dragones</div>
+    <div class="char-quote">"Kaelos escribe lo que observa. Arathos lo organiza. Yo soy lo único de los tres que todavía recuerda cómo se combatía antes de que hiciera falta escribir nada."</div>
+    <div class="char-tags">
+      <span class="ctag">Dragones</span><span class="ctag">Reside en el Piso 40</span><span class="ctag">Consejo de Dragones</span>
+      <span class="ctag">PA: Aliento Primordial / Tiempo</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Su nombre real es, según los propios registros de Arathos, técnicamente impronunciable para cualquier garganta que no sea dracónica —motivo por el cual incluso el Consejo se refiere a él simplemente como «el Anciano». Es, con diferencia, el Dragón de mayor poder de combate directo entre los tres nombres del Consejo que ya figuran en este registro, y el único que todavía participa activamente en pruebas del Piso 40 cuando algo realmente se lo exige.</p>
+      <p>A diferencia de Kaelos, que prefiere observar y registrar, o de Arathos, cuyo poder se mide en conocimiento antes que en combate, el Anciano recuerda una Torre anterior a que ciertos patrones empezaran a inquietar al Consejo —y prefiere, la mayor parte del tiempo, no hablar de lo que recuerda.</p>
+      <p class="hl">Su puesto refleja poder de combate de primer nivel dentro del Consejo, contenido por una reticencia casi total a intervenir fuera de su propio piso salvo que la amenaza lo justifique plenamente.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.000</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 12 m / vuelo 27 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">28</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Aliento Primordial</div>
+      <div class="ab-meta">Cono 27 m · PA: 55</div>
+      <div class="ab-desc"><b>11d10 fuego</b>. SAL CON CD 30 para mitad. El área queda calcinada, imponiendo terreno difícil durante 1 hora.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Garras del Anciano</div>
+      <div class="ab-meta">PA: 30 · 2 ataques</div>
+      <div class="ab-desc">Cada garra: <b>8d10+FUE cortante</b>. Si ambas impactan al mismo objetivo, este queda Aturdido 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Escamas de la Era Antigua</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico no mágico. Inmune a efectos de envejecimiento, veneno y enfermedad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕰️ Memoria de la Torre Antigua</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de SAB e INT sobre cualquier evento de más de 500 años de antigüedad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Escama Primordial (Único, no vendible)</b> — el Anciano nunca se ha desprendido de una de forma voluntaria</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 40, referenciado indirectamente por Arathos).</b> El Dragón de mayor poder de combate directo del Consejo, con actividad limitada por su reticencia a intervenir fuera del Piso 40.</div>
+  </div>
+  </div>
+
+  <!-- 60 — EMMA FROST -->
+  <div class="rank-row" id="row60" onclick="toggleSheet('sheet60','row60')">
+    <div class="rn">60<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Emma Frost</div>
+      <div class="row-title">«La Reina Blanca» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · consejera de Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Telepatía / Diamante</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet60" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #60 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Emma Frost</h2>
+    <div class="char-epithet">«La Reina Blanca» · Genosha</div>
+    <div class="char-quote">"Coloso protege el cuerpo de Genosha. Rogue y Gambit protegen sus fronteras. Yo protejo lo único que de verdad importa: lo que la gente piensa de nosotros antes de que lo digan en voz alta."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Consejera personal de Magneto</span><span class="ctag">PA: sin clasificar — Telepatía / Diamante</span>
+      <span class="ctag">Ex-aristócrata mutante</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Emma Frost es, dentro del círculo de Magneto, la única voz que combina poder de combate real con un peso político comparable al de un consejero de Estado. Su don —clasificado como «Atributo: sin clasificar», igual que el del resto de Genosha— le permite leer y manipular mentes con una precisión que ni Sariel ni Uriel del Reino Celestial han logrado replicar del todo con sus propios medios angelicales.</p>
+      <p>Transforma su piel en un diamante orgánico impenetrable cuando el combate se vuelve físico, una defensa que complementa perfectamente su ataque mental. A diferencia de Rogue o Gambit, que operan con relativa independencia, Emma es, en la práctica, la mano derecha política de Magneto dentro de Genosha —la que negocia, la que evalúa amenazas antes de que lleguen a ser urgentes, la que decide quién merece una audiencia con el Soberano.</p>
+      <p class="hl">Su puesto, el más alto de Genosha hasta ahora en este registro salvo el del propio Magneto —que ocupará un lugar en el top 5—, refleja esa combinación poco común de poder de combate y peso político directo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.500</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🧠 Intrusión Telepática</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Un objetivo en 24 m realiza SAL SAB CD 27. Si falla, Emma lee sus pensamientos superficiales o le inflige <b>7d10 psíquico</b>, a su elección.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💎 Forma de Diamante</div>
+      <div class="ab-meta">Acción bonus · sin coste de PA</div>
+      <div class="ab-desc">Su piel se transforma en diamante orgánico: resistencia a daño físico no mágico, +6 CA. Mientras dura, no puede usar habilidades telepáticas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎭 Ilusión Mental</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Hace que un objetivo perciba una escena falsa completa durante 1 minuto. SAL SAB CD 27 para notar la ilusión si algo la contradice directamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Consejera del Soberano</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede autorizar o denegar audiencias con Magneto en su nombre. Ventaja en todas las pruebas de CAR relacionadas con negociación política dentro de Genosha.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Diadema de Cristal Mental (Raro)</b> — potencia Intrusión Telepática en +2 CD</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> El puesto más alto de Genosha en este registro hasta ahora, salvo el de Magneto —reservado para el top 5.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 64 al 60 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  El registro avanza hacia el Puesto 1. Aún quedan 59 nombres por revelar.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

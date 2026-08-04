@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 34 al 30</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 34 → 30 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Olimpo · Murim · Veda · Cielos · Titanes</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo presenta a Hades, señor del inframundo y uno de los grandes reyes de Olimpo; al actual Señor de Guerra de la Alianza Marcial de Murim, cargo que Shin Mugeuk (Puesto 88) aspira a heredar; a Ganesha, removedor de obstáculos de Veda; a Gabriel, arcángel del Reino Celestial junto a Uriel, Sariel y Raguel; y a Hiperión, Titán de la luz primordial, padre de los astros que Ra y Surya administran hoy en sus respectivos bloques. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 34 — HADES -->
+  <div class="rank-row" id="row34" onclick="toggleSheet('sheet34','row34')">
+    <div class="rn">34<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hades</div>
+      <div class="row-title">«El Señor del Inframundo» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Muerte / Riqueza Oculta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet34" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #34 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Hades</h2>
+    <div class="char-epithet">«El Señor del Inframundo» · Olimpo</div>
+    <div class="char-quote">"Zeus gobierna el cielo. Poseidón gobernaba el mar, hasta que Kronos se lo quitó. Yo sigo gobernando lo único que ningún Titán ha logrado arrebatarme jamás."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Uno de los Grandes Reyes de Olimpo</span><span class="ctag">PA: Muerte / Riqueza Oculta</span>
+      <span class="ctag">Rara vez abandona su dominio</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hades gobierna el inframundo con una autoridad que ninguno de los otros Grandes Reyes de Olimpo cuestiona, aunque su ausencia casi permanente de la superficie lo mantiene, en la práctica, al margen de buena parte de la política olímpica cotidiana. Es, junto a Zeus y al fallecido Poseidón, uno de los tres hermanos que se repartieron el dominio del mundo tras la caída de los Titanes.</p>
+      <p>La muerte de Poseidón a manos de Kronos ha cambiado, según los rumores que circulan por Olimpo, cómo Hades valora su propia posición: ha reforzado la seguridad de su dominio y ha dejado de descartar la posibilidad de que Kronos, si alguna vez rompe su contención, venga también por él. Esa cautela reciente explica, en parte, por qué se le ha visto interviniendo en asuntos fuera de su reino con más frecuencia últimamente.</p>
+      <p class="hl">Su puesto refleja poder de primer nivel entre los Grandes Reyes de Olimpo, moderado por una ausencia casi total de la vida pública del gremio que dificulta al Buró una evaluación más frecuente.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 2.100</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚱️ Cetro del Inframundo</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc"><b>10d10 necrótico</b>. Contra criaturas vivas (no no-muertas), el daño aumenta a <b>13d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🪖 Yelmo de Invisibilidad</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Se vuelve completamente invisible, incluso a sentidos mágicos de nivel Legendario o inferior, durante 1 minuto o hasta que ataque.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💰 Riqueza Oculta de la Tierra</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede detectar y extraer cualquier mineral, metal precioso o riqueza enterrada en un radio de varios kilómetros.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐕 Cancerbero</div>
+      <div class="ab-meta">PA: 40 · 1/día</div>
+      <div class="ab-desc">Invoca a su perro de tres cabezas (CA 22, PG 300, 3 mordiscos, 4d10+8 perforante cada uno) durante 5 rondas.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Yelmo de la Oscuridad (Mítico)</b> — otorga invisibilidad; solo puede ser retirado voluntariamente por Hades</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cetro del Inframundo (Mítico)</b> — símbolo de su dominio absoluto sobre los muertos</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 34:</b> Poder de primer nivel entre los Grandes Reyes de Olimpo, moderado por una ausencia casi total de la vida pública del gremio, agravada tras la muerte de Poseidón a manos de Kronos.</div>
+  </div>
+  </div>
+
+  <!-- 33 — SEÑOR DE GUERRA DE LA ALIANZA MARCIAL -->
+  <div class="rank-row" id="row33" onclick="toggleSheet('sheet33','row33')">
+    <div class="rn">33<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Señor de Guerra de Murim</div>
+      <div class="row-title">«El que Habla por Todos los Clanes» · Alianza Marcial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Alianza Marcial</span>
+        <span class="rtag rtag-pa">PA: Qi / Autoridad de Alianza</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 820</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet33" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #33 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">El Señor de Guerra de Murim</h2>
+    <div class="char-epithet">«El que Habla por Todos los Clanes» · Alianza Marcial</div>
+    <div class="char-quote">"Cuatro escuelas, un Culto, y clanes que no aceptan mandato de nadie. Aun así, cuando Murim habla con Olimpo, habla con mi voz. Que eso te diga lo difícil que fue llegar aquí."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Señor de Guerra de la Alianza Marcial</span><span class="ctag">PA: Qi / Autoridad de Alianza</span>
+      <span class="ctag">Shin Mugeuk es su candidato a sucesor no oficial</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Por encima de las cuatro escuelas de clanes y del Culto Divino del Demonio Celestial está el Señor de Guerra de la Alianza Marcial, el único cargo capaz de unificar —al menos formalmente— la voz de todo Murim frente al resto de los grandes gremios de la Torre. No es necesariamente el combatiente más fuerte del bloque marcial en un instante dado, pero sí quien ha demostrado la capacidad de mantener unidos a clanes que, por naturaleza, prefieren no responder ante nadie.</p>
+      <p>Es un secreto a voces dentro de Murim que Shin Mugeuk, Primero de los Cuatro Señores Celestiales, es el candidato con más apoyo para heredar el cargo cuando el actual Señor de Guerra decida —o se vea obligado a— dejarlo. El actual titular lo sabe, y hasta ahora no ha mostrado ninguna prisa por acelerar esa transición.</p>
+      <p class="hl">Su puesto refleja poder de combate sólido, respaldado por una autoridad unificadora sobre todo el bloque marcial que ningún Gran Maestro de escuela individual posee por sí solo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.950</span><span><b>PA</b> 820</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Qi de la Alianza Unida</div>
+      <div class="ab-meta">Radio 24 m · Pasiva</div>
+      <div class="ab-desc">Cualquier Ranker de Murim aliado en el área gana +2 a golpear y +2 en salvaciones mientras el Señor de Guerra permanezca consciente en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Técnica de las Cuatro Escuelas</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Combina elementos de la Roca, el Viento, los Dos Ríos y el Susurro en un solo golpe: <b>9d10+FUE de tipo variable (elige uno por impacto)</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad de Alianza</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede convocar formalmente a representantes de cualquier clan o escuela de Murim para una asamblea de emergencia; ningún clan reconocido puede negarse sin romper el pacto de la Alianza.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Veterano de Mil Combates</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en salvaciones contra miedo y desmoralización. Nunca pierde la iniciativa por sorpresa.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sello del Señor de Guerra (Legendario)</b> — insignia del cargo; se transmite formalmente al sucesor reconocido por la Alianza</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook.</b> Autoridad unificadora sobre todo el bloque marcial de Murim, cargo que Shin Mugeuk (Puesto 88) aspira a heredar sin que exista todavía una fecha de transición confirmada.</div>
+  </div>
+  </div>
+
+  <!-- 32 — GANESHA -->
+  <div class="rank-row" id="row32" onclick="toggleSheet('sheet32','row32')">
+    <div class="rn">32<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Ganesha</div>
+      <div class="row-title">«El que Remueve los Obstáculos» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Sabiduría / Obstáculo</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet32" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #32 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Ganesha</h2>
+    <div class="char-epithet">«El que Remueve los Obstáculos» · Veda</div>
+    <div class="char-quote">"Puedo ponerte un obstáculo delante que no podrás cruzar en toda tu vida. O puedo quitarte uno que llevas cargando desde hace años. La diferencia depende enteramente de cómo me hayas tratado."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Señor de los Comienzos y Obstáculos</span><span class="ctag">PA: Sabiduría / Obstáculo</span>
+      <span class="ctag">Consultado antes de cualquier gran empresa de Veda</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Ninguna gran empresa dentro de Veda —una expedición, una negociación con otro gremio, incluso una boda— comienza sin que alguien, en algún punto, invoque a Ganesha primero. Su función dentro del gremio es doblemente poderosa: puede colocar obstáculos insalvables frente a quien considere una amenaza, y removerlos por completo para quien haya ganado su favor genuino.</p>
+      <p>Su relación con Vishnu es de respeto profundo pero informal, más cercana a la de un consejero de confianza que a la de un subordinado estricto. Es, dentro de la jerarquía de Veda, quien decide en la práctica qué proyectos del gremio avanzan sin problemas y cuáles se enfrentan a una resistencia que nadie logra explicar del todo.</p>
+      <p class="hl">Su puesto refleja un poder de manipulación de circunstancias casi sin parangón en este registro, aplicado de formas que rara vez se traducen en las métricas de combate directo que el Buró suele priorizar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 9 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🚧 Obstáculo Insalvable</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 30. Si falla, no puede avanzar hacia un objetivo u objetivo específico durante 3 rondas, sin importar el medio que use para intentarlo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌟 Camino Despejado</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Elimina un obstáculo, trampa o efecto de control de área en un radio de 12 m, sin importar su origen, siempre que sea de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐘 Fuerza del Elefante</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>9d10+FUE contundente</b>. SAL FUE CD 28 o el objetivo es derribado y desplazado 6 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📖 Escriba de Todo lo Sabido</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en cualquier prueba de INT relacionada con registros, tratados o conocimiento acumulado de Veda.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Colmillo Roto (Mítico)</b> — usado como pluma para registrar los textos fundacionales de Veda; jamás se separa de él</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 32:</b> Poder de manipulación de circunstancias casi sin parangón, aplicado de formas que las métricas de combate directo del Buró rara vez logran capturar.</div>
+  </div>
+  </div>
+
+  <!-- 31 — GABRIEL -->
+  <div class="rank-row" id="row31" onclick="toggleSheet('sheet31','row31')">
+    <div class="rn">31<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Gabriel</div>
+      <div class="row-title">«El Portador de Anuncios» · Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Anuncio / Trompeta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 870</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet31" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #31 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Gabriel</h2>
+    <div class="char-epithet">«El Portador de Anuncios» · Reino Celestial</div>
+    <div class="char-quote">"Uriel supervisa lo que ya ocurrió. Yo anuncio lo que está a punto de ocurrir. Para cuando escuches mi trompeta, ya es demasiado tarde para prepararte del todo."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Arcángel de los Grandes Anuncios</span><span class="ctag">PA: Anuncio / Trompeta</span>
+      <span class="ctag">Colega directo de Uriel, Sariel y Raguel</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Gabriel completa, junto a Raguel, Sariel y Uriel, el núcleo de arcángeles que el resto de la Torre asocia de inmediato con el Reino Celestial. Su función es anunciar —eventos de gran peso, decisiones de Metatrón, movilizaciones de la Legión de Fuego— con una autoridad que ningún Ángel de rango inferior cuestiona jamás.</p>
+      <p>Su trompeta, cuando suena en combate, no es solo ceremonial: puede desestabilizar formaciones enemigas enteras con la sola fuerza de su sonido. Mantiene con Uriel una relación de colaboración cercana —ambos operan en terrenos de información e influencia, aunque con funciones claramente diferenciadas dentro de la jerarquía angelical.</p>
+      <p class="hl">Su puesto refleja poder de área y autoridad institucional de primer nivel dentro del Reino Celestial, en un rango prácticamente equiparable al de Uriel.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.850</span><span><b>PA</b> 870</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📯 Trompeta del Gran Anuncio</div>
+      <div class="ab-meta">Radio 30 m · PA: 55</div>
+      <div class="ab-desc"><b>10d10 sónico</b>. SAL CON CD 30 para mitad. Los objetivos que fallen quedan Aturdidos 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📢 Anuncio Instantáneo</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Transmite un mensaje a cualquier miembro del Reino Celestial en la Torre, sin importar la distancia, con la certeza de que será escuchado de inmediato.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Lanza de Luz</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>8d10 radiante</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Presencia que Ordena</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Los Ángeles de rango inferior en pánico o desorden dentro de 15 m recuperan la compostura automáticamente al verlo actuar.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Trompeta del Gran Anuncio (Mítico)</b> — no puede ser robada ni sonar en manos de nadie más</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 31:</b> Poder de área y autoridad institucional de primer nivel dentro del Reino Celestial, en un rango prácticamente equiparable al de Uriel (Puesto 71).</div>
+  </div>
+  </div>
+
+  <!-- 30 — HIPERIÓN -->
+  <div class="rank-row" id="row30" onclick="toggleSheet('sheet30','row30')">
+    <div class="rn">30<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hiperión</div>
+      <div class="row-title">«El Titán de la Luz Primordial» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Luz Primordial / Astros</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 880</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet30" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #30 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Hiperión</h2>
+    <div class="char-epithet">«El Titán de la Luz Primordial» · Sin gremio</div>
+    <div class="char-quote">"Ra cruza el cielo egipcio. Surya cruza el de Veda. Ambos usan una luz que, si se remonta lo suficiente, salió originalmente de mí."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Padre primordial de los astros</span><span class="ctag">PA: Luz Primordial / Astros</span>
+      <span class="ctag">Relación distante pero no hostil con Olimpo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hiperión es, según los registros más antiguos que Olimpo reconoce, el origen primordial de la luz que hoy administran figuras como Ra en Egipto o Surya en Veda —una genealogía que ninguno de los dos ha confirmado ni negado abiertamente. A diferencia de Kronos, no ha mostrado hostilidad activa contra Olimpo ni contra ningún otro gremio; simplemente ha optado por mantenerse al margen de la política de la Torre desde hace generaciones.</p>
+      <p>Su poder sobre la luz primordial es, según quienes lo han presenciado, de una pureza distinta a la de cualquier fuente solar posterior —más antigua, menos filtrada por sistemas de gremio o ritual. Rea, con quien mantiene una relación cordial de Titanes que sobrevivieron a la misma era, es de los pocos nombres de este registro con quien conversa regularmente.</p>
+      <p class="hl">Su puesto refleja poder primordial de un nivel casi sin comparación, moderado únicamente por un desinterés genuino en la política de la Torre que ningún gremio ha logrado cambiar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 2.000</span><span><b>PA</b> 880</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Luz Primordial</div>
+      <div class="ab-meta">Radio 24 m · PA: 55</div>
+      <div class="ab-desc"><b>11d10 radiante</b>. SAL CON CD 30 para mitad. Ignora resistencia a radiante de cualquier fuente solar "derivada" (a discreción del DJ), incluidas las de Ra y Surya.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Camino de los Astros</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Se teletransporta hasta 500 m siguiendo una línea de luz directa, junto con hasta 3 acompañantes.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo de Luz Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño radiante y de fuego. Inmune a efectos de ceguera.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌅 Origen de los Astros</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en cualquier prueba relacionada con el sol, la luna o los astros de cualquier panteón de la Torre.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Hiperión no porta objetos; su propio cuerpo es la fuente directa de su poder</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 30:</b> Poder primordial de un nivel casi sin comparación en este registro, moderado únicamente por un desinterés genuino en la política de la Torre.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 34 al 30 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Veintinueve nombres restantes antes del Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

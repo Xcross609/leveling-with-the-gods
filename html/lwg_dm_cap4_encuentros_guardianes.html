@@ -1,0 +1,224 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#854F0B;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#854F0B;border-bottom:1px solid #FAEEDA;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#FAC775;border-bottom-color:#412402}.ch-num,.orn{color:#FAC775}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#854F0B}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#FAC775}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #854F0B;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#FAC775}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#FAEEDA;color:#854F0B;padding:5px 8px;text-align:left;border-bottom:1px solid #F0CB8E}
+@media(prefers-color-scheme:dark){.tbl th{background:#412402;color:#FAC775;border-bottom-color:#5C3502}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+
+/* CD escalada visual */
+.cd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:.8rem 0}
+.cd-card{border-radius:var(--border-radius-md);padding:.6rem .8rem;border:.5px solid var(--color-border-tertiary);text-align:center}
+.cd-tramo{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:var(--color-text-tertiary);text-transform:uppercase;margin-bottom:.2rem}
+.cd-range{font-size:16px;font-weight:600;font-family:'Cinzel',serif;margin-bottom:.15rem}
+.cd-desc{font-size:11px;color:var(--color-text-secondary)}
+
+/* tipo de encuentro cards */
+.tipo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:.8rem 0}
+.tipo-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;background:var(--color-background-primary)}
+.tipo-icon{font-size:18px;margin-bottom:.25rem}
+.tipo-name{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.2rem}
+.tipo-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+
+/* guardian card */
+.guardian-card{border-radius:var(--border-radius-lg);overflow:hidden;border:1px solid var(--color-border-secondary);margin:1rem 0}
+.guardian-header{padding:.7rem 1rem;background:#FAEEDA;display:flex;align-items:center;gap:.8rem}
+@media(prefers-color-scheme:dark){.guardian-header{background:#412402}}
+.guardian-icon{font-size:22px}
+.guardian-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#854F0B}
+@media(prefers-color-scheme:dark){.guardian-name{color:#FAC775}}
+.guardian-sub{font-size:11.5px;font-style:italic;color:var(--color-text-secondary)}
+.guardian-body{padding:.8rem 1rem}
+.guardian-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:.5rem 0}
+.gs-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.4rem .5rem;text-align:center}
+.gs-label{font-family:'Cinzel',serif;font-size:9px;color:var(--color-text-tertiary);text-transform:uppercase}
+.gs-val{font-size:12.5px;font-weight:600}
+.guardian-trait{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.4rem}
+.guardian-trait strong{color:var(--color-text-primary);font-style:italic}
+
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+.tier-divider{display:flex;align-items:center;gap:.6rem;margin:2rem 0 .8rem}
+.tier-divider-line{flex:1;height:.5px;background:var(--color-border-tertiary)}
+.tier-divider-text{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);white-space:nowrap}
+</style>
+
+<div class="root">
+<p class="eyebrow">Guía del Dungeon Master · Libro II</p>
+<p class="ch-num">Capítulo IV</p>
+<div class="ch-title">Encuentros y Guardianes de Piso</div>
+<p class="ch-sub">Diseño equilibrado para los 100 niveles · CD escalada · Guardianes por Tramo</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"No diseñes un encuentro para el nivel del grupo. Diseña un encuentro para lo que el grupo necesita demostrar en ese momento de su ascenso."<br><br>— Principio de diseño, Archivo de Administradores</p>
+
+<!-- I. PROBLEMA DE ESCALA -->
+<div class="h1">I. El Problema de la Escala Exponencial</div>
+<div class="prose">
+<p>El Manual del Jugador (Capítulo IX) ya advirtió que el poder en este sistema crece de forma exponencial, no lineal. Esto significa que las tablas de Categoría de Desafío (CD) de D&D 2024 estándar, diseñadas para 20 niveles, son completamente inservibles más allá del Tramo Tutorial. Este capítulo reemplaza esas tablas con un sistema propio, calibrado para los cinco Tramos y los cien niveles del juego.</p>
+<p>El principio rector es simple: <strong>un encuentro no se diseña comparando estadísticas brutas, sino comparando el Tramo del encuentro con el Tramo del grupo.</strong> Un Jugador de nivel 45 enfrentando una amenaza diseñada para el Tramo Alto (40-59) está en su rango correcto. El mismo Jugador enfrentando una amenaza de Tramo Ranker (60-99) está, por definición, fuera de su peso — y eso puede ser intencional si el DM busca una sensación de peligro real y posible derrota.</p>
+</div>
+
+<!-- II. CD ESCALADA -->
+<div class="h1">II. Clase de Dificultad Escalada por Tramo</div>
+<div class="prose"><p>Las CD de tiradas de habilidad y salvación deben escalar junto con el Tramo del piso, no quedarse fijas en los valores estándar de D&D. La siguiente tabla sustituye permanentemente a la tabla de CD estándar para cualquier tirada relacionada con el contenido nativo de un piso.</p></div>
+
+<div class="cd-grid">
+<div class="cd-card" style="background:var(--color-background-secondary)"><div class="cd-tramo">Tutorial</div><div class="cd-range">8–13</div><div class="cd-desc">Fácil a Moderada</div></div>
+<div class="cd-card" style="background:#EAF5EE"><div class="cd-tramo">Ascendente</div><div class="cd-range">12–17</div><div class="cd-desc">Moderada a Difícil</div></div>
+<div class="cd-card" style="background:#E8F0FE"><div class="cd-tramo">Alto</div><div class="cd-range">16–21</div><div class="cd-desc">Difícil a Muy Difícil</div></div>
+<div class="cd-card" style="background:#FAEEDA"><div class="cd-tramo">Ranker</div><div class="cd-range">20–27</div><div class="cd-desc">Muy Difícil a Extrema</div></div>
+<div class="cd-card" style="background:#FBEAF0"><div class="cd-tramo">Cumbre</div><div class="cd-range">26–35</div><div class="cd-desc">Extrema a Imposible sin preparación</div></div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Ajuste fino dentro de un Tramo</p>
+<p>Dentro del rango de cada Tramo, ajusta la CD exacta según la posición del grupo en ese Tramo. Un grupo de nivel 61 (inicio del Tramo Ranker) debería enfrentar CDs cercanas al extremo bajo (20-22); un grupo de nivel 95 (final del Tramo) puede enfrentar CDs cercanas al extremo alto (25-27). El piso décimo de cada Tramo (50, 90, etc.) debería usar siempre el extremo superior del rango como mínimo.</p>
+</div>
+
+<!-- III. CD DE COMBATE -->
+<div class="h1">III. Calculando la Dificultad de un Combate</div>
+<div class="prose"><p>D&D 2024 usa un presupuesto de Puntos de Experiencia por encuentro ajustado al nivel del grupo. Ese sistema, escalado linealmente, colapsa en este juego porque el poder no crece linealmente. La siguiente tabla ofrece un <strong>multiplicador de amenaza por nivel de personaje</strong>, pensado para calcular rápidamente el "peso" de un enemigo en cualquier punto de los 100 niveles sin depender de tablas de PX tradicionales.</p></div>
+
+<table class="tbl"><thead><tr><th>Nivel del enemigo vs. grupo</th><th>Etiqueta</th><th>Multiplicador de amenaza</th><th>Uso recomendado</th></tr></thead><tbody>
+<tr><td>−10 niveles o más</td><td>Trivial</td><td>×0,25</td><td>Carne de cañón narrativa, sirve para mostrar el progreso del grupo</td></tr>
+<tr><td>−5 a −9 niveles</td><td>Fácil</td><td>×0,5</td><td>Encuentros de relleno, no deberían consumir más del 10% de recursos</td></tr>
+<tr><td>Mismo nivel ±4</td><td>Estándar</td><td>×1</td><td>El encuentro base de cualquier piso. Consume 20-30% de recursos</td></tr>
+<tr><td>+5 a +9 niveles</td><td>Duro</td><td>×2</td><td>Reservado para guardianes de piso o eventos de Prueba. Consume 40-60%</td></tr>
+<tr><td>+10 a +19 niveles</td><td>Mortal</td><td>×4</td><td>Guardianes de pisos décimos. Riesgo real de baja o derrota</td></tr>
+<tr><td>+20 niveles o más</td><td>Catastrófico</td><td>×8 o más</td><td>Eventos de campaña, jefes de Tramo. El grupo debería tener vía de huida</td></tr>
+</tbody></table>
+
+<div class="rule-box">
+<p class="rb-title">Cómo usar el multiplicador en mesa</p>
+<p>Toma las estadísticas base de una criatura de nivel equivalente al grupo (usando las reglas de creación de PNJ estándar de D&D 2024 adaptadas a este sistema) y aplica el multiplicador a sus Puntos de Golpe y a su daño por turno. No multipliques la Clase de Armadura ni las tiradas de salvación directamente — en su lugar, aumenta su bonus de competencia según el Tramo (ver tabla de progresión del Manual del Jugador, Cap. II) para mantener la coherencia del sistema.</p>
+</div>
+
+<!-- IV. TIPOS DE ENCUENTRO -->
+<div class="h1">IV. Tipos de Encuentro</div>
+<div class="prose"><p>No todo desafío en la Torre es un combate. Un piso bien diseñado (Capítulo I de esta Guía) combina varios tipos. Aquí se detalla cómo calibrar la dificultad de cada tipo usando la misma lógica de CD escalada.</p></div>
+
+<div class="tipo-grid">
+<div class="tipo-card"><div class="tipo-icon">⚔️</div><div class="tipo-name">Combate</div><div class="tipo-desc">Usa el multiplicador de amenaza de la Sección III. El tipo de encuentro más directo de calibrar.</div></div>
+<div class="tipo-card"><div class="tipo-icon">🌪️</div><div class="tipo-name">Ambiental</div><div class="tipo-desc">Tiradas de salvación con la CD escalada de la Sección II. El "daño" suele ser Agotamiento o pérdida de recursos, no PG.</div></div>
+<div class="tipo-card"><div class="tipo-icon">🗣️</div><div class="tipo-name">Social</div><div class="tipo-desc">CD escalada aplicada a Persuasión, Engaño o Intimidación. El PNJ opositor debería tener un modificador de CAR/INT equivalente a su Tramo.</div></div>
+<div class="tipo-card"><div class="tipo-icon">🧩</div><div class="tipo-name">Enigma</div><div class="tipo-desc">No usa CD de tirada — usa "capas de complejidad": 1 capa por cada 20 niveles del Tramo. Cada capa requiere una pista distinta.</div></div>
+<div class="tipo-card"><div class="tipo-icon">⏳</div><div class="tipo-name">Temporización</div><div class="tipo-desc">Encuentros con límite de tiempo (como Vaelmark, Capítulo I). La presión viene de la ventana de oportunidad, no de la CD individual.</div></div>
+</div>
+
+<!-- V. GUARDIANES DE PISO -->
+<div class="h1">V. Guardianes de Piso por Tramo</div>
+<div class="prose"><p>Cada piso décimo de la Torre (10, 20, 30…) presenta un Guardián: una criatura o entidad de poder notablemente superior al resto del piso, diseñada para ser el clímax de la Prueba de ese piso. A continuación, un Guardián de referencia completamente desarrollado por cada Tramo, calibrado con el multiplicador de amenaza "Mortal" (×4) respecto al nivel de entrada del Tramo.</p></div>
+
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟩 Tutorial · Piso 10</div><div class="tier-divider-line"></div></div>
+<div class="guardian-card">
+<div class="guardian-header"><div class="guardian-icon">🐗</div><div><div class="guardian-name">El Jabalí de Colmillos de Hierro</div><div class="guardian-sub">Guardián del Reino Marcial · Nivel equivalente 20</div></div></div>
+<div class="guardian-body">
+<div class="guardian-stats-grid">
+<div class="gs-item"><div class="gs-label">PG</div><div class="gs-val">180</div></div>
+<div class="gs-item"><div class="gs-label">CA</div><div class="gs-val">16</div></div>
+<div class="gs-item"><div class="gs-label">Bonus Comp.</div><div class="gs-val">+3</div></div>
+</div>
+<div class="guardian-trait"><strong>Embestida Imparable.</strong> Al cargar 6+ metros en línea recta, +4d6 al daño del ataque y el objetivo realiza salvación de FUE (CD 16) o es derribado y empujado 3 metros.</div>
+<div class="guardian-trait"><strong>Piel de Hierro Natural.</strong> Resistencia a daño cortante y perforante. Solo el daño contundente o de PA ignora esta resistencia.</div>
+<div class="guardian-trait"><strong>Furia Final.</strong> Al llegar a la mitad de sus PG, gana un ataque adicional por turno durante el resto del combate.</div>
+</div>
+</div>
+
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟦 Ascendente · Piso 30</div><div class="tier-divider-line"></div></div>
+<div class="guardian-card">
+<div class="guardian-header"><div class="guardian-icon">🐍</div><div><div class="guardian-name">Ophis, la Serpiente del Canal Olvidado</div><div class="guardian-sub">Guardián de un piso acuático · Nivel equivalente 39</div></div></div>
+<div class="guardian-body">
+<div class="guardian-stats-grid">
+<div class="gs-item"><div class="gs-label">PG</div><div class="gs-val">320</div></div>
+<div class="gs-item"><div class="gs-label">CA</div><div class="gs-val">18</div></div>
+<div class="gs-item"><div class="gs-label">Bonus Comp.</div><div class="gs-val">+4</div></div>
+</div>
+<div class="guardian-trait"><strong>Constricción.</strong> Si impacta dos ataques al mismo objetivo en un turno, lo agarra: el objetivo queda Apresado y sufre 2d8 de daño contundente automático al inicio de cada uno de sus turnos hasta escapar (FUE o AGI, CD 17).</div>
+<div class="guardian-trait"><strong>Veneno Paralizante.</strong> Sus colmillos inyectan veneno: salvación de CON (CD 17) o Envenenado y con desventaja en tiradas de ataque durante 1 minuto.</div>
+<div class="guardian-trait"><strong>Dominio del Agua.</strong> Tiene velocidad de natación de 18 metros y ventaja en todas las tiradas de ataque contra objetivos que no estén nadando o flotando con la misma facilidad.</div>
+</div>
+</div>
+
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟧 Alto · Piso 50</div><div class="tier-divider-line"></div></div>
+<div class="guardian-card">
+<div class="guardian-header"><div class="guardian-icon">🗿</div><div><div class="guardian-name">El Centinela de los Tres Tesoros</div><div class="guardian-sub">Guardián del Reino Celestial · Nivel equivalente 59</div></div></div>
+<div class="guardian-body">
+<div class="guardian-stats-grid">
+<div class="gs-item"><div class="gs-label">PG</div><div class="gs-val">520</div></div>
+<div class="gs-item"><div class="gs-label">CA</div><div class="gs-val">20</div></div>
+<div class="gs-item"><div class="gs-label">Bonus Comp.</div><div class="gs-val">+5</div></div>
+</div>
+<div class="guardian-trait"><strong>Triple Forma.</strong> Al inicio del combate, elige aleatoriamente (1d3) cuál de los Tres Tesoros canaliza ese día: Tierra (resistencia física aumentada), Viento (velocidad y esquiva aumentada) o Luz (daño radiante en área). El DM puede tirar en secreto antes de la sesión.</div>
+<div class="guardian-trait"><strong>Juicio Celestial.</strong> Una vez por combate, como acción, obliga a todos los enemigos en 9 metros a realizar salvación de SAB (CD 20) o quedar Atónitos (sin acciones) durante 1 turno.</div>
+<div class="guardian-trait"><strong>Protocolo de Respeto.</strong> Si el grupo se ha comportado con el protocolo correcto del Reino Celestial durante el piso (ver Capítulo VI del Manual del Jugador), el Centinela inicia el combate con desventaja en su primera tirada de ataque, como gesto de "prueba justa".</div>
+</div>
+</div>
+
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟥 Ranker · Piso 90</div><div class="tier-divider-line"></div></div>
+<div class="guardian-card">
+<div class="guardian-header"><div class="guardian-icon">🔥</div><div><div class="guardian-name">Muspell, el Último Aliento de Fuego Primordial</div><div class="guardian-sub">Guardián de un piso volcánico de alto Tramo · Nivel equivalente 95</div></div></div>
+<div class="guardian-body">
+<div class="guardian-stats-grid">
+<div class="gs-item"><div class="gs-label">PG</div><div class="gs-val">950</div></div>
+<div class="gs-item"><div class="gs-label">CA</div><div class="gs-val">23</div></div>
+<div class="gs-item"><div class="gs-label">Bonus Comp.</div><div class="gs-val">+8</div></div>
+</div>
+<div class="guardian-trait"><strong>Inmolación de Área.</strong> Cada 3 turnos, libera una onda de fuego en radio de 18 metros: salvación de DES (CD 24), fallo = 12d6 de fuego, éxito = mitad. El terreno queda en llamas durante 1 minuto.</div>
+<div class="guardian-trait"><strong>Núcleo Volátil.</strong> Al llegar a 0 PG, no muere inmediatamente: detona en una explosión final (20d6 de fuego, CD 24, radio 12 m) antes de desaparecer. El grupo debe gestionar la retirada incluso tras la "victoria".</div>
+<div class="guardian-trait"><strong>Resistencia Mítica.</strong> Tiene 3 usos de Resistencia de Leyenda: puede convertir un fallo en éxito en cualquier tirada de salvación, una vez por uso.</div>
+</div>
+</div>
+
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟪 Cumbre · Piso 100</div><div class="tier-divider-line"></div></div>
+<div class="guardian-card">
+<div class="guardian-header"><div class="guardian-icon">🌌</div><div><div class="guardian-name">El Reflejo Final</div><div class="guardian-sub">No es un monstruo — es la Torre evaluándote a ti mismo · Escala con el grupo</div></div></div>
+<div class="guardian-body">
+<div class="guardian-stats-grid">
+<div class="gs-item"><div class="gs-label">PG</div><div class="gs-val">= PG del grupo ×3</div></div>
+<div class="gs-item"><div class="gs-label">CA</div><div class="gs-val">= CA media +6</div></div>
+<div class="gs-item"><div class="gs-label">Bonus Comp.</div><div class="gs-val">= del grupo +2</div></div>
+</div>
+<div class="guardian-trait"><strong>Espejo de Combate.</strong> El Reflejo Final usa una versión amplificada de las Habilidades del miembro del grupo con más nivel, como si la Torre "copiara" su estilo de lucha para medirlo contra sí mismo.</div>
+<div class="guardian-trait"><strong>Sin Crueldad.</strong> El Reflejo Final nunca usa efectos de muerte instantánea ni ataca a un objetivo caído. No busca matar — busca medir.</div>
+<div class="guardian-trait"><strong>Concesión Final.</strong> Si el grupo está a punto de ser derrotado (más de la mitad caídos), el Reflejo ofrece una pregunta en lugar de un ataque. Responder con honestidad narrativa (no con una tirada) puede cambiar el curso del combate a discreción del DM.</div>
+</div>
+</div>
+
+<!-- VI. EQUILIBRANDO ENCUENTROS GRUPALES -->
+<div class="h1">VI. Equilibrar Encuentros para Grupos de Tamaño Variable</div>
+<table class="tbl"><thead><tr><th>Tamaño del grupo</th><th>Ajuste de PG del enemigo</th><th>Ajuste de número de enemigos</th></tr></thead><tbody>
+<tr><td>2 Jugadores</td><td>×0,6</td><td>Reduce en 1 enemigo secundario si hay varios</td></tr>
+<tr><td>3 Jugadores</td><td>×0,8</td><td>Sin ajuste</td></tr>
+<tr><td>4 Jugadores (estándar)</td><td>×1</td><td>Valor base de las tablas</td></tr>
+<tr><td>5 Jugadores</td><td>×1,25</td><td>Añade 1 enemigo secundario</td></tr>
+<tr><td>6+ Jugadores</td><td>×1,5</td><td>Añade 1 enemigo secundario por cada 2 Jugadores extra</td></tr>
+</tbody></table>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Guía del Dungeon Master, Libro II · Capítulo IV: Encuentros y Guardianes de Piso. El Capítulo V desarrolla en profundidad el diseño de las Pruebas de piso: los cinco tipos, sus condiciones ocultas y ejemplos completos para cada Tramo.</p>
+</div>

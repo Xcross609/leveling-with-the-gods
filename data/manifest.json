@@ -1,0 +1,18 @@
+{
+  "proyecto": "Leveling With the Gods (LWG)",
+  "descripcion": "Sourcebook digital de la campaña homebrew D&D — adaptado de la novela/manhwa 'Leveling with the Gods'.",
+  "version": "2.0",
+  "estructura": {
+    "index.html": "Portada pública + shell de login (jugador / DM)",
+    "css/style.css": "Estilos globales del shell",
+    "js/app.js": "Lógica de sesión, portada, login y panel del DM (carga por fetch)",
+    "data/territorios.json": "Mapa oficial de la Torre + índice de documentos agrupados por territorio",
+    "html/": "Documentos originales del sourcebook (rankings, tiendas, NPCs, capítulos, kit de jugador, etc.), sin modificar",
+    "assets/": "Recursos estáticos (imágenes, iconos) — pendiente de contenido"
+  },
+  "acceso": {
+    "publico": "Solo el botón 'Entrar en la interfaz' es visible sin sesión.",
+    "jugador": "Tras el login, accede directamente al Kit de Jugador (html/lwg_kit_jugador_interfaz.html).",
+    "dm": "Tras el login con la palabra clave de administrador, accede al panel del DM con el índice completo agrupado por Tutorial y territorios (mapa oficial)."
+  }
+}

@@ -1,0 +1,334 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#854F0B;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#854F0B;border-bottom:1px solid #FAEEDA;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#FAC775;border-bottom-color:#412402}.ch-num,.orn{color:#FAC775}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#854F0B}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#FAC775}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #854F0B;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#FAC775}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* tipo prueba */
+.tipo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:.8rem 0}
+.tipo-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem .9rem;background:var(--color-background-primary);text-align:center}
+.tipo-icon{font-size:22px;margin-bottom:.25rem}
+.tipo-name{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;margin-bottom:.2rem}
+.tipo-stat{font-size:11px;color:var(--color-text-tertiary);font-style:italic}
+
+/* plantilla prueba */
+.prueba-template{border:1px solid #FAEEDA;border-radius:var(--border-radius-lg);overflow:hidden;margin:1rem 0}
+@media(prefers-color-scheme:dark){.prueba-template{border-color:#412402}}
+.pt-header{background:#FAEEDA;padding:.6rem 1rem;font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#854F0B}
+@media(prefers-color-scheme:dark){.pt-header{background:#412402;color:#FAC775}}
+.pt-body{padding:.8rem 1rem;display:flex;flex-direction:column;gap:.5rem}
+.pt-row{display:flex;gap:.6rem;font-size:13.5px;align-items:flex-start}
+.pt-label{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-tertiary);min-width:110px;flex-shrink:0;margin-top:.15rem}
+.pt-val{color:var(--color-text-secondary);line-height:1.6;flex:1}
+.pt-val strong{color:var(--color-text-primary)}
+
+/* ejemplos completos */
+.ejemplo-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.7rem 0}
+.ej-header{display:flex;align-items:center;gap:.8rem;padding:.65rem 1rem;background:var(--color-background-secondary)}
+.ej-icon{font-size:20px;flex-shrink:0}
+.ej-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;margin-bottom:.1rem}
+.ej-sub{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.ej-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.2rem}
+.ej-body{padding:.75rem 1rem;font-size:13.5px;line-height:1.65}
+.ej-body p{margin-bottom:.45rem;color:var(--color-text-secondary)}
+.ej-body p:last-child{margin-bottom:0}
+.ej-body strong{color:var(--color-text-primary)}
+.ej-section-label{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#854F0B;margin-bottom:.2rem;margin-top:.5rem}
+@media(prefers-color-scheme:dark){.ej-section-label{color:#FAC775}}
+
+/* calificaciones */
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin:.8rem 0}
+.cal-card{border-radius:var(--border-radius-md);padding:.6rem .8rem;border:.5px solid var(--color-border-tertiary)}
+.cal-name{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.2rem}
+.cal-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.cal-reward{font-size:11px;color:var(--color-text-tertiary);margin-top:.2rem;font-style:italic}
+
+/* condiciones ocultas */
+.oculta-list{display:flex;flex-direction:column;gap:7px;margin:.7rem 0}
+.oculta-item{display:flex;gap:.7rem;padding:.55rem .8rem;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);align-items:flex-start}
+.oculta-num{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:#854F0B;flex-shrink:0;min-width:18px}
+@media(prefers-color-scheme:dark){.oculta-num{color:#FAC775}}
+.oculta-body{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.oculta-body strong{color:var(--color-text-primary)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#FAEEDA;color:#854F0B;padding:5px 8px;text-align:left;border-bottom:1px solid #F0CB8E}
+@media(prefers-color-scheme:dark){.tbl th{background:#412402;color:#FAC775;border-bottom-color:#5C3502}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+.tier-div{display:flex;align-items:center;gap:.6rem;margin:1.8rem 0 .7rem}
+.tier-div-line{flex:1;height:.5px;background:var(--color-border-tertiary)}
+.tier-div-text{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);white-space:nowrap}
+</style>
+
+<div class="root">
+<p class="eyebrow">Guía del Dungeon Master · Libro II</p>
+<p class="ch-num">Capítulo V</p>
+<div class="ch-title">Diseño de Pruebas de Piso</div>
+<p class="ch-sub">Los cinco tipos de Prueba · Condiciones ocultas · Ejemplos completos por Tramo</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"La Prueba no mide si puedes ganar. Mide si mereces seguir subiendo. Son cosas diferentes."<br><br>— Administrador del Piso 50, al grupo antes de la Prueba del Reino Celestial</p>
+
+<!-- I. QUE MIDE UNA PRUEBA -->
+<div class="h1">I. Qué mide realmente una Prueba</div>
+<div class="prose">
+<p>Una Prueba de piso no es un encuentro con recompensa. Es una declaración de la Torre sobre qué tipo de poder, inteligencia o carácter necesita el Jugador para existir en el siguiente nivel. El DM que diseña una Prueba debe comenzar con una pregunta, no con un enemigo: <strong>¿qué demuestra el grupo al superar esto?</strong> Si la respuesta es solo "que puede golpear más fuerte", la Prueba no es lo suficientemente buena.</p>
+<p>Las mejores Pruebas de la Torre tienen al menos dos dimensiones: una visible y una oculta. La dimensión visible es la condición de victoria que cualquier grupo con suficiente nivel puede cumplir si aplica fuerza bruta. La dimensión oculta es la que separa a los grupos que entienden el piso de los que simplemente lo atraviesan.</p>
+</div>
+
+<!-- II. CINCO TIPOS -->
+<div class="h1">II. Los Cinco Tipos de Prueba</div>
+<div class="prose"><p>Todo piso de la Torre puede plantear su Prueba en uno de cinco formatos. Los pisos simples eligen uno; los pisos décimos (10, 20, 30…) casi siempre combinan dos o tres. La combinación es lo que hace que una Prueba sea memorable.</p></div>
+
+<div class="tipo-grid">
+<div class="tipo-card">
+<div class="tipo-icon">⚔️</div>
+<div class="tipo-name">Combate</div>
+<div class="tipo-stat">Estadística clave: FUE · AGI · PA</div>
+</div>
+<div class="tipo-card">
+<div class="tipo-icon">🗺️</div>
+<div class="tipo-name">Exploración</div>
+<div class="tipo-stat">Estadística clave: PER · INT</div>
+</div>
+<div class="tipo-card">
+<div class="tipo-icon">🤝</div>
+<div class="tipo-name">Diplomacia</div>
+<div class="tipo-stat">Estadística clave: PER · INT</div>
+</div>
+<div class="tipo-card">
+<div class="tipo-icon">🧩</div>
+<div class="tipo-name">Enigma</div>
+<div class="tipo-stat">Estadística clave: INT · colaboración</div>
+</div>
+<div class="tipo-card">
+<div class="tipo-icon">🌿</div>
+<div class="tipo-name">Supervivencia</div>
+<div class="tipo-stat">Estadística clave: CON · AGI · recursos</div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Distribución recomendada de tipos por Tramo</p>
+<ul>
+<li><strong>Tutorial (1–10):</strong> Mayoría de Combate y Supervivencia. Los grupos nuevos necesitan aprender las mecánicas antes de enfrentar complejidad social o de enigma.</li>
+<li><strong>Ascendente (11–39):</strong> Equilibrio entre los cinco tipos. Este es el Tramo donde el grupo desarrolla su identidad — el tipo de Prueba preferido revela qué clase de ascienden son.</li>
+<li><strong>Alto (40–59):</strong> Dominio de Diplomacia y Exploración, con Combate en los pisos décimos. El poder bruto ya no es suficiente — las Pruebas exigen entender el mundo del piso.</li>
+<li><strong>Ranker (60–99):</strong> Combinaciones de tres tipos. Las Pruebas individuales se vuelven raras — casi todo exige al grupo operar en paralelo en varios frentes simultáneos.</li>
+<li><strong>Cumbre (100):</strong> Narrativo puro con elementos simbólicos de los otros cuatro tipos, en el orden inverso al que el grupo los afrontó por primera vez.</li>
+</ul>
+</div>
+
+<!-- III. PLANTILLA DE PRUEBA -->
+<div class="h1">III. Plantilla Completa de Diseño de Prueba</div>
+
+<div class="prueba-template">
+<div class="pt-header">Plantilla Universal de Prueba</div>
+<div class="pt-body">
+<div class="pt-row"><div class="pt-label">Nombre</div><div class="pt-val">Título evocador que el DM puede revelar al grupo en el Kit de Jugador cuando entran al piso.</div></div>
+<div class="pt-row"><div class="pt-label">Tramo</div><div class="pt-val">El Tramo del piso. Define la CD base y el rango de dificultad (Capítulo IV).</div></div>
+<div class="pt-row"><div class="pt-label">Tipo(s)</div><div class="pt-val">Uno a tres de los cinco tipos. Los tipos combinados se describen cómo interactúan entre sí.</div></div>
+<div class="pt-row"><div class="pt-label">Pregunta central</div><div class="pt-val"><strong>¿Qué demuestra el grupo al superar esta Prueba?</strong> Una frase. Si no puedes responderla, la Prueba necesita más trabajo.</div></div>
+<div class="pt-row"><div class="pt-label">Condición pública</div><div class="pt-val">Lo que el Kit de Jugador muestra al grupo al entrar al piso. La condición mínima para avanzar.</div></div>
+<div class="pt-row"><div class="pt-label">Condiciones ocultas</div><div class="pt-val">Entre 1 y 3. Solo se revelan al grupo cuando las activan o las cumplen. Cada una mejora la calificación en un grado.</div></div>
+<div class="pt-row"><div class="pt-label">Fallo parcial</div><div class="pt-val">¿Qué ocurre si el grupo casi lo consigue pero no del todo? Los mejores diseños tienen un "fallo con consecuencia" más interesante que el fracaso total.</div></div>
+<div class="pt-row"><div class="pt-label">Recompensa Suficiente</div><div class="pt-val">La recompensa base al superar la condición pública.</div></div>
+<div class="pt-row"><div class="pt-label">Recompensa Mítico</div><div class="pt-val">La recompensa máxima al cumplir todas las condiciones ocultas. Debería ser cualitativamente diferente, no solo cuantitativamente mejor.</div></div>
+</div>
+</div>
+
+<!-- IV. CONDICIONES OCULTAS -->
+<div class="h1">IV. Diseñando Condiciones Ocultas</div>
+<div class="prose"><p>Las condiciones ocultas son el corazón de lo que hace que las Pruebas de la Torre se sientan vivas en lugar de mecánicas. Son el mecanismo que premia a los grupos que se involucran activamente con el mundo del piso, en lugar de limitarse a cumplir el mínimo y avanzar. A continuación, una guía de las cinco categorías de condición oculta más efectivas.</p></div>
+
+<div class="oculta-list">
+<div class="oculta-item">
+<div class="oculta-num">I</div>
+<div class="oculta-body"><strong>Restricción de método:</strong> Superar la Prueba sin usar un tipo de recurso. "Ganar sin usar ninguna Habilidad de PA", "completar la Prueba sin que ningún personaje caiga a 0 PG", "no matar a ningún enemigo". Premia la creatividad sobre la fuerza bruta.</div>
+</div>
+<div class="oculta-item">
+<div class="oculta-num">II</div>
+<div class="oculta-body"><strong>Descubrimiento narrativo:</strong> Revelar un secreto del piso antes o durante la Prueba. "Descubrir la verdadera identidad del guardián", "encontrar el diario oculto que explica el origen de la Prueba", "hablar con el habitante nativo que nadie más ha consultado". Premia la exploración y la curiosidad.</div>
+</div>
+<div class="oculta-item">
+<div class="oculta-num">III</div>
+<div class="oculta-body"><strong>Acción de consecuencia política:</strong> Tomar una decisión que afecta al equilibrio de poder del piso. "Aliarse con la facción débil en lugar de la fuerte", "revelar la corrupción interna antes de que la Prueba comience", "rechazar el soborno del Gremio presente en el piso". Premia el juicio moral y estratégico.</div>
+</div>
+<div class="oculta-item">
+<div class="oculta-num">IV</div>
+<div class="oculta-body"><strong>Temporización perfecta:</strong> Completar la Prueba dentro de un margen de tiempo no comunicado. "La Prueba se califica como Excelente si se completa antes de que la tercera marea suba", "el guardián tiene una fase de debilidad en el primer turno que ninguna pista sugiere directamente". Premia la observación y la planificación.</div>
+</div>
+<div class="oculta-item">
+<div class="oculta-num">V</div>
+<div class="oculta-body"><strong>Acción de empatía:</strong> Demostrar consideración por un elemento del piso más allá del objetivo. "Dar sepultura al Jugador caído antes de comenzar la oleada final", "curar al guardián después de derrotarlo en lugar de abandonarlo", "proteger a los residentes nativos durante el combate aunque no sea exigido". Premia la humanidad del grupo en un sistema que solo evalúa resultados.</div>
+</div>
+</div>
+
+<!-- V. EJEMPLOS COMPLETOS POR TRAMO -->
+<div class="h1">V. Cinco Pruebas Completas — Una por Tramo</div>
+
+<!-- TUTORIAL -->
+<div class="tier-div"><div class="tier-div-line"></div><div class="tier-div-text">🟩 Tutorial · Piso 7</div><div class="tier-div-line"></div></div>
+<div class="ejemplo-card">
+<div class="ej-header">
+<div class="ej-icon">🌊</div>
+<div>
+<div class="ej-name">La Noche de las Tres Mareas de Sangre</div>
+<div class="ej-sub">Tipo: Supervivencia + Combate</div>
+<div class="ej-tags"><span class="tag tt">Tutorial</span><span class="tag td">Nivel 5-7</span><span class="tag tc">2 condiciones ocultas</span></div>
+</div>
+</div>
+<div class="ej-body">
+<div class="ej-section-label">Pregunta central</div>
+<p>¿Puede el grupo sobrevivir una noche de asedio usando los recursos del piso en lugar de los propios?</p>
+<div class="ej-section-label">Condición pública</div>
+<p>El Kit de Jugador notifica: <em>"Sobrevivir desde el anochecer hasta el alba. Los enemigos llegarán desde el río. Nada más se os dirá."</em> El grupo debe resistir tres oleadas de criaturas acuáticas de escalada creciente usando el entorno del piso —barricadas naturales, zonas elevadas, fuego— no solo combate directo.</p>
+<div class="ej-section-label">Condición oculta I — Restricción de método</div>
+<p>Si ningún personaje usa una Habilidad activa de PA durante la primera oleada, el Administrador de Prueba muestra un mensaje: <em>"Primera Marea superada. La Torre observa."</em> La segunda oleada se reduce en número. Calificación mínima garantizada: Notable.</p>
+<div class="ej-section-label">Condición oculta II — Acción de empatía</div>
+<p>Existe un grupo de residentes nativos atrapados en una choza junto al río. No es obligatorio salvarlos — de hecho, hacerlo complica la logística de defensa. Si el grupo los protege durante las tres oleadas sin perder a ninguno, la calificación sube a Excelente automáticamente.</p>
+<div class="ej-section-label">Fallo parcial</div>
+<p>Si el grupo sobrevive pero pierde más del 70% de sus PG máximos totales en el proceso, la calificación es Suficiente pero el DM describe al Administrador de Prueba con una frase sin emoción: <em>"Habéis pasado. Pero la Torre ha visto cómo."</em> — sembrando la duda sobre si el Sistema está tomando nota negativa.</p>
+</div>
+</div>
+
+<!-- ASCENDENTE -->
+<div class="tier-div"><div class="tier-div-line"></div><div class="tier-div-text">🟦 Ascendente · Piso 25</div><div class="tier-div-line"></div></div>
+<div class="ejemplo-card">
+<div class="ej-header">
+<div class="ej-icon">🏛️</div>
+<div>
+<div class="ej-name">El Tribunal de las Cuatro Voces</div>
+<div class="ej-sub">Tipo: Diplomacia + Enigma</div>
+<div class="ej-tags"><span class="tag tp">Ascendente</span><span class="tag td">Nivel 22-26</span><span class="tag ta">3 condiciones ocultas</span></div>
+</div>
+</div>
+<div class="ej-body">
+<div class="ej-section-label">Pregunta central</div>
+<p>¿Puede el grupo resolver un conflicto político sin imponer su voluntad, y sin ser manipulado por ninguna de las partes?</p>
+<div class="ej-section-label">Condición pública</div>
+<p>Cuatro facciones del piso han llevado un conflicto territorial ante un Administrador de Prueba. El grupo debe actuar como mediadores y lograr que las cuatro facciones firmen un acuerdo antes de que el tiempo del Tribunal expire (final de la sesión). Si fracasan, las facciones entran en guerra y el piso se vuelve inaccesible durante 30 días del mundo del juego.</p>
+<div class="ej-section-label">Condición oculta I — Descubrimiento narrativo</div>
+<p>Una de las cuatro facciones está mintiendo sobre sus motivaciones. Si el grupo lo descubre y lo demuestra ante el Tribunal (tirada de INT o PER, CD 17) antes de la firma, la facción deshonesta abandona el acuerdo pero las otras tres firman en términos más favorables. Calificación mínima: Notable.</p>
+<div class="ej-section-label">Condición oculta II — Acción política</div>
+<p>El Administrador de Prueba tiene su propia agenda: quiere que una facción concreta gane el territorio. Si el grupo lo detecta (tirada de PER CD 19) y lo confronta directamente, el Administrador de Prueba declara el acuerdo "supervisado directamente" — lo que implica que cualquier violación futura activa Penalización automática sobre los infractores. Esto es mejor que cualquier acuerdo que el grupo pudiera haber negociado. Calificación mínima: Excelente.</p>
+<div class="ej-section-label">Condición oculta III — Restricción de método</div>
+<p>Si el grupo logra el acuerdo sin que ningún miembro realice una tirada de Intimidación en ningún momento del Tribunal, el Administrador de Prueba registra: <em>"Acuerdo por convicción, no por coerción."</em> Calificación: Mítico garantizado.</p>
+<div class="ej-section-label">Fallo parcial</div>
+<p>Si el grupo logra acuerdo entre solo dos o tres facciones, el piso se estabiliza parcialmente. Pueden avanzar, pero el piso queda marcado como "conflicto abierto" y reaparecerá como gancho narrativo en un piso posterior.</p>
+</div>
+</div>
+
+<!-- ALTO -->
+<div class="tier-div"><div class="tier-div-line"></div><div class="tier-div-text">🟧 Alto · Piso 45</div><div class="tier-div-line"></div></div>
+<div class="ejemplo-card">
+<div class="ej-header">
+<div class="ej-icon">🗝️</div>
+<div>
+<div class="ej-name">El Laberinto sin Muros</div>
+<div class="ej-sub">Tipo: Exploración + Enigma</div>
+<div class="ej-tags"><span class="tag ta">Alto</span><span class="tag td">Nivel 43-48</span><span class="tag tp">2 condiciones ocultas</span></div>
+</div>
+</div>
+<div class="ej-body">
+<div class="ej-section-label">Pregunta central</div>
+<p>¿Puede el grupo navegar un espacio que cambia según sus propias decisiones pasadas dentro del piso?</p>
+<div class="ej-section-label">Condición pública</div>
+<p>El piso es un territorio que se reconfigura. Las rutas entre zonas cambian cada 24 horas según decisiones que el grupo tomó el día anterior dentro del piso. El Kit de Jugador indica solo el destino: <em>"Alcanzad el Núcleo del Laberinto."</em> No indica cómo. El Laberinto sin Muros tiene memoria: el camino más corto al Núcleo es diferente para cada grupo, construido a partir de sus elecciones previas.</p>
+<div class="ej-section-label">Condición oculta I — Temporización</div>
+<p>El Laberinto completa un ciclo completo de reconfiguración cada 7 días del mundo del juego. Si el grupo llega al Núcleo exactamente en el momento de una reconfiguración (el DM lleva el contador en secreto), el Núcleo revela una sala adicional con una Habilidad de rango Épico grabada en sus paredes.</p>
+<div class="ej-section-label">Condición oculta II — Descubrimiento narrativo</div>
+<p>Existe un mapa del Laberinto dibujado por un Jugador anterior, escondido en la primera zona. No es un mapa del piso tal como es ahora — es un mapa de cómo era para ese Jugador. Si el grupo lo encuentra y dedica tiempo a decodificarlo (tirada de INT CD 18), descubren un patrón: el Laberinto no cambia de forma aleatoria, sino en respuesta a la estadística que el grupo usó más en el día anterior. Armados con este conocimiento, pueden influir deliberadamente en la configuración del día siguiente.</p>
+<div class="ej-section-label">Fallo parcial</div>
+<p>Si el grupo sale del Laberinto sin llegar al Núcleo (agotamiento de recursos, decisión propia), la Torre registra un intento fallido. El Laberinto "recuerda" al grupo: en su próximo intento, comienzan con una zona menos que explorar, pero también con una pista adicional sobre la configuración actual.</p>
+</div>
+</div>
+
+<!-- RANKER -->
+<div class="tier-div"><div class="tier-div-line"></div><div class="tier-div-text">🟥 Ranker · Piso 80</div><div class="tier-div-line"></div></div>
+<div class="ejemplo-card">
+<div class="ej-header">
+<div class="ej-icon">⚡</div>
+<div>
+<div class="ej-name">La Guerra de las Tres Horas</div>
+<div class="ej-sub">Tipo: Combate + Diplomacia + Supervivencia</div>
+<div class="ej-tags"><span class="tag tc">Ranker</span><span class="tag td">Nivel 78-85</span><span class="tag tp">3 condiciones ocultas</span></div>
+</div>
+</div>
+<div class="ej-body">
+<div class="ej-section-label">Pregunta central</div>
+<p>¿Puede el grupo gestionar simultáneamente un conflicto militar, una negociación política y la protección de inocentes en el mismo escenario, sin sacrificar ninguno de los tres frentes?</p>
+<div class="ej-section-label">Condición pública</div>
+<p>Dos Gremios Menores del piso han entrado en guerra abierta. El Kit de Jugador informa: <em>"La guerra terminará en tres horas. Con o sin vosotros."</em> El grupo debe conseguir que cese el fuego antes del límite. No se especifica cómo. El DM prepara tres frentes simultáneos: combate activo entre ejércitos, una negociación en curso entre líderes, y civiles atrapados en el cruce de fuego. El grupo es insuficiente para ganar los tres frentes solo — necesita dividirse, delegar, o encontrar una solución que los colapse en uno.</p>
+<div class="ej-section-label">Condición oculta I — Acción política</div>
+<p>Existe un tercer actor: un agente del Olimpo que está financiando la guerra para que ninguno de los dos Gremios salga fortalecido. Si el grupo lo descubre y expone públicamente al agente ante ambos líderes enemigos, la guerra se detiene de inmediato — ambos Gremios dirigen su hostilidad hacia el Olimpo. Calificación mínima: Excelente.</p>
+<div class="ej-section-label">Condición oculta II — Acción de empatía</div>
+<p>El grupo puede priorizar la protección de civiles a coste de eficiencia militar. Si al terminar la Prueba ningún civil ha muerto, el Administrador de Prueba registra el dato sin comentario. Si además el alto al fuego se alcanzó, la calificación sube automáticamente un grado adicional.</p>
+<div class="ej-section-label">Condición oculta III — Restricción de método</div>
+<p>Si el alto al fuego se consigue sin que ningún miembro del grupo mate a un soldado de ninguno de los dos Gremios (solo incapacitaciones, escudos, interposición), el acuerdo resultante incluye una cláusula de protección de la Torre sobre esa zona del piso durante la duración de la campaña. Calificación: Mítico garantizado.</p>
+<div class="ej-section-label">Fallo parcial</div>
+<p>Si el alto al fuego se alcanza pero con bajas civiles, ambos Gremios firman el acuerdo pero con resentimiento. Reputación −1 con ambos, y el piso queda marcado con "deuda de sangre" — un evento narrativo de consecuencias latentes.</p>
+</div>
+</div>
+
+<!-- CUMBRE -->
+<div class="tier-div"><div class="tier-div-line"></div><div class="tier-div-text">🟪 Cumbre · Piso 100</div><div class="tier-div-line"></div></div>
+<div class="ejemplo-card">
+<div class="ej-header">
+<div class="ej-icon">🌑</div>
+<div>
+<div class="ej-name">El Último Testigo</div>
+<div class="ej-sub">Tipo: Narrativo puro — los cinco tipos en forma simbólica</div>
+<div class="ej-tags"><span class="tag tk">Cumbre</span><span class="tag td">Nivel 96-100</span><span class="tag tp">Sin condiciones ocultas formales</span></div>
+</div>
+</div>
+<div class="ej-body">
+<div class="ej-section-label">Pregunta central</div>
+<p>¿Quién es el grupo después de todo lo que ha vivido? ¿Lo que dice ser, o lo que ha demostrado ser?</p>
+<div class="ej-section-label">Condición pública</div>
+<p>El Kit de Jugador no muestra condición de victoria. Solo dice: <em>"Sed testigos."</em></p>
+<div class="ej-section-label">Estructura de la Prueba</div>
+<p>El DM prepara cinco escenas, cada una referenciando directamente un momento de campaña donde el grupo tomó una decisión que definió quiénes son. Cada escena presenta una versión alternativa de ese momento — no necesariamente peor, sino diferente — y pregunta al grupo cómo responden ahora que lo ven desde fuera.</p>
+<p>No hay tiradas. No hay CD. El DM evalúa internamente si las respuestas son consistentes con el personaje desarrollado durante la campaña, o si el grupo intenta reescribir retrospectivamente su historia. La Torre detecta la diferencia.</p>
+<div class="ej-section-label">Sin condiciones ocultas formales</div>
+<p>La Prueba del Techo no tiene condiciones ocultas preparadas — porque la Prueba entera es una condición oculta. El grupo no sabe qué está siendo evaluado porque lo que se evalúa es si actúan de forma auténtica cuando no saben qué está siendo evaluado.</p>
+<div class="ej-section-label">Resultado</div>
+<p>Siempre se supera. La Torre no diseñó el Piso 100 para descartar a quienes llegaron tan lejos. Pero la calificación — y por tanto la magnitud de la Divinidad inicial desbloqueada — refleja la honestidad y la coherencia del grupo durante la Prueba. DIV 1 (Suficiente) a DIV 5 (Mítico) como punto de partida.</p>
+</div>
+</div>
+
+<!-- VI. TABLA REFERENCIA -->
+<div class="h1">VI. Tabla de Referencia — Recompensas por Tipo y Calificación</div>
+<table class="tbl"><thead><tr><th>Calificación</th><th>PX</th><th>Objeto</th><th>PA adicional</th><th>Recompensa especial</th></tr></thead><tbody>
+<tr><td><strong>Suficiente</strong></td><td>Base</td><td>Del Tramo actual</td><td>—</td><td>Acceso al siguiente piso</td></tr>
+<tr><td><strong>Notable</strong></td><td>Base ×1,5</td><td>Del Tramo siguiente</td><td>+1d4 PA (opcional)</td><td>Misión secundaria de Gremio</td></tr>
+<tr><td><strong>Excelente</strong></td><td>Base ×2</td><td>Rango superior al Tramo</td><td>+1d6 PA</td><td>Contacto directo con un Alto Ranker</td></tr>
+<tr><td><strong>Mítico</strong></td><td>Base ×3</td><td>Épico o Mítico (único)</td><td>+1d8 PA</td><td>Habilidad nueva de rango superior · Atención de Gremio Supremo</td></tr>
+</tbody></table>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Guía del Dungeon Master, Libro II · Capítulo V: Diseño de Pruebas de Piso. El Capítulo VI aborda el Vacío Exterior como amenaza cósmica: cómo introducirlo gradualmente, sus efectos de corrupción y cómo gestionar el encuentro con un Dios Exterior.</p>
+</div>

@@ -1,0 +1,190 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.book-title{font-family:'Cinzel',serif;font-size:26px;font-weight:700;text-align:center;margin-bottom:.25rem}
+.book-sub{font-family:'Cinzel',serif;font-size:13px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:.5rem}
+.orn{text-align:center;font-size:16px;color:#7F77DD;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.8rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#3C3489;border-bottom:1px solid #AFA9EC;padding-bottom:4px;margin:1.8rem 0 .8rem;letter-spacing:.04em}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.orn{color:#AFA9EC}}
+
+/* chapter cards */
+.ch-grid{display:flex;flex-direction:column;gap:8px;margin:.8rem 0}
+.ch-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;transition:border-color .15s}
+.ch-card:hover{border-color:#7F77DD}
+.ch-card.current{border-color:#7F77DD;border-width:1.5px}
+.ch-header{display:flex;align-items:center;gap:.9rem;padding:.65rem 1rem;background:var(--color-background-secondary)}
+.ch-num{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;min-width:24px;color:var(--color-text-tertiary)}
+.ch-num.active{color:#7F77DD}
+@media(prefers-color-scheme:dark){.ch-num.active{color:#AFA9EC}}
+.ch-icon{font-size:18px;flex-shrink:0}
+.ch-meta{flex:1}
+.ch-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;margin-bottom:.1rem}
+.ch-desc{font-size:12.5px;color:var(--color-text-secondary)}
+.ch-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.25rem}
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+.now-badge{background:#7F77DD;color:#fff;font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.now-badge{background:#534AB7}}
+
+/* diferencias libro 1 vs 2 */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:.8rem 0}
+@media(max-width:500px){.diff-grid{grid-template-columns:1fr}}
+.diff-card{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;background:var(--color-background-primary)}
+.diff-title{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem}
+.diff-list{font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;padding-left:.9rem}
+.diff-list li{margin-bottom:.2rem}
+
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.7rem;font-style:italic}
+</style>
+
+<div class="root">
+<div class="book-title">Guía del Dungeon Master</div>
+<div class="book-sub">Leveling with the Gods — Libro II</div>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">El Manual del Jugador enseña cómo ascender la Torre. La Guía del Dungeon Master enseña cómo construirla — piso a piso, peligro a peligro, dios a dios.</p>
+
+<!-- DIFERENCIAS -->
+<div class="h1">Diferencias con el Libro I</div>
+<div class="diff-grid">
+<div class="diff-card">
+<div class="diff-title" style="color:#3C3489">📖 Libro I — Manual del Jugador</div>
+<ul class="diff-list">
+<li>Qué es un personaje y cómo crearlo</li>
+<li>Razas, clases y habilidades</li>
+<li>Cómo funciona el Sistema desde dentro</li>
+<li>Las reglas que el Jugador conoce</li>
+<li>El mundo desde los ojos del que asciende</li>
+</ul>
+</div>
+<div class="diff-card">
+<div class="diff-title" style="color:#854F0B">📘 Libro II — Guía del DM</div>
+<ul class="diff-list">
+<li>Cómo construir un piso completo</li>
+<li>Los Administradores como personajes</li>
+<li>Mecánicas avanzadas de Gremios y política</li>
+<li>Las reglas que el Jugador NO conoce</li>
+<li>El mundo desde los ojos del que lo diseña</li>
+</ul>
+</div>
+</div>
+
+<!-- ÍNDICE -->
+<div class="h1">Índice del Libro II</div>
+<div class="ch-grid">
+
+<div class="ch-card current" onclick="sendPrompt('Empecemos con el Capítulo I de la Guía del DM')">
+<div class="ch-header">
+<span class="ch-num active">I</span>
+<span class="ch-icon">🌍</span>
+<div class="ch-meta">
+<div class="ch-name">El Arte de Construir un Piso</div>
+<div class="ch-desc">Cómo diseñar un piso completo desde cero: geografía, facciones nativas, prueba, recompensas y atmósfera. Plantilla universal y ejemplos de los cinco Tramos.</div>
+<div class="ch-tags"><span class="tag tp">Diseño de mundo</span><span class="tag tt">Plantillas</span><span class="tag td">Cinco Tramos</span><div class="now-badge">▶ Siguiente</div></div>
+</div>
+</div>
+</div>
+
+<div class="ch-card" onclick="sendPrompt('Cuéntame más sobre el Capítulo II de la Guía del DM')">
+<div class="ch-header">
+<span class="ch-num">II</span>
+<span class="ch-icon">⚖️</span>
+<div class="ch-meta">
+<div class="ch-name">Los Administradores</div>
+<div class="ch-desc">Los Administradores como personajes jugables por el DM: su naturaleza, cómo intervienen, cómo hablan, sus límites y su relación con el Vacío Exterior. Estadísticas de Administrador.</div>
+<div class="ch-tags"><span class="tag tp">PNJ especial</span><span class="tag tc">Leyes de la Torre</span><span class="tag td">Neutros inflexibles</span></div>
+</div>
+</div>
+</div>
+
+<div class="ch-card" onclick="sendPrompt('Cuéntame más sobre el Capítulo III de la Guía del DM')">
+<div class="ch-header">
+<span class="ch-num">III</span>
+<span class="ch-icon">🏛️</span>
+<div class="ch-meta">
+<div class="ch-name">Política de Gremios — Mecánicas Avanzadas</div>
+<div class="ch-desc">Cómo gestionar las guerras frías entre Gremios, los espías, los torneos oficiales, las alianzas rotas y las consecuencias políticas de las acciones del grupo en los pisos altos.</div>
+<div class="ch-tags"><span class="tag ta">Política</span><span class="tag tp">Reputación avanzada</span><span class="tag td">Torneos</span></div>
+</div>
+</div>
+</div>
+
+<div class="ch-card" onclick="sendPrompt('Cuéntame más sobre el Capítulo IV de la Guía del DM')">
+<div class="ch-header">
+<span class="ch-num">IV</span>
+<span class="ch-icon">👹</span>
+<div class="ch-meta">
+<div class="ch-name">Encuentros y Guardianes de Piso</div>
+<div class="ch-desc">Cómo diseñar encuentros equilibrados para los 100 niveles. Mecánicas de guardianes de piso por Tramo. Tablas de dificultad, tipos de encuentro y el sistema de CD escalado por piso.</div>
+<div class="ch-tags"><span class="tag tc">Encuentros</span><span class="tag td">Guardianes</span><span class="tag tt">CD escalada</span></div>
+</div>
+</div>
+</div>
+
+<div class="ch-card" onclick="sendPrompt('Cuéntame más sobre el Capítulo V de la Guía del DM')">
+<div class="ch-header">
+<span class="ch-num">V</span>
+<span class="ch-icon">🎲</span>
+<div class="ch-meta">
+<div class="ch-name">Diseño de Pruebas de Piso</div>
+<div class="ch-desc">Cómo construir Pruebas de los cinco tipos: combate, exploración, diplomacia, enigma y supervivencia. Condiciones ocultas, calificaciones y ejemplos completos para cada Tramo.</div>
+<div class="ch-tags"><span class="tag tp">Pruebas</span><span class="tag td">Cinco tipos</span><span class="tag ta">Ejemplos completos</span></div>
+</div>
+</div>
+</div>
+
+<div class="ch-card" onclick="sendPrompt('Cuéntame más sobre el Capítulo VI de la Guía del DM')">
+<div class="ch-header">
+<span class="ch-num">VI</span>
+<span class="ch-icon">🌑</span>
+<div class="ch-meta">
+<div class="ch-name">El Vacío Exterior — Amenazas Cósmicas</div>
+<div class="ch-desc">Cómo introducir el Vacío Exterior como amenaza narrativa y mecánica. Los Dioses Exteriores como presencia y como encuentro. Efectos de corrupción del Vacío y la Gran Guerra Exterior.</div>
+<div class="ch-tags"><span class="tag tk">Vacío</span><span class="tag tc">Dioses Exteriores</span><span class="tag td">Corrupción</span></div>
+</div>
+</div>
+</div>
+
+<div class="ch-card" onclick="sendPrompt('Cuéntame más sobre el Capítulo VII de la Guía del DM')">
+<div class="ch-header">
+<span class="ch-num">VII</span>
+<span class="ch-icon">💰</span>
+<div class="ch-meta">
+<div class="ch-name">Economía y Recompensas</div>
+<div class="ch-desc">El sistema de Puntos Torre como moneda. Tablas de botín por Tramo y tipo de encuentro. Precios de objetos, servicios de Gremio y entrenamiento de Habilidades. El mercado negro de la Torre.</div>
+<div class="ch-tags"><span class="tag tt">Economía</span><span class="tag td">Puntos Torre</span><span class="tag ta">Tablas de botín</span></div>
+</div>
+</div>
+</div>
+
+<div class="ch-card" onclick="sendPrompt('Cuéntame más sobre el Capítulo VIII de la Guía del DM')">
+<div class="ch-header">
+<span class="ch-num">VIII</span>
+<span class="ch-icon">📜</span>
+<div class="ch-meta">
+<div class="ch-name">Narración y Tono</div>
+<div class="ch-desc">Cómo narrar la Torre: el tono de la novela, cómo interpretar a los PNJs canónicos (Zeus, Odin, Son OhGong), cómo gestionar el tiempo entre pisos, y cómo construir arcos de campaña de 100 niveles.</div>
+<div class="ch-tags"><span class="tag tg">Narración</span><span class="tag td">PNJs canónicos</span><span class="tag tp">Arcos de campaña</span></div>
+</div>
+</div>
+</div>
+
+<div class="ch-card" onclick="sendPrompt('Cuéntame más sobre el Capítulo IX de la Guía del DM')">
+<div class="ch-header">
+<span class="ch-num">IX</span>
+<span class="ch-icon">🗺️</span>
+<div class="ch-meta">
+<div class="ch-name">La Torre Canónica — Referencia Completa</div>
+<div class="ch-desc">Mapa completo de los 100 pisos canónicos con sus mundos, facciones y Pruebas conocidas. Referencia rápida para DMs que quieran usar la Torre de la novela como base.</div>
+<div class="ch-tags"><span class="tag tp">Referencia</span><span class="tag td">100 pisos</span><span class="tag tt">Canon completo</span></div>
+</div>
+</div>
+</div>
+
+</div><!-- /ch-grid -->
+
+<p class="fn">Leveling with the Gods — Guía del Dungeon Master, Libro II. Estructura de 9 capítulos. Comenzamos por el Capítulo I: El Arte de Construir un Piso.</p>
+</div>

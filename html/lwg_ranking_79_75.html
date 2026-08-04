@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 79 al 75</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 79 → 75 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Asgard · Murim · Dragones · Cielos · Genosha</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo trae a Freya de Asgard, Pung Baeklim (Señor del Puño de Murim), Kaelos del Consejo de Dragones, la primera aparición de una Rankera propia del Reino Celestial en este registro, y a <b>Rogue</b> — primera de los mutantes de Genosha en aparecer con nombre propio en esta tabla, coherente con el nivel equivalente que ya consta en los archivos del Piso 35. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 79 — FREYA -->
+  <div class="rank-row" id="row79" onclick="toggleSheet('sheet79','row79')">
+    <div class="rn">79<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Freya</div>
+      <div class="row-title">«La Dama del Seidr» · Maestra de la magia de Asgard</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Seidr / Encantamiento</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 820</span>
+      <span class="row-pg">PG 1.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet79" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #79 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Freya</h2>
+    <div class="char-epithet">«La Dama del Seidr» · Maestra de la magia de Asgard</div>
+    <div class="char-quote">"Odín gobierna con la lanza. Yo gobierno con lo que la gente decide creer que siente."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Maestra del Seidr</span><span class="ctag">PA: Encantamiento / Guerra</span>
+      <span class="ctag">Vanir por nacimiento, Aesir por matrimonio político</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Freya llegó a Asgard como parte de un pacto entre los Vanir y los Aesir, y se quedó porque descubrió que gobernar la magia de un reino desde dentro es más eficaz que hacerlo desde fuera. Es la única en todo Asgard capaz de enseñar Seidr —la magia que teje el destino y la mente— a quien ella considere digno, y muy pocos lo son.</p>
+      <p>Su capa de plumas de halcón le permite recorrer los Nueve Reinos en cuestión de horas, y su carro tirado por sus dos gatos gigantes es tan reconocible en las fronteras de Asgard como el propio Mjolnir de Thor. Reparte la mitad de las almas caídas en batalla con Odín, un derecho que ningún otro Ranker de Asgard, ni siquiera de la familia real, comparte con ella.</p>
+      <p class="hl">Su puesto refleja poder mágico e influencia política de primer nivel, contenido únicamente por su propia preferencia de operar tras el trono en lugar de sobre él.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.400</span><span><b>PA</b> 820</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m con capa de halcón</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔮 Seidr — Tejido del Destino</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Obliga a un objetivo en 18 m a realizar una acción específica y no letal en su próximo turno, salvo SAL SAB CD 28. No funciona contra criaturas con Divinidad Despertada.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦅 Capa de Plumas de Halcón</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en halcón gigante o vuela a 30 m en su forma normal. Ventaja en pruebas de Percepción mientras vuela.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Bendición de Guerra</div>
+      <div class="ab-meta">Radio 12 m · PA: 35</div>
+      <div class="ab-desc">Hasta 4 aliados ganan +3 a golpear y +3 en salvaciones durante 3 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💔 Lágrimas de Oro</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cuando llora, sus lágrimas se convierten en oro puro. Puede generar hasta 500 PT en oro físico por descanso largo, sin coste de PA.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Brísingamen (Legendario)</b> — collar que amplifica todo encantamiento en +6 CD; jamás se lo quita</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Carro de Gatos Gigantes (Único)</b> — vehículo vinculado; ignora terreno difícil por completo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 79:</b> Dominio absoluto del Seidr e influencia política que rivaliza con la de la propia familia real. No asciende más porque su forma de ejercer poder es, por naturaleza, invisible para cualquier sistema de puntuación que solo mida golpes y territorio.</div>
+  </div>
+  </div>
+
+  <!-- 78 — PUNG BAEKLIM -->
+  <div class="rank-row" id="row78" onclick="toggleSheet('sheet78','row78')">
+    <div class="rn">78<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Pung Baeklim</div>
+      <div class="row-title">«El Señor del Puño» · Cuarto de los Señores Celestiales</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Culto Divino del Demonio Celestial</span>
+        <span class="rtag rtag-pa">PA: Qi / Puño</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 640</span>
+      <span class="row-pg">PG 1.450</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet78" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #78 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">Pung Baeklim</h2>
+    <div class="char-epithet">«El Señor del Puño» · Cuarto de los Señores Celestiales</div>
+    <div class="char-quote">"La espada corta lo que toca. Mi puño recuerda lo que golpeó."</div>
+    <div class="char-tags">
+      <span class="ctag">Culto Divino del Demonio Celestial</span><span class="ctag">Cuarto de los Cuatro Señores Celestiales</span>
+      <span class="ctag">PA: Qi / Puño</span><span class="ctag">Rival amistoso de Shin Mugeuk</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>De los Cuatro Señores Celestiales del Culto, Pung Baeklim es el último en el orden formal y el primero en cualquier discusión sobre daño puro por golpe. Donde Shin Mugeuk corta, él destruye: su estilo de puño no busca la elegancia de la espada, sino la certeza absoluta de que nada sigue de pie tras el impacto.</p>
+      <p>Mantiene con Shin Mugeuk una rivalidad sin rencor —ambos han medido fuerzas en privado más veces de las que el Culto admite oficialmente, y ninguno ha ganado de forma definitiva. Esa rivalidad, lejos de dividir a los Cuatro Señores, es parte de lo que mantiene al Culto entrenando al límite generación tras generación.</p>
+      <p class="hl">Su puesto, ligeramente por debajo del de Mugeuk, refleja una jerarquía interna del Culto más que una diferencia real de poder — algo que Pung Baeklim acepta con más buen humor del que cualquiera esperaría de un maestro de Murim.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.450</span><span><b>PA</b> 640</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">24</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👊 Puño del Vacío Celestial</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE contundente</b>. Si el objetivo falla SAL CON CD 27, sufre daño interno adicional: <b>3d10</b> al inicio de sus próximos 2 turnos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌋 Cien Puños de Qi</div>
+      <div class="ab-meta">PA: 45 · 5 impactos</div>
+      <div class="ab-desc">Cada impacto: <b>5d10+FUE contundente</b>. El quinto impacto derriba automáticamente si conecta.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo de Piedra Celestial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a daño contundente, cortante y perforante no mágico. No puede ser derribado por efectos de nivel Épico o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🥋 Rivalidad Sana</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Gana +2 a golpear y +2 en salvaciones cuando combate junto a o contra otro Señor Celestial.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vendas del Puño Ancestral (Legendario)</b> — potencian el daño contundente de sus técnicas; nunca se desgastan</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Túnica de Dragón del Señor Celestial (Raro)</b> — insignia de los Cuatro Señores; +3 CON, +3 FUE permanentes</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 78:</b> Poder de combate a la par del de Shin Mugeuk, con un puesto ligeramente inferior que refleja jerarquía interna del Culto, no una diferencia real de fuerza.</div>
+  </div>
+  </div>
+
+  <!-- 77 — KAELOS -->
+  <div class="rank-row" id="row77" onclick="toggleSheet('sheet77','row77')">
+    <div class="rn">77<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Kaelos</div>
+      <div class="row-title">«El Dragón de los 800 Años» · Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Dragones (Pisos 38–40)</span>
+        <span class="rtag rtag-pa">PA: Aliento Ancestral / Tiempo</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet77" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #77 · ALTO RANKER · DRAGONES</span>
+    <h2 class="char-name">Kaelos</h2>
+    <div class="char-epithet">«El Dragón de los 800 Años» · Consejo de Dragones</div>
+    <div class="char-quote">"Escribí ese texto hace 800 años esperando que alguien, algún día, llegara a entenderlo. Sigo esperando."</div>
+    <div class="char-tags">
+      <span class="ctag">Dragones</span><span class="ctag">Autor del texto de 800 años</span><span class="ctag">Consejo de Dragones</span>
+      <span class="ctag">PA: Aliento Ancestral / Tiempo</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Kaelos escribió, hace ochocientos años, el texto que Arathos custodia hoy en el Nivel II de la Biblioteca-Laberinto — un intento de documentar el patrón del material no catalogado que empezaba, ya entonces, a inquietar al Consejo de Dragones. Nadie ha logrado traducirlo por completo, ni siquiera él mismo en sus momentos más honestos.</p>
+      <p>Es, junto al anciano del Piso 40, de los pocos Dragones vivos que recuerda la Torre antes de que ciertos patrones empezaran a repetirse en pisos que no deberían tener nada en común entre sí. Prefiere observar y registrar antes que intervenir, una costumbre que el Consejo respeta pero que también limita cuánto puede hacer por él en términos de reconocimiento activo.</p>
+      <p class="hl">Su puesto refleja sabiduría y antigüedad de primer nivel, sostenidas por un poder de combate que, aunque considerable, ya no es la razón principal por la que el Consejo valora su presencia.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.850</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Aliento de los Siglos</div>
+      <div class="ab-meta">Cono 24 m · PA: 45</div>
+      <div class="ab-desc"><b>9d10 fuego + 4d10 necrótico</b> (el aliento envejece parcialmente lo que toca). SAL CON CD 28 para mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📜 Memoria de 800 Años</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de INT sobre historia de la Torre anterior a los últimos tres siglos. Puede recordar con precisión cualquier evento que haya presenciado personalmente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Escamas de Piedra Antigua</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a daño físico no mágico. Inmune a efectos de envejecimiento y a la mayoría de venenos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕰️ Fragmento de Tiempo Detenido</div>
+      <div class="ab-meta">PA: 60 · 1/día</div>
+      <div class="ab-desc">Ralentiza el tiempo en un radio de 9 m durante 1 ronda: todas las criaturas menos él actúan a la mitad de su velocidad normal.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>El Texto de los 800 Años (Único, no vendible)</b> — el propio Kaelos jamás lo entregaría por ningún precio</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Escama Suelta de Kaelos (Legendario)</b> — objeto raro que circula ocasionalmente; +4 CA si se engarza en una armadura</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 38-39, referenciado por Arathos).</b> Su puesto refleja antigüedad y sabiduría, con un poder de combate aún notable pero ya secundario frente a su valor como memoria viviente del Consejo.</div>
+  </div>
+  </div>
+
+  <!-- 76 — SARIEL -->
+  <div class="rank-row" id="row76" onclick="toggleSheet('sheet76','row76')">
+    <div class="rn">76<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Sariel</div>
+      <div class="row-title">«La Comandante de la Legión de Fuego» · Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Luz / Fuego Sagrado</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet76" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #76 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Sariel</h2>
+    <div class="char-epithet">«La Comandante de la Legión de Fuego» · Reino Celestial</div>
+    <div class="char-quote">"Raguel cuenta el oro de la guerra. Yo cuento los cuerpos que esa guerra no necesitó."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Comandante militar bajo Metatrón</span><span class="ctag">PA: Luz / Fuego Sagrado</span>
+      <span class="ctag">Rival profesional de Raguel</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Mientras Raguel administra los recursos del Reino Celestial desde su cancillería, Sariel comanda a quienes esos recursos financian. Su Legión de Fuego es la fuerza de choque angelical que se despliega cuando la diplomacia de Raguel llega a su límite — y ambos saben, sin decirlo nunca en voz alta, que uno depende completamente del otro para que el Reino Celestial funcione.</p>
+      <p>No tiene el peso político de Raguel ni pretende tenerlo. Su autoridad se gana en el campo, no en la sala del trono, y los Ángeles bajo su mando la siguen porque nunca ha ordenado un ataque que ella misma no habría liderado en primera línea.</p>
+      <p class="hl">Su puesto refleja poder militar considerable, contenido por la misma estructura jerárquica que la coloca, oficialmente, por debajo de la administración política de su propio gremio.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.500</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Lanza de Fuego Sagrado</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>8d10 radiante + 4d10 fuego</b>. Contra criaturas de naturaleza demoníaca o corrupta, el daño aumenta a <b>+4d10 adicional</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Formación de la Legión</div>
+      <div class="ab-meta">Radio 15 m · Pasiva</div>
+      <div class="ab-desc">Los Ángeles aliados bajo su mando ganan +3 CA y +3 a golpear mientras Sariel permanezca consciente en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Estandarte Encendido</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Radio 12 m. <b>7d10 radiante</b>. SAL CON CD 26 para mitad. Los no-muertos y demonios que fallen quedan Cegados 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Primera Línea</div>
+      <div class="ab-meta">Reacción</div>
+      <div class="ab-desc">Puede interponerse ante un ataque dirigido a un aliado en radio 6 m, recibiendo el daño en su lugar.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lanza de la Legión de Fuego (Legendario)</b> — arma de mando; solo puede ser empuñada por quien lidere la Legión activamente</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Estandarte de Sariel (Raro)</b> — potencia la Formación de la Legión en +1 adicional a golpear y CA</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Representa el brazo militar del Reino Celestial frente al brazo administrativo de Raguel. No asciende más porque, dentro de su propio gremio, el mando político sigue estando por encima del mando de campo.</div>
+  </div>
+  </div>
+
+  <!-- 75 — ROGUE -->
+  <div class="rank-row" id="row75" onclick="toggleSheet('sheet75','row75')">
+    <div class="rn">75<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rogue</div>
+      <div class="row-title">«La que Absorbe» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · círculo cercano de Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Absorción</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 650</span>
+      <span class="row-pg">PG 1.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet75" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #75 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Rogue</h2>
+    <div class="char-epithet">«La que Absorbe» · Genosha</div>
+    <div class="char-quote">"Tócame el tiempo suficiente y sabré pelear como tú. Una lástima que nunca sea agradable para ninguno de los dos."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Círculo cercano de Magneto</span><span class="ctag">PA: sin clasificar — Absorción</span>
+      <span class="ctag">Contacto piel a piel peligroso</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>El nivel equivalente de Rogue ya consta en los archivos administrativos del Piso 35, y este puesto del Buró simplemente lo traduce a la tabla general de la Torre. Su don —clasificado como «Atributo: sin clasificar» por el Kit, igual que el resto de mutantes de Genosha— le permite absorber memorias, habilidades e incluso PA temporal de cualquier criatura con la que entre en contacto piel a piel prolongado. El precio es que ese contacto es peligroso para ambas partes: cuanto más absorbe, más arriesga perder algo de sí misma en el intercambio.</p>
+      <p>Forma parte del círculo cercano de Magneto sin ocupar un cargo formal de gobierno —confía en él y él en ella, pero Rogue ha dejado claro más de una vez que su lealtad es personal, no ideológica. Viste guantes y ropa que cubre cada centímetro de piel casi permanentemente, un hábito que en Genosha nadie cuestiona ni comenta.</p>
+      <p class="hl">Su puesto la sitúa por delante de Coloso, reflejando un poder de absorción que, bien aplicado en combate prolongado, puede llegar a igualar temporalmente al de su propio objetivo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.400</span><span><b>PA</b> 650</span>
+      <span><b>Mov.</b> 12 m / vuelo 18 m (absorbido)</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🖐️ Absorción de Contacto</div>
+      <div class="ab-meta">Acción · contacto prolongado (1 ronda completa de agarre)</div>
+      <div class="ab-desc">Si mantiene contacto piel a piel con un objetivo durante 1 ronda completa, copia temporalmente una habilidad o rasgo pasivo del objetivo durante 10 minutos, y el objetivo sufre <b>4d10 psíquico</b> y queda Debilitado durante ese tiempo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✈️ Vuelo Prestado</div>
+      <div class="ab-meta">Mientras dure una absorción de vuelo</div>
+      <div class="ab-desc">Si absorbió a una criatura voladora, puede volar a 18 m durante la misma duración.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧤 Contención Constante</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Debe cubrirse la piel casi por completo para evitar absorciones accidentales por contacto no deseado. Sin guantes o manga larga, cualquier contacto piel a piel —incluso accidental— activa Absorción de Contacto sin control.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💪 Fuerza Prestada</div>
+      <div class="ab-meta">Mientras dure una absorción física</div>
+      <div class="ab-desc">Si absorbió a una criatura de FUE o CON superior a la suya, usa el valor más alto de ambas mientras dure el efecto.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Guantes Largos de Genosha (Raro)</b> — permiten contacto controlado sin riesgo de absorción accidental durante tareas cotidianas</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Nivel equivalente ya registrado en el Piso 35 (72, por encima del de Gambit); este puesto lo traduce a la clasificación general. Por delante de Coloso; el resto de nombres de Genosha, incluido Gambit, se ubicarán en tramos posteriores de este registro conforme a su propio nivel equivalente.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 79 al 75 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Primer bloque de una serie de tres (79–75 / 74–70 / 69–65).
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

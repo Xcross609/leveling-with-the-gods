@@ -1,0 +1,740 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.2rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:11px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1rem}
+.orn{text-align:center;font-size:14px;color:#7A1A0A;margin:.6rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;border-bottom:1px solid;padding-bottom:3px;margin:1.8rem 0 .7rem;letter-spacing:.04em}
+.h1.dem{color:#7A1A0A;border-color:#FAECE7}
+.h1.as{color:#3C3489;border-color:#EEEDFE}
+.h1.ol{color:#854F0B;border-color:#FAEEDA}
+.h1.tier{color:#374151;border-color:#E5E7EB}
+.h1.fin{color:#1a1535;border-color:#AFA9EC}
+
+.read-aloud{background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.85rem 1.1rem;margin:1rem 0;font-style:italic;font-size:13.5px;color:var(--color-text-secondary);line-height:1.8}
+.read-aloud .label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;display:block;font-style:normal}
+.read-aloud.dem{border-left:3px solid #7A1A0A}.read-aloud.dem .label{color:#7A1A0A}
+.read-aloud.as{border-left:3px solid #3C3489}.read-aloud.as .label{color:#3C3489}
+.read-aloud.ol{border-left:3px solid #854F0B}.read-aloud.ol .label{color:#854F0B}
+.read-aloud.tier{border-left:3px solid #374151}.read-aloud.tier .label{color:#374151}
+.read-aloud.fin{border-left:3px solid #534AB7}.read-aloud.fin .label{color:#534AB7}
+@media(prefers-color-scheme:dark){.read-aloud.dem .label{color:#F5C4B3}.read-aloud.as .label{color:#CECBF6}.read-aloud.ol .label{color:#FAC775}.read-aloud.fin .label{color:#AFA9EC}}
+
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
+.rb-dem{color:#7A1A0A}.rb-as{color:#3C3489}.rb-ol{color:#854F0B}.rb-tier{color:#374151}.rb-fin{color:#534AB7}
+@media(prefers-color-scheme:dark){.rb-dem{color:#F5C4B3}.rb-as{color:#CECBF6}.rb-ol{color:#FAC775}.rb-fin{color:#AFA9EC}}
+.rule-box p,.rule-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+
+.dm-box{border:1px dashed #534AB7;border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-secondary)}
+.dm-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.dm-title{color:#AFA9EC}}
+.dm-box p,.dm-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.dm-box ul{padding-left:1.1rem}
+.dm-box strong{color:var(--color-text-primary)}
+
+.boss-box{border:1.5px solid #993C1D;border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.boss-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#993C1D;margin-bottom:.5rem}
+.boss-box p{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.boss-box strong{color:var(--color-text-primary)}
+
+.oculta-box{border-left:3px solid #0F6E56;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.7rem 1rem;margin:.6rem 0}
+.oculta-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F6E56;margin-bottom:.3rem;display:block}
+.oculta-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.3rem}
+.oculta-box p:last-child{margin-bottom:0}
+.oculta-box strong{color:var(--color-text-primary)}
+
+/* stat block */
+.stat-block{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.sb-head{padding:.5rem .9rem}
+.sb-head.dem{background:#FAECE7}
+.sb-head.as{background:#EEEDFE}
+.sb-head.ol{background:#FAEEDA}
+.sb-head.fin{background:#1a1535}
+@media(prefers-color-scheme:dark){.sb-head.dem{background:#4A1B0C}.sb-head.as{background:#26215C}.sb-head.ol{background:#412402}.sb-head.fin{background:#0D0B2A}}
+.sb-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700}
+.sb-name.dem{color:#7A1A0A}.sb-name.as{color:#3C3489}.sb-name.ol{color:#854F0B}.sb-name.fin{color:#AFA9EC}
+@media(prefers-color-scheme:dark){.sb-name.dem{color:#F5C4B3}.sb-name.as{color:#CECBF6}.sb-name.ol{color:#FAC775}}
+.sb-type{font-size:11.5px;font-style:italic;color:var(--color-text-secondary)}
+.sb-body{padding:.7rem .9rem}
+.sb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:.4rem 0}
+.sb-stat{text-align:center;background:var(--color-background-secondary);border-radius:4px;padding:.3rem .2rem}
+.sb-stat-l{font-family:'Cinzel',serif;font-size:8.5px;color:var(--color-text-tertiary);text-transform:uppercase}
+.sb-stat-v{font-size:12.5px;font-weight:700}
+.sb-row{font-size:12.5px;padding:.15rem 0;border-bottom:.5px solid var(--color-border-tertiary);line-height:1.5;color:var(--color-text-secondary)}
+.sb-row:last-child{border-bottom:none}
+.sb-row strong{color:var(--color-text-primary)}
+.sb-trait{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.35rem}
+.sb-trait strong{color:var(--color-text-primary);font-style:italic}
+
+/* piso headers */
+.piso-header{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem;border-radius:var(--border-radius-lg);margin:1.8rem 0 .8rem;border:.5px solid}
+.ph-dem{background:#FAECE7;border-color:#E8A090}
+.ph-as{background:#EEEDFE;border-color:#AFA9EC}
+.ph-ol{background:#FAEEDA;border-color:#F0CB8E}
+.ph-tier{background:var(--color-background-secondary);border-color:var(--color-border-secondary)}
+.ph-neutro{background:var(--color-background-secondary);border-color:var(--color-border-tertiary)}
+.ph-fin{background:#1a1535;border-color:#534AB7}
+.ph-key-dem{background:#FAECE7;border-color:#7A1A0A;border-width:1px}
+.ph-key-as{background:#EEEDFE;border-color:#3C3489;border-width:1px}
+.ph-key-ol{background:#FAEEDA;border-color:#854F0B;border-width:1px}
+@media(prefers-color-scheme:dark){.ph-dem{background:#4A1B0C;border-color:#7A1A0A}.ph-as{background:#26215C;border-color:#534AB7}.ph-ol{background:#412402;border-color:#854F0B}.ph-key-dem{background:#4A1B0C}.ph-key-as{background:#26215C}.ph-key-ol{background:#412402}}
+.piso-num{font-family:'Cinzel',serif;font-size:22px;font-weight:700;flex-shrink:0;min-width:38px}
+.pn-dem{color:#7A1A0A}.pn-as{color:#3C3489}.pn-ol{color:#854F0B}.pn-tier{color:#374151}.pn-n{color:var(--color-text-tertiary)}.pn-fin{color:#AFA9EC}
+@media(prefers-color-scheme:dark){.pn-dem{color:#F5C4B3}.pn-as{color:#CECBF6}.pn-ol{color:#FAC775}}
+.piso-meta{flex:1}
+.piso-name{font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;margin-bottom:.15rem}
+.piso-sub{font-size:11.5px;font-style:italic;color:var(--color-text-secondary)}
+.piso-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.25rem}
+
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}.tc{background:#FAECE7;color:#993C1D}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tp{background:#EEEDFE;color:#3C3489}
+@media(prefers-color-scheme:dark){.tc{background:#4A1B0C;color:#F5C4B3}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tp{background:#26215C;color:#CECBF6}}
+
+.caos-seed{border:1px dashed #3C3489;border-radius:var(--border-radius-md);padding:.6rem .9rem;margin:.7rem 0;background:var(--color-background-secondary);font-size:12.5px;color:var(--color-text-secondary);line-height:1.6}
+.caos-seed-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3C3489;margin-bottom:.3rem;display:block}
+@media(prefers-color-scheme:dark){.caos-seed-label{color:#AFA9EC}}
+.fn{font-size:11.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.6rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Torre II · Narración completa para el DM · Canónico LwtG + D&D 2024</p>
+<div class="ch-title">Pisos 56 al 100 — La Recta Final</div>
+<div class="ch-sub">Infierno · Asgard · Segundo Olimpo · Tierra de Nadie · El Techo</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<!-- ═══════ FRONTERA 56 ═══════ -->
+<div class="piso-header ph-neutro">
+<div class="piso-num pn-n">56</div>
+<div class="piso-meta">
+<div class="piso-name">⬜ El Umbral del Abismo — Séptima Frontera Neutral</div>
+<div class="piso-sub">Entre el Cielo y el Infierno · El piso donde los contrarios se tocan</div>
+<div class="piso-tags"><span class="tag td">Neutral</span><span class="tag td">Transición</span></div>
+</div>
+</div>
+
+<div class="read-aloud tier">
+<span class="label">📖 Narración de llegada al Piso 56</span>
+El Piso 56 existe en el espacio entre dos fuerzas que la Torre mantiene separadas por razones que los Administradores nunca han explicado del todo. A un lado, el resplandor residual del bloque del Reino Celestial. Al otro, algo que el cuerpo reconoce antes de que los ojos vean nada: una oscuridad que no es ausencia de luz sino presencia de algo que consume la luz cercana.<br><br>
+El piso en sí es una llanura de tierra negra, sin vegetación, con el cielo permanentemente en el punto exacto del crepúsculo donde no es ni día ni noche. A lo lejos, en el horizonte sur, las primeras lunas del bloque del Infierno — el mundo de la noche, de los días cortísimos y las noches eternas — son ya visibles.<br><br>
+El Kit de Jugador actualiza automáticamente: <em>"Tramo Ranker activo. A partir de este piso, las penalizaciones del Sistema en combate y en Prueba son permanentes salvo resolución específica. El Administrador del bloque siguiente ha sido notificado de vuestra llegada."</em><br><br>
+El Infierno ya sabe que venís.
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-tier">El Piso 56 — Umbral del Tramo Ranker</p>
+<p>El Piso 56 marca el inicio del Tramo Ranker del grupo. Dos cosas ocurren automáticamente:</p>
+<ul>
+<li>El Kit actualiza el dado de progresión de nivel del grupo de 1d6+2 (Tramo Alto) a 1d8+2 (Tramo Ranker). Los niveles del grupo suben de forma diferente a partir de ahora.</li>
+<li>El Sistema registra al grupo como "candidatos a Ranker" — sus acciones en los próximos pisos impactan directamente en el número de Rango que recibirán al superar el Piso 100.</li>
+</ul>
+<p><strong>El contacto del Infierno:</strong> Un mensajero demoníaco los espera en el único edificio del piso — una posada gestionada por un Demonio de linaje menor con un contrato de neutralidad con los Administradores. El mensajero entrega al grupo una tarjeta de piedra negra con grabado en rojo: <em>"El Duodécimo Rey Demonio os ha reconocido. Vuestra entrada al bloque está garantizada. Haced lo que tengáis que hacer."</em> La tarjeta tiene el símbolo del Duodécimo Rey Demonio — el título otorgado por el gremio que da autoridad sobre demonios de menor rango.</p>
+</div>
+
+<!-- ═══════ BLOQUE INFIERNO 57-62 ═══════ -->
+<div class="h1 dem">🔥 El Bloque del Infierno — Pisos 57 al 62</div>
+
+<div class="read-aloud dem">
+<span class="label">📖 Narración de entrada al bloque del Infierno</span>
+El mundo de la noche. No la noche del Bosque de los Elfos Oscuros — esa era una oscuridad de bosque, de raíces y de criaturas que la habitan con propósito. Esta es la noche de un mundo que tiene sus propias lunas rojas, sus propias estrellas de PA carmesí, su propio calor que viene del suelo en lugar del cielo.<br><br>
+Los días existen aquí — brevísimos, de apenas dos horas, con un sol que cruza el cielo sin calentarlo y desaparece como si tuviera prisa. Las noches duran veintidós horas. Y en esas veintidós horas, el bloque del Infierno vive todo lo que necesita vivir.<br><br>
+El Reino Demoniaco no es un gremio de un único rey. Hay múltiples Reyes Demonios. El más poderoso de todos, Diablo — rankeado 14 en la Torre — es el líder nominal. Pero el gremio funciona por la suma de sus reyes, no por la autoridad de uno solo. Y eso, en la práctica, significa que el bloque del Infierno tiene tantas zonas de poder como Reyes.
+</div>
+
+<div class="piso-header ph-dem">
+<div class="piso-num pn-dem">57</div>
+<div class="piso-meta">
+<div class="piso-name">🔥 El Primer Círculo — La Ciudad de los Mil Reyes</div>
+<div class="piso-sub">Dis, la capital demoniaca · La política que funciona sin acuerdos escritos · El primer contacto con Diablo</div>
+<div class="piso-tags"><span class="tag tc">Infierno</span><span class="tag td">Política · Reclutamiento</span></div>
+</div>
+</div>
+
+<div class="read-aloud dem">
+<span class="label">📖 Narración de llegada al Piso 57 — Dis</span>
+Dis no tiene un palacio central ni un trono visible desde la entrada. Tiene mil edificios de importancia equivalente, cada uno la sede de un Rey Demonio diferente, y en el espacio entre ellos el bullicio de una ciudad que nunca duerme porque la noche dura veintidós horas y nadie en el Infierno considera la oscuridad una razón para parar.<br><br>
+Los Demonios que el grupo ve en las calles tienen el aspecto de seres que llevan la fuerza como segunda piel — no como amenaza, sino como estado natural. No os miran con hostilidad. Os miran con la evaluación específica de una raza que determina el valor de algo por su poder y que está en proceso de determinar el vuestro.<br><br>
+Un demonio de complexión delgada y ojos con el color exacto del fuego antes de que se extinga — cuando el azul reemplaza al naranja — se materializa junto al grupo sin anuncio. <em>"Soy Diablo,"</em> dice. <em>"Rankeado catorce. El más alto del gremio actualmente presente en este bloque."</em> Una pausa. <em>"Os he visto luchar. Es suficientemente interesante para que tenga curiosidad."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-dem">El Piso 57 — Diablo y la política del Infierno</p>
+<p><strong>Canónico:</strong> Diablo es el Alto Ranker de mayor rango del gremio Demon Kings, rankeado 14 en la Torre. Es diferente a la imagen estereotipada del demonio: inteligente, calculador, con un genuino sentido del honor que convierte la deuda de gratitud en algo que toma muy en serio. Kim YuWon y él lucharon juntos.</p>
+<p><strong>Lo que Diablo ofrece al grupo:</strong> Acceso sin restricciones al bloque del Infierno a cambio de que el grupo resuelva un problema que el gremio no puede resolver internamente sin crear una guerra civil de poder: Baal — el segundo en la jerarquía del gremio en términos de poder bruto — está acumulando influencia de una forma que Diablo considera "desordenada". No es traición. Es simplemente que Baal opera al límite de lo que el gremio tolera.</p>
+<p><strong>La mecánica de la política demoniaca:</strong> La jerarquía del Infierno se determina exclusivamente por rango y por poder. No hay lealtad política convencional — un Rey Demonio sigue a quien es más fuerte. Si el grupo demuestra suficiente poder en este bloque, pueden tener influencia real sobre la política interna del Infierno. Influencia que Diablo usará.</p>
+<p><strong>Prueba del Piso 57:</strong> Llegar a una audiencia con Baal sin ofenderle — y sin comprometerle en nada que Diablo no apruebe. El equilibrio entre dos figuras de poder que se respetan mutuamente pero que tienen agendas divergentes. Calificación: Suficiente si el grupo llega a la audiencia. Notable si salen sin compromisos no deseados. Excelente si Baal ofrece voluntariamente algo de valor. Mítico si el grupo entiende en la audiencia qué está haciendo realmente Baal — y tiene razón.</p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎭 Lo que Baal está haciendo realmente — solo para el DM</p>
+<p><strong>Canónico:</strong> Baal es el Gran General del Infierno, el Comandante en Jefe del Reino Demoniaco. Un aspecto pálido y ojos claros en un rostro inexpresivo, como un vampiro. Exteriormente tiene un aspecto que hace difícil creer que es uno de los Demonios. Baal fue ejecutado por Diablo durante la Gran Guerra Celestial por manipularla a través de Metatron. Pero eso ocurre en el futuro. En este momento, Baal está construyendo su posición.</p>
+<p>Lo que Baal está haciendo que Diablo no aprueba: contactar discretamente con el Reino Celestial — no con el Jade Emperador directamente, sino con un intermediario del bloque. Baal cree que una alianza táctica entre el Infierno y el Reino Celestial fortalecería al gremio. Diablo considera que cualquier alianza con el Jade Emperador es una trampa. Ambos tienen razón parcialmente. Ninguno sabe que el Jade Emperador está conectado a Caos Insensato — pero si el grupo lo descubrió en el bloque anterior, pueden usar esa información aquí con consecuencias masivas.</p>
+</div>
+
+<div class="piso-header ph-dem">
+<div class="piso-num pn-dem">58</div>
+<div class="piso-meta">
+<div class="piso-name">🔥 El Segundo Círculo — El Campo de Entrenamiento Eterno</div>
+<div class="piso-sub">Los Demonios no descansan · El combate como cultura · Behemoth como guardián involuntario</div>
+<div class="piso-tags"><span class="tag tc">Infierno</span><span class="tag tc">Combate puro</span></div>
+</div>
+</div>
+
+<div class="read-aloud dem">
+<span class="label">📖 Narración de llegada al Piso 58</span>
+Si el Piso 57 era la política del Infierno, el Piso 58 es su corazón. No su corazón político — su corazón verdadero. Los Demonios son una raza que busca la sangre y el combate como estado natural. El Piso 58 es donde ese instinto tiene infraestructura.<br><br>
+Un campo de entrenamiento del tamaño de una llanura. Sin techo, bajo las lunas rojas del Infierno. Y en el centro de ese campo, algo que el Kit tarda cinco segundos en clasificar — su nivel equivalente supera la escala de medición estándar para Jugadores en este Tramo. El Kit finalmente muestra: <em>"Behemoth. Rey Demonio. Categoría: Principal. El cuerpo principal es del tamaño de una isla."</em><br><br>
+Behemoth no ataca al grupo. Behemoth entrena. Solo. Con una concentración que hace que el suelo vibre con cada movimiento y que las nubes sobre el campo se dispersen.
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-dem">El Piso 58 — Behemoth y la Prueba del Combate Puro</p>
+<p><strong>Canónico:</strong> Behemoth es el Rey Demonio de mayor tamaño — su cuerpo principal es del tamaño de una isla. Es descrito como "un bruto enorme" sin capacidad estratégica comparable a Diablo o Baal, pero con un poder físico que ningún otro Rey Demonio iguala en bruta fuerza.</p>
+<p>El grupo no puede combatir a Behemoth directamente — sería como pelear contra un continente. Lo que sí pueden hacer es participar en los ejercicios del campo de entrenamiento del Piso 58 junto a demonios de menor nivel. El campo tiene una Prueba activa permanente: cualquier Jugador que entre al campo acepta automáticamente combatir contra quien el campo le asigne.</p>
+<p><strong>Los cinco combates del campo:</strong> El grupo enfrenta cinco adversarios demoniacos en orden de poder creciente. Los primeros tres son demonios de linaje noble (niveles equivalentes +5, +8, +12 al grupo). El cuarto es un Señor Demonio (nivel equivalente +18). El quinto depende de si Behemoth "se interesa" — si el grupo llegó al cuarto combate con calificación Excelente o superior, Behemoth envía un sustituto de su linaje directo (nivel equivalente +25). Solo en ese caso.</p>
+<p><strong>Condición oculta:</strong> Si el grupo derrota al sustituto de Behemoth sin que ningún miembro caiga a 0 PG, Behemoth detiene su entrenamiento por primera vez en el combate. Los mira. Luego hace algo que nadie en el campo vio antes: lleva un dedo al suelo y dibuja un símbolo. El kit lo analiza — es el símbolo de "reconocimiento de igual" en el idioma antiguo de los Demonios. No dice nada más. Pero desde ese momento, los demonios de linaje noble del bloque tratan al grupo de forma diferente.</p>
+</div>
+
+<div class="piso-header ph-dem">
+<div class="piso-num pn-dem">59</div>
+<div class="piso-meta">
+<div class="piso-name">🔥 El Tercer Círculo — El Abismo de las Almas</div>
+<div class="piso-sub">Los muertos del Infierno · El submundo que no es Hades · Y lo que Asmodeo guarda</div>
+<div class="piso-tags"><span class="tag tc">Infierno</span><span class="tag td">Misterio · Exploración</span></div>
+</div>
+</div>
+
+<div class="read-aloud dem">
+<span class="label">📖 Narración de llegada al Piso 59</span>
+El Tercer Círculo del Infierno no tiene el caos de los dos anteriores. Tiene una quietud que resulta más inquietante que cualquier ruido. Es el piso más profundo del bloque en términos de atmósfera — la presión de PA aquí es mayor, más densa, con una calidad que hace que cada Habilidad activa cueste 5 PA adicionales al usarse.<br><br>
+Asmodeo gobierna este piso. No como Rey del caos sino como Rey de la colección — lleva siglos acumulando almas, objetos, conocimientos y secretos que otros no saben que tienen valor. Cuando el grupo llega, ya los espera con la sonrisa de quien sabe exactamente lo que el visitante lleva en los bolsillos.<br><br>
+<em>"Los que derrotaron al Creador de Quimeras,"</em> dice. <em>"Y liberaron al Gran Sabio. Y sobrevivieron la audiencia con el Jade Emperador."</em> Una pausa. <em>"Tenéis algo que quiero. Y yo tengo algo que vosotros necesitaréis."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-dem">El Piso 59 — Asmodeo y el intercambio</p>
+<p><strong>Asmodeo</strong> — canónico como Rey del Infierno especializado en acumulación y conocimiento. Tiene en su colección un objeto que el grupo necesitará en el bloque de Asgard: el Plato del Castillo Dorado — la invitación a Valhalla que Odin entrega solo a guerreros excepcionales. Asmodeo la consiguió hace décadas de un guerrero muerto en deuda. No la usa — la guarda porque sabe que algún día alguien la necesitará y pagará bien por ella.</p>
+<p><strong>Lo que Asmodeo quiere a cambio:</strong> El DM elige según el historial del grupo. Las opciones canónicas:
+<ul>
+<li>El fragmento del Archivo de Thoth (si el grupo todavía lo tiene): Asmodeo lo considera información inapreciable.</li>
+<li>Una promesa específica que Asmodeo diseña según lo que el grupo puede hacer — no necesariamente dinero o PT. Puede ser un favor futuro, una acción específica en un piso posterior, o información sobre algo que el grupo encontró pero que Asmodeo no tiene.</li>
+<li>Si el grupo no tiene nada que Asmodeo valore: Asmodeo propone un duelo — el ganador obtiene lo que quiere. Asmodeo no pelea para ganar, sino para evaluarlos.</li>
+</ul></p>
+<p><strong>Prueba del Piso 59:</strong> Negociar con Asmodeo un acuerdo que no deje al grupo en desventaja permanente. Calificación: Suficiente si consiguen el Plato. Notable si consiguen el Plato sin comprometerse en nada. Excelente si además Asmodeo comparte voluntariamente información adicional sobre Asgard. Mítico si el grupo descubre que el Plato tiene una propiedades que Asmodeo no mencionó — y que Asmodeo lo sabía y decidió no decirlo para ver qué hacían.</p>
+</div>
+
+<div class="piso-header ph-key-dem">
+<div class="piso-num pn-dem">60</div>
+<div class="piso-meta">
+<div class="piso-name">🔥 El Cuarto Círculo — El Trono de Diablo · Piso Décimo del Tramo Ranker</div>
+<div class="piso-sub">PISO SEXAGÉSIMO · El líder del Infierno en su sede · La Gran Prueba del bloque demoniaco</div>
+<div class="piso-tags"><span class="tag tc">Infierno</span><span class="tag tc">PRUEBA DE PISO DÉCIMO</span><span class="tag td">Alto peligro</span></div>
+</div>
+</div>
+
+<div class="read-aloud dem">
+<span class="label">📖 Narración de llegada al Piso 60 — El Trono de Diablo</span>
+El Piso 60 es la sede de Diablo. No el edificio donde recibió al grupo en Dis — ese era territorio compartido. Este piso es suyo completamente: un mundo de roca volcánica negra bajo las lunas rojas más brillantes del bloque, con un palacio construido en la roca viva que tiene la estética funcional de alguien que valora el espacio para combatir por encima de la decoración.<br><br>
+Diablo espera en el patio central del palacio. No en un trono — de pie, con los brazos cruzados, evaluando al grupo con la atención de alguien que ha visto muchos grupos y que está determinando en cuál de sus categorías mentales encaja este.<br><br>
+<em>"El Piso 60 tiene una Prueba que el Sistema generó para vosotros específicamente,"</em> dice. <em>"No sé qué es. El Sistema no me lo dice. Pero puedo deciros lo que sí sé: en este bloque, los que no son lo suficientemente fuertes no pasan. No porque yo lo impida — sino porque el Infierno no tolera la debilidad estructural. El Sistema lo sabe."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-dem">La Prueba del Piso 60 — "El Juicio del Infierno"</p>
+<p>La Prueba del Piso 60 es generada por el Sistema a partir de las estadísticas de combate del grupo en el Tramo Ranker hasta este momento. El DM construye la Prueba con tres elementos:</p>
+<ol>
+<li><strong>El combate más difícil que el grupo afrontó en el Tramo Alto:</strong> Una versión escalada al Tramo Ranker del mismo encuentro. El grupo lo reconoce. Las apuestas son mayores.</li>
+<li><strong>El mayor dilema moral del grupo hasta este punto:</strong> No como combate — como decisión. El Sistema presenta la situación de nuevo con consecuencias diferentes. La respuesta del grupo determina la mitad de la calificación.</li>
+<li><strong>El Guardián del Piso:</strong> Un constructo de PA del Infierno diseñado para el nivel exacto del grupo. CA 22, PG 400, nivel equivalente al grupo +20. El guardián tiene una propiedad única — aprende del grupo: cada turno que pasa, copia la Habilidad activa que el grupo más usó en ese turno y la incorpora a su próximo ataque.</li>
+</ol>
+<p><strong>Calificación:</strong> Superar el guardián = Notable. Superar el guardián Y hacer la misma elección moral que en el dilema original pero con consecuencias mayores = Excelente. Superar el guardián sin usar ninguna Habilidad que el guardián pueda copiar (forzarlo a operar sin esa ventaja) = Mítico.</p>
+</div>
+
+<div class="piso-header ph-dem">
+<div class="piso-num pn-dem">61</div>
+<div class="piso-meta">
+<div class="piso-name">🔥 El Quinto Círculo — El Parlamento de los Reyes</div>
+<div class="piso-sub">Donde se toman las decisiones del Infierno · La resolución del problema Baal</div>
+<div class="piso-tags"><span class="tag tc">Infierno</span><span class="tag td">Política · Resolución narrativa</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-dem">El Piso 61 — El Parlamento de los Reyes Demonios</p>
+<p>El Parlamento donde los Reyes Demonios toman decisiones colectivas. No es una democracia — es una asamblea donde el voto de cada Rey tiene el peso de su rango en la Torre. El grupo llega en el momento en que el asunto de Baal finalmente llega al Parlamento. Lo que ocurra aquí depende de lo que el grupo descubrió sobre Baal en el Piso 57 y de si decidieron informar a Diablo sobre la conexión del Reino Celestial con Caos Insensato.</p>
+<p><strong>Si el grupo informó a Diablo de la conexión Jade Emperador / Caos Insensato:</strong> Diablo presenta esa información al Parlamento. La propuesta de alianza de Baal con el Reino Celestial colapsa instantáneamente — ningún Rey Demonio acepta aliarse con algo conectado a Caos Insensato. Baal, confrontado públicamente, no niega los contactos pero argumenta que no sabía de la conexión. El Parlamento lo suspende temporalmente de su posición de segundo. La reacción de Baal queda pendiente para el futuro narrativo.</p>
+<p><strong>Si el grupo no informó:</strong> La propuesta de Baal llega al Parlamento sin la información del Jade Emperador. Los Reyes Demonios deliberan. El grupo puede intervenir en el debate si se ganó suficiente respeto en los pisos anteriores. Sin esa intervención, la propuesta pasa por el peso de Baal. El impacto narrativo se siente en pisos futuros.</p>
+<p><strong>Prueba del Piso 61:</strong> Participar en el Parlamento de forma que el resultado beneficie a la Torre y no solo al Infierno. Calificación según el impacto de la participación del grupo.</p>
+</div>
+
+<div class="piso-header ph-dem">
+<div class="piso-num pn-dem">62</div>
+<div class="piso-meta">
+<div class="piso-name">🔥 El Sexto Círculo — La Despedida del Infierno</div>
+<div class="piso-sub">El último piso del bloque demoniaco · Lo que el Infierno da a quien demostró valer</div>
+<div class="piso-tags"><span class="tag tc">Infierno</span><span class="tag td">Cierre narrativo del bloque</span></div>
+</div>
+</div>
+
+<div class="read-aloud dem">
+<span class="label">📖 Narración de cierre del bloque del Infierno</span>
+Diablo os espera en el límite sur del Piso 62 — la frontera donde el bloque del Infierno termina y la Octava Frontera Neutral comienza. No es una despedida formal. Es solo que está aquí, y eso tiene un peso propio.<br><br>
+<em>"Sois más interesantes de lo que parecíais al principio,"</em> dice. Que Diablo lo diga sobre alguien es, según los estándares del Infierno, el mayor cumplido posible. <em>"Si sobrevivís a Asgard — y lo digo como evaluación, no como duda — el Infierno os reconocerá como Rankers antes de que el Sistema lo registre oficialmente."</em><br><br>
+Pausa. <em>"Una advertencia: Asgard es rico y tranquilo. Mucho tiempo de tranquilidad embota los sentidos. No os dejéis llevar por eso."</em><br><br>
+Y vuelve al interior del bloque sin otra palabra.
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-dem">El Piso 62 — Recompensas del bloque del Infierno</p>
+<p>Dependiendo del comportamiento del grupo en los seis pisos del Infierno, Diablo entrega recompensas proporcionales al reconocimiento que el grupo ganó:</p>
+<ul>
+<li><strong>Reputación final ≤ +1:</strong> Acceso básico al bloque completado. Sin recompensa adicional.</li>
+<li><strong>Reputación +2/+3:</strong> El Plato del Castillo Dorado (si no lo obtuvieron de Asmodeo, Diablo lo consigue directamente de sus contactos en Asgard). Acceso garantizado a Valhalla sin necesidad de la invitación estándar.</li>
+<li><strong>Reputación +4:</strong> Título de "Reconocido por el Infierno" — el Kit lo registra. Los Demonios en pisos futuros los tratan como aliados pasivos.</li>
+<li><strong>Reputación +5 (Hermandad):</strong> Diablo les da algo que solo él tiene: la ubicación de uno de los "tesoros del Infierno" — un objeto de rango Mítico escondido en el Piso 60 que el Sistema no registra porque fue ocultado antes de que el Sistema existiera.</li>
+</ul>
+</div>
+
+<!-- ═══════ FRONTERA 63 ═══════ -->
+<div class="piso-header ph-neutro">
+<div class="piso-num pn-n">63</div>
+<div class="piso-meta">
+<div class="piso-name">⬜ La Colina del Horizonte — Octava Frontera Neutral</div>
+<div class="piso-sub">Entre el Infierno y Asgard · El piso donde dos mundos opuestos se ven mutuamente</div>
+<div class="piso-tags"><span class="tag td">Neutral</span><span class="tag td">Descanso · Perspectiva</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-tier">El Piso 63 — La Colina</p>
+<p>Una colina de hierba verde — el primer verde real que el grupo ve desde antes del Infierno. Desde la cima, tanto el horizonte sur (donde las lunas rojas del Infierno todavía son visibles) como el norte (donde el sol de Asgard ya empieza a iluminar el cielo) son simultáneamente perceptibles. El contraste es físicamente impresionante. Descanso Largo disponible sin restricciones. La Prueba del piso: escribir en el libro de visitas de la única posada de la colina algo sobre lo que el grupo aprendió en el bloque del Infierno. El Kit guarda ese texto. En el Piso 100, el grupo verá lo que escribió aquí.</p>
+</div>
+
+<!-- ═══════ BLOQUE ASGARD 64-75 ═══════ -->
+<div class="h1 as">🌩️ El Bloque de Asgard — Pisos 64 al 75</div>
+
+<div class="read-aloud as">
+<span class="label">📖 Narración de entrada al bloque de Asgard</span>
+El sol de Asgard es diferente a cualquier otro sol que el grupo haya visto. No más brillante — más <em>presente</em>. Un sol que calienta con la intención de alguien que quiere que el mundo bajo él sea un buen lugar para vivir. La temperatura es perfecta en el rango que hace que el cuerpo se relaje sin pedirle permiso a la mente.<br><br>
+Las tierras de Asgard son, exactamente como los registros dicen, el lugar más próspero de la Torre. No por riqueza artificial — por abundancia genuina. Campos fértiles, ciudades con escala humana, caminos bien mantenidos que conectan todo con todo. Y en cada cruce, en cada plaza, en cada taberna, la misma presencia subliminal: la sensación de que esto fue construido para durar, de que alguien puso su vida en que funcionara y que ese esfuerzo todavía se siente.<br><br>
+Eso es lo que Odin construyó. Y eso es también, como Diablo acaba de advertir al grupo, lo que puede embotar los sentidos.
+</div>
+
+<div class="piso-header ph-as">
+<div class="piso-num pn-as">64</div>
+<div class="piso-meta">
+<div class="piso-name">🌩️ Midgard — El Mundo de los Hombres de Asgard</div>
+<div class="piso-sub">El primer piso del bloque · El mundo más poblado de Asgard · Los Rankers que eligieron quedarse</div>
+<div class="piso-tags"><span class="tag tp">Asgard</span><span class="tag td">Exploración · Política</span></div>
+</div>
+</div>
+
+<div class="read-aloud as">
+<span class="label">📖 Narración de llegada al Piso 64</span>
+Midgard — el mundo del medio. En el cosmograma nórdico, el mundo de los humanos. En la Torre, el piso más accesible y populoso del bloque de Asgard. Sus ciudades tienen el aspecto de haber sido construidas por generaciones sucesivas de personas que se amaban lo suficiente para dejar algo mejor de lo que encontraron.<br><br>
+El grupo llega durante un festival. No un festival de combate — uno de música y comida. Los Rankers de Asgard que eligieron quedarse en Midgard en lugar de ascender a Valhalla participan junto a los habitantes normales del piso con la naturalidad de quien no necesita demostrar nada porque la demostración ya la hizo hace décadas. Es exactamente el tipo de piso que el Infierno nunca podría producir.
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-as">El Piso 64 — Midgard y las Valquirias</p>
+<p>Las Valquirias de Asgard — el cuerpo de élite de Rankers bajo mando directo de Thor y Odin — tienen su punto de encuentro en Midgard. Son guerreras, no burócratas: su trabajo es mantener el orden en el bloque de Asgard. Brünhilde, su líder (rankeada 181 en la Torre), tiene su sede aquí.</p>
+<p><strong>El Plato del Castillo Dorado:</strong> Si el grupo lo obtuvo (de Asmodeo en el Piso 59 o de Diablo en el Piso 62), al mostrarlo en Midgard una Valquiria los reconoce inmediatamente. <em>"Tenéis invitación a Valhalla. No muchos la tienen."</em> La escolta hasta Valhalla en el Piso 65 está asegurada — pero Brünhilde querrá una audiencia primero.</p>
+<p><strong>Prueba del Piso 64 — "El Festival de los Valientes":</strong> El festival incluye una competición de habilidades donde los participantes demuestran lo que mejor saben hacer — no necesariamente combate. Cada miembro del grupo puede participar en la competición de su área (combate, artesanía, conocimiento, velocidad). Calificación basada en cuántos miembros del grupo ganan su competición individual. Excelente si todos ganan. Mítico si algún miembro establece un nuevo récord del festival que se registra en la Historia de Midgard.</p>
+</div>
+
+<div class="piso-header ph-key-as">
+<div class="piso-num pn-as">65</div>
+<div class="piso-meta">
+<div class="piso-name">🌩️ Valhalla — El Castillo Dorado · Sede de Odin</div>
+<div class="piso-sub">El corazón de Asgard · El Coliseo de Valhalla · La primera audiencia con Odin</div>
+<div class="piso-tags"><span class="tag tp">Asgard</span><span class="tag tc">PISO CLAVE</span><span class="tag td">Audiencia con Odin</span></div>
+</div>
+</div>
+
+<div class="read-aloud as">
+<span class="label">📖 Narración de llegada a Valhalla</span>
+El Castillo Dorado no es dorado como el oro que se trabaja en joyería. Es dorado como el metal que se forjó bajo la supervisión de Odin durante décadas y que captura la luz del sol de Asgard y la devuelve amplificada. El efecto visual es que el castillo parece estar perpetuamente un segundo después del amanecer — siempre en el momento en que la primera luz golpea y lo hace parecer nuevo.<br><br>
+Las Valquirias escoltan al grupo a través del castillo. En los pasillos, Rankers de Asgard — algunos famosos, algunos anónimos — los observan con la evaluación específica de personas que valoran el mérito y que están determinando si el grupo tiene el tipo de mérito que Asgard reconoce.<br><br>
+La sala donde Odin los recibe no tiene trono. Tiene una mesa larga de madera oscura, sillas a los dos lados, y un hombre de pelo y barba negros con un parche en el ojo derecho que está leyendo algo cuando el grupo entra. Levanta la vista. No hay proceso de evaluación visible — Odin ya terminó ese proceso antes de que entraran.
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎭 Odin — Guía de interpretación canónica completa</p>
+<p><strong>Canónico:</strong> Odin es el Alto Ranker más poderoso de la Torre, rankeado 2. Llegó a la cima tanto de la magia como del manejo de la lanza. Gungnir no es su fuente de poder — es un símbolo de él. Estableció el Reino de Asgard en un territorio caótico y lo convirtió en la nación más próspera de la Torre. Es un hombre de pocas palabras. Rara vez pierde la compostura — la vez más notable fue cuando Baldur murió. No se molesta con formalidades pero espera que los demás sí se las muestren. Como hombre que llegó a la cima de la Torre, tiene un nivel enorme de autoconfianza — casi arrogancia. Y fue esa arrogancia lo que hizo posible el Ragnarok.</p>
+<p><strong>Cómo interpretarlo:</strong> Pausado. Nunca el primero en hablar en una reunión. Cuando habla, selecciona cada palabra. Con Kim YuWon tenía la costumbre de escuchar — inusual para alguien de su poder. Sus preguntas son evaluaciones directas disfrazadas de preguntas filosóficas. Su confianza no es actuación — es el resultado de siglos de ser el más capaz en la sala.</p>
+<p><strong>Las tres preguntas de Odin al grupo:</strong> (adaptadas según el historial de la campaña)</p>
+<ol>
+<li>¿Qué os llevó a liberar el sello del Piso 50? (Evalúa si fue estrategia o impulso).</li>
+<li>¿Qué aprendisteis del Infierno que no podríais haber aprendido en ningún otro bloque? (Evalúa la capacidad de absorber perspectivas contrarias).</li>
+<li>¿Qué os falta todavía? (Evalúa la autoconciencia — la respuesta más honesta es la más valiosa para Odin).</li>
+</ol>
+<p>Si el grupo da respuestas que Odin considera honestas y perspicaces, dice: <em>"Volvéis cuando queráis."</em> Y eso, en Asgard, es equivalente a una alianza formal.</p>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-as">La Prueba del Piso 65 — "La Sala del Coliseo de Valhalla"</p>
+<p>Además de la audiencia, el Piso 65 tiene el Coliseo de Valhalla — del tamaño del del Piso 1. La Prueba oficial usa este Coliseo: el grupo enfrenta un equipo de tres Rankers de Asgard elegidos personalmente por Brünhilde. Los tres son de nivel equivalente +10 al grupo. No combaten para ganar — combaten para evaluar. La calificación depende de cuánto tiempo aguanta el grupo y qué técnicas demuestra que nadie en Asgard vio antes.</p>
+<p><strong>Condición oculta:</strong> Si el grupo incluye al personaje elegido por el Culto Divino del Dragón Celestial — y si ese personaje usa el Arte Marcial de los Cinco Puntos en el Coliseo — Odin detiene el combate desde las gradas a mitad de la pelea. Sin anuncio. Solo una señal de mano. Luego estudia al personaje durante un momento y dice: <em>"Ese estilo. ¿Dónde lo aprendisteis?"</em> Si el grupo responde honestamente, Odin asiente una vez y no dice nada más. Pero la sesión de entrenamiento que ofrece ese día a ese personaje específico — privada, de tres horas — no tiene precio en Puntos Torre.</p>
+</div>
+
+<div class="piso-header ph-as">
+<div class="piso-num pn-as">66</div>
+<div class="piso-meta">
+<div class="piso-name">🌩️ Jotunheim — El País de los Gigantes</div>
+<div class="piso-sub">El territorio de los Gigantes de Asgard · La tensión que precedió al Ragnarok · Y la cicatriz que dejó</div>
+<div class="piso-tags"><span class="tag tp">Asgard</span><span class="tag td">Exploración · Historia canónica</span></div>
+</div>
+</div>
+
+<div class="read-aloud as">
+<span class="label">📖 Narración de llegada al Piso 66</span>
+El cambio de escala es inmediato. En Midgard y Valhalla, la arquitectura tenía dimensiones humanas. En Jotunheim, la arquitectura tiene dimensiones de Gigante — y un Gigante de la Torre tiene dimensiones que hacen que un edificio diseñado para ellos parezca una ciudad para alguien del tamaño del grupo.<br><br>
+Los Gigantes de Jotunheim llevan las cicatrices del Ragnarok con la misma naturalidad con que llevan su tamaño. Hay una tensión histórica entre Asgard y los Gigantes que el Ragnarok no resolvió — simplemente cambió de forma. El resentimiento no es activo. Es estructural.
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-as">El Piso 66 — Jotunheim y la herida del Ragnarok</p>
+<p><strong>Canónico:</strong> El Ragnarok comenzó por la muerte de Baldur — el hijo de Odin. Pero la causa más profunda era la tensión acumulada entre Asgard y los Gigantes (Muspelheim, liderado por Surt). Zeus, desde el Olimpo, manipuló los eventos para provocar el conflicto. La guerra acabó con Surt muerto y Asgard victoriosa, pero con la mitad de los Demonios y muchos Rankers de Asgard caídos.</p>
+<p>En Jotunheim, el grupo encuentra los registros del conflicto desde la perspectiva de los Gigantes — completamente diferente a la narrativa de Asgard. La Prueba del Piso 66: acceder a esos registros sin violar las restricciones que Asgard mantiene sobre ellos (algunos están clasificados). Si el grupo tiene conexión con Odin desde el Piso 65, puede solicitar acceso oficial. Si no, debe encontrar un Gigante dispuesto a compartirlos.</p>
+<p><strong>Condición oculta:</strong> En los registros, el grupo encuentra mención de que la muerte de Baldur no fue espontánea — fue provocada. El texto de los Gigantes atribuye la provocación a "la misma fuerza que nos puso en guerra con Asgard hace siglos", sin nombre. Si el grupo conecta esto con la información del Jade Emperador y Caos Insensato del bloque celestial, el patrón se vuelve más claro: Caos Insensato provocó el Ragnarok, no como actor directo sino como manipulador de posiciones.</p>
+</div>
+
+<div class="piso-header ph-as">
+<div class="piso-num pn-as">67</div>
+<div class="piso-meta">
+<div class="piso-name">🌩️ Helheim — El Mundo de los Muertos de Asgard</div>
+<div class="piso-sub">Hela y el submundo nórdico · Lo que los muertos de Asgard saben · La información más difícil de obtener</div>
+<div class="piso-tags"><span class="tag tp">Asgard</span><span class="tag td">Misterio · Diplomacia extrema</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-as">El Piso 67 — Hela y el precio del conocimiento</p>
+<p>Helheim es el mundo de los muertos nórdicos que no murieron en batalla — no van al Valhalla sino a Helheim. Hela gobierna con la misma neutralidad absoluta que los Administradores, pero sin sus restricciones. Puede hacer cosas que los Administradores no pueden. Y sabe cosas que los Administradores no saben.</p>
+<p><strong>Lo que Hela sabe sobre Caos Insensato:</strong> Es la única figura de poder en la Torre (además del Consejo de Dragones, con información fragmentaria) que tiene registros del período anterior a la Torre. Su submundo contiene las almas de seres que vivieron antes de que la Torre existiera — algunos de ellos tienen memoria de ese período. No lo comparte libremente. El precio de su información es siempre proporcional a su valor — y la información sobre Caos Insensato tiene el mayor valor que ella reconoce.</p>
+<p><strong>Lo que Hela pide:</strong> El grupo debe traerle algo que pertenezca a un ser ya muerto que todavía está "activo" de alguna forma en la Torre — un ser que no debería existir pero que existe. El DM conecta esto con algo del historial de la campaña: el eco del Jugador muerto del Piso 8 que el grupo encontró en el Olimpo, o el Ranker de la memoria del árbol del Piso 34. Si el grupo tiene el objeto de ese Ranker (el medallón del Piso 36), Hela lo reconoce instantáneamente.</p>
+<p><strong>Si el grupo le entrega el medallón:</strong> Hela lo examina. Dice: <em>"Este objeto pertenecía a alguien que vio lo que llegó antes de la Torre. Lo que vio lo mató. Y lo que lo mató dejó este objeto aquí como... señal."</em> Pausa. <em>"No para vosotros. Para el que vino a buscar el objeto. Que nunca llegó."</em> La identidad de quien debía venir a buscar el medallón es algo que Hela conoce pero que no comparte gratuitamente. El DM decide si el grupo paga el precio adicional.</p>
+</div>
+
+<div class="piso-header ph-as">
+<div class="piso-num pn-as">68–69</div>
+<div class="piso-meta">
+<div class="piso-name">🌩️ Alfheim y Svartalfheim — Los Mundos de los Elfos de Asgard</div>
+<div class="piso-sub">Los Elfos de Luz y los Elfos Oscuros en el contexto de Asgard · Conexión con los pisos 34-36</div>
+<div class="piso-tags"><span class="tag tp">Asgard</span><span class="tag td">Exploración · Conexiones narrativas</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-as">Pisos 68-69 — Los dos mundos élficos de Asgard</p>
+<p><strong>Alfheim (Piso 68):</strong> El mundo de los Elfos de Luz de Asgard — distintos de los Elfos de los Pisos 34-36 pero de la misma familia de razas. Donde los Elfos del Bosque del Amanecer son Archivistas y custodios de la memoria, los Elfos de Alfheim son artesanos y guerreros que sirven a Asgard como unidad de élite. Si el grupo tiene el nombre de la Reina de los Elfos Oscuros del Piso 36, al pronunciarlo en Alfheim los Elfos de Luz reaccionan — la Reina y el señor de Alfheim tienen historia.</p>
+<p><strong>Svartalfheim (Piso 69):</strong> El mundo de los Elfos Oscuros de Asgard — los forjadores. Son los maestros artesanos de la Torre: fabricaron el martillo de Thor, la lanza de Odin. Un personaje de raza Elfo Oscuro tiene acceso automático a áreas restringidas de Svartalfheim que otros no pueden visitar. Los Elfos Oscuros de Svartalfheim pueden mejorar cualquier objeto Épico del grupo al rango Mítico si el grupo les proporciona el material adecuado — material que, por coincidencia, tiene las mismas propiedades del material no catalogado que el grupo encontró desde el Piso 1.</p>
+</div>
+
+<div class="piso-header ph-key-as">
+<div class="piso-num pn-as">70</div>
+<div class="piso-meta">
+<div class="piso-name">🌩️ Muspelheim — El Campo de Batalla del Ragnarok · Piso Décimo</div>
+<div class="piso-sub">PISO SEPTUAGÉSIMO · Donde el Ragnarok ocurrió · Y donde sus consecuencias todavía se sienten</div>
+<div class="piso-tags"><span class="tag tp">Asgard</span><span class="tag tc">PRUEBA DE PISO DÉCIMO</span></div>
+</div>
+</div>
+
+<div class="read-aloud as">
+<span class="label">📖 Narración de llegada al Piso 70 — Muspelheim</span>
+El campo de batalla del Ragnarok. La tierra todavía lleva las marcas de ese conflicto — no como ruinas sino como cicatrices del PA, zonas donde el poder liberado durante la guerra dejó el suelo permanentemente alterado. Grietas de PA de Fuego que llevan décadas sin cerrarse. Zonas donde el PA de Trueno de Asgard y el PA de Fuego de Muspelheim se mezclaron y crearon algo que ningún Atributo del Kit de Jugador puede clasificar correctamente.<br><br>
+Y en el punto exacto del centro del campo — donde los registros dicen que Odin y Surt tuvieron su encuentro final — un monolito de piedra negra. No lo puso Asgard. No lo puso ningún Gigante. Nadie sabe quién lo puso.
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-as">La Prueba del Piso 70 — "El Campo que No Olvida"</p>
+<p>La Prueba del Piso 70 es generada a partir de la información que el grupo recopiló sobre el Ragnarok en los pisos anteriores — especialmente del registro de los Gigantes del Piso 66 y de lo que Hela dijo en el Piso 67. El Sistema diseña tres desafíos:</p>
+<ol>
+<li><strong>El combate del Ragnarok recreado:</strong> Una simulación de PA del encuentro entre Odin y Surt en escala reducida (los participantes son constructos de PA del tamaño del grupo, no los originales). El grupo debe detener la simulación antes de que llegue al punto donde Surt derrotó a Odin — deben encontrar el momento donde un actor externo manipuló el resultado y revertirlo.</li>
+<li><strong>El monolito del centro:</strong> Lo que está grabado en él está en el idioma anterior a la Torre. Si el grupo tiene el fragmento del Archivo de Thoth o el medallón del Piso 36, pueden leerlo parcialmente. El texto describe el Ragnarok desde la perspectiva de un observador que no pertenece a ninguno de los dos bandos. Un observador con una agenda propia.</li>
+<li><strong>El Guardián del Campo:</strong> Muspell, el Último Aliento de Fuego Primordial — el guardián canónico del Piso 70 en esta Torre. CA 23, PG 950, Inmolación de Área (cada 3 turnos, 12d6 de fuego en radio de 18 m, DES CD 24 para mitad), Núcleo Volátil (al llegar a 0 PG, detonación de 20d6 de fuego en radio 12 m antes de desaparecer).</li>
+</ol>
+</div>
+
+<div class="piso-header ph-as">
+<div class="piso-num pn-as">71–75</div>
+<div class="piso-meta">
+<div class="piso-name">🌩️ Los Pisos Finales de Asgard — El Bloque Completo</div>
+<div class="piso-sub">Vanaheim · Niflheim · Yggdrasil · La despedida de Odin</div>
+<div class="piso-tags"><span class="tag tp">Asgard</span><span class="tag td">Cierre narrativo del bloque</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-as">Pisos 71-75 — El cierre del bloque nórdico</p>
+<p><strong>Piso 71 — Vanaheim:</strong> El mundo de los Vanir — dioses de la fertilidad y la naturaleza. Freya reside aquí. Su relación con Odin es de alianza histórica, no de subordinación. El grupo puede aprender aquí técnicas de curación y PA de Naturaleza que no están disponibles en ningún otro bloque de la Torre. Prueba: participar en el rito de alianza de Vanaheim sin protocolo previo — solo intuición.</p>
+<p><strong>Piso 72 — Niflheim:</strong> El mundo del hielo primordial — no el hielo glacial del Piso 28 sino el hielo que existía antes de que el fuego existiera. Sus habitantes son criaturas de PA de Frío Primordial que el Kit no puede clasificar completamente. Las Prueba: cruzar Niflheim de norte a sur sin usar ninguna Habilidad de PA de Fuego (el único Atributo efectivo contra sus habitantes). La solución es no combatir — las criaturas de Niflheim solo atacan a quien muestra calor activo.</p>
+<p><strong>Piso 73 — Yggdrasil:</strong> El árbol del mundo. En la Torre, Yggdrasil no es una metáfora — es un árbol de proporciones imposibles cuyas raíces tocan todos los pisos de Asgard simultáneamente y que conecta los nueve mundos nórdicos entre sí con una red de PA que el Kit puede detectar pero no mapear completamente. Si el grupo siguió las raíces de Yggdrasil desde el Piso 65 (posible si Odin se los permitió), llegan al nudo raíz que conecta todos los pisos. En ese nudo hay información de los cuervos Huginn y Muninn — pensamiento y memoria — que Odin usa para observar la Torre. Y en esa información, algo que Odin no ha procesado todavía: los cuervos llevaban semanas trayendo memorias del futuro. Odin los medita pero no las entiende. Si el grupo le ayuda a interpretarlas, Odin les debe algo que no pone precio.</p>
+<p><strong>Pisos 74-75 — La Despedida:</strong> Los dos pisos finales de Asgard son territorios de transición — tierras fronterizas bien gobernadas pero sin el peso político de los pisos anteriores. En el Piso 75, Odin los espera en la frontera. Sin escolta, sin Valquirias. Solo él y Gungnir apoyada en el suelo. <em>"Lleváis algo que empezó en un idioma que nadie recuerda haber aprendido."</em> No les pide que se lo cuenten — ya sabe lo que llevan. <em>"Tened cuidado con lo que hacéis con eso en los pisos que siguen."</em> Y se vuelve hacia Valhalla sin otra palabra.</p>
+</div>
+
+<!-- ═══════ FRONTERA 76 ═══════ -->
+<div class="piso-header ph-neutro">
+<div class="piso-num pn-n">76</div>
+<div class="piso-meta">
+<div class="piso-name">⬜ El Valle del Silencio — Novena Frontera Neutral</div>
+<div class="piso-sub">Entre Asgard y el segundo bloque del Olimpo · El piso donde el Kit hace su resumen de mitad de Tramo</div>
+<div class="piso-tags"><span class="tag td">Neutral</span><span class="tag td">Resumen de campaña · Descanso</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-tier">El Piso 76 — Resumen de mitad del Tramo Ranker</p>
+<p>El Kit de Jugador genera automáticamente al llegar al Piso 76 un "informe de mitad de Tramo": estadísticas del grupo desde el Piso 60, lista de Habilidades desbloqueadas, objetos de rango Notable o superior en posesión, y — por primera vez en la campaña — una estimación del número de Rango que el grupo recibirá al superar el Piso 100 según el desempeño actual. No es definitiva. Pero es la primera vez que el Sistema comparte esta proyección. El grupo puede trabajar para mejorarla en los pisos que siguen. El Piso 76 no tiene Prueba — es un piso de análisis y preparación para el segundo bloque del Olimpo.</p>
+</div>
+
+<!-- ═══════ SEGUNDO OLIMPO 77-89 ═══════ -->
+<div class="h1 ol">⚡ El Segundo Bloque del Olimpo — Pisos 77 al 89</div>
+
+<div class="read-aloud ol">
+<span class="label">📖 Narración de entrada al segundo bloque del Olimpo</span>
+El primer bloque del Olimpo — Pisos 1 al 12 — era el escaparate. El Coliseo, los jardines de Afrodita, las forjas de Hefesto, el cielo de Zeus. Todo diseñado para que los Jugadores nuevos entendieran quién gobernaba la Torre y por qué.<br><br>
+Este bloque es diferente. Los Pisos 77 al 89 son el Olimpo real — no el escaparate sino la maquinaria. Los conflictos que en el primer bloque eran tensiones políticas discretas son aquí fracturas abiertas. Zeus lleva décadas siendo cuestionado. Hefesto lleva décadas construyendo algo que Zeus no sabe que está casi terminado. Y el grupo, que viene del Piso 1 donde vio los símbolos en la sala subterránea del Coliseo, del Piso 11 donde cerró o dejó abierta una grieta de PA, y de todos los bloques intermedios donde el patrón de Caos Insensato se volvió más claro — este grupo sabe cosas sobre el Olimpo que el propio Olimpo no sabe todavía.
+</div>
+
+<div class="piso-header ph-ol">
+<div class="piso-num pn-ol">77</div>
+<div class="piso-meta">
+<div class="piso-name">⚡ El Monte Olimpo Superior — La Sede Real del Olimpo</div>
+<div class="piso-sub">El Monte Olimpo que no es réplica · La concentración de poder más alta del bloque · Zeus en su forma más directa</div>
+<div class="piso-tags"><span class="tag ta">Olimpo</span><span class="tag td">Política · Confrontación narrativa</span></div>
+</div>
+</div>
+
+<div class="read-aloud ol">
+<span class="label">📖 Narración de llegada al Piso 77</span>
+El Monte Olimpo del Piso 10 era grande. Este es otra cosa.<br><br>
+El Monte Olimpo Superior no tiene el aspecto de un edificio en una montaña ni de una montaña que es un edificio. Es la convergencia de tanto PA concentrado durante tanto tiempo que el espacio mismo alrededor del monte tiene una calidad diferente — más denso, más cargado, con la sensación de que cada decisión tomada aquí dentro tiene más peso que una decisión tomada en cualquier otro lugar de la Torre.<br><br>
+Zeus los recibe en la terraza exterior — no en el interior, que es una concesión hacia ellos aunque Zeus no lo presentaría de esa forma. Lleva puesta la misma toga que en el Piso 6. El mismo control visible. Pero el grupo que viene del Piso 6 puede notar algo diferente: hay una fractura en la compostura que en el Piso 6 no existía. Pequeña. Casi invisible. Pero Zeus raramente tiene fracturas visibles, y el grupo ya sabe reconocerlas.
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-ol">El Piso 77 — Zeus y la fractura del Olimpo</p>
+<p>La fractura de Zeus tiene una causa que el grupo puede haber anticipado: Hefesto terminó el sello. El mismo sello que empezó a forjar en el Piso 3 con el Adamantium que el grupo recuperó. Y Zeus lo descubrió. No el sello en sí — el hecho de que Hefesto lo completó sin consultarle. Que Hefesto hiciera algo sin consultarle es, para Zeus, la primera señal real de que el control que creía tener sobre el Olimpo tiene límites que no sabía que existían.</p>
+<p><strong>Lo que Zeus quiere del grupo:</strong> Información. Específicamente, quiere saber qué sabe Hefesto que él no sabe. Zeus no puede preguntarle directamente a Hefesto — su orgullo no lo permite después de la grieta del Piso 3. Pero el grupo fue intermediario entre ellos hace muchos pisos. Zeus lo recuerda.</p>
+<p><strong>La decisión del grupo:</strong> Compartir lo que saben de Hefesto (y de las semillas de Caos Insensato, si el grupo conecta la sala del Coliseo del Piso 1 con el sello de Hefesto) con Zeus — o no hacerlo. Ambas opciones tienen consecuencias en los pisos siguientes. Si comparten la información sobre Caos Insensato, Zeus guarda silencio durante un tiempo muy largo antes de responder. Y la respuesta que da no es la que el grupo esperaba.</p>
+</div>
+
+<div class="piso-header ph-ol">
+<div class="piso-num pn-ol">78–82</div>
+<div class="piso-meta">
+<div class="piso-name">⚡ Los Pisos Internos del Olimpo — El Panteón en Crisis</div>
+<div class="piso-sub">Poseidón · Hades · Ares · Atenea · Afrodita en el Tramo Ranker</div>
+<div class="piso-tags"><span class="tag ta">Olimpo</span><span class="tag td">Cada piso un dios · Cada dios una fractura</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-ol">Pisos 78-82 — Los dioses olímpicos en su versión de Tramo Ranker</p>
+<p>Cada uno de los cinco pisos representa a uno de los grandes dioses olímpicos en su versión de Tramo Ranker — más poderosos, más complejos y más fracturados que sus contrapartes del bloque inicial:</p>
+<ul>
+<li><strong>Piso 78 — Poseidón:</strong> El segundo de los Tres Grandes del Olimpo. Canónico en la novela: Poseidón atacó a Zeus junto a Hades y Kim YuWon. En este piso pre-crisis, Poseidón todavía sirve al Olimpo — pero el Kit detecta una tensión entre él y Zeus que los Jugadores del Piso 7 (donde Poseidón mostró reticencia sobre la flecha de Zeus) pueden reconocer. Prueba: negociar el acceso a las profundidades del Océano Celestial donde el Cristal del Mar Divino tiene su forma más pura.</li>
+<li><strong>Piso 79 — Hades:</strong> El tercero de los Tres Grandes. El más silencioso, el más peligroso. El grupo que pasó por el Piso 8 (donde el eco del Piso 6 mostraba la muerte sospechosa del Jugador) tiene con Hades una deuda narrativa pendiente. Aquí se resuelve — Hades les da la información que retuvieron en el Piso 8. La información implica directamente a Zeus. Prueba: recibir la información sin que Zeus lo sepa a través de sus canales de espionaje.</li>
+<li><strong>Piso 80 — Ares:</strong> El dios de la guerra en su versión de Tramo Ranker: más lúcido que en el Piso 9, habiendo visto más guerras y habiendo empezado a entender que no todas merecen ser libradas. El grupo que resolvió la guerra del Piso 9 tiene crédito con Ares. Prueba: convencer a Ares de no participar en el conflicto que Zeus está preparando — sin decirle que Zeus lo está preparando.</li>
+<li><strong>Piso 81 — Atenea:</strong> La diosa de la sabiduría y la estrategia. La única diosa olímpica que sabe tanto como Zeus sobre las semillas de Caos Insensato — y que lleva tiempo esperando que alguien llegue con suficiente información para que la conversación sea posible. Si el grupo tiene más de cuatro piezas del patrón de Caos Insensato, Atenea los recibe con algo que se acerca a la urgencia en una cara diseñada para la serenidad: <em>"Llevaba décadas esperando esto."</em></li>
+<li><strong>Piso 82 — Afrodita:</strong> La deuda del Piso 4. Si el grupo satisfizo a las cuatro facciones del Banquete de las Deudas, Afrodita tiene un favor pendiente. Lo cumple aquí — le da al grupo una pieza de información sobre Zeus que nadie más comparte: la primera vez que el Rayo de Zeus falló (la semilla del Piso 84, que todavía no ocurrió en la narrativa pero que Afrodita anticipa porque lleva observando los patrones de PA de Zeus desde hace más tiempo que cualquier otro dios del Olimpo).</li>
+</ul>
+</div>
+
+<div class="piso-header ph-key-ol">
+<div class="piso-num pn-ol">83</div>
+<div class="piso-meta">
+<div class="piso-name">⚡ Las Forjas de Hefesto Superior — El Sello que Cambia Todo</div>
+<div class="piso-sub">Hefesto revela lo que construyó · Lo que el sello sella · Y por qué lo construyó sin decírselo a Zeus</div>
+<div class="piso-tags"><span class="tag ta">Olimpo · Hefesto</span><span class="tag tc">PISO NARRATIVO CENTRAL</span></div>
+</div>
+</div>
+
+<div class="read-aloud ol">
+<span class="label">📖 Narración de llegada al Piso 83 — La Revelación de Hefesto</span>
+Las forjas del Piso 83 no son las forjas del Piso 3. Son el doble de grandes, con el doble de calor, y con una diferencia fundamental: en el centro de la forja principal, suspendido en el aire por campos de PA de Hefesto, hay un objeto.<br><br>
+Es el sello. Terminado. No un sello decorativo — un dispositivo de PA del grosor de un libro de texto, con inscripciones en un idioma que el Kit, al analizarlo, muestra brevemente: <em>"Idioma: anterior a la Torre."</em> El mismo idioma del obelisco del Piso 14, del libro del Piso 40, del monolito del Piso 70.<br><br>
+Hefesto levanta la vista de sus herramientas. Al ver al grupo, hace algo que no hizo en el Piso 3 ni en el Piso 41: baja las herramientas. <em>"Habéis llegado en el momento correcto,"</em> dice. <em>"Lo sé porque el sello os reconoce. Lleva meses sin reaccionar a nadie. Cuando vosotros entrasteis por la puerta, vibró."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-ol">El Piso 83 — La Gran Revelación del Sello</p>
+<p><strong>Lo que Hefesto revela:</strong> El sello no es un cierre para la sala subterránea del Coliseo del Piso 1. Es un cierre para algo que está debajo de la sala subterránea — algo que existía en ese punto antes de que el Coliseo fuera construido, antes de que la Torre fuera construida. Algo que el material no catalogado del Piso 1 señalaba como marca de presencia.</p>
+<p><strong>Por qué no se lo dijo a Zeus:</strong> <em>"Porque Zeus lo habría usado."</em> Pausa. <em>"No como arma. Como palanca política. Y esto no es un instrumento político. Es una cerradura para algo que lleva aquí desde antes de que ninguno de nosotros existiera. Si se abre, la Torre lo siente."</em></p>
+<p><strong>Lo que el sello necesita:</strong> El sello está terminado pero no puede activarse solo. Necesita PA de una combinación específica de Atributos — no de cualquier Jugador, sino de Jugadores que hayan estado en contacto con el material no catalogado en distintos puntos de la Torre. El grupo. Cada miembro que tocó el material — la raíz del Océano de Leche, el obelisco de Egipto, el medallón del bosque de los Elfos Oscuros, la cámara del Piso 36 — tiene PA residual de ese contacto. El sello los reconoció porque ese PA residual es exactamente lo que necesita para activarse.</p>
+<p><strong>La decisión más importante de la campaña:</strong> El grupo debe decidir si activa el sello de Hefesto. Las consecuencias:
+<ul>
+<li><strong>Activarlo ahora:</strong> El punto de presencia de Caos Insensato bajo el Coliseo del Piso 1 queda sellado permanentemente. Caos Insensato pierde un anclaje en la Torre — el primero que pierde. Pero activarlo alerta a Caos Insensato de que alguien lo encontró. El resto del ascenso será diferente.</li>
+<li><strong>Guardarlo para el Piso 100:</strong> Llegar al Techo con el sello activo en el inventario del grupo. En el Piso 100, el Reflejo Final tendrá una segunda sombra detrás — y ese sello puede ser lo que decide el resultado.</li>
+<li><strong>No activarlo y dejarlo con Hefesto:</strong> Hefesto continúa siendo el guardián. Pero si el grupo no lo activa, Hefesto les pregunta: <em>"¿Entonces para qué lo buscabais?"</em> Y la respuesta que den define la calificación del piso.</li>
+</ul></p>
+</div>
+
+<div class="piso-header ph-ol">
+<div class="piso-num pn-ol">84–89</div>
+<div class="piso-meta">
+<div class="piso-name">⚡ El Olimpo en el Límite — Los Pisos Finales del Bloque</div>
+<div class="piso-sub">La fractura Zeus-Hefesto llega a su punto máximo · La semilla del Piso 84 · El cierre del bloque más largo</div>
+<div class="piso-tags"><span class="tag ta">Olimpo</span><span class="tag td">Resolución narrativa · Consecuencias</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-ol">Pisos 84-89 — El Olimpo que el grupo deja</p>
+<p><strong>Piso 84 — La Semilla que se activa:</strong> El Rayo de Zeus falla por primera vez. No delante del grupo — delante de todos los Rankers del Monte Olimpo Superior durante una demostración. Zeus lo achaca a una interferencia de PA. Pero el grupo sabe que no es eso. El Kit, si el grupo tiene el fragmento del Archivo de Thoth con el texto sobre "el primer visitante", muestra durante dos segundos una lectura: <em>"Interferencia de PA: origen coincide con patrón de firma anterior a la Torre."</em> Cuatro segundos. Desaparece. Esta es la semilla del Piso 84 activándose: Caos Insensato interfiriendo directamente con el PA de Zeus por primera vez de forma detectable.</p>
+<p><strong>Pisos 85-86 — Las consecuencias de la decisión del Piso 83:</strong> Si el grupo activó el sello de Hefesto, el Monte Olimpo Superior registra un temblor de PA de 3 segundos que los Administradores catalogan como "anomalía menor". Los Rankers del Olimpo no lo entienden. Zeus lo siente y mira en dirección al Coliseo del Piso 1 — pero el Piso 1 está a décadas-piso de distancia. No puede confirmarlo. Si el grupo guardó el sello, esos dos pisos transcurren sin el temblor — pero Caos Insensato, que detectó que el sello existe aunque no esté activado, empieza a buscar la forma de interferir con él.</p>
+<p><strong>Pisos 87-88 — La fractura pública:</strong> La confrontación entre Zeus y Hefesto que el grupo catalalizó desde el Piso 3 llega finalmente a ser pública en el Piso 87. No es un combate — es una declaración pública de Hefesto: <em>"El Olimpo que construimos y el Olimpo que existe no son lo mismo."</em> Zeus no responde en el momento. Los demás dioses olímpicos eligen bando en silencio durante las siguientes horas. El grupo puede influir en el resultado si tiene suficiente Reputación acumulada con ambas figuras.</p>
+<p><strong>Piso 89 — La despedida del Olimpo:</strong> El funcionario que los encontró en el Piso 12 — el mismo, reconocible — los espera en la frontera sur del bloque. Sin tablilla, sin lista de nombres. Solo él, con la expresión de alguien que ha procesado que el mundo en el que trabajó durante décadas está cambiando de forma que no anticipó. <em>"El Olimpo os ha observado durante toda vuestra ascensión,"</em> dice. <em>"Erais una inversión. Ahora no estoy seguro de qué sois."</em> Una pausa. <em>"Pero el Olimpo os reconoce como Rankers antes de que el Piso 99 lo haga oficialmente. Eso no ocurre a menudo."</em></p>
+</div>
+
+<!-- ═══════ FRONTERA 90 ═══════ -->
+<div class="piso-header ph-neutro">
+<div class="piso-num pn-n">90</div>
+<div class="piso-meta">
+<div class="piso-name">⬜ La Última Frontera Neutral — El Piso del Umbral Final</div>
+<div class="piso-sub">Entre el segundo Olimpo y la Tierra de Nadie · El último piso con reglas reconocibles</div>
+<div class="piso-tags"><span class="tag td">Neutral</span><span class="tag td">Último descanso antes del final</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-tier">El Piso 90 — El Último Umbral</p>
+<p>Un piso de pradera llana. Sin edificios visibles salvo uno: la posada más pequeña del bloque, con capacidad exacta para el grupo. El posadero es una mujer anciana que lleva aquí más tiempo del que cualquier registro recuerda. No pregunta nada, no ofrece información, no tiene mercancía. Solo sirve una comida — la misma para todos, sin opciones — y tiene camas suficientemente cómodas para que el grupo descanse.</p>
+<p>En la mesa de la posada hay un único papel: una lista de todos los grupos que pasaron por esta posada en la historia registrada del piso. La mayoría son nombres sin contexto. Algunos el grupo puede reconocer — algunos PNJs que mencionaron en los primeros pisos del bloque. Y al final de la lista, el espacio en blanco donde el grupo añade su nombre. La posada guarda la lista. El Sistema no la registra. Es solo para quien venga después.</p>
+<p><strong>La Prueba del Piso 90:</strong> Añadir el nombre del grupo a la lista — y escribir junto al nombre una sola frase. Lo que escriban queda permanentemente en este piso. El DM pregunta al grupo. Lo que dicen es lo que queda.</p>
+</div>
+
+<!-- ═══════ TIERRA DE NADIE 91-99 ═══════ -->
+<div class="h1 tier">⬛ Tierra de Nadie — Pisos 91 al 99</div>
+
+<div class="read-aloud tier">
+<span class="label">📖 Narración de entrada a la Tierra de Nadie</span>
+La Tierra de Nadie no tiene un cartel de bienvenida. No tiene un funcionario que registre la llegada. No tiene edificios cuya arquitectura diga a qué cultura pertenece. No hay cultura — solo el territorio que la Torre generó y que ningún gremio pudo o quiso reclamar.<br><br>
+El Kit de Jugador notifica algo que nunca notificó antes: <em>"Aviso: los nueve pisos siguientes tienen propiedades físicas inconsistentes entre sí y con los pisos anteriores de la Torre. El Sistema registra el contenido de estos pisos como 'no establecido'. Proceded con precaución."</em><br><br>
+No establecido. El Sistema, que tiene registro de todo lo que existe en la Torre desde su creación, no tiene registro completo de lo que hay en estos nueve pisos. Y el grupo, que lleva 90 pisos acumulando información sobre algo que existe en la Torre antes de que la Torre existiera, está a punto de encontrar el lugar donde esa cosa dejó su huella más clara.
+</div>
+
+<div class="piso-header ph-tier">
+<div class="piso-num pn-tier">91</div>
+<div class="piso-meta">
+<div class="piso-name">⬛ Nibelung — El Reino que Duerme sobre algo que no debería dormir</div>
+<div class="piso-sub">Canónico: Nibelung en el Piso 91 · Ubbo-Sathla durmiendo bajo sus cimientos · Siegfried como señor</div>
+<div class="piso-tags"><span class="tag tier">Tierra de Nadie</span><span class="tag tc">PISO CANÓNICO CRÍTICO</span></div>
+</div>
+</div>
+
+<div class="read-aloud tier">
+<span class="label">📖 Narración de llegada al Piso 91 — Nibelung</span>
+Canónico. Nibelung es una nación de miles de años de historia donde humanos y Enanos viven juntos. El exterior de la ciudad está cubierto de niebla durante la mitad del año. Es un Gran Gremio — no tan grande como Asgard u Olimpo, pero representativo de lo mejor de la Torre. Gobernado por Siegfried.<br><br>
+Y bajo sus cimientos — bajo miles de años de construcción y vida — algo que llegó de fuera de la Torre duerme. El Kit, al detectarlo, muestra: <em>"Entidad de origen exterior detectada: nivel de PA incalculable. Estado: latente."</em><br><br>
+Es Ubbo-Sathla. Un Dios Exterior. Dormido. Desde antes de que Nibelung existiera. Desde antes de que la Torre existiera en su forma actual.
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-tier">El Piso 91 — Nibelung y Ubbo-Sathla</p>
+<p><strong>Canónico:</strong> Nibelung tiene un oscuro secreto — fue construido sobre Ubbo-Sathla, una entidad del Vacío Exterior que duerme bajo sus cimientos. Siegfried lo sabe. Los líderes de Nibelung de cada generación lo saben. Nadie más lo sabe porque si se supiera, Nibelung colapsaría políticamente antes de que el Dios Exterior despertara.</p>
+<p><strong>Siegfried:</strong> El señor de Nibelung y colega de regresión de Kim YuWon. Un guerrero de extraordinaria habilidad que carga con el peso de saber que su reino duerme sobre una bomba. La información que Hela compartió en el Piso 67 — si el grupo fue allí — puede incluir una referencia a Siegfried como "el que guarda la mayor mentira de la Torre".</p>
+<p><strong>La Prueba del Piso 91:</strong> El grupo debe decidir qué hace con lo que sabe. Tres opciones:
+<ul>
+<li>Reportarlo a los Administradores: Los Administradores ya lo saben. El Sistema lo tiene registrado como "anomalía de PA de categoría no clasificable — monitoreo pasivo". Su respuesta al reporte del grupo es lo más cercano a la incomodidad que un Administrador puede mostrar.</li>
+<li>Hablar con Siegfried directamente: Siegfried lleva siglos esperando que alguien más lo descubra para poder compartir la carga. La conversación que tienen es una de las más importantes de la Tierra de Nadie.</li>
+<li>No hacer nada: La Tierra de Nadie no exige acción. El grupo puede pasar por Nibelung sin tocar el tema. La calificación es Suficiente pero el DM toma nota — en el Piso 100, Ubbo-Sathla tendrá una relación con lo que el grupo decide aquí.</li>
+</ul></p>
+</div>
+
+<div class="piso-header ph-tier">
+<div class="piso-num pn-tier">92–98</div>
+<div class="piso-meta">
+<div class="piso-name">⬛ Los Siete Pisos sin Nombre — La Tierra que la Torre no Registra</div>
+<div class="piso-sub">Cada piso con su anomalía · Caos Insensato cada vez más visible · El grupo entiende el patrón completo</div>
+<div class="piso-tags"><span class="tag tier">Tierra de Nadie</span><span class="tag td">Anomalías · Revelación progresiva</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-tier">Pisos 92-98 — La revelación progresiva</p>
+<p>Los siete pisos de la Tierra de Nadie que el Sistema no registra completamente funcionan como el tramo final del misterio de Caos Insensato. En cada piso, el grupo encuentra una anomalía diferente — y cada anomalía conecta con algo que encontraron antes:</p>
+<ul>
+<li><strong>Piso 92:</strong> Un piso de tiempo inconsistente — algunos sectores están "adelantados" décadas respecto a otros. En el sector más adelantado, hay ruinas de algo que todavía no existe en el presente de la Torre. INT CD 18 para reconocer la arquitectura: es la Torre después de la Gran Guerra Exterior. El futuro que Kim YuWon vio y que vino a cambiar.</li>
+<li><strong>Piso 93:</strong> Un piso completamente vacío. Sin criaturas, sin habitantes, sin PA ambiental. Solo tierra y silencio. El Kit muestra una sola línea: <em>"PA ambiental: 0. Causa: absorción activa por entidad no registrada."</em> La entidad que absorbe el PA del piso no es visible. Pero si el grupo tiene el sello de Hefesto activo en su inventario, el sello reacciona — vibra con la misma firma que la sala subterránea del Coliseo del Piso 1.</li>
+<li><strong>Piso 94:</strong> Un piso de espejo — todo en él es una copia inversa de otro piso de la Torre. El DM elige cuál según el historial del grupo: el piso más significativo de su campaña, pero todo al revés. Las decisiones que tomaron allí están representadas aquí con resultados diferentes.</li>
+<li><strong>Piso 95 — La Administradora del Umbral:</strong> El único piso de toda la Torre administrado por una mujer. Una Administradora diferente a todas las anteriores — su neutralidad tiene una textura emocional muy sutil. El grupo que prestó atención a los Administradores lo notará. Le hace al grupo la única pregunta que ningún Administrador hizo antes: <em>"¿Por qué seguís subiendo?"</em> No es una evaluación. Es una pregunta genuina. Si la respuesta satisface a la Administradora, comparte algo que ningún Administrador comparte jamás: una opinión personal sobre el Piso 100.</li>
+<li><strong>Pisos 96-97:</strong> Los dos pisos donde el patrón de Caos Insensato es finalmente legible de forma completa para el grupo. Si tienen el medallón del Piso 36 (el decodificador) y suficientes semillas documentadas, los dos pisos juntos les muestran el mapa completo: todos los puntos donde Caos Insensato tocó la Torre, conectados por el patrón de la firma del primer visitante. El grupo ve por primera vez la escala de lo que ha estado ocurriendo desde el Piso 1 del Tutorial.</li>
+<li><strong>Piso 98:</strong> El penúltimo piso antes del 99. Un piso de llanura blanca. En el centro, sentado, hay alguien que el grupo reconoce de la campaña — una figura que importó, que ya no está, que regresa aquí. El DM diseña esta escena como el momento de relación de personaje más importante de la campaña. Sin tiradas. Solo la conversación.</li>
+</ul>
+</div>
+
+<div class="piso-header ph-tier">
+<div class="piso-num pn-tier">99</div>
+<div class="piso-meta">
+<div class="piso-name">⬛ El Piso Noventa y Nueve — El Más Mortífero Antes del Techo</div>
+<div class="piso-sub">La Prueba que distingue Rankers de todo lo demás · El Vacío y el Sistema simultáneos · El grupo demuestra quiénes son</div>
+<div class="piso-tags"><span class="tag tier">Tierra de Nadie</span><span class="tag tc">PRUEBA MÁXIMA DEL TRAMO RANKER</span></div>
+</div>
+</div>
+
+<div class="read-aloud tier">
+<span class="label">📖 Narración de llegada al Piso 99</span>
+El Piso 99 tiene una estructura única en toda la Torre. No es un mundo de un gremio ni un mundo de una facción. Es el resultado de que el Olimpo, el Reino Celestial, los Devas y el Cielo intentaron al mismo tiempo reclamar este territorio — y que ninguno lo logró completamente. El resultado es un piso donde rascacielos de PA olímpico coexisten con templos celestiales y bosques de meditación de los Devas en un espacio que debería ser demasiado pequeño para todo eso pero que de alguna forma funciona.<br><br>
+Y al fondo, visible desde cualquier punto del piso aunque la distancia no lo haría lógicamente posible, la Prueba: tres sellos de PA — los Tres Sellos del Sistema — que el grupo debe defender mientras el Vacío Exterior intenta romperlos.<br><br>
+El Kit notifica: <em>"Piso 99 activo. Esta Prueba distingue entre Rankers ordinarios y quienes merecen superar el Techo. El Sistema os ha observado durante noventa y nueve pisos. Esta es su evaluación final de vosotros. No hay segunda oportunidad."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-tier">La Prueba del Piso 99 — "Los Tres Sellos"</p>
+<p>La Prueba más difícil de toda la Torre antes del Piso 100. Diez rondas de defensa simultánea de tres Sellos de PA mientras oleadas crecientes de entidades del Vacío Exterior atacan desde los tres sectores del piso.</p>
+<p><strong>Los Tres Sellos:</strong> Si el grupo tiene objetos de los pisos clave (fragmentos del material no catalogado, el sello de Hefesto, el medallón del Piso 36), cada objeto puede reforzar uno de los tres Sellos de forma permanente — reduciendo la presión de las oleadas en ese sector. El grupo que llega al Piso 99 con todos los objetos clave puede convertir esta Prueba de "casi imposible" a "muy difícil pero superable".</p>
+<p><strong>La escalada de las oleadas:</strong> Rondas 1-3: entidades menores del Vacío (CA 14-16, PG 60-80, daño de Caos 2d8+4). Rondas 4-6: entidades intermedias (CA 18-19, PG 150-180, daño de Caos 3d10+6, pueden dañar PA directamente). Rondas 7-9: entidades de nivel 3 de presencia del Vacío (CA 20-21, PG 280, daño de Caos 4d12+8, inmunes a daño físico no infundido con PA). Ronda 10: una entidad sin clasificación — el Sistema muestra "nivel: no establecido" — que ataca el Sello central directamente. Si los otros dos Sellos están en pie, el central puede aguantar la ronda. Si alguno cayó, el central colapsa en la ronda 10.</p>
+<p><strong>Si el Arte Marcial de los Cinco Puntos está al 60%+ de aprendizaje:</strong> En la Ronda 10, ese personaje puede usar La Convergencia contra la entidad sin clasificación — el único ataque del grupo que puede dañarla directamente. Si lo hace, el daño es real y la entidad retrocede. No muere — retrocede. Pero la Prueba pasa.</p>
+<p><strong>Calificación:</strong> Aguantar 5 rondas = Suficiente (los tres Sellos aguantan pero el Sistema registra "marginal"). Aguantar 8 rondas = Notable. Las 10 rondas con los tres Sellos en pie = Excelente. Las 10 rondas con los tres Sellos reforzados permanentemente = Mítico — y el Piso 99 queda inscrito en los registros de los Administradores como "Sello de Protección Permanente", cambiando la narrativa de la Gran Guerra Exterior si ocurre en esta campaña.</p>
+</div>
+
+<!-- ═══════ PISO 100 ═══════ -->
+<div class="piso-header ph-fin">
+<div class="piso-num pn-fin">100</div>
+<div class="piso-meta">
+<div class="piso-name">🌑 El Techo — El Espejo de la Torre</div>
+<div class="piso-sub">El último piso · La Torre os evalúa por última vez · La segunda sombra detrás del Reflejo Final</div>
+<div class="piso-tags"><span class="tag fin" style="background:#26215C;color:#AFA9EC">El Techo</span><span class="tag tc">PRUEBA FINAL</span><span class="tag td">Divinidad desbloqueada</span></div>
+</div>
+</div>
+
+<div class="read-aloud fin">
+<span class="label">📖 Narración de llegada al Piso 100 — El Techo</span>
+No es un mundo. No tiene geografía ni arquitectura ni clima. Es un espacio que responde a quien está en él — sus paredes, su suelo, su altura visible cambian según la historia de cada personaje. El grupo verá el mismo espacio de formas ligeramente diferentes que ninguna descripción puede capturar del todo porque no existe una sola versión del Techo.<br><br>
+Lo que sí es igual para todos: en el centro del espacio, el Reflejo Final.<br><br>
+Y detrás del Reflejo Final — donde en la primera Torre no había nada — hay una sombra. No la sombra del Reflejo. Una sombra separada, que tiene su propio contorno, que se mueve de forma independiente y que tiene el contorno específico de algo que ha estado esperando aquí durante mucho tiempo.<br><br>
+El Kit de Jugador muestra una sola línea que desaparece en dos segundos: <em>"Presencia detectada: anterior a la Torre. Nombre: [carácter no traducible]."</em><br><br>
+El carácter es el mismo que el anciano Dragón del Piso 40 pronunció en voz alta y que el Kit no pudo traducir entonces.<br><br>
+Ahora el grupo sabe cómo se llama.
+</div>
+
+<div class="rule-box">
+<p class="rb-title rb-fin" style="color:#534AB7">La Prueba del Piso 100 — "El Último Testigo y la Segunda Sombra"</p>
+<p>La Prueba del Piso 100 tiene dos partes inseparables en esta Torre:</p>
+<p><strong>Parte I — El Último Testigo (idéntico al diseño del Capítulo V de la Guía del DM):</strong> Cinco escenas del historial de campaña. Sin tiradas. Sin CD. Solo honestidad. El Reflejo Final evalúa si el grupo actúa de forma consistente con quiénes demostraron ser durante los 100 pisos. Calificación: DIV 1 a DIV 5 según la coherencia del grupo.</p>
+<p><strong>Parte II — La Segunda Sombra:</strong> Esta parte no existe en otras Torres. Solo existe aquí porque este grupo reunió suficientes piezas del patrón de Caos Insensato para hacer posible este encuentro. La segunda sombra es una manifestación de Caos Insensato — no su forma real, sino el eco de su presencia acumulada en todos los puntos donde tocó la Torre.</p>
+<p>No ataca. No habla. Simplemente está presente. Lo que hace depende de lo que el grupo haya traído:</p>
+<ul>
+<li>Si el grupo activó el sello de Hefesto en el Piso 83: la sombra tiene un hueco donde debería estar su anclaje del Piso 1. Lo nota. Por primera vez en esta campaña, Caos Insensato reacciona a algo que el grupo hizo — y la reacción es contenida, no violenta. El grupo puede ver que la sombra que tienen delante no es omnipotente. Es poderosa y antigua, pero tiene puntos ciegos.</li>
+<li>Si el grupo tiene el sello de Hefesto sin activar: puede activarlo aquí. El efecto es más poderoso que en el Piso 83 — el Techo amplifica el PA. La sombra retrocede ante el sello activado en el punto de máximo poder de la Torre. No desaparece. Pero retrocede.</li>
+<li>Si el Arte Marcial de los Cinco Puntos está al 100%: ese personaje puede atacar directamente el núcleo de la segunda sombra. No para destruirla — para dañarla de forma que Caos Insensato no pueda ignorar. El mensaje que eso envía hacia el Vacío Exterior es más importante que el daño mismo.</li>
+</ul>
+<p><strong>La revelación final:</strong> Cuando la Prueba del Último Testigo termina y la segunda sombra retrocede o es dañada, el Techo muestra al grupo el patrón completo de Caos Insensato en su Torre — todos los puntos que tocó, todos los conflictos que manipuló, el Ragnarok, la guerra entre Devas y Asuras, la corrupción del Jade Emperador, la muerte del Ranker del Piso 34. Visto en conjunto, el grupo entiende que no fueron Jugadores escalando una Torre. Fueron, sin saberlo, los primeros en cartografiar la presencia de algo que llevaba siglos en la Torre antes de que ninguno de ellos naciera.</p>
+<p><strong>La Divinidad:</strong> DIV 1-5 según la calificación del Último Testigo. Si el grupo también confrontó la segunda sombra de forma efectiva, el Sistema añade un modificador: DIV+1. La Torre nunca registró un grupo que hiciera ambas cosas. El Administrador del Piso 100 — si aparece — muestra por primera vez en toda la campaña una expresión que ningún Administrador mostró antes: sorpresa genuina.</p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎲 El epílogo — Lo que viene después del Techo</p>
+<p>El grupo superó el Piso 100. Son Rankers. La Divinidad se desbloquea. Y saben algo que nadie más en la Torre sabe — el nombre de Caos Insensato en el idioma anterior a la Torre, el mapa de sus puntos de influencia, la evidencia de que lleva en la Torre desde antes de que existiera.</p>
+<p>Lo que hagan con esa información es la campaña que viene después de esta. La Torre no termina en el Piso 100. Los Rankers que superan el Techo entran al mundo de la política de Alto Ranker, de los Gremios Supremos en guerra fría, de la Gran Guerra Exterior que se acerca.</p>
+<p>Y en algún punto de ese futuro narrativo, los cuervos de Odin llevan a Valhalla una memoria que Odin lleva semanas sin poder ubicar temporalmente. La memoria muestra a un grupo de Rankers en el Techo, frente a una segunda sombra, tomando una decisión que cambia algo. Odin la mira durante mucho tiempo. Luego cierra los ojos y dice una sola cosa en voz alta, sin que nadie en la sala lo escuche: <em>"Entonces sí había alguien que pudiera hacerlo."</em></p>
+</div>
+
+<p class="fn">Torre II · Pisos 56-100 completados. La Torre Completa está narrada: Tutorial + 100 pisos canónicos basados en Leveling with the Gods, adaptados a D&D 2024, con Caos Insensato como hilo invisible que solo se revela en el Piso 100.</p>
+</div>

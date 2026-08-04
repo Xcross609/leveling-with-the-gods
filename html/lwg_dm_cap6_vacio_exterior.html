@@ -1,0 +1,208 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#534AB7;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#534AB7;border-bottom:1px solid #EEEDFE;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#26215C}.ch-num,.orn{color:#CECBF6}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#534AB7}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#CECBF6}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #534AB7;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* niveles de presencia */
+.presencia-list{display:flex;flex-direction:column;gap:7px;margin:.8rem 0}
+.presencia-item{display:flex;gap:.8rem;padding:.65rem .9rem;border-radius:var(--border-radius-lg);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);align-items:flex-start}
+.presencia-icon{font-size:18px;flex-shrink:0;margin-top:.1rem}
+.presencia-title{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.2rem}
+.presencia-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.55}
+
+/* corrupcion track */
+.corrupcion-section{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem;margin:1rem 0;border:.5px solid var(--color-border-tertiary)}
+.corrupcion-bar{display:flex;height:28px;border-radius:6px;overflow:hidden;margin:.6rem 0}
+.corrupcion-seg{flex:1;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#fff}
+.corrupcion-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-tertiary);padding:0 2px}
+
+/* dios exterior cards */
+.dios-card{border-radius:var(--border-radius-lg);overflow:hidden;border:1px solid #26215C;margin:1rem 0}
+.dios-header{padding:.7rem 1rem;background:#1a1535;display:flex;align-items:center;gap:.8rem}
+.dios-icon{font-size:22px}
+.dios-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#CECBF6}
+.dios-sub{font-size:11.5px;font-style:italic;color:#AFA9EC}
+.dios-body{padding:.8rem 1rem;background:var(--color-background-primary)}
+.dios-trait{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.4rem}
+.dios-trait strong{color:var(--color-text-primary);font-style:italic}
+
+/* escala de poder */
+.escala-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin:.8rem 0}
+.escala-card{border-radius:var(--border-radius-md);padding:.6rem .8rem;border:.5px solid var(--color-border-tertiary);text-align:center}
+.escala-name{font-family:'Cinzel',serif;font-size:11px;font-weight:700;margin-bottom:.2rem}
+.escala-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.4}
+
+/* arco de guerra */
+.evento-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:.8rem 0}
+.evento-card{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.6rem .8rem;background:var(--color-background-primary)}
+.evento-num{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#534AB7;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.evento-num{color:#CECBF6}}
+.evento-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#EEEDFE;color:#3C3489;padding:5px 8px;text-align:left;border-bottom:1px solid #AFA9EC}
+@media(prefers-color-scheme:dark){.tbl th{background:#26215C;color:#CECBF6;border-bottom-color:#534AB7}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Guía del Dungeon Master · Libro II</p>
+<p class="ch-num">Capítulo VI</p>
+<div class="ch-title">El Vacío Exterior</div>
+<p class="ch-sub">Amenazas cósmicas, los Dioses Exteriores y la Gran Guerra Exterior como arco de campaña</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"Había muchos seres dentro de la Torre que se llamaban a sí mismos dioses. Los Tres Grandes del Olimpo. Odín y Thor de Asgard. Los Tres Tesoros Preciosos. Todos mostraban habilidades dignas de ese título. Sin embargo, ninguno de ellos podía ser llamado verdaderamente un dios. Los Dioses Exteriores eran 'Dioses' en el sentido más estricto."<br><br>— Archivo del Vacío, fragmento recuperado</p>
+
+<!-- I. NATURALEZA -->
+<div class="h1">I. Qué son los Dioses Exteriores</div>
+<div class="prose">
+<p>Más allá del Muro del Mundo —la frontera negra, impenetrable y sin techo que marca el límite final de la Torre— existe el Vacío Exterior. No es un piso 101. No es un lugar que se visite mediante ascenso normal. Es la ausencia de la estructura ordenada que la Torre representa, y en esa ausencia habitan los Dioses Exteriores: entidades de poder tan vasto que ni siquiera los Tres Grandes del Olimpo, ni Odín, ni los Tres Tesoros Preciosos merecen el nombre de "dios" en su presencia.</p>
+<p>Los Dioses Exteriores no usan Poder Árcano. Usan <strong>Energía Exterior</strong> — una fuerza completamente distinta, que no obedece las reglas del Sistema de la Torre porque nunca formó parte de él. Esto tiene una consecuencia mecánica fundamental: las resistencias, inmunidades y defensas diseñadas contra el PA convencional no funcionan, o funcionan de forma impredecible, contra los efectos del Vacío.</p>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Principio de diseño — Indiferencia, no malicia</p>
+<p>Los Dioses Exteriores no son villanos en el sentido narrativo tradicional. No odian a la Torre, no desean conquistarla por ambición, no tienen un plan maestro comprensible para una mente mortal. Son <strong>omnipotentes e indiferentes</strong>: la Torre y todo lo que contiene les resulta, en la mayoría de los casos, irrelevante. Cuando actúan contra ella, no es por malicia — es como un pie aplastando un hormiguero sin notar que existe. Esta indiferencia es mucho más aterradora narrativamente que cualquier villano con motivación clara, y el DM debería preservarla a toda costa: nunca hagas que un Dios Exterior explique sus razones.</p>
+</div>
+
+<!-- II. NIVELES DE PRESENCIA -->
+<div class="h1">II. Niveles de Presencia del Vacío en una Campaña</div>
+<div class="prose"><p>El Manual del Jugador (Capítulo I) ya advirtió que el Vacío no debe usarse como encuentro directo en campañas por debajo del Tramo Cumbre. Este apartado da al DM una escala progresiva de cuatro niveles para introducir el Vacío de forma gradual, aumentando la tensión a lo largo de toda una campaña sin quemar la amenaza demasiado pronto.</p></div>
+
+<div class="presencia-list">
+<div class="presencia-item">
+<div class="presencia-icon">🌫️</div>
+<div><div class="presencia-title">Nivel 1 — Rumor y Vestigio</div><div class="presencia-desc">El Vacío se siente solo como historia: objetos extraños hallados en Pruebas (un fragmento de hueso que no pertenece a ninguna criatura catalogada), menciones temerosas de Rankers veteranos, registros de Administradores con entradas censuradas. Apropiado para los Tramos Tutorial y Ascendente.</div></div>
+</div>
+<div class="presencia-item">
+<div class="presencia-icon">👁️</div>
+<div><div class="presencia-title">Nivel 2 — Filtración</div><div class="presencia-desc">Pequeñas manifestaciones de Energía Exterior aparecen en pisos aislados: una grieta en el Kit de Jugador que muestra un mensaje corrupto, una criatura local mutada de forma imposible de explicar con biología normal. Nunca un encuentro directo con un Dios Exterior — solo su sombra. Apropiado para el Tramo Alto.</div></div>
+</div>
+<div class="presencia-item">
+<div class="presencia-icon">🌑</div>
+<div><div class="presencia-title">Nivel 3 — Incursión Menor</div><div class="presencia-desc">Una entidad de bajo rango del Vacío —no un Dios Exterior con nombre, sino algo de su séquito o creación— logra cruzar brevemente al interior de la Torre. Esto puede ser un encuentro real, pero extremadamente peligroso y con condición de "sobrevivir y sellar", nunca de "derrotar". Apropiado para el Tramo Ranker.</div></div>
+</div>
+<div class="presencia-item">
+<div class="presencia-icon">⚫</div>
+<div><div class="presencia-title">Nivel 4 — Encuentro Directo</div><div class="presencia-desc">Un Dios Exterior con nombre se manifiesta, o el grupo es arrastrado al Vacío mismo. Reservado exclusivamente para el Tramo Cumbre o para el clímax narrativo de una campaña completa. Nunca debería ser un combate ganable de forma convencional — ver Sección V.</div></div>
+</div>
+</div>
+
+<!-- III. CORRUPCION -->
+<div class="h1">III. Efectos de Corrupción del Vacío</div>
+<div class="prose"><p>El contacto prolongado o intenso con la Energía Exterior deja una marca. A diferencia de un veneno o una maldición convencional, la Corrupción del Vacío no se cura con magia normal — solo con tiempo, ritual específico, o intervención de un ser de naturaleza opuesta (como un Ángel Descendido o un Administrador).</p></div>
+
+<div class="corrupcion-section">
+<div class="corrupcion-bar">
+<div class="corrupcion-seg" style="background:#5A8A6B">Leve</div>
+<div class="corrupcion-seg" style="background:#854F0B">Moderada</div>
+<div class="corrupcion-seg" style="background:#993C1D">Grave</div>
+<div class="corrupcion-seg" style="background:#3C2A5C">Total</div>
+</div>
+<div class="corrupcion-labels"><span>1-3 puntos</span><span>4-6 puntos</span><span>7-9 puntos</span><span>10 puntos</span></div>
+</div>
+
+<table class="tbl"><thead><tr><th>Nivel</th><th>Efecto mecánico</th><th>Efecto narrativo</th></tr></thead><tbody>
+<tr><td><strong>Leve (1-3)</strong></td><td>Desventaja en una tirada de salvación de elección del DM, relacionada con la fuente de Corrupción</td><td>Pesadillas recurrentes, sensación de ser observado</td></tr>
+<tr><td><strong>Moderada (4-6)</strong></td><td>−1 a una estadística base mientras dure la Corrupción, recuperable con Purificación</td><td>Cambios físicos menores: venas oscurecidas, ojos que reflejan luz de forma anómala</td></tr>
+<tr><td><strong>Grave (7-9)</strong></td><td>El personaje no puede beneficiarse de descansos cortos. Resistencia mágica reducida a la mitad</td><td>El personaje empieza a "entender" fragmentos de un lenguaje que no debería comprender</td></tr>
+<tr><td><strong>Total (10)</strong></td><td>El personaje pasa a ser controlado por el DM como PNJ hasta que se complete un ritual de Purificación Mayor (evento de campaña)</td><td>Transformación física irreversible salvo intervención divina directa</td></tr>
+</tbody></table>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Ganancia y pérdida de Corrupción</p>
+<p><strong>Se gana Corrupción:</strong> al recibir daño de tipo Caos o de un ser con Energía Exterior (1 punto por impacto significativo), al pasar tiempo prolongado en una zona de Nivel 2 o superior de presencia del Vacío (1 punto por día completo), o al usar conscientemente un Atributo de PA de Caos (1 punto por uso de Habilidad de ese Atributo).</p>
+<p><strong>Se pierde Corrupción:</strong> mediante Purificación de un Portador (Manual del Jugador, Cap. V) que reduce 1 punto por uso, mediante un descanso largo en un Santuario reconocido por un Administrador (reduce 1 punto automáticamente), o mediante intervención narrativa de un Ángel Descendido o entidad de Luz pura.</p>
+</div>
+
+<!-- IV. LOS DIOSES EXTERIORES -->
+<div class="h1">IV. Catálogo de Referencia — Dioses Exteriores Canónicos</div>
+<div class="prose"><p>Estos son los Dioses Exteriores mencionados en los registros de la Torre. Ninguno debería usarse como encuentro de combate convencional. Sirven como referencia narrativa, como nombres que los PNJs pueden mencionar con temor, y como inspiración para crear amenazas equivalentes propias del DM.</p></div>
+
+<div class="dios-card">
+<div class="dios-header"><div class="dios-icon">🐙</div><div><div class="dios-name">Caos Insensato</div><div class="dios-sub">El más directamente vinculado a la destrucción de la Torre en los registros conocidos</div></div></div>
+<div class="dios-body">
+<div class="dios-trait"><strong>Naturaleza.</strong> Una entidad capaz de coordinar incursiones organizadas del Vacío contra la Torre. A diferencia de la mayoría de los Dioses Exteriores, parece tener algo parecido a una intención —aunque incomprensible para mentes mortales.</div>
+<div class="dios-trait"><strong>Uso narrativo.</strong> El nombre por excelencia que los Administradores advierten no pronunciar en voz alta. Ideal como amenaza de fondo durante una campaña completa: algo que se acerca, nunca visto directamente hasta el clímax.</div>
+</div>
+</div>
+
+<div class="dios-card">
+<div class="dios-header"><div class="dios-icon">🗿</div><div><div class="dios-name">Nyarlathotep</div><div class="dios-sub">El único conocido capaz de cruzar libremente entre el interior y el exterior de la Torre</div></div></div>
+<div class="dios-body">
+<div class="dios-trait"><strong>Naturaleza.</strong> A diferencia de otros Dioses Exteriores confinados al Vacío, esta entidad puede entrar y salir de la Torre a voluntad. Es quien forjó, en los registros conocidos, la imagen misma de la guerra entre Internos y Externos.</div>
+<div class="dios-trait"><strong>Uso narrativo.</strong> El único Dios Exterior que puede aparecer físicamente dentro de un piso sin que esto rompa la regla de confinamiento del Vacío. Ideal como antagonista recurrente de bajo perfil: aparece, observa, desaparece — nunca ataca directamente hasta que la campaña lo exige.</div>
+</div>
+</div>
+
+<div class="dios-card">
+<div class="dios-header"><div class="dios-icon">🌀</div><div><div class="dios-name">Shub-Niggurath / Ubbo-Sathla</div><div class="dios-sub">Entidades consideradas imbatibles por generaciones enteras de Rankers</div></div></div>
+<div class="dios-body">
+<div class="dios-trait"><strong>Naturaleza.</strong> Entidades de fertilidad y génesis corrompida — asociadas con la creación de innumerables criaturas menores del Vacío. Su poder es tan vasto que generaciones completas de Altos Rankers los consideraron, colectivamente, imposibles de vencer con el poder disponible en su tiempo.</div>
+<div class="dios-trait"><strong>Uso narrativo.</strong> Apropiados como el "Dios Exterior que originó la amenaza" de una campaña: su mera existencia es lo que da sentido a por qué el grupo necesita prepararse durante toda la partida para un enfrentamiento que puede no llegar a ocurrir en términos de combate directo.</div>
+</div>
+</div>
+
+<!-- V. ENCUENTRO DIRECTO -->
+<div class="h1">V. Cómo Gestionar un Encuentro Directo</div>
+<div class="prose"><p>Si una campaña llega al Tramo Cumbre y el DM decide introducir un encuentro directo con un Dios Exterior, debe hacerlo entendiendo que <strong>esto no es un combate de Categoría de Desafío convencional</strong>. Ningún grupo, sin importar su nivel, "gana" un combate directo contra un Dios Exterior en el sentido de reducirlo a 0 PG. Las siguientes son las únicas estructuras narrativas legítimas para este tipo de encuentro.</p></div>
+
+<div class="escala-grid">
+<div class="escala-card" style="background:var(--color-background-secondary)"><div class="escala-name">Contención</div><div class="escala-desc">El objetivo no es vencer, sino sellar temporalmente la presencia del Dios Exterior usando un ritual, objeto o sacrificio. Éxito = el Vacío retrocede por un tiempo. No es derrota permanente.</div></div>
+<div class="escala-card" style="background:var(--color-background-secondary)"><div class="escala-name">Huida</div><div class="escala-desc">El grupo sobrevive el encuentro completo sin ser destruido y escapa del área de influencia. El éxito se mide en supervivencia, no en victoria táctica.</div></div>
+<div class="escala-card" style="background:var(--color-background-secondary)"><div class="escala-name">Negociación</div><div class="escala-desc">Algunos Dioses Exteriores tienen algo parecido a intención. Ofrecer un trato —a un coste narrativo alto— puede ser la única vía de resolución sin combate.</div></div>
+<div class="escala-card" style="background:var(--color-background-secondary)"><div class="escala-name">Sacrificio</div><div class="escala-desc">Un PNJ aliado, un objeto de campaña, o incluso un personaje jugador puede ofrecerse como pago para que el Dios Exterior pierda interés o se retire. La opción más dramática y la más costosa.</div></div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Mecánica de "combate" contra un Dios Exterior</p>
+<p>Si el DM decide incluir tiradas de combate en la escena (recomendado para mantener la tensión jugable), estas no determinan si el Dios Exterior "muere", sino si el grupo logra completar la condición de Contención, Huida o Negociación antes de un límite de rondas determinado. Cada ronda sin éxito, el DM aplica un efecto de Corrupción automático a todo el grupo (1 punto, sin tirada de salvación) y un evento narrativo de escalada (el entorno se desestabiliza, aparecen entidades menores adicionales, el Muro del Mundo se debilita visiblemente).</p>
+<p>El Dios Exterior, en términos de stat block, debería tener PG efectivamente ilimitados para los propósitos de esta escena —cualquier daño infligido es simbólico y contribuye al progreso narrativo hacia la Contención, no a una barra de vida que se vacía.</p>
+</div>
+
+<!-- VI. LA GRAN GUERRA EXTERIOR -->
+<div class="h1">VI. La Gran Guerra Exterior — Arco de Campaña</div>
+<div class="prose"><p>Cuando el Muro del Mundo colapsa, la guerra entre Internos y Externos comienza de verdad. En el canon, este evento sacudió la Torre desde el Piso 3 hasta el Piso 91 simultáneamente — prácticamente todos los pisos a la vez. Este apartado ofrece una estructura de arco de campaña para DMs que quieran llevar su Torre hasta este punto culminante, ya sea como final de campaña o como evento recurrente de gran escala.</p></div>
+
+<div class="evento-grid">
+<div class="evento-card"><div class="evento-num">Fase 1 — Presagios</div><div class="evento-desc">Durante varias sesiones previas, Nivel de Presencia 2 y 3 se intensifican. Los Administradores se vuelven inusualmente activos. Los Gremios Supremos suspenden sus disputas internas de forma repentina.</div></div>
+<div class="evento-card"><div class="evento-num">Fase 2 — La Fractura</div><div class="evento-desc">El Muro del Mundo se agrieta visiblemente en un piso específico. Vibraciones se sienten en todos los pisos simultáneamente. El Kit de Jugador de todos los personajes recibe una alerta idéntica e inusual.</div></div>
+<div class="evento-card"><div class="evento-num">Fase 3 — Movilización</div><div class="evento-desc">Los Gremios Supremos —incluido el Olimpo, de forma obligatoria por el canon— suspenden hostilidades internas y se movilizan contra la amenaza común. El grupo puede ser reclutado, obligado o puede ofrecerse voluntario.</div></div>
+<div class="evento-card"><div class="evento-num">Fase 4 — Defensa de Pisos</div><div class="evento-desc">Múltiples frentes de batalla se abren en distintos pisos. El grupo elige (o se le asigna) un frente. Las consecuencias de cada frente afectan al resultado general de la guerra de forma que el DM puede rastrear con un marcador simple.</div></div>
+<div class="evento-card"><div class="evento-num">Fase 5 — El Encuentro</div><div class="evento-desc">Si la campaña lo sostiene, el clímax incluye un encuentro directo (Sección V) con una entidad del Vacío. El resultado de las fases anteriores determina cuántos recursos y aliados tiene el grupo disponibles en este momento.</div></div>
+<div class="evento-card"><div class="evento-num">Fase 6 — Reconstrucción</div><div class="evento-desc">Tras la guerra, el equilibrio de poder de la Torre cambia permanentemente. Gremios debilitados, nuevos héroes reconocidos, el mapa político reescrito. El grupo ha dejado una marca irreversible en el mundo del juego.</div></div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Nota de diseño — La Gran Guerra Exterior como techo narrativo</p>
+<p>Este arco está pensado como el clímax absoluto de una campaña de Leveling with the Gods, comparable en escala al final de la novela original. No es necesario llegar a él en cada campaña: muchas mesas preferirán cerrar su historia con la Prueba del Piso 100 (Manual del Jugador, Cap. I) sin necesidad de escalar hasta una guerra cósmica completa. Pero para los grupos que busquen ese nivel de épica, esta estructura está lista para usarse.</p>
+</div>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Guía del Dungeon Master, Libro II · Capítulo VI: El Vacío Exterior. El Capítulo VII desarrolla la economía de la Torre: Puntos Torre como moneda, tablas de botín por Tramo, y el mercado negro de objetos prohibidos.</p>
+</div>

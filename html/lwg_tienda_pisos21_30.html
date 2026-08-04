@@ -1,0 +1,989 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#0F6E56;margin:.4rem 0;letter-spacing:.4em}
+
+/* TABS PRINCIPALES — dos bloques */
+.nav-main{display:flex;gap:4px;margin:.6rem 0 .4rem;border-bottom:2px solid var(--color-border-secondary);padding-bottom:.4rem}
+.nav-main button{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;border:.5px solid var(--color-border-secondary);border-bottom:none;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav-main button.active{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-main button.btn-m1.active{border-color:#0F6E56;color:#0F6E56}
+.nav-main button.btn-m2.active{border-color:#374151;color:#374151}
+@media(prefers-color-scheme:dark){.nav-main button.btn-m1.active{color:#9FE1CB}.nav-main button.btn-m2.active{color:#D1D5DB}}
+.block{display:none}.block.active{display:block}
+
+/* TABS SECUNDARIOS */
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:.5px solid var(--color-border-secondary)}
+.nav button{font-family:'Cinzel',serif;font-size:8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.panel{display:none}.panel.active{display:block}
+
+/* BANNER */
+.shop-banner{border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0 .9rem}
+.sb-m1{background:var(--color-background-secondary);border-left:4px solid #0F6E56}
+.sb-m2{background:var(--color-background-secondary);border-left:4px solid #374151}
+.sb-title-m1{font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;color:#0F6E56;margin-bottom:.2rem}
+.sb-title-m2{font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;color:#374151;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.sb-title-m1{color:#9FE1CB}.sb-title-m2{color:#D1D5DB}}
+.sb-body{font-size:12.5px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+
+/* TABLA */
+.t{width:100%;border-collapse:collapse;font-size:11.5px;margin:.4rem 0 .9rem}
+.t th{font-family:'Cinzel',serif;font-size:7px;letter-spacing:.09em;text-transform:uppercase;padding:5px 6px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:5px 6px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{opacity:.88}
+.n{font-weight:700;color:var(--color-text-primary);font-size:12px}
+.d{color:var(--color-text-secondary);font-size:10.5px;margin-top:2px;line-height:1.4}
+.pr-m1{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;white-space:nowrap;color:#0F6E56}
+.pr-m2{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;white-space:nowrap;color:#374151}
+@media(prefers-color-scheme:dark){.pr-m1{color:#9FE1CB}.pr-m2{color:#D1D5DB}}
+.cp{font-size:9.5px;font-style:italic;color:var(--color-text-tertiary)}
+
+/* rangos */
+.tag{display:inline-block;font-size:7.5px;font-weight:700;padding:1px 5px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.tc{background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-secondary)}
+.ts{background:#E5E7EB;color:#374151}
+.to{background:#FAEEDA;color:#854F0B}
+.tr2{background:#E8F0FE;color:#1A56BD}
+@media(prefers-color-scheme:dark){.tc{background:#1F2937;color:#9CA3AF}.ts{background:#374151;color:#D1D5DB}.to{background:#412402;color:#FAC775}.tr2{background:#0D2451;color:#93B8F5}}
+.canon{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}}
+.excl{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:3px;background:#E1F5EE;color:#0F6E56;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.excl{background:#04342C;color:#9FE1CB}}
+
+/* sección interna */
+.sec{font-family:'Cinzel',serif;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .3rem;padding-bottom:2px;border-bottom:.5px solid}
+.sec-m1{color:#0F6E56;border-color:#9FE1CB}
+.sec-m2{color:#374151;border-color:#9CA3AF}
+@media(prefers-color-scheme:dark){.sec-m1{color:#9FE1CB;border-color:#04342C}.sec-m2{color:#D1D5DB;border-color:#374151}}
+
+.nota{font-size:10.5px;color:var(--color-text-tertiary);font-style:italic;margin:.25rem 0 .6rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.45rem .75rem;font-size:11px;color:var(--color-text-secondary);margin:.35rem 0 .7rem;line-height:1.5}
+.alerta strong{color:var(--color-text-primary)}
+.alerta ul{padding-left:1.1rem;margin-top:.25rem}
+.alerta li{margin-bottom:.2rem;font-size:11px}
+
+/* AUDIENCIA */
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem 1rem;margin:.5rem 0}
+.aud-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;margin-bottom:.35rem}
+.aud-m1{color:#0F6E56}.aud-m2{color:#374151}
+@media(prefers-color-scheme:dark){.aud-m1{color:#9FE1CB}.aud-m2{color:#D1D5DB}}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.28rem 0;font-size:11.5px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary);flex:1}
+.aud-val-m1{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;color:#0F6E56;white-space:nowrap}
+.aud-val-m2{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;color:#374151;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val-m1{color:#9FE1CB}.aud-val-m2{color:#D1D5DB}}
+
+.fn{font-size:10px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tiendas de los Pisos 21 al 30</div>
+<div class="ch-sub">Dos bloques · Frontera Neutral (21-22) y Murim completo (23-30) · El bloque de las artes marciales</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav-main">
+<button class="btn-m1 active" onclick="showBlock('m1')">🌿 Frontera + Murim Bajo (21-25)</button>
+<button class="btn-m2" onclick="showBlock('m2')">⚔️ Murim Alto (26-30)</button>
+</div>
+
+<!-- ═══════════════ BLOQUE MURIM 21-25 ═══════════════ -->
+<div id="m1" class="block active">
+<div class="nav">
+<button class="active" onclick="showPanel('m1_info','m1')">📋 Info</button>
+<button onclick="showPanel('m1_consumibles','m1')">🧪 Consumibles</button>
+<button onclick="showPanel('m1_armas','m1')">🗡️ Armas</button>
+<button onclick="showPanel('m1_armaduras','m1')">🛡️ Armaduras</button>
+<button onclick="showPanel('m1_accesorios','m1')">💍 Accesorios</button>
+<button onclick="showPanel('m1_habilidades','m1')">⚡ Habilidades</button>
+<button onclick="showPanel('m1_huevos','m1')">🥚 Huevos</button>
+<button onclick="showPanel('m1_materiales','m1')">⚒️ Materiales</button>
+<button onclick="showPanel('m1_audiencia','m1')">📞 Audiencia</button>
+</div>
+
+<!-- M1 INFO -->
+<div id="m1_info" class="panel active">
+<div class="shop-banner sb-m1">
+<div class="sb-title-m1">🌿 Tienda de la Frontera Neutral y Murim Bajo — Pisos 21 al 25</div>
+<div class="sb-body">
+<p><strong>La transición más importante del ascenso:</strong> El Piso 21 es la Frontera Neutral entre el Veda y Murim — el último piso antes de que la arquitectura occidental del Olimpo y el PA elemental del Veda dejen de ser los referentes. Desde el Piso 22, el sistema cambia completamente: las artes marciales no son habilidades que se compran — son disciplinas que se aprenden con el cuerpo.</p>
+<p><strong>Lo que NO se puede comprar en Murim:</strong> Las técnicas de las cuatro escuelas canónicas (Viento del Sur, Roca Inamovible, Dos Ríos, Susurro Vacío) y los caminos de los cultos NO están en tienda. Nunca. El Sistema no los registra como objetos comerciables porque no lo son — son formas de vida. Lo que sí está en tienda son técnicas marciales genéricas que cualquier escuela puede complementar, pergaminos de estilos extintos del Piso 27, y los mejores materiales de artesanía marcial de la Torre.</p>
+<p><strong>Canónico — el Piso 21:</strong> La primera vez que los "demonios" — criaturas que consumen la vida de otros y poseen pensamientos y emociones — se revelan a todos los Jugadores. El Piso 21 es la Prueba de los Doppelgängers: criaturas que copian exactamente a cualquier ser que ven. La tienda del Piso 21 refleja esto — tiene los primeros objetos de detección de identidad y anti-posesión de la Torre.</p>
+<p><strong>PT esperados:</strong> 30.000 – 150.000 PT. Primer tramo donde el precio ×1 base opera — los objetos ya no son "baratos" en términos absolutos. Un grupo que llegó al Tutorial con 3.000 PT y fue escalando debería tener entre 50.000 y 120.000 PT aquí si no gastó en exceso.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones del bloque:</strong> Nada relacionado con los Exteriores ni con el material no catalogado de era anterior. Las recompensas de las Pruebas del Gran Torneo (Piso 30) no se venden — se ganan. El Sistema bloquea automáticamente cualquier intento de comprar títulos marciales, membresías de escuelas o acceso a los cultos.</div>
+</div>
+
+<!-- M1 CONSUMIBLES -->
+<div id="m1_consumibles" class="panel">
+<div class="sec sec-m1">🧪 Consumibles — Frontera y Murim Bajo (Pisos 21-25)</div>
+<p class="nota">Los consumibles de Murim reflejan la filosofía del bloque: dureza, resistencia y recuperación del cuerpo. Las pociones aquí son más simples que las egipcias pero más potentes en recuperación física bruta. Aparecen por primera vez los Elixires de Qi — consumibles que no recuperan PA de Atributo sino la energía interna marcial que Murim llama Qi.</p>
+
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Poción de Gran Curación Marcial</div><div class="d">Preparada por los herboristas de Murim. Sin PA de Atributo — pura recuperación física acelerada. Más viscosa y amarga que las olímpicas.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Recupera 5d10+10 PG al instante. Elimina Sangrado, Fractura menor y Envenenado de nivel Plata. Bonus marcial: si el usuario practicó artes marciales en las últimas 8 horas, recupera 1d10 PG adicionales</td>
+<td class="pr-m1">2.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Elixir de Qi Menor <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">El sustituto marcial de las pociones de PA. Repone la energía interna sin pasar por el Sistema.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Recupera 40 PA al instante. Bonus: si el usuario tiene al menos 1 habilidad de arte marcial (de cualquier escuela o comprada en tienda), recupera 20 PA adicionales. No puede usarse más de 2 veces por combate</td>
+<td class="pr-m1">2.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Elixir de Qi Superior <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La versión concentrada. Solo los herboristas del Culto Demoniaco la fabrican con esta pureza.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Recupera 90 PA al instante. Si el usuario tiene habilidades de arte marcial de rango Plata o superior: recupera 30 PA adicionales. El exceso de PA sobre el máximo queda en reserva activa durante 5 rondas</td>
+<td class="pr-m1">8.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Ungüento de Acero del Cuerpo</div><div class="d">Ungüento espeso gris. Al aplicarlo sobre la piel, endurece temporalmente el tejido muscular con PA marcial.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Aplicar como acción bonus. Durante 10 minutos: resistencia a daño físico (reduce 8). Los ataques físicos sin PA que impacten al portador sufren un rebote de 1d4 de daño al atacante. Penalización: −1 m de velocidad durante el efecto</td>
+<td class="pr-m1">3.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Polvo Anti-Doppelgänger <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Piso 21 es la primera aparición de los Doppelgängers — criaturas que copian exactamente a cualquier ser. Este polvo revela la copia. Los Emisarios del Piso 21 lo fabrican específicamente para la Prueba.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Lanzar en radio 6 m (acción bonus): todos los Doppelgängers y criaturas bajo efecto de transformación/ilusión en el área quedan revelados durante 3 rondas (pierden el disfraz temporalmente). También funciona contra Los 72 Cambios de Son OhGong — aunque él no va a estar en el Piso 21</td>
+<td class="pr-m1">1.500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Píldora de Endurecimiento Interno</div><div class="d">La versión consumible del Endurecimiento del Cuerpo marcial. Solo dura unas horas pero el efecto es real.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Durante 6 horas: +6 PG máximos temporales y +2 a salvaciones de CON. Además: el portador puede usar su CON en lugar de AGI para las tiradas de salvación de esquiva mientras dure el efecto</td>
+<td class="pr-m1">2.800 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Pergamino de Recuperación de Qi <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Un pergamino con instrucciones de meditación de recuperación rápida. Al leerlo y seguirlo, el Qi se restaura de forma acelerada.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Consumible de descanso: durante un descanso corto (10 minutos), si el Jugador sigue el pergamino, recupera el doble de PA que normalmente y 2 dados de golpe adicionales. Solo puede usarse una vez por descanso largo</td>
+<td class="pr-m1">1.800 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Tintura de Hierro Líquido Marcial</div><div class="d">Desarrollada por los herreros de la Ciudad Marcial. Al ingerirla, el PA interno se vuelve temporalmente más denso y resistente a la dispersión.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Durante 1 hora: el PA del portador no puede ser drenado, robado ni suprimido por efectos de PA de nivel Plata o inferior. Los ataques que intenten suprimir el PA del portador fallan automáticamente. No afecta a supresiones de nivel Oro o superior</td>
+<td class="pr-m1">6.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Bálsamo de los Cinco Elementos <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Los cinco elementos del pensamiento marcial de Murim (Agua, Fuego, Tierra, Madera, Metal) en equilibrio. Un consumible único del bloque.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Consumible único que equilibra el PA interno del portador: elimina cualquier desequilibrio de Atributo causado por habilidades externas, maldiciones de PA o efectos de semillas (de nivel Plata). Además: +5 a todas las estadísticas durante 30 minutos. 1 por grupo por bloque</td>
+<td class="pr-m1">12.000 PT</td>
+<td class="cp">Excelente o superior · 1 por grupo</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M1 ARMAS -->
+<div id="m1_armas" class="panel">
+<div class="sec sec-m1">🗡️ Armas — Frontera y Murim Bajo</div>
+<p class="nota">Las armas de Murim no tienen PA de Atributo integrado de fábrica — eso va contra la filosofía del bloque. Lo que tienen es calidad de forja superior, equilibrio perfecto para artes marciales, y propiedades que se activan con el PA interno del portador en lugar de con un Atributo externo. Son universales: cualquier escuela puede usarlas.</p>
+
+<div class="sec sec-m1">Plata — El arsenal de la Ciudad Marcial</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Espada Larga de Acero de Murim</div><div class="d">Forjada en las fraguas de la Ciudad Marcial. El equilibrio es tan perfecto que parece una extensión del brazo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+3 a golpear. 2d8+4 córtante. Sinergia marcial: si el portador usa una habilidad de arte marcial en el mismo turno que un ataque con esta espada, el ataque tiene +1d8 de daño adicional de PA interno</td>
+<td class="pr-m1">12.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Bastón de Combate de Roble de Hierro</div><div class="d">Madera de roble de hierro — la más dura que existe en el bloque. Más pesada que el metal pero irrompible.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+3 a golpear. 2d6+5 contundente. El bastón no puede ser destruido por medios físicos convencionales. Si se usa para bloquear (reacción): reduce el daño en 1d10+FUE sin coste de PA. Aplicable tanto en combate desarmado como como arma</td>
+<td class="pr-m1">10.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Par de Dagas de Murim — Combate Veloz</div><div class="d">Dagas equilibradas para el combate de velocidad que caracteriza a Murim. El filo tiene micrograbados que canalizan el PA interno.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+4 a golpear cada una. 1d6+3 + 1d4 de PA interno cada una. Sinergia de velocidad: si el portador ataca con ambas en el mismo turno y ambas impactan, el objetivo realiza SAL AGI CD 16 o pierde su próxima reacción</td>
+<td class="pr-m1">14.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Lanza del Señor Celestial de la Lanza — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Baek Mugang, el Señor Celestial de la Lanza del Culto Demoniaco, porta una lanza que define su estilo. Esta réplica fue creada por artesanos de la Ciudad Marcial que observaron su técnica.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+5 a golpear. 3d8+7 perforante. Alcance 3 m. La lanza puede realizar dos ataques en el mismo turno si el primero impacta (el segundo sin bonus a golpear). Técnica marcial integrada: 1/combate, puede realizar un "barrido" — ataca a todos en línea de 6 m, daño base sin bonus</td>
+<td class="pr-m1">20.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Espada del Dao — Hoja Ancha <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Jang Chun-il, el Señor Celestial del Dao. La hoja ancha típica del estilo Dao del Culto Demoniaco. Réplica de los artesanos de la Ciudad Marcial.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+4 a golpear. 3d6+6 córtante. La hoja ancha puede bloquear como escudo (reacción: reduce daño en 2d8+FUE) sin necesitar escudo físico. Sinergia de fuerza: cada punto de FUE por encima de 18 añade +1 de daño base</td>
+<td class="pr-m1">18.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec sec-m1">Oro — Armas de los Estilos Extintos del Piso 27 (CP Shop)</div>
+<p class="nota">Canónico: en el Piso 27 hay un río que contiene los estilos marciales de escuelas extintas — estilos perdidos que nadie en Murim recuerda. El Lackey tiene versiones certificadas por el Administrador de algunas de esas armas.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Espada del Estilo Extinto — "El Vacío que Corta" <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Un estilo marcial extinto donde la espada no corta con el filo sino con el vacío que el filo crea al moverse. El arma es un conducto del estilo, no el estilo en sí.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+6 a golpear. 3d10+8 córtante + 2d6 de PA de Vacío (ignora armaduras físicas — el PA de Vacío corta en el espacio entre el filo y el objetivo, no en el objetivo mismo). 1/combate: Corte Extendido — el ataque viaja hasta 9 m sin necesitar contacto físico</td>
+<td class="pr-m1">55.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Puños del Estilo Extinto — "Las Cien Manos del Trueno" <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Un estilo extinto de combate desarmado donde los golpes generan ondas de choque. Los guantes fueron fabricados para potenciar ese efecto.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Desarmado: +6 a golpear. 2d10+FUE contundente + 2d8 de onda de choque en radio 1 m del impacto (daño de área sin tirada de defensa). Acumulación: cada golpe consecutivo al mismo objetivo en el mismo turno añade +1d8 de onda de choque (máximo +3d8). En combo de 4+ golpes en el mismo turno: el objetivo realiza SAL CON CD 20 o Aturdido 1 turno</td>
+<td class="pr-m1">50.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Bastón del Señor del Vacío — Estilo Susurro <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">El bastón del estilo más enigmático de los extintos — relacionado con el PA como flujo más que como fuerza. Canónico: el Susurro Vacío es la cuarta escuela que sí existe, no extinta. Este bastón pertenece a un precursor de ese estilo.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+5 a golpear. 2d8+INT contundente + 1d12 de PA Fluido (el PA fluye con el ataque en lugar de explotar — ignora escudos de PA). Pasiva: el portador puede detectar el PA de todos los seres en radio 12 m sin activar ninguna habilidad (el bastón conduce esa información). Si el portador pertenece a la escuela Susurro Vacío: todos los efectos se duplican</td>
+<td class="pr-m1">60.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M1 ARMADURAS -->
+<div id="m1_armaduras" class="panel">
+<div class="sec sec-m1">🛡️ Armaduras — Murim Bajo</div>
+<p class="nota">Las armaduras de Murim son radicalmente diferentes a las del Olimpo o Egipto. En Murim, la protección viene del cuerpo endurecido, no del metal. Las armaduras de tienda son complementos de ese endurecimiento, no sustitutos. Ninguna armadura de Murim penaliza el movimiento — hacerlo va contra la filosofía marcial.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Ropa Interior de Seda de Acero <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">No parece una armadura. Debajo de cualquier ropa, proporciona protección sin sacrificar movilidad. El estándar de los combatientes de Murim.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+3 CA. Sin penalización de movimiento ni Sigilo. No detectable visualmente (parece ropa normal). Resistencia a daño perforante (reduce 4). Se puede llevar bajo cualquier otra armadura — los bonuses se acumulan</td>
+<td class="pr-m1">8.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Manto del Practicante Marcial</div><div class="d">El manto largo característico de los practicantes de Murim. PA marcial tejido en la tela.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+2 CA. Sin penalización. El manto puede ser usado activamente en combate: envolverlo alrededor de un arma enemiga (reacción, usa la mano libre) niega el ataque si se supera una tirada opuesta de AGI. El manto no se daña al hacer esto</td>
+<td class="pr-m1">7.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Cinturón de Qi — Rango Practicante</div><div class="d">El cinturón que identifica el nivel marcial del portador en Murim. Este es el primer rango reconocido. PA de Qi concentrado en las costuras.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+1 FUE y +1 AGI permanentes mientras se lleve. Los NPCs de Murim reconocen al portador como practicante legítimo — no un turista. En el Gran Torneo del Piso 30: el portador puede participar en la categoría de "practicante reconocido" en lugar de "forastero"</td>
+<td class="pr-m1">6.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Guantes de Combate de Hierro de Murim</div><div class="d">Hierro de Murim forjado en láminas delgadas. Protege las manos sin perder sensibilidad de combate.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+1 CA. Los ataques desarmados del portador hacen +1d6 de daño adicional. Pasiva: el portador puede agarrar objetos en movimiento (flechas, proyectiles de hasta 1 kg) con una tirada de AGI CD 15</td>
+<td class="pr-m1">5.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Botas de Paso Ligero — Técnica del Viento</div><div class="d">Diseñadas para la técnica de movimiento del viento de Murim. Suela delgada que maximiza el contacto con el suelo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+3 m de velocidad. El portador puede moverse en superficies inestables (agua, paredes, techos) durante 1 turno por cada 5 puntos de AGI que supere 15. Pasiva: los pasos del portador no dejan rastro físico (huellas, sonido de pasos en superficies duras)</td>
+<td class="pr-m1">9.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Armadura de Hierro Fundido de Murim</div><div class="d">Para quienes prefieren resistencia sobre movilidad. Rara en Murim — la mayoría de los practicantes la rechaza. Pero existe para quien la necesite.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+7 CA. −2 m de velocidad. Resistencia a daño físico (reduce 8) y de PA de nivel Plata (reduce 4). Pasiva: el portador tiene ventaja en salvaciones de Derribado e inamovibilidad</td>
+<td class="pr-m1">15.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Armadura del Señor Celestial — Réplica <span class="canon">CANÓNICO</span></div><div class="d">Los cuatro Señores Celestiales del Culto Demoniaco usan armaduras de un estilo único. Esta réplica fue creada por un artesano que los observó en el Gran Torneo.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+8 CA. Sin penalización de movimiento ni Sigilo. Resistencia a daño físico (reduce 7). Pasiva: mientras el portador tenga más del 50% de PA, los ataques que lo impacten tienen un 20% de probabilidad de fallar automáticamente (el PA del Señor forma un campo de deflexión pasivo). Activo (PA: 30): durante 1 turno, esa probabilidad sube al 50%</td>
+<td class="pr-m1">60.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M1 ACCESORIOS -->
+<div id="m1_accesorios" class="panel">
+<div class="sec sec-m1">💍 Accesorios — Murim Bajo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Brazalete de Qi Concentrado</div><div class="d">Un brazalete de acero de Murim con grabados que concentran el Qi en los puntos de presión de la muñeca.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+6 PA máximo. Los ataques físicos del portador tienen +1 de daño de PA interno acumulativo (máximo +4 acumulaciones, se resetea al inicio de cada combate). Es decir: el primer ataque hace daño normal, el cuarto ataque hace +4 de daño de PA</td>
+<td class="pr-m1">10.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Anillo de Circulación de Qi <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Diseñado para facilitar la meditación de circulación de Qi. El primer accesorio en la Torre que mejora la regeneración de PA en relación directa con el nivel marcial del portador.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+4 PA máximo. Regeneración de PA mejorada: recupera 3 PA por ronda en combate + 1 PA adicional por cada habilidad de arte marcial que el portador tenga (máximo +5 adicionales). En meditación (descanso corto): recupera el triple del PA normal</td>
+<td class="pr-m1">12.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Colgante de Detección de Identidad <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Piso 21 introduce los Doppelgängers. Este colgante fue creado específicamente por el Administrador del bloque para ayudar a los Jugadores a detectar impostores.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva permanente: el colgante vibra suavemente (solo el portador lo nota) cuando hay un Doppelgänger, criatura bajo transformación o ser con identidad falsa en radio de 9 m. No revela cuál ser es el impostor — solo que hay uno. PER CD 15 para identificar cuál</td>
+<td class="pr-m1">8.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Inventario del Viajero Marcial</div><div class="d">El inventario estándar de los Jugadores serios de Murim. Diseño más robusto que los anteriores.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Capacidad 400 kg sin peso. Sección especial para pergaminos marciales que los preserva indefinidamente (sin deterioro). Acceso rápido en combate a los 5 objetos más usados (acción bonus en lugar de acción para sacarlos)</td>
+<td class="pr-m1">15.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Collar de Reserva del 30% <span class="canon">CANÓNICO</span></div><div class="d">Canónico: en Murim hay un dicho — "siempre reserva el 30% de tu PA". Este collar hace eso automáticamente. No fue creado por Murim — el Sistema lo fabricó en respuesta al dicho que se extendió por toda la Torre.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva: cuando el PA del portador cae por debajo del 30% del máximo, el collar activa una barrera automática que absorbe el próximo ataque recibido (reduce daño en 2d10+CON) sin coste de PA. Esto ocurre automáticamente — el portador no necesita activarlo. Solo funciona 1 vez por combate</td>
+<td class="pr-m1">14.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Piedra de la Montaña del Cielo <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Una piedra gris opaca del interior de la Montaña del Cielo donde reside el Culto Demoniaco. No fue extraída con permiso — un viajero la encontró caída. El PA que contiene es de la escuela más poderosa de Murim.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+5 PA máximo. Pasiva: el portador detecta la presencia del Culto Demoniaco en radio de 1 km (el PA de la piedra reconoce el PA de la escuela). Si el portador está en proceso de aprender las técnicas del Culto — cualquier camino — el aprendizaje es 20% más rápido. No otorga acceso al Culto ni sus técnicas</td>
+<td class="pr-m1">30.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Amuleto del Gran Torneo <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">El sello oficial del Gran Torneo Marcial del Piso 30. Solo los Emisarios del Administrador lo venden — y solo a Jugadores que ya llegaron a este bloque.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Permite la inscripción formal al Gran Torneo del Piso 30 en la categoría "invitado externo" — la única disponible para quien no pertenece a una escuela de Murim. Sin el amuleto, la participación en el torneo requiere afiliación a una escuela. Con él, el grupo puede participar sin escuela pero con las mismas condiciones de Prueba</td>
+<td class="pr-m1">25.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M1 HABILIDADES -->
+<div id="m1_habilidades" class="panel">
+<div class="sec sec-m1">⚡ Habilidades Marciales — Murim Bajo (Pisos 21-25)</div>
+<p class="nota">Las habilidades de tienda de Murim son técnicas genéricas — no pertenecen a ninguna escuela concreta y no interfieren con el aprendizaje en ninguna de las cuatro escuelas canónicas ni con los cultos. El Sistema las clasifica como "técnicas marciales básicas universales". Ninguna requiere un Atributo de PA específico — se alimentan del PA interno del portador sea cual sea su Atributo.</p>
+
+<div class="alerta"><strong>Restricción narrativa:</strong> Las técnicas de las cuatro escuelas (Viento del Sur, Roca Inamovible, Dos Ríos, Susurro Vacío) y los caminos de los cultos NO están en tienda bajo ningún concepto. Tampoco las técnicas canónicas de los Señores Celestiales. Lo que el grupo puede comprar aquí son fundamentos marciales universales que cualquier combatiente puede añadir a su arsenal.</div>
+
+<div class="sec sec-m1">Plata — Fundamentos marciales universales</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Endurecimiento del Cuerpo II <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La versión completa de la habilidad del Tutorial. En Murim, el cuerpo puede volverse tan duro como el acero mediante el PA interno.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Mejora del Endurecimiento I (no requiere tenerlo, pero si se tiene acumula). Pasiva: +8 PG máximos permanentes y +2 a salvaciones de CON. Activo (PA: 15): durante 2 rondas, el portador tiene resistencia a daño físico (reduce 10). Fuera de combate: el portador puede romper materiales de hasta dureza de hierro con ataques desarmados sin herramienta</td>
+<td class="pr-m1">18.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Paso del Viento — Técnica de Movimiento</div><div class="d">La técnica de movimiento básica de Murim que se puede aprender sin escuela. El primer paso hacia las técnicas más avanzadas de cualquier escuela.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 12): durante 3 rondas, el portador puede moverse en cualquier superficie sólida o líquida sin importar su naturaleza (agua, aire, paredes). La velocidad no cambia pero el movimiento es libre de restricciones físicas. 2 usos por combate</td>
+<td class="pr-m1">20.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Lectura del Combate — Observación Marcial</div><div class="d">La técnica de análisis marcial. En Murim, los practicantes avanzados pueden leer el estilo de un oponente en un solo ataque.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva: el portador tiene ventaja en la primera tirada de defensa de cada combate (anticipación del primer ataque del oponente). Activo (PA: 8): después de que un oponente ataque al portador, revela el daño y tipo del próximo ataque de ese oponente (el Kit notifica antes de que ocurra). 3 usos por combate por oponente</td>
+<td class="pr-m1">15.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Concentración de Qi — Primer Nivel</div><div class="d">La técnica fundamental de concentración de energía interna. Base de cualquier arte marcial avanzada.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva: el portador recupera 4 PA por ronda (en combate y fuera). Activo (PA: 0 — se activa sin coste): el portador concentra todo su PA disponible en su próximo ataque en el turno actual. Ese ataque hace daño adicional igual al 20% del PA actual del portador (máximo 30 de daño adicional)</td>
+<td class="pr-m1">22.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Golpe de Qi Puro — Rango Básico</div><div class="d">El ataque de PA interno concentrado. No es magia elemental — es PA puro convertido en fuerza física.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 20): un ataque físico infundido con PA puro. +7 a golpear, 5d10+FUE+INT de daño de PA puro. Este ataque ignora resistencias a daño físico (el PA puro no es físico) y resistencias a PA elemental (el PA puro no tiene elemento). Alcance cuerpo a cuerpo o 6 m en proyección</td>
+<td class="pr-m1">25.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec sec-m1">Oro — Técnicas de nivel avanzado (CP Shop)</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Técnica de los Cien Pasos Perfeccionada</div><div class="d">La versión avanzada de la técnica de movimiento. En los primeros pisos del bloque esta es la técnica de desplazamiento más eficiente disponible en tienda.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Activo (PA: 18): el portador puede moverse hasta 45 m en un turno sin provocar ataques de oportunidad, a través de cualquier terreno y superficie, y al final del movimiento puede realizar un ataque con ventaja. Los oponentes que intenten interceptar el movimiento realizan SAL AGI CD 19 o fallan</td>
+<td class="pr-m1">40.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Circulación Inversa de Qi <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Una técnica de emergencia extrema. Invierte el flujo natural del Qi para absorber el daño de un ataque que de otra forma sería letal.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Activo (PA: 0 — se activa sin coste, reacción): cuando el portador recibiría más del 50% de sus PG máximos en un solo ataque, puede activar la Circulación Inversa. El daño se reduce en 3d12+CON y el portador absorbe 20 PA del daño absorbido. Penalización: Agotamiento 1 durante 2 rondas tras el uso. 1 uso por combate</td>
+<td class="pr-m1">55.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Arte Marcial de los Cinco Puntos — Nivel I <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Arte Marcial de los Cinco Puntos del Culto Divino del Dragón Celestial es el camino más poderoso de Murim. Esta versión de tienda es el fundamento básico — no el arte completo del Culto, sino el primero de los cinco puntos que cualquier practicante puede aprender sin afiliación al culto.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Pasiva permanente: el portador integra el PA de forma más eficiente — el PA "fluye" con sus movimientos en lugar de oponerse a ellos. Los ataques del portador reducen en 3 el coste de PA de cualquier habilidad encadenada en el mismo turno. El portador puede detectar el flujo de PA de cualquier ser en radio de 6 m (versión básica del Primer Punto). Nota: si el portador también es aceptado por el Culto Divino del Dragón, este nivel I actúa como base para el Segundo Punto más rápidamente</td>
+<td class="pr-m1">70.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M1 HUEVOS -->
+<div id="m1_huevos" class="panel">
+<div class="sec sec-m1">🥚 Huevos — Murim Bajo</div>
+<p class="nota">Las criaturas de Murim son completamente diferentes a las anteriores. No hay Pegasos ni Grifos — hay Tigres de Qi, Serpientes de Mercurio y las primeras criaturas específicamente marciales de la Torre. Sus huevos incuban de formas inusuales — algunos requieren ser "entrenados" durante la incubación (meditación diaria del futuro propietario).</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Huevo de Tigre Blanco de Qi</div><div class="d">Huevo blanco con rayas negras tenues. Incubación: 7 días. Requiere que el futuro propietario medite 1 hora por día durante la incubación.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Tigre Blanco: CA 18, PG 130. Zarpazo +11 (3d10+9). Velocidad 18 m. PA de Qi puro: sus ataques cuentan como PA puro (ignoran resistencias físicas). Rugido de Qi: 1/combate, todos los enemigos en radio 12 m realizan SAL SAB CD 17 o quedan Aterrados 2 rondas. Escala al 80% hasta nivel equiv. 65</td>
+<td class="pr-m1">15.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Serpiente de Mercurio</div><div class="d">Huevo plateado-grisáceo, líquido al tacto (la cáscara tiene textura de mercurio). Incubación: 5 días en agua fría.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Serpiente de Mercurio: CA 16, PG 90. Mordisco +10 (2d8+7 + Veneno de Mercurio, CON CD 18 o −2 a todas las estadísticas por 24h, acumulable hasta −6). Puede fluir a través de cualquier grieta de más de 2 cm. Escala al 80% hasta nivel equiv. 55</td>
+<td class="pr-m1">12.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Lobo de las Nieves — Estirpe Murim</div><div class="d">Más grande que el Lobo del Olimpo. Su instinto marcial le permite actuar en coordinación con el portador sin entrenamiento específico.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Lobo de las Nieves: CA 17, PG 110. Mordisco +11 (3d8+8). Velocidad 21 m. Coordinación marcial: si el lobo y el portador atacan al mismo objetivo en el mismo turno, el segundo ataque tiene ventaja automáticamente. Rastreo de PA: detecta Doppelgängers automáticamente. Escala al 80% hasta nivel equiv. 60</td>
+<td class="pr-m1">14.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Dragón de Montaña — Linaje de Murim <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Los dragones de montaña de Murim son criaturas sin PA elemental — su poder es PA puro concentrado. Incubación: 14 días. El huevo debe ser expuesto a entrenamiento marcial diario del futuro propietario.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Dragón de Montaña Joven: CA 21, PG 210. Zarpazo +13 (4d10+10). Vuelo 24 m. Aliento de Qi (cono 9 m, 5d12 de PA puro, SAL CON CD 20). PA puro al 100%: sus ataques no tienen tipo elemental — ignoran resistencias de cualquier tipo. Afinidad marcial: aprende 1 técnica marcial del portador por nivel de la criatura. Escala al 80% hasta nivel equiv. 80</td>
+<td class="pr-m1">60.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Fénix Celestial — Linaje del Culto Demoniaco <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Canónico: la Llama Divina es el símbolo del Culto Demoniaco. Este fénix menor está vinculado a ese linaje de fuego. Incubación: 21 días. El huevo requiere ser bañado en llama real (no de PA) durante la incubación.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Fénix Celestial Menor: CA 20, PG 160. Garra de Llama +12 (3d10+10 + 2d8 de Llama Divina precursora). Vuelo 36 m. Resurrección: si muere, renace en 2 rondas con 80 PG (2 veces por descanso largo). Aura de Llama: radio 3 m de calor de PA — los ataques físicos de enemigos dentro del aura tienen −2 a golpear por el calor. Escala al 80% hasta nivel equiv. 75. Nota: el Sistema registra la criatura como "vinculada al linaje del Culto Demoniaco" — los miembros del Culto la reconocerán</td>
+<td class="pr-m1">75.000 PT</td>
+<td class="cp">Solo calificación Mítico en Prueba de Murim Bajo</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M1 MATERIALES -->
+<div id="m1_materiales" class="panel">
+<div class="sec sec-m1">⚒️ Materiales — Murim Bajo</div>
+<p class="nota">Los materiales de Murim son únicos en la Torre: el Acero de Murim supera al Mithril en dureza bruta (aunque el Mithril le gana en conducción de PA), el Hueso de Dragón de Montaña es irrompible, y la Seda de Araña de Qi es el mejor material de armadura ligera disponible hasta el bloque élfico.</p>
+
+<div class="sec sec-m1">Materiales básicos de la Ciudad Marcial</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Acero de Murim — Grado Practicante (lingote, 1 kg)</div><div class="d">El metal forjado en las fraguas de la Ciudad Marcial. Más duro que el Mithril pero menos conductor de PA. El estándar del bloque.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Material base del bloque. Los objetos de Acero de Murim tienen +2 a golpear (armas) o +1 CA (armaduras) respecto al Mithril básico, pero la conducción de PA es ×0.9 en lugar de ×1.4. Herrero nivel Plata puede trabajarlo. El material de construcción más barato que supera al Mithril en fuerza pura</td>
+<td class="pr-m1">500 PT por lingote</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Seda de Araña de Qi (10 m)</div><div class="d">Las arañas de Qi de los pisos 23-25 producen una seda que conduce el Qi del portador. La mejor seda de armadura de la Torre hasta este tramo.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Soporta hasta 5.000 kg de tensión. Como armadura: la seda usada como base de cualquier armadura añade +1 CA y permite que el PA del portador fluya a través de la armadura sin reducción (elimina el coste adicional de PA en armaduras pesadas). Herrero básico puede usarla</td>
+<td class="pr-m1">400 PT por 10 m</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Madera de Bambú de Hierro (vara, 1 m)</div><div class="d">El bambú de los bosques del bloque Murim tiene una dureza que desafía cualquier clasificación convencional. Base para bastones y arcos.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Material para bastones y arcos de rango Plata o superior. Objetos fabricados: no pueden ser rotos por medios físicos de nivel Plata o inferior. Como bastón sin modificar ya tiene CA 12 como escudo adicional (puede bloquearse con él)</td>
+<td class="pr-m1">350 PT por vara</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Sangre de Dragón de Murim — Frasco</div><div class="d">La sangre de los Dragones de Montaña de Murim tiene propiedades de endurecimiento de PA. Al aplicarla sobre metal, lo templa de forma única.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Aplicado sobre cualquier arma o armadura de rango Plata o superior durante la forja: el objeto gana la propiedad "Templado con Qi" — +1d6 de daño de PA puro en armas o +2 CA adicional en armaduras. No acumulable con otros tratamientos de sangre. Herrero Plata requerido</td>
+<td class="pr-m1">3.000 PT por frasco</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Aceite de Qi Puro — Grado Marcial (frasco)</div><div class="d">El aceite de mantenimiento de Murim. Aplicado sobre cualquier arma, el PA interno del portador fluye más eficientemente por ella.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Aplica sobre cualquier arma: durante 24 horas, todas las habilidades marciales del portador usadas con esa arma cuestan 5 PA menos. El arma también recibe +1 a golpear durante ese tiempo. 4 aplicaciones por frasco</td>
+<td class="pr-m1">2.000 PT por frasco</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec sec-m1">Materiales de alto valor — CP Shop</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Acero de Murim — Grado Maestro (lingote, 1 kg)</div><div class="d">El acero que solo los mejores herreros de la Ciudad Marcial pueden producir. Su dureza supera a cualquier metal de los bloques anteriores.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Superior al grado Practicante en todos los aspectos: +3 a golpear (armas) o +2 CA (armaduras). Conducción de PA ×1.1 (cerca del Mithril). Los objetos hechos con él no pueden ser dañados por ataques de PA de nivel Plata o inferior. Herrero nivel Oro requerido</td>
+<td class="pr-m1">8.000 PT por lingote</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Hueso de Dragón de Montaña — Fragmento</div><div class="d">Absolutamente irrompible por medios físicos de cualquier nivel del bloque. Solo el PA concentrado de nivel Raro puede dañarlo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Material de arma: +3 de daño base permanente. El arma no puede ser rota por ningún medio físico. En Hefesto con Acero de Murim Maestro: resultado garantizado de rango Raro con la propiedad "irrompible". Herrero nivel Oro requerido</td>
+<td class="pr-m1">15.000 PT por fragmento</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Pergamino de Estilo Extinto — Vacío Puro <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Un pergamino del río de estilos extintos del Piso 27. El Administrador los certifica y los pone en tienda como material de conocimiento.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Material de conocimiento: el portador puede estudiar el pergamino durante 1 semana de tiempo de juego y aprender una técnica marcial de rango Oro del estilo extinto registrado (el DM elige una de tres opciones temáticas del estilo Vacío). No se puede acelerar el aprendizaje. No interfiere con el aprendizaje en ninguna escuela canónica</td>
+<td class="pr-m1">45.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Núcleo de Qi Puro — Cristal de Murim <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Un cristal formado en las profundidades de la Montaña del Cielo por la acumulación de PA puro durante siglos. El equivalente en Murim del Cristal de PA del Olimpo — pero sin Atributo elemental.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Crafting: incrustado en cualquier objeto de rango Plata o superior, añade +10 PA de Qi puro permanente al portador mientras lo use y +2d8 de daño de PA puro a todos los ataques. En un bastón o arma de mago: reduce el coste de todas las habilidades en 8 PA mientras se empuñe. Compatible con Adamantium y con gemas de Atributo (no interfieren)</td>
+<td class="pr-m1">50.000 PT por cristal</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M1 AUDIENCIA -->
+<div id="m1_audiencia" class="panel">
+<div class="sec sec-m1">📞 Audiencia — Administrador Pisos 21-25</div>
+<div class="aud-card">
+<div class="aud-title aud-m1">📋 Coste de Audiencia — Administrador Pisos 21-25</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-m1">200.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-m1">140.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en alguna Prueba</span><span class="aud-val-m1">80.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico en alguna Prueba</span><span class="aud-val-m1">30.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera estándar</span><span class="aud-val-m1">3-5 días en el piso solicitado</span></div>
+<div class="aud-row"><span class="aud-label">Cancelación</span><span class="aud-val-m1">No reembolsable</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador de los Pisos 21-25:</strong>
+<ul>
+<li>Información detallada sobre el Culto Demoniaco — su localización en la Montaña del Cielo, sus condiciones de entrada y el nombre del Señor del Demonio Celestial. <em>No otorga acceso al Culto — eso requiere buscarlo activamente.</em></li>
+<li>Revelación de la ubicación del río de estilos extintos del Piso 27 sin necesidad de buscarlo.</li>
+<li>Acceso a la CP Shop completa del bloque Pisos 21-25 sin necesidad de superar Pruebas adicionales.</li>
+<li>Información sobre los Doppelgängers del Piso 21 — sus debilidades específicas y por qué el Sistema los introdujo exactamente aquí.</li>
+<li><strong>Solo con Mítico en la Prueba del Piso 21:</strong> El Administrador confirma que los Doppelgängers tienen capacidad de copiar PA — y que detectaron en el grupo un PA que no pudieron copiar. El Administrador no sabe por qué. Si el grupo lleva el Cristal Divino Oscuro o tiene PA de Grieta (Lirael), eso explica el fenómeno.</li>
+</ul>
+</div>
+</div>
+
+</div><!-- fin m1 -->
+
+<!-- ═══════════════ BLOQUE MURIM 26-30 ═══════════════ -->
+<div id="m2" class="block">
+<div class="nav">
+<button class="active" onclick="showPanel('m2_info','m2')">📋 Info</button>
+<button onclick="showPanel('m2_consumibles','m2')">🧪 Consumibles</button>
+<button onclick="showPanel('m2_armas','m2')">🗡️ Armas</button>
+<button onclick="showPanel('m2_armaduras','m2')">🛡️ Armaduras</button>
+<button onclick="showPanel('m2_accesorios','m2')">💍 Accesorios</button>
+<button onclick="showPanel('m2_habilidades','m2')">⚡ Habilidades</button>
+<button onclick="showPanel('m2_huevos','m2')">🥚 Huevos</button>
+<button onclick="showPanel('m2_materiales','m2')">⚒️ Materiales</button>
+<button onclick="showPanel('m2_audiencia','m2')">📞 Audiencia</button>
+</div>
+
+<!-- M2 INFO -->
+<div id="m2_info" class="panel active">
+<div class="shop-banner sb-m2">
+<div class="sb-title-m2">⚔️ Tienda de Murim Alto — Pisos 26 al 30</div>
+<div class="sb-body">
+<p><strong>El tramo del Gran Torneo:</strong> El Piso 30 es el Gran Torneo Marcial — la Prueba más importante del bloque y uno de los eventos más seguidos de la Torre. La tienda de Murim Alto refleja esto: sus objetos están orientados al combate de alta intensidad, los materiales son los mejores del bloque, y la CP Shop incluye los pergaminos de estilos extintos más poderosos del Piso 27.</p>
+<p><strong>El Piso 32 canónico:</strong> Aunque el Piso 32 es ya la Frontera Neutral, está incluido en el bloque narrativo de Murim. La tienda de Murim Alto lo cubre implícitamente — el Lackey del bloque tiene objetos del Piso 32 catalogados como "del mundo fértil que fue arrasado por la guerra con el Olimpo".</p>
+<p><strong>PT esperados:</strong> 50.000 – 200.000 PT. El bloque más caro del tramo Ascendente — los objetos de rango Raro aparecen por primera vez en el catálogo general (no solo en CP Shop). La diferencia entre el catálogo estándar y la CP Shop de este bloque es más pronunciada que en ningún bloque anterior.</p>
+<p><strong>Lo que no está en tienda:</strong> Los resultados del Gran Torneo, los títulos marciales, el acceso a los cultos y las técnicas de las escuelas canónicas siguen fuera del sistema comercial. El Sistema bloquea automáticamente cualquier intento.</p>
+</div>
+</div>
+<div class="alerta"><strong>Nota narrativa:</strong> Si el grupo participa en el Gran Torneo del Piso 30 y obtiene una calificación Mítico, el Lackey de la tienda lo sabe — el Kit de todos los participantes lo registra. El Lackey añade discretamente 1d3 objetos de rango Raro al catálogo estándar sin comentarlo. No es gratis — tienen precio. Es simplemente que "aparecen".</div>
+</div>
+
+<!-- M2 CONSUMIBLES -->
+<div id="m2_consumibles" class="panel">
+<div class="sec sec-m2">🧪 Consumibles — Murim Alto</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Gran Elixir de Qi — Grado Maestro <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La versión maestro. Solo los herboristas del nivel de los Señores Celestiales pueden prepararla.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Recupera 130 PA al instante. Si el portador tiene habilidades marciales de rango Oro: recupera 40 PA adicionales. El exceso sobre el máximo queda como "PA de Tormenta" durante 5 rondas — ese PA adicional solo puede usarse en habilidades marciales y se expulsa como daño de PA puro si no se usa</td>
+<td class="pr-m2">15.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Píldora de la Montaña Celestial <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La píldora más poderosa del bloque. Fabricada según la receta del Culto Demoniaco que circuló hace siglos — antes de que el Culto se cerrara.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Consumible de combate: recupera todos los PG y 100 PA. Durante 5 rondas: el portador tiene ventaja en todas las tiradas de ataque y salvación. Penalización grave: tras las 5 rondas, Agotamiento 3 durante 1 hora (velocidad reducida a la mitad, desventaja en tiradas de ataque). 1 por grupo por bloque</td>
+<td class="pr-m2">25.000 PT</td>
+<td class="cp">Notable o superior · 1 por grupo</td>
+</tr>
+<tr>
+<td><div class="n">Poción de Curación de Nivel Raro</div><div class="d">La primera poción de curación de rango Raro en tienda. El color es un azul casi negro.</div></td>
+<td><span class="tag tr2">Raro</span></td>
+<td>Recupera todos los PG + 50 PA. Elimina todos los estados alterados incluyendo Maldición de nivel Raro. El portador no puede morir en la ronda inmediatamente siguiente a tomarla (si cae a 0 PG en esa ronda, queda en 1 PG)</td>
+<td class="pr-m2">30.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Ungüento del Gran Torneo <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Preparado específicamente para los combatientes del Gran Torneo. Los Emisarios lo venden en los días previos al Torneo y durante él.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Durante 24 horas: +4 a FUE, +4 a AGI, +4 a CON. Elimina el Agotamiento 1 y 2 al aplicar. En contexto del Gran Torneo: el portador puede combatir en dos rondas del Torneo seguidas sin penalización de fatiga entre rondas. Fuera del Torneo sigue funcionando pero el bonus es solo la mitad</td>
+<td class="pr-m2">10.000 PT</td>
+<td class="cp">Abierta a todos durante el Torneo · Notable fuera del Torneo</td>
+</tr>
+<tr>
+<td><div class="n">Tintura de Memoria Muscular <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Una tintura que graba en la memoria muscular los patrones de movimiento más recientes. Usada por practicantes avanzados después de entrenar.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Consumible post-entrenamiento: si el portador pasó al menos 4 horas entrenando una técnica marcial específica antes de tomarlo, puede repetir ese patrón de entrenamiento perfecto durante 8 horas sin fatiga. La habilidad entrenada progresa como si se hubieran pasado 12 horas entrenando. No acelera el aprendizaje de los cultos — solo de habilidades de tienda o estilos extintos</td>
+<td class="pr-m2">8.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M2 ARMAS -->
+<div id="m2_armas" class="panel">
+<div class="sec sec-m2">🗡️ Armas — Murim Alto</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Espada Larga de Acero Maestro de Murim</div><div class="d">Forjada por los mejores herreros de la Ciudad Marcial. La espada de referencia del Gran Torneo.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+5 a golpear. 3d8+8 córtante + 1d8 de Qi puro. El filo conduce el PA interno del portador — cada habilidad marcial usada en el mismo turno añade +1d6 de daño adicional al siguiente ataque (máximo +3d6). Sin penalización con ninguna técnica de escuela</td>
+<td class="pr-m2">35.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Lanza Maestra de Acero de Murim</div><div class="d">El mejor diseño de lanza disponible en el bloque. Equilibrio perfecto para ambos modos — cuerpo a cuerpo y lanzamiento.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+6 a golpear. 3d10+9 perforante. Dos ataques por turno si el primero impacta. Lanzada: +7 a golpear, alcance 24 m, regresa a la mano al inicio del siguiente turno. Técnica integrada: si el segundo ataque del mismo turno es el lanzamiento, el daño del lanzamiento tiene +3d6 de impulso de Qi</td>
+<td class="pr-m2">38.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Espada del Señor Celestial de la Espada — Réplica Avanzada <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Shin Mu-geuk, el Señor Celestial de la Espada, el más fuerte de los cuatro. Esta réplica avanzada captura la técnica de corte que lo define — el más cercano a un Alto Ranker de los Señores Celestiales.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+6 a golpear. 4d10+10 córtante. Técnica de Corte Supremo: 1/combate, el portador puede realizar un corte que secciona el PA del objetivo — el objetivo pierde acceso a 1 habilidad activa aleatoria durante 3 rondas (el "corte" interrumpe el flujo de PA de esa habilidad). El Kit del objetivo notifica cuál habilidad quedó cortada</td>
+<td class="pr-m2">65.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Espada de los Estilos Extintos — "El Río que Recuerda" <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">El arma más poderosa disponible en tienda en el bloque. Fue extraída del río de estilos extintos del Piso 27 por un Jugador anónimo que la vendió al Lackey. El estilo grabado en ella es incomprensible para el Kit — no encaja en ninguna clasificación.</div></td>
+<td><span class="tag tr2">Raro</span></td>
+<td>+7 a golpear. 4d10+12 córtante + 3d6 de PA del Estilo Extinto (no clasificable por el Sistema — ignora todas las resistencias y armaduras de PA convencionales). Memoria del Estilo: la espada "recuerda" los últimos 3 ataques que el portador realizó con ella y puede repetir uno de ellos como bonus sin coste de PA (1/turno). Si el portador conoce técnicas de estilos extintos de la tienda: esas técnicas tienen +20% de eficacia con esta espada</td>
+<td class="pr-m2">100.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M2 ARMADURAS -->
+<div id="m2_armaduras" class="panel">
+<div class="sec sec-m2">🛡️ Armaduras — Murim Alto</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Traje de Seda de Acero — Grado Maestro <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La combinación de Seda de Qi y Acero de Murim Maestro en un único traje de combate. Invisible bajo cualquier ropa.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+6 CA. Sin penalización de movimiento ni Sigilo. Resistencia a daño físico (reduce 8) y a PA de Qi (reduce 5 — el Qi externo no daña tan eficientemente al portador). No detectable. Se puede llevar bajo cualquier armadura acumulando bonuses</td>
+<td class="pr-m2">40.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Armadura de Hueso de Dragón — Ligera <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Fabricada con fragmentos de Hueso de Dragón de Montaña. Absurdamente resistente para su peso.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+8 CA. −0 penalización (el hueso es más ligero de lo que parece). Resistencia a daño físico (reduce 10) y a PA de Qi puro (reduce 6). Indestructible por medios físicos de nivel Plata. Los ataques críticos no obtienen daño adicional de crítico contra el portador — el hueso absorbe el exceso</td>
+<td class="pr-m2">70.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Cinturón de Qi — Rango Maestro <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">El reconocimiento de nivel maestro en Murim. Los NPCs más exigentes del bloque lo respetan.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+2 FUE y +2 AGI permanentes. En el Gran Torneo del Piso 30: el portador puede participar en la categoría "Maestro Externo" — la más alta para quienes no pertenecen a ninguna escuela de Murim. Los Señores Celestiales lo reconocerán como practicante serio</td>
+<td class="pr-m2">25.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Armadura del Gran Torneo — Grado Campeón <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La armadura que el Administrador diseña específicamente para el Gran Torneo del Piso 30. Solo se vende en los 15 días previos al Torneo.</div></td>
+<td><span class="tag tr2">Raro</span></td>
+<td>+9 CA. Sin penalización. Resistencia a daño físico (reduce 10) y a PA de cualquier tipo de nivel Plata (reduce 6). Propiedad del Torneo: durante el Gran Torneo, el portador tiene +2 a todas las tiradas de ataque y salvación (la armadura fue creada para rendir mejor en competición oficial). Fuera del Torneo, el bonus se reduce a +1</td>
+<td class="pr-m2">85.000 PT</td>
+<td class="cp">Excelente o superior · Solo disponible antes del Torneo del Piso 30</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M2 ACCESORIOS -->
+<div id="m2_accesorios" class="panel">
+<div class="sec sec-m2">💍 Accesorios — Murim Alto</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Núcleo de Qi Concentrado — Brazalete Maestro <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Un brazalete con un Núcleo de Qi Puro incrustado directamente. El PA interno del portador fluye a través de él de forma constante.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+10 PA máximo. Regeneración de PA: +6 por ronda en combate + 1 PA adicional por habilidad marcial activa del portador (máximo +8 adicionales). El PA del portador no puede ser reducido por debajo del 15% de su máximo por efectos externos</td>
+<td class="pr-m2">40.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Collar del Invicto — "El 30% Sagrado" <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el dicho de Murim sobre reservar el 30% del PA se convirtió en expresión de la Torre. Este collar es la versión avanzada del Collar de Reserva del 30% del bloque anterior — diseñado para combatientes que entienden la filosofía.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Pasiva mejorada: cuando el PA cae por debajo del 30%, el collar activa automáticamente una barrera que absorbe el próximo ataque (reduce daño en 3d12+CON) Y recupera 20 PA instantáneamente. Además: mientras el PA esté por encima del 70%, todos los ataques del portador tienen +1d8 de daño de Qi adicional. 2 usos de barrera por combate</td>
+<td class="pr-m2">50.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Guantes de Qi Maestro — Combate Desarmado</div><div class="d">Para los practicantes que prefieren sus puños a cualquier arma. Los mejores guantes disponibles hasta este tramo.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>+3 CA. Los ataques desarmados del portador hacen +2d8 de daño + 1d8 de Qi puro. Pasiva: el portador puede atravesar escudos de PA de nivel Plata con sus ataques desarmados (el Qi de los guantes disipa la barrera al contacto). En combate desarmado puro (sin armas): +3 a golpear adicional</td>
+<td class="pr-m2">45.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Libro de los Estilos Extintos — Tomo I <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Un compendio de los estilos extintos del río del Piso 27, recopilado por el Administrador durante siglos. Solo el Tomo I está disponible en tienda — los Tomos II y III requieren Prueba específica.</div></td>
+<td><span class="tag tr2">Raro</span></td>
+<td>No es un accesorio en términos de CA — es un objeto de conocimiento. Al estudiarlo (1 mes de tiempo de juego): el portador aprende los fundamentos de 3 estilos extintos diferentes de rango Plata. Esos estilos pueden combinarse entre sí de formas que el Kit no puede predecir — el DM determina los efectos de las combinaciones. Compatible con cualquier escuela y cualquier técnica de tienda</td>
+<td class="pr-m2">80.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M2 HABILIDADES -->
+<div id="m2_habilidades" class="panel">
+<div class="sec sec-m2">⚡ Habilidades — Murim Alto</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Endurecimiento del Cuerpo III — Acero Vivo <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La versión definitiva disponible en tienda. El cuerpo del portador literalmente se vuelve duro como el Acero de Murim.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Mejora del II (no requiere tenerlo). Pasiva: +12 PG máximos permanentes y +3 a salvaciones de CON. Activo (PA: 20): durante 3 rondas, resistencia a TODO el daño (físico, PA, elemental — reduce 12 de cualquier fuente). Al activarlo: el portador lanza su próximo ataque automáticamente con ventaja</td>
+<td class="pr-m2">45.000 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Tormenta de Golpes — Arte del Puño <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La técnica de combate desarmado más potente disponible en tienda. Representa el estilo del Señor Celestial del Puño, Pung Baeklim.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Activo (PA: 25): el portador realiza 5 ataques desarmados en un solo turno, cada uno contra el mismo objetivo o distribuyéndolos. Cada golpe: +8 a golpear, 2d8+FUE contundente + 1d6 de Qi. Si los 5 impactan: el objetivo realiza SAL CON CD 22 o queda Aturdido 1 turno y pierde su próxima reacción. 1 uso por combate</td>
+<td class="pr-m2">60.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Corte del Vacío — Arte de la Espada</div><div class="d">La técnica de espada más potente de tienda. El corte viaja a través del vacío creado por el movimiento de la hoja.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Activo (PA: 30): un corte de espada que viaja hasta 18 m sin necesitar contacto físico. +9 a golpear, 6d10+INT de daño de Vacío (no tiene tipo elemental — ignora resistencias). El objetivo realiza SAL AGI CD 21 o queda Herido Gravemente: −3 a todas las tiradas de ataque durante 2 rondas. 2 usos por combate</td>
+<td class="pr-m2">65.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Arte Marcial de los Cinco Puntos — Nivel II</div><div class="d">El segundo escalón. Requiere haber adquirido el Nivel I previamente.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Requiere Nivel I. El portador integra el segundo punto: puede fluir alrededor de ataques en lugar de bloquearlos (reacción, PA: 10 — reduce el daño de un ataque en 3d10+AGI y se desplaza hasta 3 m sin provocar oportunidades). El flujo de PA del portador se vuelve detectable por otros practicantes del Arte — lo que implica que el Culto Divino del Dragón puede "notarlos" si los cruzan</td>
+<td class="pr-m2">90.000 PT</td>
+<td class="cp">Excelente · Requiere Nivel I</td>
+</tr>
+<tr>
+<td><div class="n">Disolución del Golpe — Técnica de Contraataque <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La técnica de contraataque más avanzada del catálogo de tienda. Relacionada con el estilo del Susurro Vacío pero no pertenece a esa escuela.</div></td>
+<td><span class="tag tr2">Raro</span></td>
+<td>Reacción (PA: 15): cuando el portador es golpeado por un ataque físico o de PA, puede activar la Disolución — en lugar de recibir el daño, el portador disuelve el ataque y lo convierte en PA propio: recupera PA igual al 50% del daño que habría recibido y realiza un contraataque inmediato (+10 a golpear, 4d10+INT de daño de Qi disuelto). Si el daño habría superado el 40% de sus PG máximos, recupera el 75% en lugar del 50%. 1 uso por turno</td>
+<td class="pr-m2">120.000 PT</td>
+<td class="cp">Solo calificación Mítico en alguna Prueba de Murim Alto</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M2 HUEVOS -->
+<div id="m2_huevos" class="panel">
+<div class="sec sec-m2">🥚 Huevos — Murim Alto</div>
+<p class="nota">El catálogo de huevos de Murim Alto incluye las criaturas más poderosas del bloque y la primera criatura mítica directamente vinculada a la filosofía de los cultos — sin ser criatura de los cultos, sino de su linaje indirecto.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Huevo de Tigre Negro de Qi — Grado Maestro</div><div class="d">La versión élite del Tigre de Qi. Negro como la tinta, con rayas de PA dorado. Incubación: 10 días. Requiere meditación marcial diaria del futuro propietario.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Tigre Negro: CA 20, PG 180. Zarpazo +13 (4d10+10). Velocidad 21 m. PA de Qi puro concentrado: sus ataques ignoran resistencias físicas y de PA de nivel Plata. Rugido de Dominio: 1/combate, todos los seres de tipo animal o bestia en radio 18 m realizan SAL SAB CD 20 o quedan bajo control del Tigre (actúan en su favor) durante 3 rondas. Escala al 80% hasta nivel equiv. 75</td>
+<td class="pr-m2">40.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Dragón de Qi Celestial <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">El dragón vinculado al Culto Divino del Dragón Celestial de forma indirecta. No es una criatura del Culto — pero comparte su linaje. Incubación: 21 días. El proceso de incubación requiere que el futuro propietario demuestre dominio de alguna técnica marcial diariamente.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Dragón de Qi Celestial Joven: CA 22, PG 250. Zarpazo +14 (4d12+11). Aliento de Qi Puro (cono 12 m, 6d12 de PA puro, SAL CON CD 22). Vuelo 30 m. Aura de Dominio Celestial: radio 9 m de PA puro que reduce en 3 el coste de todas las habilidades marciales del portador. Afinidad del Culto: el Señor del Dragón Celestial reconocerá esta criatura como "del linaje conocido" — podría influir en cómo el Culto percibe al grupo. Escala al 80% hasta nivel equiv. 90</td>
+<td class="pr-m2">80.000 PT</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Fénix de la Llama Celestial <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La versión superior del Fénix Celestial Menor del bloque anterior. El fuego que genera ya tiene propiedades similares a la Llama Divina precursora. Incubación: 28 días en llama real constante.</div></td>
+<td><span class="tag tr2">Raro</span></td>
+<td>Fénix de la Llama Celestial: CA 21, PG 200. Garra de Llama Divina +13 (4d10+11 + 3d8 de Llama Divina proto-Terror). Vuelo 42 m. Resurrección mejorada: renace en 1 ronda con todos sus PG (1 vez por combate). Aura de Llama Divina proto: radio 6 m de calor que causa 2d6 de Llama por turno a enemigos dentro del aura. Nota canónica: el Sistema registra esta criatura como "vinculada al linaje del Demonio Celestial" — el Señor del Demonio Celestial la reconocería. Escala al 80% hasta nivel equiv. 85</td>
+<td class="pr-m2">110.000 PT</td>
+<td class="cp">Solo calificación Mítico en el Gran Torneo del Piso 30</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M2 MATERIALES -->
+<div id="m2_materiales" class="panel">
+<div class="sec sec-m2">⚒️ Materiales — Murim Alto</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="n">Acero de Murim — Grado Celestial (lingote, 1 kg)</div><div class="d">El acero más puro que se puede comprar en tienda. Solo los maestros herreros de la Ciudad Marcial, con décadas de experiencia, pueden producirlo.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>El mejor metal del bloque. +4 a golpear (armas) o +3 CA (armaduras). Conducción de PA ×1.3. Los objetos fabricados no pueden ser dañados por ataques físicos de nivel Plata. En Hefesto: si combina este acero con Adamantium, el resultado tiene la resistencia del Acero de Murim y la conducción del Adamantium — un material único. Herrero nivel Alto (Hefesto o equivalente) requerido para combinarlo con Adamantium</td>
+<td class="pr-m2">15.000 PT por lingote</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Escama de Dragón de Qi Celestial (x3)</div><div class="d">Las escamas del dragón cuyo huevo también está en tienda. Más duras y con mayor Qi que el hueso de dragón básico.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Crafting de armadura: 3 escamas dan +3 CA, resistencia a daño físico (reduce 10) y a PA de Qi (reduce 8). Los ataques de PA de tipo elemental que impactan en el objeto rebotan el 20% de su daño al atacante. Herrero nivel Oro requerido</td>
+<td class="pr-m2">20.000 PT por set</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Pergamino de Estilo Extinto — La Tormenta que Calla <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">Un estilo extinto especializado en suprimir el PA del oponente. El río del Piso 27 lo contiene — el Administrador lo certificó.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Material de conocimiento: 1 semana de estudio. El portador aprende una técnica de supresión de PA de rango Oro — al golpear con un ataque físico, puede activar la supresión (PA: 15): el objetivo realiza SAL CON CD 20 o no puede usar Habilidades de PA durante 1 turno. 2 usos por combate tras aprenderla</td>
+<td class="pr-m2">60.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Núcleo de Qi Celestial — Cristal de Murim Alto <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">La versión superior del Núcleo de Qi del bloque anterior. Formado en las cumbres más altas de la Montaña del Cielo.</div></td>
+<td><span class="tag tr2">Raro</span></td>
+<td>La versión superior del Núcleo básico: incrustado en cualquier objeto de rango Oro o superior, añade +15 PA de Qi puro permanente y +3d8 de PA puro a todos los ataques. Propiedad única: si el portador tiene el Arte Marcial de los Cinco Puntos de cualquier nivel, el Núcleo lo amplifica — +1d8 adicional de PA puro por cada nivel del Arte que el portador haya adquirido</td>
+<td class="pr-m2">90.000 PT por cristal</td>
+<td class="cp">Excelente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Pluma de Fénix de la Llama Celestial (x5)</div><div class="d">Las plumas del Fénix cuyo huevo también está disponible. Arden permanentemente con Llama Divina proto-Terror.</div></td>
+<td><span class="tag to">Oro</span></td>
+<td>Crafting de arma: 5 plumas incrustadas en un arma le dan la propiedad "Llama Divina Proto" — el arma causa +2d8 de Llama Divina adicional en cada golpe y los objetivos golpeados realizan SAL SAB CD 18 o sienten la precursora del Miedo (−2 a tiradas de ataque durante 1 turno). Con el Acero de Murim Celestial: la propiedad sube a +3d8 y CD 20</td>
+<td class="pr-m2">30.000 PT por set de 5</td>
+<td class="cp">Notable o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- M2 AUDIENCIA -->
+<div id="m2_audiencia" class="panel">
+<div class="sec sec-m2">📞 Audiencia — Administrador Pisos 26-30</div>
+<div class="aud-card">
+<div class="aud-title aud-m2">📋 Coste de Audiencia — Administrador Pisos 26-30</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-m2">350.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-m2">240.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en alguna Prueba</span><span class="aud-val-m2">130.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico en el Gran Torneo (Piso 30)</span><span class="aud-val-m2">40.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo derrotó a uno de los cuatro Señores Celestiales</span><span class="aud-val-m2">0 PT — el Administrador los convoca</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-m2">5-10 días en el piso solicitado</span></div>
+<div class="aud-row"><span class="aud-label">Penalización si el grupo intentó acceder a los cultos sin búsqueda activa</span><span class="aud-val-m2">+100.000 PT (el Administrador lo registra como violación de protocolo)</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador de los Pisos 26-30:</strong>
+<ul>
+<li>Acceso certificado al Tomo II del Libro de los Estilos Extintos — no en tienda, entregado directamente.</li>
+<li>Información sobre la ubicación exacta del río de estilos extintos del Piso 27 y las condiciones para acceder a él fuera de la Prueba oficial.</li>
+<li>Si el grupo completó la Prueba del Gran Torneo con calificación Excelente o Mítico: el Administrador revela que hay un observador no registrado en el Torneo — alguien sin Kit de Jugador activo que estaba en las gradas. El Administrador describe físicamente al observador. El DM elige si es el Señor del Demonio Celestial, el Señor del Dragón Celestial, o alguien más.</li>
+<li><strong>Solo con calificación Mítico en el Gran Torneo:</strong> El Administrador revela que el Culto Divino del Dragón Celestial ya conoce al grupo — y que el Señor del Dragón Celestial dejó un mensaje para ellos en los registros del Administrador. El mensaje dice solo: <em>"Cuando estéis listos, el camino os encontrará."</em></li>
+<li>Acceso a la CP Shop completa de Murim Alto sin necesidad de PT adicionales de CP.</li>
+</ul>
+</div>
+</div>
+
+</div><!-- fin m2 -->
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tiendas Pisos 21-30. Dos sub-bloques: Murim Bajo (21-25) y Murim Alto (26-30). Próxima tienda: Pisos 31-40 — Murim Alto final, bloque Élfico y Genosha. Los precios reflejan el tramo Ascendente Alto (×1 base). Nada relacionado con los Exteriores ni con recompensas de eventos especiales.</p>
+</div>
+
+<script>
+function showBlock(id){
+  document.querySelectorAll('.block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-main button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelectorAll('#'+id+' .panel').forEach(p=>p.classList.remove('active'));
+  const first=document.querySelector('#'+id+' .panel');
+  if(first)first.classList.add('active');
+  document.querySelectorAll('#'+id+' .nav button').forEach(b=>b.classList.remove('active'));
+  const firstBtn=document.querySelector('#'+id+' .nav button');
+  if(firstBtn)firstBtn.classList.add('active');
+}
+function showPanel(id,block){
+  document.querySelectorAll('#'+block+' .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+block+' .nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Titanes y Sin Gremio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Titanes & Sin Gremio <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// SIN TERRITORIO FIJO · INDEPENDIENTES DE LA TORRE · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">19 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles sin gremio fijo: los que ya tienen ficha en el Buró de Clasificación y un personaje original de campaña. Las fichas de los Rankers se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. Este es el último compendio de la serie: cierra el catálogo completo de los 100 Rankers de la Torre repartidos en sus 10 gremios/territorios más este bloque de independientes. Haz clic en cualquier entrada para desplegar la ficha completa.
+</div>
+
+<div class="territory-note">
+  <b>Sobre este bloque.</b> «Sin gremio» no significa «sin importancia» — reúne, de hecho, algunas de las entidades más poderosas de todo el registro: Zephiel Korr (Puesto 1) y Suhtahr (Puesto 4) encabezan la Torre entera sin pertenecer a ningún gremio. Los Titanes originales (Kronos, Rea, Hiperión, Oceanus, Mnemósine, Atlas, Prometeo, Temis) representan la generación anterior a los panteones organizados de Olimpo, Veda y el Reino Celestial. Son OhGong y el Rey Demonio Toro son antagonistas históricos del Reino Celestial, sellados o sin resolver tras la Prueba del Piso 100. Amaterasu y Susanoo son, oficialmente, «Sin gremio» pese a su vínculo narrativo profundo con el Reino Celestial (ver nota cruzada en ese compendio). Rey Arturo y Merlín conservan su propio ciclo legendario al margen de cualquier panteón. Caso Irregular #028 es, literalmente, un expediente sin origen clasificable. Chiron Runcandel y Yuzuki Kurenai son personajes originales de campaña.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row top1-row" id="row1" onclick="toggleSheet('sheet1','row1')">
+    <div class="rn top1">1<small style="color:var(--white)">PUESTO #1 · SIN DIVINIDAD</small></div>
+    <div class="row-center">
+      <div class="row-name">Zephiel Korr</div>
+      <div class="row-title">«El Filo que Ya Cortó» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-white">Sin gremio — reconocido por todos y reclamado por ninguno</span>
+        <span class="rtag rtag-pa">Ki / Poder Arcano: sin límite, sin control</span>
+        <span class="rtag rtag-tipo">PUESTO #1 · Original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">Ki/PA ∞</span>
+      <span class="row-pg">PG 2.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet1" class="sheet-panel">
+  <div class="sheet-wrap top1-wrap">
+    <span class="char-rank-badge top1">PUESTO #1 · MÁXIMO PODER, INFLUENCIA Y CONOCIMIENTO · SIN DIVINIDAD DESPERTADA</span>
+    <h2 class="char-name top1">Zephiel Korr</h2>
+    <div class="char-epithet">«El Filo que Ya Cortó»</div>
+    <div class="char-quote">"No puedo esconderme. Nunca he podido. Así que dejé de intentarlo, y en su lugar aprendí a estar ya donde tú vas a estar, antes de que decidas estar ahí."</div>
+    <div class="char-tags">
+      <span class="ctag wh">Sin gremio</span><span class="ctag wh">Maldición de nacimiento</span><span class="ctag wh">Ki y Poder Arcano simultáneos, sin control</span>
+      <span class="ctag wh">Camino de la Espada sin Forma</span><span class="ctag wh">Puesto #1 confirmado por un Administrador</span>
+    </div>
+    <div class="lore">
+      <p>Zephiel Korr nació con una maldición que ningún sanador de la Torre, de ningún gremio, ha logrado explicar del todo: su cuerpo genera y libera, de forma simultánea e incontrolable, Ki y Poder Arcano — dos fuentes de poder que en cualquier otro Ranker de este registro son mutuamente excluyentes o, como mínimo, cuidadosamente equilibradas. En Zephiel, ambas se desbordan a la vez, constantemente, sin que él pueda contenerlas ni ocultarlas.</p>
+      <p>Esto debería ser, en cualquier lectura razonable, una debilidad fatal: es, literalmente, imposible de emboscar en el sentido convencional, porque su propia presencia es un faro que cualquier sensor de Ki o de Poder Arcano detecta a kilómetros de distancia. Y sin embargo, Zephiel convirtió esa maldición en la base de un estilo de combate que ningún maestro de espada de ningún gremio de la Torre ha logrado replicar ni contrarrestar por completo: el Camino de la Espada sin Forma.</p>
+      <p>Su cuerpo se desplaza en Parpadeos erráticos —saltos instantáneos a puntos aleatorios cercanos, sin patrón discernible ni siquiera para él mismo— y su espada golpea desde cada uno de esos puntos como si el combate llevara ya, desde el primer instante, resuelto a su favor. No existe una "guardia" contra Zephiel Korr, porque no existe un "turno" reconocible en el que anticiparlo: cada golpe suyo llega como si ya hubiera llegado antes, penetrando cualquier armadura, cualquier escudo, cualquier reflejo entrenado.</p>
+      <p class="hl">No ha despertado la Divinidad. No tiene título de ningún gremio, ni gobierna ningún territorio, ni encabeza ninguna facción. Y sin embargo, el Buró de Clasificación —tras generaciones de registrar cada combate, cada rumor, cada Ranker que se cruzó en su camino y no volvió a subir de puesto nunca más— coloca a Zephiel Korr, sin ninguna disputa interna posible, en el Puesto Número Uno de toda la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="wh">CA</b> 33</span><span><b class="wh">PG</b> 2.800</span><span><b class="wh">Ki/PA</b> Sin límite (Maldición de Nacimiento)</span>
+      <span><b class="wh">Mov.</b> 18 m + Parpadeo errático</span><span><b class="wh">Bonus golpear</b> +26 (con ventaja constante)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc wh"><span class="stl">FUE</span><span class="stv">48</span></div>
+      <div class="stc wh"><span class="stl">DES</span><span class="stv">60</span></div>
+      <div class="stc wh"><span class="stl">CON</span><span class="stv">50</span></div>
+      <div class="stc wh"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc wh"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc wh"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+
+    <div class="sec wh">Rasgo — Maldición de Nacimiento</div>
+    <div class="ability wh">
+      <div class="ab-name">🌊 Difusión de Ki y Poder Arcano</div>
+      <div class="ab-meta">Rasgo racial permanente, no puede desactivarse</div>
+      <div class="ab-desc">El cuerpo de Zephiel almacena y expulsa constantemente cantidades masivas de Ki y Poder Arcano de forma simultánea. <b>Nunca sufre coste de recursos por sus habilidades</b> — no tiene un límite de Ki ni de PA que gastar. A cambio, <b>nunca puede ocultar su presencia</b>: cualquier efecto o sentido capaz de detectar Ki o PA lo localiza automáticamente dentro de varios kilómetros, sin posibilidad de sigilo, invisibilidad mágica parcial, ni sorpresa en su contra basada en ocultamiento de presencia. No es inmune a la sorpresa por otros medios (una emboscada puramente física y silenciosa sigue siendo posible), pero cualquier intento de rastrearlo por Ki o Arcano tiene éxito automático.</div>
+    </div>
+
+    <div class="sec wh">Movimiento — Parpadeo Errático</div>
+    <div class="ability wh">
+      <div class="ab-name">⚡ Blink (Parpadeo Errático)</div>
+      <div class="ab-meta">Acción libre, cada turno, sin coste</div>
+      <div class="ab-desc">Al inicio de cada uno de sus turnos y como parte de cualquier ataque, Zephiel se teletransporta a un punto aleatorio dentro de 12 m de su posición o de su objetivo (el DJ o un dado determina la dirección exacta). No puede elegir el punto exacto de llegada, pero siempre aparece en un espacio válido más cercano a un objetivo hostil que haya elegido atacar ese turno. Ignora terreno difícil, no provoca ataques de oportunidad al desplazarse de esta forma, y no puede ser interrumpido por efectos que impidan el movimiento convencional (aunque sí por efectos que impidan explícitamente la teletransportación).</div>
+    </div>
+
+    <div class="sec wh">Camino de la Espada sin Forma</div>
+    <div class="ability wh">
+      <div class="ab-name">⚔️ Golpe que Ya Cortó</div>
+      <div class="ab-meta">Ataque con arma, sin coste, cualquier cantidad de veces por turno según acciones disponibles</div>
+      <div class="ab-desc">Debido al Parpadeo Errático constante, cada ataque de Zephiel se resuelve como si atacara desde un ángulo y un instante que el objetivo no pudo prever ni bloquear a tiempo. <b>Todos sus ataques con arma tienen ventaja automática</b> y <b>ignoran la Clase de Armadura otorgada por armadura física o escudos</b> (el objetivo se defiende solo con su bonificador de Destreza y efectos mágicos de protección, no con placas, cotas o escudos). Daño: <b>9d10+DES cortante</b> por golpe.</div>
+    </div>
+    <div class="ability wh">
+      <div class="ab-name">🌀 Cadena sin Forma</div>
+      <div class="ab-meta">Hasta 4 ataques por turno, cada uno con su propio Parpadeo</div>
+      <div class="ab-desc">Puede repetir Golpe que Ya Cortó hasta 4 veces en su turno, cada uno precedido de un nuevo Parpadeo Errático, pudiendo aparecer y golpear desde ángulos completamente distintos en la misma secuencia de ataques.</div>
+    </div>
+    <div class="ability wh">
+      <div class="ab-name">🩸 Presencia que No se Esconde</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier criatura en 3 km sabe, en términos generales, dónde se encuentra Zephiel en todo momento (posición aproximada, no exacta). A cambio, nunca puede ser afectado por efectos que dependan de "encontrar" u "detectar" su presencia mediante Ki o magia — ya lo han encontrado, siempre.</div>
+    </div>
+
+    <div class="sec">Objetos Relevantes — Artefactos que Desafían el Sistema</div>
+    <div class="item-list">
+      <div class="item wh"><div class="item-dot"></div><div class="item-text"><b>El Filo que Ya Cortó (Mítico, único en la Torre)</b> — la espada de Zephiel no se defiende con un bloqueo ni se esquiva con un movimiento: la herida que provoca ya existe en el objetivo desde el instante en que Zephiel decide atacar, sin importar cuánto se mueva después. Mecánicamente, sus ataques con esta espada no pueden fallar por ningún efecto que module la probabilidad tras la tirada (como Suerte de Halfling o similares) y nunca pueden ser bloqueados por un Escudo como Reacción.</div></div>
+      <div class="item wh"><div class="item-dot"></div><div class="item-text"><b>Grilletes Rotos del Nacimiento (Mítico, único en la Torre)</b> — restos de las cadenas que los sanadores de su infancia usaron, sin éxito, para intentar contener su maldición. Fusionados a sus muñecas desde entonces, ya no contienen nada — en su lugar, canalizan el desbordamiento de Ki y Poder Arcano y lo convierten en el flujo constante que alimenta cada uno de sus Parpadeos y golpes sin coste alguno.</div></div>
+      <div class="item wh"><div class="item-dot"></div><div class="item-text"><b>La Brújula que Nunca Señala el Norte (Mítico, único en la Torre)</b> — el único objeto capaz de anclar, por una sola vez al día, un Parpadeo Errático a un destino elegido conscientemente por Zephiel en lugar de al azar. Es, según él mismo admite, lo más parecido que tiene a un control real sobre su propia maldición — y la única razón por la que puede prometerle a alguien "estaré ahí" y cumplirlo.</div></div>
+    </div>
+
+    <div class="nota-admin">
+      <div class="nota-admin-title">// Nota personal — no generada por el protocolo estándar del Buró //</div>
+      <p>He supervisado el Piso 100 desde antes de que el primer Jugador cruzara el Piso 1. He visto subir y caer a Reyes, a Titanes, a Dioses recién nacidos y a otros más viejos que la propia Torre. Nunca había escrito una nota personal en un expediente del Buró de Clasificación. Rompo esa costumbre hoy, y solo hoy, por Zephiel Korr.</p>
+      <p>No puede ocultarse. Nunca podrá. Y aun así, en cientos de intentos documentados de anticiparlo, rodearlo o emboscarlo, ninguno ha funcionado dos veces seguidas. No he intervenido. No romperé mi neutralidad por él — eso no ha cambiado, y no cambiará. Pero quería que constara, en algún lugar de este registro, que un Administrador se detuvo el tiempo suficiente para dejar esto por escrito: si alguna vez algo obliga a uno de nosotros a intervenir directamente en la Torre, espero, sinceramente, que ese "algo" nunca sea él.</p>
+      <div class="nota-admin-sig">— El Administrador del Piso 100</div>
+    </div>
+  </div>
+  </div>
+  <div class="rank-row" id="row4" onclick="toggleSheet('sheet4','row4')">
+    <div class="rn">4<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Suhtahr</div>
+      <div class="row-title">«El Campeón que Nunca Terminó un Combate» · Gigantes</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio territorial — Gigantes</span>
+        <span class="rtag rtag-pa">PA: Fuerza Colosal / Resistencia Absoluta</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.050</span>
+      <span class="row-pg">PG 2.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet4" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #4 · CÚSPIDE · GIGANTES</span>
+    <h2 class="char-name">Suhtahr</h2>
+    <div class="char-epithet">«El Campeón que Nunca Terminó un Combate»</div>
+    <div class="char-quote">"Teseo se enfrentó a mí tres veces. Tres veces me retiré antes del golpe final. No fue piedad. Fue la certeza de que ese golpe final nunca iba a hacer falta."</div>
+    <div class="char-tags">
+      <span class="ctag">Gigantes</span><span class="ctag">Campeón de su pueblo</span><span class="ctag">PA: Fuerza Colosal / Resistencia Absoluta</span>
+      <span class="ctag">Rival no resuelto de Teseo (Puesto 91)</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Suhtahr es el campeón de los Gigantes, un pueblo sin territorio fijo reconocido en el mapa oficial de la Torre pero cuya presencia en los pisos altos ningún gremio mayor se atreve a ignorar. Se enfrentó a Teseo, hijo de Poseidón, en tres ocasiones distintas por el control del Cristal del Mar Divino — y en las tres, los Gigantes se retiraron antes de que el combate llegara a su conclusión natural.</p>
+      <p>Teseo mismo ha admitido, en privado, que esas retiradas no fueron generosidad de Suhtahr: fueron el resultado de que ninguno de los tres combates habría terminado a su favor. La fuerza de Suhtahr no se mide solo en golpes — su resistencia es tal que ningún Ranker de este registro, salvo quizás los tres nombres que quedan por encima de él, podría afirmar con certeza haber logrado desgastarlo hasta el límite.</p>
+      <p class="hl">Su puesto refleja un poder físico y una resistencia de cúspide absoluta, sin ningún anclaje territorial o institucional formal en el mapa de la Torre — la prueba viviente de que el Buró reconoce el poder de los Gigantes incluso sin un gremio que los represente oficialmente.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.600</span><span><b>PA</b> 1.050</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +24</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">56</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">56</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👊 Golpe Colosal</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc"><b>14d10+FUE contundente</b>. SAL FUE CD 33 o el objetivo es lanzado 18 m y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Resistencia que No Cede</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico no mágico. Al llegar a 0 PG, realiza SAL CON CD 25; si tiene éxito, queda en 1 PG en su lugar (1/descanso largo).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌋 Pisada Sísmica</div>
+      <div class="ab-meta">Radio 15 m · PA: 40</div>
+      <div class="ab-desc"><b>9d10 contundente</b>. SAL FUE CD 30 o el objetivo queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Sabe Cuándo Retirarse</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca lucha hasta un resultado que considere seguro perder; puede retirarse de cualquier combate sin sufrir ataques de oportunidad una vez que decide hacerlo.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Suhtahr combate con su propio cuerpo; ningún arma de la Torre ha demostrado ser necesaria para él</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 4:</b> Poder físico y resistencia de cúspide absoluta, sin anclaje territorial o institucional formal en el mapa de la Torre — el Buró reconoce el poder de los Gigantes incluso sin gremio que los represente.</div>
+  </div>
+  </div>
+  <div class="rank-row div-row" id="row90" onclick="toggleSheet('sheet90','row90')">
+    <div class="rn" style="color:var(--div)">90<small style="color:var(--div)">Divinidad</small></div>
+    <div class="row-center">
+      <div class="row-name">Chiron Runcandel</div>
+      <div class="row-title">«El Hombre cuya Espada Alcanzó a los Dioses»</div>
+      <div class="row-tags">
+        <span class="rtag rtag-div">✦ DIVINIDAD DESPERTADA</span>
+        <span class="rtag rtag-guild">Sin gremio · Ranker errante</span>
+        <span class="rtag rtag-tipo">Espadachín divino · Neutral</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--div)">DIV 18</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet90" class="sheet-panel">
+  <div class="sheet-wrap div-wrap">
+    <span class="char-rank-badge dv">PUESTO #90 · DIVINIDAD DESPERTADA · ORIGINAL</span>
+    <h2 class="char-name">Chiron Runcandel</h2>
+    <div class="char-epithet">«El Hombre cuya Espada Alcanzó a los Dioses»</div>
+    <div class="char-quote">"Los dioses nacieron siendo dioses. Yo tuve que convertirme en uno."</div>
+    <div class="char-tags">
+      <span class="ctag dv">Humano</span><span class="ctag dv">Ranker errante</span><span class="ctag dv">Espadachín Divino</span>
+      <span class="ctag dv">Maestro de la Espada</span><span class="ctag dv">Neutral</span><span class="ctag dv">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Antes de que la mayoría de los Rankers nacieran. Antes de que los dioses comenzaran a intervenir abiertamente en la Torre. Antes incluso de que muchos Administradores ocuparan sus puestos actuales — Chiron Runcandel ya había llegado a la cima. Fue el primer humano conocido que atravesó el Piso 100 únicamente con la espada: no pidió bendiciones, no aceptó contratos divinos, no necesitó un Exterior. Solo siguió avanzando.</p>
+      <p>Cuando despertó la Divinidad, los dioses esperaban encontrar a un mortal desesperado por unirse a ellos. Encontraron algo mucho peor: un hombre que no necesitaba su aprobación. Chiron rechazó permanecer en el Reino de los Dioses y desapareció de la historia durante siglos. Los registros afirman que murió. Los dioses afirman que abandonó la Torre. Los Administradores simplemente se niegan a responder.</p>
+      <p>Sin embargo, cada cierto tiempo aparece un rumor: un mar negro lleno de monstruos muertos, un corte imposible atravesando una montaña, un dragón partido en dos sin haber visto moverse una espada, un hombre de cabello blanco leyendo tranquilamente junto a una hoguera.</p>
+      <p class="hl">Actualmente reside en el Piso 90 — no porque esté atrapado allí, sino porque es el único lugar donde, ocasionalmente, aparecen criaturas capaces de sobrevivir más de un minuto frente a él. No busca poder. No busca seguidores. No busca gobernar. Solo espera encontrar a alguien capaz de obligarlo a desenvainar en serio.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 1.900</span><span><b>Mov.</b> 18 m</span>
+      <span>Camina sobre agua, aire, sombras y energía</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc dv"><span class="stl">FUE</span><span class="stv">4.800</span></div>
+      <div class="stc dv"><span class="stl">AGI</span><span class="stv">46</span></div>
+      <div class="stc dv"><span class="stl">CON</span><span class="stv">50</span></div>
+      <div class="stc dv"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc dv"><span class="stl">PER</span><span class="stv">44</span></div>
+      <div class="stc dv"><span class="stl">VOL</span><span class="stv">52</span></div>
+      <div class="stc dv"><span class="stl">DIV</span><span class="stv">18</span></div>
+    </div>
+
+    <div class="sec dv">Divinidad Despertada</div>
+    <div class="ability dv">
+      <div class="ab-name">🌌 Divinidad Despertada</div>
+      <div class="ab-meta">Rasgo pasivo · único de Chiron</div>
+      <div class="ab-desc">Chiron superó el Piso 100 y despertó la estadística de Divinidad. <b>Todas sus habilidades poseen la propiedad Divino</b>, otorgada por el título que consiguió a lo largo de su ascenso por la Torre. Además: inmunidad absoluta a maldiciones, veneno, miedo, control mental y corrupción; resistencia extrema al fuego.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🩸 Blessed Body — Cuerpo Bendito Runcandel</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Como Runcandel de sangre pura, su cuerpo ha sido perfeccionado durante siglos. Ventaja en todas las salvaciones físicas. Regenera 25 PG al inicio de cada uno de sus turnos. Puede seguir combatiendo con miembros amputados. Ignora agotamiento, sangrado y dolor.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">👁 Ojo del Maestro</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Siempre conoce la trayectoria de un ataque, el punto débil del objetivo, la intención hostil presente y el movimiento inmediato futuro de cualquier enemigo. No puede ser sorprendido. Ventaja permanente en pruebas de Percepción.</div>
+    </div>
+
+    <div class="path-block">
+      <div class="path-title">⚔ Camino de la Espada Runcandel</div>
+      <div class="path-sub">"No existe una forma perfecta. Solo el golpe que mata." — Trasfondo de Camino disponible para jugadores.</div>
+      <div class="ability dv">
+        <div class="ab-name">Pasiva — Dominio Runcandel</div>
+        <div class="ab-desc">Cada vez que Chiron usa una técnica distinta en combate, gana 1 acumulación. Cada acumulación otorga <b>+1 a golpear, +1 al daño y +1 CA</b> (máximo 10). Al llegar a 10 acumulaciones, desbloquea automáticamente una Técnica Decisiva sin coste adicional.</div>
+      </div>
+    </div>
+
+    <div class="path-block">
+      <div class="path-title">👑 Camino de la Espada del Dios de la Guerra</div>
+      <div class="path-sub">Desarrollado tras despertar la Divinidad. Trasfondo de Camino disponible para jugadores.</div>
+      <div class="ability dv">
+        <div class="ab-name">Pasiva — Existencia Trascendental</div>
+        <div class="ab-desc">Cuando combate contra un enemigo más fuerte que él, gana <b>+2 FUE, +2 AGI y +2 CON</b>. El bonus se repite cada 3 rondas mientras el combate continúe (máximo +12 total por estadística).</div>
+      </div>
+    </div>
+
+    <div class="sec dv">Técnicas Decisivas</div>
+    <div class="ability dv">
+      <div class="ab-name">⚡ Light Speed Thrust</div>
+      <div class="ab-meta">+19 al impacto</div>
+      <div class="ab-desc"><b>8d12 perforante + 6d10 Divino</b>. Chiron se mueve a velocidad de la luz para el golpe: ignora cobertura y reacciones del objetivo.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌑 Black Cross</div>
+      <div class="ab-meta">Radio 9 m</div>
+      <div class="ab-desc">Traza una cruz negra en el espacio. <b>10d10 cortante + 8d10 Divino</b>. Los objetivos que fallen su salvación quedan Marcados.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌕 Golden Ring Eclipse</div>
+      <div class="ab-meta">Radio 18 m</div>
+      <div class="ab-desc">Un anillo de aura divina se expande. <b>8d10 fuerza + 8d10 Divino</b>. Destruye cualquier barrera de origen no divino.</div>
+    </div>
+
+    <div class="sec dv">Técnicas Secretas Runcandel</div>
+    <div class="ability dv">
+      <div class="ab-name">🌪 Storm Blade</div>
+      <div class="ab-meta">Técnica olvidada de la familia Atilla</div>
+      <div class="ab-desc">Realiza 7 cortes simultáneos. Cada corte: <b>4d10 cortante + 4d10 viento + 2d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">⚡ Light Heart</div>
+      <div class="ab-meta">4 rondas</div>
+      <div class="ab-desc">El corazón de aura perfecto. Durante 4 rondas: dos acciones por turno, +4 a golpear, +4 CA, +20 m de movimiento y resistencia a todo daño.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌊 Cascade</div>
+      <div class="ab-meta">Cono 24 m</div>
+      <div class="ab-desc">Libera ondas de aura fracturada. <b>12d8 cortante + 6d10 Divino</b>.</div>
+    </div>
+
+    <div class="sec dv">Poder de las Sombras — Legado de Solderet</div>
+    <div class="ability dv">
+      <div class="ab-name">🌑 Soul Slash</div>
+      <div class="ab-meta">+20 al impacto</div>
+      <div class="ab-desc">La espada se vuelve completamente negra. <b>10d10 oscuridad + 10d10 Divino</b>. Si el objetivo falla su SAL de VOL, recibe daño al alma y no puede ser resucitado durante 24 horas.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">✂ Shear</div>
+      <div class="ab-meta">Tras un ataque exitoso</div>
+      <div class="ab-desc">Crea una segunda hoja invisible: realiza un ataque automático adicional. <b>6d10 oscuridad + 4d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌌 First Night</div>
+      <div class="ab-meta">Salvación de VOL</div>
+      <div class="ab-desc">El objetivo queda envuelto en oscuridad absoluta. Si falla: pierde los cinco sentidos, queda Incapacitado y recibe <b>6d10 psíquico</b> por turno.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🕳 Second Night</div>
+      <div class="ab-meta">Radio 18 m · evolución de First Night</div>
+      <div class="ab-desc">Se forma un gigantesco vórtice negro. Cada ronda: <b>8d10 oscuridad + 8d10 Divino</b>. Los objetivos son arrastrados hacia el centro.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌀 Shadow Assault</div>
+      <div class="ab-meta">Hasta 36 m</div>
+      <div class="ab-desc">Se mueve entre sombras instantáneamente. No provoca ataques de oportunidad.</div>
+    </div>
+
+    <div class="sec dv">Magia</div>
+    <div class="ability dv">
+      <div class="ab-name">🌪 Wind Cut</div>
+      <div class="ab-meta">Alcance 60 m</div>
+      <div class="ab-desc"><b>8d8 viento + 4d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌫 Wind of Silence</div>
+      <div class="ab-meta">Radio 12 m · 2 rondas</div>
+      <div class="ab-desc">Silencia el área: no puede lanzarse magia ni oírse sonido alguno.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">⚡ Summon Lightning</div>
+      <div class="ab-meta"></div>
+      <div class="ab-desc">Invoca un rayo divino: <b>10d10 eléctrico + 6d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🔥 Exploding Flame</div>
+      <div class="ab-meta">Radio 9 m</div>
+      <div class="ab-desc">Mezcla de aura, magia y sombra. <b>8d10 fuego + 8d10 oscuridad + 4d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🔥 Flame Ball</div>
+      <div class="ab-meta">Conjuro de 5 estrellas</div>
+      <div class="ab-desc"><b>9d10 fuego + 4d10 Divino</b>.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">📡 Terrain Detection</div>
+      <div class="ab-meta">Radio 2 km</div>
+      <div class="ab-desc">Detecta criaturas y estructuras en el área.</div>
+    </div>
+    <div class="ability dv">
+      <div class="ab-name">🌬 Wind Tracking</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Sigue rastros usando el viento. No puede perder a un objetivo ya conocido.</div>
+    </div>
+
+    <div class="sec dv">Invocación Vinculada</div>
+    <div class="ability dv">
+      <div class="ab-name">🔥 Tess — El Fénix Azul Primordial</div>
+      <div class="ab-meta">CA 26 · PG 850</div>
+      <div class="ab-desc">Vínculo contractual de Chiron. Sus <b>Llamas Azules Primordiales</b> queman materia, magia y energía por igual, no dejan cenizas y generan presión sobre el entorno — los enemigos en 12 m sufren mitad de movimiento, -2 a golpear y -2 en salvaciones. <b>Blue Flame:</b> 10d10 fuego azul + 8d10 Divino, ignora resistencia al fuego. <b>Llama Devoradora:</b> SAL de CON o 12d8 fuego azul por turno, sin regeneración posible y llamas que no pueden extinguirse.</div>
+    </div>
+
+    <div class="sec dv">Acción Mítica</div>
+    <div class="ability dv">
+      <div class="ab-name">⚔ Reincarnation</div>
+      <div class="ab-meta">Solo 1 vez por combate</div>
+      <div class="ab-desc">La técnica suprema Runcandel. Chiron envaina lentamente la espada — el golpe parece absurdamente lento. Todos los enemigos en 60 m realizan una SAL de VOL con desventaja. Si fallan: <b>20d10 de daño verdadero</b> que ignora armadura, magia, aura y resistencias, y separa cuerpo y alma. Los objetivos con menos del 25% de sus PV son ejecutados. Los supervivientes pierden su regeneración y sufren -4 a golpear y -4 en salvaciones durante 3 rondas.</div>
+    </div>
+
+    <div class="sec dv">Frases</div>
+    <div class="frase-list">
+      <div class="frase"><b>Inicio</b>"Veamos si la Torre aún es capaz de producir espadachines."</div>
+      <div class="frase"><b>Al usar Soul Slash</b>"La voluntad decide quién vive."</div>
+      <div class="frase"><b>Al activar Light Heart</b>"Ahora sí... intenta sobrevivir."</div>
+      <div class="frase"><b>Al usar Reincarnation</b>"Esta es la espada que los dioses temieron."</div>
+    </div>
+
+    <div class="nota-orig dv"><b>// Nota del Buró:</b> Puesto 90 — no por límite de poder, sino por elección propia. Chiron rechaza toda estructura de gremio, título o gobierno; el Buró solo puede clasificar lo que el sujeto permite ser clasificado. Sus dos Caminos de la Espada (Runcandel y del Dios de la Guerra) quedan documentados como Trasfondos jugables para Rankers que completen el vínculo narrativo necesario con su legado.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row56" onclick="toggleSheet('sheet56','row56')">
+    <div class="rn">56<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Kronos</div>
+      <div class="row-title">«El Titán Encadenado» · Fuera de todo gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Tiempo / Destrucción Primordial</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 920</span>
+      <span class="row-pg">PG 2.200</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet56" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #56 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Kronos</h2>
+    <div class="char-epithet">«El Titán Encadenado» · Fuera de todo gremio</div>
+    <div class="char-quote">"Maté a un dios del mar por una fracción de segundo de descuido. Imagina lo que haría con un minuto entero de libertad completa."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Responsable confirmado de la muerte de Poseidón</span>
+      <span class="ctag">PA: Tiempo / Destrucción Primordial</span><span class="ctag">Contenido, no derrotado</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Kronos no pertenece a ningún gremio de la Torre, ni Olimpo, ni ningún otro —es, en el sentido más literal, anterior a todos ellos. Fue él quien dio muerte a Poseidón, uno de los Tres Grandes de Olimpo, en un instante de descuido que la Torre entera sigue analizando. No fue una batalla larga. Fue, según los pocos registros que existen, casi instantánea.</p>
+      <p>Su libertad de movimiento está limitada —no por falta de poder, sino por las contenciones que Olimpo y otros gremios mayores mantienen activas sobre él desde hace generaciones, un acuerdo tácito entre facciones que normalmente no colaborarían en nada. Esa contención, más que cualquier derrota real, es la única razón de que su puesto no sea significativamente más alto.</p>
+      <p class="hl">Su puesto refleja poder de un nivel que pocos nombres de este registro pueden igualar, contenido casi por completo por fuerzas externas antes que por cualquier límite propio.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.200</span><span><b>PA</b> 920</span>
+      <span><b>Mov.</b> 15 m (contenido)</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⏳ Guadaña del Tiempo Primordial</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc"><b>11d10+FUE cortante + 5d10 verdadero</b>. Un objetivo que reciba el golpe envejece o rejuvenece violentamente, sufriendo -4 en todas sus salvaciones durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕐 Fractura Temporal</div>
+      <div class="ab-meta">Radio 12 m · PA: 55</div>
+      <div class="ab-desc">Todas las criaturas en el área, salvo Kronos, actúan a la mitad de velocidad durante 1 ronda. SAL SAB CD 30 para resistir.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⛓️ Cadenas de Contención Activas</div>
+      <div class="ab-meta">Rasgo permanente impuesto</div>
+      <div class="ab-desc">Mientras las contenciones de los gremios mayores permanezcan activas, no puede abandonar la región de la Torre donde está confinado ni usar habilidades de PA superior a 60 sin activar una alarma que Olimpo detecta de inmediato.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🩸 Cuerpo Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño no verdadero. Inmune a envejecimiento, veneno y enfermedad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Guadaña del Tiempo Primordial (Mítico)</b> — arma anterior a la fundación de Olimpo; nadie más puede empuñarla</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 56:</b> Poder que pocos nombres de este registro pueden igualar, contenido casi en su totalidad por acuerdos de contención activos entre gremios mayores, no por derrota real.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row38" onclick="toggleSheet('sheet38','row38')">
+    <div class="rn">38<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rea</div>
+      <div class="row-title">«La Madre de los Doce» · Titánide, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titánide</span>
+        <span class="rtag rtag-pa">PA: Fertilidad Primordial / Montaña</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 800</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet38" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #38 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Rea</h2>
+    <div class="char-epithet">«La Madre de los Doce» · Titánide, sin gremio</div>
+    <div class="char-quote">"Kronos mató a un dios del mar sin dudarlo. Yo escondí a mis propios hijos de él para que no hiciera lo mismo con ellos. Que eso te diga todo lo que necesitas saber."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titánide</span><span class="ctag">Madre de los Doce Olímpicos</span><span class="ctag">PA: Fertilidad Primordial / Montaña</span>
+      <span class="ctag">Relación rota con Kronos</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Rea es Titánide, tan anterior a Olimpo como el propio Kronos, pero su historia dentro de la Torre ha tomado un camino radicalmente distinto al de su antiguo consorte. Fue ella quien, según el mito que Olimpo sigue reconociendo como fundacional, protegió a sus hijos —los futuros Doce Olímpicos— de Kronos, asegurando que sobrevivieran para eventualmente ocupar los tronos que hoy conocemos.</p>
+      <p>No pertenece a Olimpo formalmente, pero su relación con la mayoría de los Doce es de calidez genuina, especialmente con Zeus, Hera y Deméter. Con Kronos —contenido en algún lugar de la Torre bajo vigilancia de gremios mayores— no ha hablado, según los registros, en un tiempo que ella misma ha dejado de contar.</p>
+      <p class="hl">Su puesto refleja poder primordial de nivel Titán, sin la beligerancia activa de Kronos y sin el anclaje institucional de un gremio propio que el Buró pueda usar para clasificarla con mayor precisión.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 2.100</span><span><b>PA</b> 800</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⛰️ Refugio de la Montaña</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Crea una cueva o refugio de piedra sólida de hasta 12 m de diámetro en cuestión de segundos; suficientemente resistente para bloquear casi cualquier búsqueda mágica desde el exterior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌾 Bendición de la Fertilidad</div>
+      <div class="ab-meta">Radio 12 m · PA: 35</div>
+      <div class="ab-desc">Los aliados en el área regeneran <b>5d10 PG</b> y eliminan una condición de agotamiento.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦁 Guardianes de Piedra Viva</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Invoca 2 Guardianes de Piedra (CA 20, PG 160, ataque +14, 4d10+8 contundente) que protegen a un objetivo elegido.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico no mágico. Inmune a envejecimiento y enfermedad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Rea no ha portado objetos identificables desde que Olimpo tiene registro de su presencia en la Torre</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 38:</b> Poder primordial de nivel Titán sin la beligerancia activa de Kronos, y sin el anclaje institucional de un gremio propio que facilite al Buró una clasificación más precisa.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row30" onclick="toggleSheet('sheet30','row30')">
+    <div class="rn">30<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hiperión</div>
+      <div class="row-title">«El Titán de la Luz Primordial» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Luz Primordial / Astros</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 880</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet30" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #30 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Hiperión</h2>
+    <div class="char-epithet">«El Titán de la Luz Primordial» · Sin gremio</div>
+    <div class="char-quote">"Ra cruza el cielo egipcio. Surya cruza el de Veda. Ambos usan una luz que, si se remonta lo suficiente, salió originalmente de mí."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Padre primordial de los astros</span><span class="ctag">PA: Luz Primordial / Astros</span>
+      <span class="ctag">Relación distante pero no hostil con Olimpo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hiperión es, según los registros más antiguos que Olimpo reconoce, el origen primordial de la luz que hoy administran figuras como Ra en Egipto o Surya en Veda —una genealogía que ninguno de los dos ha confirmado ni negado abiertamente. A diferencia de Kronos, no ha mostrado hostilidad activa contra Olimpo ni contra ningún otro gremio; simplemente ha optado por mantenerse al margen de la política de la Torre desde hace generaciones.</p>
+      <p>Su poder sobre la luz primordial es, según quienes lo han presenciado, de una pureza distinta a la de cualquier fuente solar posterior —más antigua, menos filtrada por sistemas de gremio o ritual. Rea, con quien mantiene una relación cordial de Titanes que sobrevivieron a la misma era, es de los pocos nombres de este registro con quien conversa regularmente.</p>
+      <p class="hl">Su puesto refleja poder primordial de un nivel casi sin comparación, moderado únicamente por un desinterés genuino en la política de la Torre que ningún gremio ha logrado cambiar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 2.000</span><span><b>PA</b> 880</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Luz Primordial</div>
+      <div class="ab-meta">Radio 24 m · PA: 55</div>
+      <div class="ab-desc"><b>11d10 radiante</b>. SAL CON CD 30 para mitad. Ignora resistencia a radiante de cualquier fuente solar "derivada" (a discreción del DJ), incluidas las de Ra y Surya.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Camino de los Astros</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Se teletransporta hasta 500 m siguiendo una línea de luz directa, junto con hasta 3 acompañantes.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo de Luz Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño radiante y de fuego. Inmune a efectos de ceguera.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌅 Origen de los Astros</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en cualquier prueba relacionada con el sol, la luna o los astros de cualquier panteón de la Torre.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Hiperión no porta objetos; su propio cuerpo es la fuente directa de su poder</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 30:</b> Poder primordial de un nivel casi sin comparación en este registro, moderado únicamente por un desinterés genuino en la política de la Torre.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row24" onclick="toggleSheet('sheet24','row24')">
+    <div class="rn">24<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Oceanus</div>
+      <div class="row-title">«El Titán del Mar sin Trono» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Corriente Primordial / Marea</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.200</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet24" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #24 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Oceanus</h2>
+    <div class="char-epithet">«El Titán del Mar sin Trono» · Sin gremio</div>
+    <div class="char-quote">"El mar tenía un rey. Kronos se aseguró de que dejara de tenerlo. Yo gobernaba esas aguas antes de que Poseidón naciera, y las sigo gobernando ahora que ya no está."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Reivindica el dominio del mar tras la muerte de Poseidón</span>
+      <span class="ctag">PA: Corriente Primordial / Marea</span><span class="ctag">Relación tensa con Olimpo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Oceanus gobernaba las aguas del mundo antes de que Poseidón naciera siquiera, y la muerte reciente de este a manos de Kronos ha reactivado, según los rumores que circulan entre gremios costeros, una reivindicación que Oceanus nunca abandonó del todo. No ha declarado abiertamente su intención de ocupar el vacío dejado en Olimpo, pero tampoco lo ha descartado, y esa ambigüedad mantiene a Hades y al resto de los Grandes Reyes de Olimpo en estado de alerta discreta.</p>
+      <p>Su poder sobre las corrientes y mareas es de una escala que ningún dios del mar posterior ha logrado igualar del todo —ni siquiera el propio Poseidón en su mejor momento, según los pocos testimonios de Titanes que sobrevivieron a ambas eras. Rea lo conoce de la era anterior a Olimpo, aunque su relación actual es más distante que la que ella mantiene con Hiperión.</p>
+      <p class="hl">Su puesto refleja poder primordial de un nivel que rivaliza con el de cualquier Gran Rey de Olimpo, moderado por la misma falta de anclaje institucional que afecta a todos los Titanes libres de este registro.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 2.200</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m / natación 40 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌊 Marea Primordial</div>
+      <div class="ab-meta">Radio 24 m · PA: 55</div>
+      <div class="ab-desc"><b>11d10 contundente</b>. SAL FUE CD 30 o el objetivo es arrastrado al centro y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Corriente que Devora</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL CON CD 29. Si falla, queda Atrapado bajo el agua durante 2 rondas, incapaz de respirar salvo que tenga respiración acuática.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐋 Cuerpo del Mar Antiguo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Respira bajo el agua indefinidamente. Resistencia a daño frío. En terreno acuático: +4 CA, +4 a golpear.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Reivindicación Silenciosa</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en pruebas de CAR frente a cualquier Ranker de Olimpo relacionado con el antiguo dominio de Poseidón.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Oceanus no porta objetos; su propio dominio sobre el agua es su única posesión reconocida</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 24:</b> Poder primordial que rivaliza con cualquier Gran Rey de Olimpo, moderado por la falta de anclaje institucional común a todos los Titanes libres de este registro.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row20" onclick="toggleSheet('sheet20','row20')">
+    <div class="rn">20<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Mnemósine</div>
+      <div class="row-title">«La Memoria Primordial» · Titánide, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titánide</span>
+        <span class="rtag rtag-pa">PA: Memoria Absoluta / Verdad</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 920</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet20" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #20 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Mnemósine</h2>
+    <div class="char-epithet">«La Memoria Primordial» · Titánide, sin gremio</div>
+    <div class="char-quote">"Kaelos recuerda ochocientos años. Arathos organiza lo que otros olvidaron catalogar. Yo recuerdo todo lo que ha ocurrido en esta Torre desde antes de que existiera un Piso 1."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titánide</span><span class="ctag">Memoria absoluta de la Torre</span><span class="ctag">PA: Memoria Absoluta / Verdad</span>
+      <span class="ctag">Consultada por múltiples gremios sin pertenecer a ninguno</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Mnemósine recuerda, según quienes han logrado hablar con ella, cada evento significativo ocurrido en la Torre desde antes de que existiera un Piso 1 reconocible. Ni Kaelos con sus ochocientos años de vida ni Arathos con toda su Biblioteca-Laberinto se acercan siquiera a la profundidad de lo que ella conserva sin esfuerzo aparente.</p>
+      <p>No pertenece a ningún gremio, y varios de los grandes bloques de la Torre —Olimpo, Veda, incluso el Reino Celestial en ocasiones— la han consultado en algún momento para resolver disputas sobre hechos históricos que ningún archivo escrito logra zanjar. Cobra un precio por esa información, aunque rara vez es oro: casi siempre pide, a cambio, que quien pregunta comparta con ella un recuerdo propio que valga la pena conservar.</p>
+      <p class="hl">Su puesto refleja un poder de conocimiento absoluto sin comparación en este registro, sin ningún anclaje institucional que el Buró pueda usar para situarla con mayor precisión dentro de la jerarquía general de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.950</span><span><b>PA</b> 920</span>
+      <span><b>Mov.</b> 9 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📖 Memoria Absoluta</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Recuerda con precisión perfecta cualquier evento ocurrido en la Torre, sin límite de antigüedad, siempre que haya sido presenciado por al menos una criatura consciente en algún momento.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Palabra de Verdad Absoluta</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 15 m realiza SAL SAB CD 30. Si falla, debe responder con total honestidad a una pregunta formulada por Mnemósine.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Eco del Pasado</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Proyecta una escena real del pasado en un radio de 12 m, visible para todos los presentes, con precisión completa.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Guardiana de lo que Fue</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a efectos que alteren o borren memoria, propia o ajena, mientras esté presente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Mnemósine no porta objetos; su memoria es, en sí misma, un archivo más completo que cualquier objeto físico</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 20:</b> Poder de conocimiento absoluto sin comparación en este registro, sin ningún anclaje institucional que facilite al Buró una clasificación más precisa dentro de la jerarquía general de la Torre.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row49" onclick="toggleSheet('sheet49','row49')">
+    <div class="rn">49<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Atlas</div>
+      <div class="row-title">«El que Sostiene el Cielo» · Titán, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Fuerza Primordial / Sostén</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 2.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet49" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #49 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Atlas</h2>
+    <div class="char-epithet">«El que Sostiene el Cielo» · Titán, sin gremio</div>
+    <div class="char-quote">"Kronos pelea porque quiere. Yo no he peleado en siglos, y aun así sigo sosteniendo algo mucho más pesado que cualquier golpe que puedas darme."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Condena eterna de sostén</span><span class="ctag">PA: Fuerza Primordial / Sostén</span>
+      <span class="ctag">Casi nunca abandona su puesto</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Atlas carga, dentro de la estructura cosmológica que sostiene ciertas fronteras neutrales entre bloques de la Torre, un peso que ningún otro nombre de este registro podría siquiera intentar sostener por más de unos segundos. A diferencia de Kronos, contenido activamente por acuerdos entre gremios, Atlas no necesita contención: su propia condena lo mantiene fijo, y esa fijeza es, paradójicamente, lo que ha evitado que Olimpo o cualquier otro gremio se moleste en intervenir contra él.</p>
+      <p>Rara vez combate. Cuando lo hace —porque algo ha amenazado directamente aquello que sostiene—, su fuerza bruta es descomunal, del tipo que se mide más en lo que puede levantar que en la precisión con la que golpea. No tiene rencor hacia Olimpo por su condena; simplemente ha dejado de contar los siglos.</p>
+      <p class="hl">Su puesto refleja fuerza descomunal, casi nunca demostrada porque su propia función lo mantiene inmóvil por definición.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 2.400</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 6 m (mientras sostiene su carga)</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">56</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">16</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">18</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌌 Fuerza que Sostiene el Cielo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Su valor de FUE se considera siempre suficiente para cualquier prueba de fuerza, sin importar la escala del objeto o efecto involucrado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👊 Golpe del Titán Cargado</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>12d10+FUE contundente</b>. SAL FUE CD 30 o el objetivo es lanzado 15 m y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⛰️ Condena Inamovible</div>
+      <div class="ab-meta">Rasgo permanente impuesto</div>
+      <div class="ab-desc">No puede desplazarse más de 6 m de su punto de sostén sin abandonar por completo su carga, lo que desestabilizaría gravemente la frontera que sostiene. Solo lo hace en circunstancias verdaderamente extremas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Piel de Piedra Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico no mágico. Inmune a efectos de derribo o desplazamiento forzado.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Atlas no porta objetos; su condena es, en sí misma, su única posesión</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 49:</b> Fuerza descomunal, casi nunca demostrada porque su propia condena lo mantiene fijo. Un ejemplo más de poder real que la actividad medible del Buró no logra capturar del todo.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row47" onclick="toggleSheet('sheet47','row47')">
+    <div class="rn">47<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Prometeo</div>
+      <div class="row-title">«El que Robó el Fuego» · Titán, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Fuego Robado / Previsión</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet47" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #47 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Prometeo</h2>
+    <div class="char-epithet">«El que Robó el Fuego» · Titán, sin gremio</div>
+    <div class="char-quote">"Le robé el fuego a Olimpo una vez. No necesito repetirlo para que sepan que podría hacerlo de nuevo."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Robó el fuego de Olimpo para los mortales</span><span class="ctag">PA: Fuego Robado / Previsión</span>
+      <span class="ctag">Relación tensa pero no hostil con Olimpo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>A diferencia de Kronos, activamente contenido, o de Atlas, condenado a la inmovilidad, Prometeo se mueve libremente por la Torre —una libertad que Olimpo tolera con reservas desde que él mismo entregó el fuego divino a los mortales hace incontables generaciones. Esa historia no lo ha convertido en enemigo declarado de los Doce, pero tampoco en aliado: Zeus lo vigila, y Prometeo lo sabe, y ninguno de los dos ha decidido todavía que valga la pena resolver esa tensión por la fuerza.</p>
+      <p>Su don de previsión —ve las consecuencias probables de una acción antes de que ocurra, con una precisión que ni Atenea logra igualar en el terreno estratégico— lo convierte en un consultor ocasional para gremios que necesitan anticipar movimientos ajenos, siempre que estén dispuestos a pagar el precio que Prometeo considere justo.</p>
+      <p class="hl">Su puesto refleja poder considerable de un Titán libre, moderado por una relación con Olimpo que ninguno de los dos bandos ha decidido tensar más allá de la vigilancia mutua.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Fuego Robado</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>9d10 fuego</b>. A diferencia del fuego divino convencional, este daña por igual a criaturas con y sin resistencia mágica al fuego.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Previsión del Titán</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Una vez por combate, puede predecir la próxima acción de un enemigo antes de que ocurra, otorgando a él y hasta 3 aliados ventaja en su próxima tirada contra ese objetivo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚱️ Regalo Robado</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Otorga temporalmente a un aliado el acceso a una habilidad de PA 20 o inferior que Prometeo conozca, durante 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⛓️ Cicatrices de la Condena</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Regenera de heridas que matarían a la mayoría de los Rankers de este registro; su hígado, en particular, se regenera por completo cada día sin importar el daño sufrido.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Hinojo del Fuego Robado (Único, no vendible)</b> — la vara original con la que ocultó el fuego robado; jamás se separa de ella</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 47:</b> Poder considerable y previsión estratégica de primer nivel, moderados por una relación de vigilancia mutua con Olimpo que ninguno de los dos bandos ha tensado hasta el conflicto abierto.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row12" onclick="toggleSheet('sheet12','row12')">
+    <div class="rn">12<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Temis</div>
+      <div class="row-title">«La Ley Anterior a Toda Ley» · Titánide, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titánide</span>
+        <span class="rtag rtag-pa">PA: Orden Primordial / Balanza</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.050</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet12" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #12 · CÚSPIDE · SIN GREMIO</span>
+    <h2 class="char-name">Temis</h2>
+    <div class="char-epithet">«La Ley Anterior a Toda Ley» · Titánide, sin gremio</div>
+    <div class="char-quote">"Los Administradores de la Torre aplican reglas que alguien escribió después de que yo existiera. Yo soy el principio que esas reglas intentan imitar, casi siempre sin lograrlo del todo."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titánide</span><span class="ctag">Orden y ley primordiales</span><span class="ctag">PA: Orden Primordial / Balanza</span>
+      <span class="ctag">Anterior a la propia administración de la Torre</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Temis representa el orden y la ley en su forma más primordial —un concepto anterior incluso a la administración formal que hoy regula el funcionamiento interno de la Torre. El Buró es explícito al señalar que Temis no es, bajo ninguna interpretación, una Administradora: su relación con la ley es conceptual y primordial, no institucional ni funcionarial.</p>
+      <p>Rea la conoce de la era anterior a Olimpo, y su relación con Hera es de respeto mutuo profundo —ambas entienden la legitimidad y el juramento desde ángulos que se complementan más de lo que cualquiera de las dos admitiría abiertamente. Su intervención directa es extremadamente rara, reservada para momentos en que el propio concepto de orden parece estar en juego a una escala que trasciende cualquier gremio individual.</p>
+      <p class="hl">Su puesto refleja poder conceptual y primordial de cúspide, contenido casi por completo por una intervención tan infrecuente que el Buró apenas dispone de datos de combate recientes.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 2.050</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Balanza del Orden Primordial</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 31. Si falla, sufre <b>11d10 fuerza</b> — el peso exacto de haber roto un orden establecido, calculado con precisión primordial.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Palabra del Orden</div>
+      <div class="ab-meta">Radio 15 m · PA: 45</div>
+      <div class="ab-desc">Restaura el orden natural del área: elimina hasta 3 efectos de caos, ilusión o transformación no consentida en radio 15 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo del Orden Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a efectos de caos, azar forzado o transformación involuntaria. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Juicio Anterior a la Ley</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce instintivamente si una acción propuesta rompe el equilibrio natural del orden, información que comparte a su entera discreción.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Temis no porta objetos; su propia existencia es la balanza</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 12:</b> Poder conceptual y primordial de cúspide, contenido por una intervención directa tan infrecuente que el Buró apenas dispone de datos recientes.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row94" onclick="toggleSheet('sheet94','row94')">
+    <div class="rn">94<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Son OhGong</div>
+      <div class="row-title">«El Gran Sabio, Igual a los Cielos» · El Buda Guerrero Victorioso</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio · guerra en solitario contra el Reino Celestial</span>
+        <span class="rtag rtag-pa">PA: Arcano / Rayo / Nube</span>
+        <span class="rtag rtag-tipo">Ranker independiente · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet94" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #94 · ALTO RANKER · CANÓNICO</span>
+    <h2 class="char-name">Son OhGong</h2>
+    <div class="char-epithet">«El Gran Sabio, Igual a los Cielos» · El Buda Guerrero Victorioso</div>
+    <div class="char-quote">"¿Acaso alguien en esta Torre sigue siendo capaz de hacerme sudar?"</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio mayor</span><span class="ctag">Guerra unipersonal vs. Reino Celestial</span>
+      <span class="ctag">PA: Rayo / Nube / Arcano puro</span><span class="ctag">Maestro de combate de Kim YuWon</span>
+      <span class="ctag">Adicto a la batalla</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Nadie discute su poder. Lo que se discute es por qué, teniéndolo, ocupa un puesto tan bajo. Son OhGong libra una guerra en solitario contra el Reino Celestial desde hace siglos — sin ejército, sin gremio, sin más apoyo que su propio bastón. Ha invadido el Reino Celestial él solo más de una vez, y ha sobrevivido a todas.</p>
+      <p>Duerme durante meses o años cuando se aburre. Incluso dormido, sigue haciéndose más fuerte. Entre los Rankers que Kim YuWon conoció, ninguno igualaba su instinto de combate puro — le enseñó buena parte de sus técnicas, más como maestro que como amigo, y YuWon solo logró vencerlo un puñado de veces tras cientos de combates.</p>
+      <p class="hl">El Buró es claro al respecto: solo en poder de combate, podría rivalizar con el top 5 de la Torre. Pero al carecer de influencia política, gremio o presencia estratégica organizada, su clasificación jamás reflejará su fuerza real. Es un recordatorio incómodo para los Rankers de arriba de que el ranking no siempre dice la verdad completa.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.600</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 18 m / Nube voladora 90 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🪄 Ruyi Jingu Bang</div>
+      <div class="ab-meta">PA: 30 · arma vinculada</div>
+      <div class="ab-desc">El bastón se extiende, encoge o multiplica sus impactos a voluntad. <b>7d10+FUE de contundente/arcano</b> por golpe; puede realizar hasta 3 ataques adicionales por turno gastando 10 PA cada uno. Ignora cobertura parcial.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☁️ Nube Voladora del Vacío</div>
+      <div class="ab-meta">PA: 15 · movimiento</div>
+      <div class="ab-desc">Invoca la primera nube que existió. Vuelo a 90 m por turno, puede desatar rayos al pasar: <b>6d10 eléctrico</b> a todo lo que sobrevuela. No sufre ataques de oportunidad mientras la usa.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🍑 Poder Arcano Infinito (Melocotones de la Inmortalidad)</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Su reserva de PA no se agota por medios convencionales — recupera 40 PA al inicio de cada uno de sus turnos. Inmunidad a venenos y a efectos que drenen PA.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐒 72 Transformaciones</div>
+      <div class="ab-meta">PA: 20 · acción</div>
+      <div class="ab-desc">Se transforma en cualquier criatura de tamaño similar o menor, o crea un clon con 1/4 de sus PG que actúa en el mismo turno con instrucciones simples.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">😴 El Sabio Dormido</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede pasar meses o años inactivo sin perder progreso — sigue ganando PG y PA máximos incluso dormido. Si el grupo lo despierta, su primera reacción es siempre proponer un combate.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ruyi Jingu Bang (Mítico)</b> — bastón innato; no puede ser desarmado ni robado por medios de nivel Épico o inferior</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Diadema (Legendario)</b> — reliquia del Reino Celestial que una vez lo controló; ahora la usa como trofeo, +2 SAB</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 94:</b> Poder de combate comparable al top 5 real de la Torre, pero sin gremio, sin ejército y sin interés en la política — el Buró solo puede puntuar lo que se organiza. Es la prueba viviente de que el ranking mide influencia tanto como fuerza.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row92" onclick="toggleSheet('sheet92','row92')">
+    <div class="rn">92<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rey Demonio Toro</div>
+      <div class="row-title">«El Gran Sabio que Pacifica los Cielos» · El Rey del Gran Poder</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio · oculto tras la Prueba del Piso 100</span>
+        <span class="rtag rtag-pa">PA: Furia / Hechicería ancestral</span>
+        <span class="rtag rtag-tipo">Ranker independiente · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 640</span>
+      <span class="row-pg">PG 1.750</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet92" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #92 · ALTO RANKER</span>
+    <h2 class="char-name">Rey Demonio Toro</h2>
+    <div class="char-epithet">«El Gran Sabio que Pacifica los Cielos» · El Rey del Gran Poder</div>
+    <div class="char-quote">"Toda vida tiene un propósito. Que el tuyo sea recordarme por qué dejé de contenerme."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio mayor</span><span class="ctag">Antiguo rival/aliado de Son OhGong</span>
+      <span class="ctag">PA: Furia ancestral / Hechicería</span><span class="ctag">Oculto tras retar la Prueba del Piso 100</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Antes de que Hércules llegara a la Torre, era considerado el hombre más fuerte que existía. Un cuerpo monstruoso, un estilo directo y sin adornos, y una reputación de "caballero" que se desmorona por completo en el instante en que empieza una pelea — cuando sus ojos se tiñen de carmesí, entra en un estado berserker que rivaliza en fuerza con el top 10 de la Torre.</p>
+      <p>Se dice que es el mejor de la Torre no solo en fuerza bruta, sino también en hechicería — su producción de maná es suficiente para abrumar a cualquier rival por volumen puro. Tras la guerra que precedió a la Prueba final de Divinidad en el Piso 100, retó esa prueba y permaneció oculto durante un largo periodo tras el intento.</p>
+      <p class="hl">Nadie sabe con certeza en qué estado regresó de esa Prueba. El Buró mantiene su puesto congelado desde entonces — es, junto a Son OhGong, de las escasas entradas del ranking donde el poder de combate real supera claramente al puesto asignado.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.750</span><span><b>PA</b> 640</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">22</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🩸 Ojos Carmesí — Estado Berserker</div>
+      <div class="ab-meta">Bonus action · 1/combate, dura hasta el fin del combate</div>
+      <div class="ab-desc">+10 FUE, +10 CON temporales. Ventaja en pruebas de FUE. No puede ser aturdido ni derribado. No distingue amigo de enemigo una vez iniciado sin una prueba de VOL/SAB exitosa (CD 24) de un aliado de confianza.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐂 Golpe del Rey del Gran Poder</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Ataque cuerpo a cuerpo: <b>10d12+FUE contundente</b>. Si el objetivo falla una SAL FUE CD 26, es lanzado 12 m y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Hechicería del Rey Toro</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Descarga de maná bruto en radio 9 m: <b>8d10 arcano</b>. SAL CON CD 26 para mitad. Su reserva de maná es tan grande que puede repetir este conjuro sin coste adicional 1 vez por combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Piel de Bestia Ancestral</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a daño contundente, cortante y perforante de origen no mágico. Durabilidad comparable a la de Hércules — no puede ser derribado por efectos de nivel Raro o inferior.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cuerno del Rey Toro (innato)</b> — no puede romperse ni ser retirado; canaliza su hechicería sin necesidad de gestos</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 92:</b> Fuerza y durabilidad que rivalizan con el top 10 real de la Torre en estado berserker, pero su desaparición tras la Prueba del Piso 100 dejó su registro congelado — el Buró no ha podido reevaluarlo desde entonces.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row8" onclick="toggleSheet('sheet8','row8')">
+    <div class="rn">8<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Amaterasu</div>
+      <div class="row-title">«La Gran Noble Solar» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — foránea</span>
+        <span class="rtag rtag-pa">PA: Sol Absoluto / Espejo Sagrado</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 980</span>
+      <span class="row-pg">PG 2.200</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet8" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #8 · CÚSPIDE · SIN GREMIO</span>
+    <h2 class="char-name">Amaterasu</h2>
+    <div class="char-epithet">«La Gran Noble Solar» · Sin gremio</div>
+    <div class="char-quote">"Mi hermano trae la tormenta a donde va. Yo simplemente decido, cada vez, si merece la pena que la luz vuelva a salir después."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — panteón foráneo</span><span class="ctag">Hermana mayor de Susanoo</span><span class="ctag">PA: Sol Absoluto / Espejo Sagrado</span>
+      <span class="ctag">Una de las Tres Grandes Nobles</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Amaterasu es una de las Tres Grandes Nobles de su panteón de origen, y su relación con Susanoo —presente ya en este registro— define buena parte de su historia dentro de la Torre. La tensión entre ambos, heredada de conflictos antiguos que ninguno de los dos ha resuelto del todo, es de sobra conocida entre quienes han tratado con cualquiera de los dos hermanos.</p>
+      <p>Su poder solar rivaliza, según algunos testimonios, con el de Ra o Surya —aunque a diferencia de ambos, Amaterasu no administra un bloque territorial fijo de la Torre. Se ha retirado en más de una ocasión de la vista pública durante periodos prolongados, un patrón que sus allegados atribuyen a la misma tensión que mantiene con su hermano.</p>
+      <p class="hl">Su puesto refleja poder solar de cúspide sin comparación fácil, sostenido por una influencia mítica que trasciende cualquier gremio territorial de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.200</span><span><b>PA</b> 980</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">46</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Amaterasu, el Sol Absoluto</div>
+      <div class="ab-meta">Radio 24 m · PA: 65</div>
+      <div class="ab-desc"><b>13d10 radiante</b>. SAL CON CD 33 para mitad. Los no-muertos y criaturas de oscuridad pura fallan automáticamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🪞 Espejo Sagrado</div>
+      <div class="ab-meta">Reacción · PA: 40</div>
+      <div class="ab-desc">Refleja un efecto mágico dirigido contra ella de vuelta a su origen, siempre que sea de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌒 Retirada Total</div>
+      <div class="ab-meta">Rasgo narrativo</div>
+      <div class="ab-desc">Puede retirarse de la vista pública por completo durante periodos prolongados; mientras lo hace, ninguna fuente de luz solar convencional funciona con normalidad en su ausencia (a discreción del DJ, para escenas narrativas).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Golpe del Amanecer</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE radiante</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espejo Sagrado (Mítico)</b> — reliquia que refleja tanto luz como magia; jamás se separa de ella</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 8:</b> Poder solar de cúspide sin comparación fácil, sostenido por una influencia mítica que trasciende cualquier gremio territorial de la Torre.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row42" onclick="toggleSheet('sheet42','row42')">
+    <div class="rn">42<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Susanoo</div>
+      <div class="row-title">«El Dios de la Tormenta» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — foráneo</span>
+        <span class="rtag rtag-pa">PA: Tormenta / Filo</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 830</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet42" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #42 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Susanoo</h2>
+    <div class="char-epithet">«El Dios de la Tormenta» · Sin gremio</div>
+    <div class="char-quote">"No necesito un trono para pelear bien. Necesito una tormenta y algo que valga la pena cortar."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — panteón foráneo</span><span class="ctag">Aliado ocasional de varios Rankers de alto nivel</span>
+      <span class="ctag">PA: Tormenta / Filo</span><span class="ctag">No reconoce autoridad de ningún gremio mayor</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Susanoo no pertenece a Olimpo, ni a Asgard, ni a ningún otro gremio con presencia territorial fija dentro de la Torre —su panteón de origen no tiene un bloque de pisos propio, y él mismo parece preferirlo así. Se mueve entre gremios como aliado ocasional, ofreciendo su fuerza a quien considere que merece una buena pelea, sin lealtad institucional a largo plazo hacia ninguno.</p>
+      <p>Su temperamento tormentoso —literal y figuradamente— lo ha puesto en conflicto más de una vez con figuras de Asgard y de Olimpo por igual, disputas que rara vez escalan más allá de un intercambio de golpes seguido de un respeto mutuo mal disimulado. Kim YuWon lo cuenta entre sus aliados ocasionales, un dato que varios gremios mayores observan con cierta cautela.</p>
+      <p class="hl">Su puesto refleja poder de combate de primer nivel, sin ningún anclaje institucional que el Buró pueda usar para justificar una posición más alta o más estable.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 830</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Filo de la Tormenta</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE cortante + 4d10 eléctrico</b>. Contra grandes bestias o serpientes, el daño aumenta a <b>+4d10 adicional</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌪️ Tormenta Personal</div>
+      <div class="ab-meta">Radio 15 m · PA: 45</div>
+      <div class="ab-desc"><b>8d10 eléctrico + 4d10 contundente</b> (viento y granizo). SAL CON CD 27 para mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌊 Furia del Mar y el Cielo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Gana +2 a golpear y +2 al daño por cada aliado caído en el combate actual (máximo +8).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🤝 Alianza sin Ataduras</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser obligado a jurar lealtad permanente a ningún gremio. Cualquier alianza que forme puede romperla sin penalización mecánica en cualquier momento.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espada de la Tormenta Recogida (Legendario)</b> — hallada dentro de una gran serpiente derrotada; nunca ha revelado los detalles completos</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 42:</b> Poder de combate de primer nivel, sin ningún anclaje institucional a un gremio mayor que el Buró pueda usar para estabilizar o justificar una posición más alta.</div>
+  </div>
+  </div>
+
+  <!-- OC — YUZUKI KURENAI, LA MUJER DEMONÍACA -->
+  <div class="rank-row" id="occrownr1" onclick="toggleSheet('occsheetnr1','occrownr1')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeada</small></div>
+    <div class="row-center">
+      <div class="row-name">Yuzuki Kurenai</div>
+      <div class="row-title">«La Mujer Demoníaca» · Sin gremio — amante y enemiga de Susanoo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — foránea</span>
+        <span class="rtag rtag-pa">PA: Filo Espiritual / Sangre</span>
+        <span class="rtag rtag-tipo">Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 790</span>
+      <span class="row-pg">PG 1.750</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="occsheetnr1" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADA · FUERA DEL REGISTRO DEL BURÓ</span>
+    <h2 class="char-name">Yuzuki Kurenai</h2>
+    <div class="char-epithet">«La Mujer Demoníaca»</div>
+    <div class="char-quote">"¿Sabes lo que más me gusta de ti, tormenta? Que nunca sabes si voy a besarte o a abrirte en canal. Yo tampoco lo sé. Por eso sigo viniendo."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Sin gremio · Foránea</span><span class="ctag vd">Espadachina poseída por un espíritu de guerra</span><span class="ctag vd">Vínculo romántico-hostil con Susanoo</span>
+    </div>
+    <div class="lore vd">
+      <p>Yuzuki no asciende, no colecciona puestos y no le interesa el registro del Buró en absoluto — es una entidad errante que se mueve por la Torre siguiendo un único instinto: encontrar algo que valga la pena cortar. Físicamente imponente y voluptuosa, se mueve con una gracia felina que contradice la ferocidad que estalla en cuanto empieza un combate. Su presencia mezcla un magnetismo evidente con una energía completamente desquiciada — sonríe de oreja a oreja durante el combate, se ríe cuando la hieren, y solo se siente plenamente viva con una hoja en la mano y sangre corriendo, propia o ajena.</p>
+      <p class="hl">Su carácter está poseído por el espíritu de un guerrero legendario que la escogió como portadora hace siglos — un pacto que le da acceso a un poder muy superior al que tendría por mérito propio, a cambio de que ella nunca vuelva a rechazar un combate contra un oponente que la intrigue. No pelea por venganza, ni por ideología, ni por el bien o el mal: pelea porque es lo único que la hace sentir que existe.</p>
+      <p>Conoció a Susanoo hace décadas, cuando el Dios de la Tormenta buscaba —igual que ella— algo que valiera la pena enfrentar. Desde entonces, su relación es una espiral que no encaja en ninguna categoría clara: se buscan, se aman con la misma intensidad bruta con la que se destrozan en combate, y se abandonan una y otra vez, solo para volver a encontrarse cuando ambos necesitan una razón para sentirse vivos otra vez. Ninguno de los dos ha encontrado en la Torre un rival — o un amante— que le exija tanto como el otro.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="vd">CA</b> 29</span><span><b class="vd">PG</b> 1.750</span><span><b class="vd">PA</b> 790 (Filo Espiritual/Sangre)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc vd"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc vd"><span class="stl">DES</span><span class="stv">46</span></div>
+      <div class="stc vd"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc vd"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc vd"><span class="stl">SAB</span><span class="stv">20</span></div>
+      <div class="stc vd"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec vd">Habilidades</div>
+    <div class="ability vd">
+      <div class="ab-name">⚔️ Filo del Espíritu Escarlata</div>
+      <div class="ab-meta">Arma espiritual — ataque múltiple, +19 a golpear</div>
+      <div class="ab-desc">Su espada no es un arma corriente: aloja al espíritu del guerrero que la posee a ella, y se manifiesta como una hoja espectral de un carmesí que nunca refleja luz. Realiza <b>4 ataques</b> por acción, 3d10+16 de daño cortante cada uno. Cuando su CON baja de la mitad de sus PG máximos, el espíritu toma parcialmente el control: gana un ataque adicional pero no puede distinguir aliados de enemigos hasta el final del combate.</div>
+    </div>
+    <div class="ability vd">
+      <div class="ab-name">🩸 Herida que No Cierra</div>
+      <div class="ab-meta">Recarga 5-6, un objetivo golpeado por el Filo del Espíritu Escarlata</div>
+      <div class="ab-desc">La herida abierta se convierte en un corte que la magia convencional no puede cerrar: el objetivo sangra 2d10 de daño adicional al inicio de cada uno de sus turnos durante 1 minuto. La curación mágica reduce el daño del sangrado a la mitad en lugar de detenerlo; solo la curación de nivel Divino o superior, o un descanso largo completo, lo detiene por completo.</div>
+    </div>
+    <div class="ability vd">
+      <div class="ab-name">😈 Alegría Desquiciada</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Yuzuki es inmune al miedo y a cualquier efecto que dependa de intimidación convencional — el dolor y el peligro le provocan euforia, no temor. Si un enemigo la hiere gravemente por primera vez en un combate, gana ventaja en su siguiente ataque contra ese enemigo específico: acaba de demostrarle que "vale la pena".</div>
+    </div>
+    <div class="nota-orig vd"><b>// Nota de campaña:</b> Personaje original de XCross — amante y enemiga de Susanoo, no forma parte del registro del Buró de Clasificación por decisión propia. Ideal como encuentro recurrente o hilo de trasfondo emocional para escenas centradas en Susanoo.</div>
+  </div>
+  </div>
+
+  <!-- ADENDA DE LORE PARA SUSANOO (para añadir a su ficha ya existente, copiada del ranking) -->
+  <div class="territory-note" style="margin-top:1.2rem">
+    <b>Adenda de lore — Susanoo y Yuzuki Kurenai.</b> Además de lo ya documentado en su ficha de ranking (Puesto 42, copiada tal cual), Susanoo mantiene desde hace décadas una relación cíclica con Yuzuki Kurenai, «La Mujer Demoníaca» — una espadachina foránea poseída por un espíritu guerrero, tan ajena al registro del Buró como él mismo. No es un romance convencional ni una rivalidad convencional: es ambas cosas a la vez, alternándose sin previo aviso. Se buscan cuando ambos necesitan un motivo para sentirse vivos, y se enfrentan con la misma intensidad con la que se aman — ninguno de los dos ha encontrado, dentro o fuera de la Torre, a alguien que le exija tanto como el otro. Los Rankers que conocen a Susanoo de cerca coinciden en que nunca está más peligroso —ni más él mismo— que cuando Yuzuki reaparece.
+  </div>
+  <div class="rank-row" id="row18" onclick="toggleSheet('sheet18','row18')">
+    <div class="rn">18<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rey Arturo</div>
+      <div class="row-title">«El Rey que Regresó» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — foráneo</span>
+        <span class="rtag rtag-pa">PA: Realeza / Excalibur</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 820</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet18" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #18 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Rey Arturo</h2>
+    <div class="char-epithet">«El Rey que Regresó» · Sin gremio</div>
+    <div class="char-quote">"No vine a fundar un reino dentro de esta Torre. Vine porque Merlín me dijo que aquí todavía queda algo que vale la pena defender."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — panteón foráneo</span><span class="ctag">Portador de Excalibur</span><span class="ctag">PA: Realeza / Excalibur</span>
+      <span class="ctag">Acompañado de Merlín</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El Rey Arturo llegó a la Torre acompañado de Merlín, sin intención declarada de fundar un reino ni de sumarse formalmente a ningún gremio existente. Su autoridad no proviene de un cargo dentro de la estructura de la Torre, sino de un carisma y una legitimidad que incluso Rankers de otros panteones reconocen sin necesidad de explicación.</p>
+      <p>Combate con Excalibur, un arma cuya leyenda ha cruzado fronteras de panteón de formas que ni el propio Arturo termina de entender del todo. Su relación con Susanoo es de respeto mutuo entre guerreros foráneos que comparten la misma posición incómoda: poderosos, reconocidos, pero sin gremio que los reclame como propios.</p>
+      <p class="hl">Su puesto refleja poder de combate y liderazgo carismático de primer nivel, sin ningún anclaje institucional que el Buró pueda usar para estabilizar su clasificación con mayor precisión.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.100</span><span><b>PA</b> 820</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">44</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Excalibur</div>
+      <div class="ab-meta">PA: 40 · arma vinculada</div>
+      <div class="ab-desc"><b>10d10+FUE radiante</b>. Contra usurpadores o traidores declarados, el daño aumenta a <b>13d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Legitimidad del Rey</div>
+      <div class="ab-meta">Radio 15 m · Pasiva</div>
+      <div class="ab-desc">Los aliados en el área ganan +2 a golpear y +2 en salvaciones contra miedo mientras Arturo permanezca consciente en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Vaina de la Protección</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras porte la vaina de Excalibur, regenera 15 PG al inicio de cada uno de sus turnos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Golpe del Rey Justo</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>8d10+FUE cortante</b>. SAL CAR CD 27 o el objetivo queda Atemorizado 1 ronda.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Excalibur (Mítico)</b> — solo puede ser empuñada por quien Arturo considere digno o por él mismo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vaina de Excalibur (Legendario)</b> — otorga regeneración pasiva mientras esté equipada</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 18:</b> Poder de combate y liderazgo carismático de primer nivel, sin ningún anclaje institucional que el Buró pueda usar para estabilizar su clasificación con mayor precisión.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row17" onclick="toggleSheet('sheet17','row17')">
+    <div class="rn">17<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Merlín</div>
+      <div class="row-title">«El Archimago» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — foráneo</span>
+        <span class="rtag rtag-pa">PA: Arcano Antiguo / Profecía</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet17" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #17 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Merlín</h2>
+    <div class="char-epithet">«El Archimago» · Sin gremio</div>
+    <div class="char-quote">"Traje a Arturo aquí porque vi lo que se avecina. No voy a decirte qué es. Ya viste lo que le pasó a Poseidón por confiarse."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — panteón foráneo</span><span class="ctag">Consejero y guía de Arturo</span><span class="ctag">PA: Arcano Antiguo / Profecía</span>
+      <span class="ctag">Conocimiento arcano de primer nivel en toda la Torre</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Merlín guio a Arturo hasta la Torre por razones que se ha negado a explicar por completo, ni siquiera al propio Arturo. Su dominio del arcano rivaliza con el de cualquier maestro de Veda o de Olimpo, aplicado con una discreción calculada que sugiere que sabe exactamente cuánto puede permitirse revelar sin comprometer lo que sea que está tratando de evitar.</p>
+      <p>Su relación con Ganesha, con quien ha coincidido en más de una ocasión discutiendo teoría arcana comparada, es una de las pocas amistades intelectuales genuinas que mantiene dentro de la Torre. Prefiere observar antes que intervenir, y cuando lo hace, sus hechizos suelen ser lo bastante precisos para resolver un conflicto sin necesidad de un segundo intento.</p>
+      <p class="hl">Su puesto refleja un dominio arcano de primer nivel, moderado por una discreción casi absoluta sobre sus verdaderos objetivos dentro de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 9 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔮 Palabra Arcana Antigua</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Un objetivo en 24 m realiza SAL SAB CD 30. Si falla, sufre <b>11d10 arcano</b> puro, ignorando resistencias mágicas de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Predicción del Camino</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de INT y SAB relacionadas con anticipar movimientos estratégicos de un adversario.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕯️ Sello Arcano</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL INT CD 29 o queda incapaz de lanzar magia durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦉 Forma de Búho</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en búho gigante; vuelo a 18 m.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Báculo del Archimago (Legendario)</b> — canaliza toda su magia; nunca se separa de él</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 17:</b> Dominio arcano de primer nivel, moderado por una discreción casi absoluta sobre sus verdaderos objetivos dentro de la Torre.</div>
+  </div>
+  </div>
+  <div class="rank-row dk-row" id="row28" onclick="toggleSheet('sheet28','row28')">
+    <div class="rn" style="color:var(--dark)">28<small style="color:var(--dark)">Sin gremio de origen</small></div>
+    <div class="row-center">
+      <div class="row-name">Caso Irregular #028</div>
+      <div class="row-title">«El que Ningún Registro Reclama» · Origen no clasificado</div>
+      <div class="row-tags">
+        <span class="rtag rtag-dark">Ni Reino Celestial ni Infierno lo reclaman oficialmente</span>
+        <span class="rtag rtag-pa">PA: Luz Corrompida / Caída</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--dark)">PA 850</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet28" class="sheet-panel">
+  <div class="sheet-wrap dk-wrap">
+    <span class="char-rank-badge dk">PUESTO #28 · ALTO RANKER · ORIGEN NO CLASIFICADO</span>
+    <h2 class="char-name">Caso Irregular #028</h2>
+    <div class="char-epithet">«El que Ningún Registro Reclama» · Origen no clasificado</div>
+    <div class="char-quote">"Metatrón dice que ya no soy suyo. Diablo dice que nunca fui suyo. Los dos tienen razón, y a mí ya casi ni me importa."</div>
+    <div class="char-tags">
+      <span class="ctag dk">Ni Reino Celestial ni Infierno lo reclaman</span><span class="ctag dk">Ex-Ángel</span>
+      <span class="ctag dk">PA: Luz Corrompida / Caída</span><span class="ctag dk">Portador de rasgos de ambos orígenes</span><span class="ctag dk">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>El Buró mantiene su expediente bajo el nombre neutral de «Caso Irregular #028» porque ningún otro nombre ha sido confirmado, y porque su clasificación de origen sigue, técnicamente, abierta. Fue Ángel del Reino Celestial en algún momento —eso es innegable, dado el rastro de PA de luz que aún conserva—, pero un evento que ningún registro público detalla del todo lo apartó de esa jerarquía sin, sin embargo, convertirlo en Demonio reconocido por el Gremio de los Demonios.</p>
+      <p>Metatrón lo considera, oficialmente, fuera de la jurisdicción del Reino Celestial. Diablo, por su parte, jamás le ha ofrecido un título ni reconocimiento dentro del sistema de los Doce Reyes. El resultado es una entidad que combina propiedades de luz y de corrupción de forma que ninguno de los dos gremios logra explicar completamente, y que ambos, por razones distintas, prefieren no reclamar.</p>
+      <p class="hl">Su puesto refleja poder considerable de origen ambiguo, sin ningún gremio dispuesto a respaldarlo formalmente ante el Buró — una situación que él mismo, según los pocos testimonios disponibles, ya no parece encontrar particularmente urgente resolver.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="dk">CA</b> 28</span><span><b class="dk">PG</b> 1.950</span><span><b class="dk">PA</b> 850</span>
+      <span><b class="dk">Mov.</b> 12 m / vuelo 24 m (alas parcialmente ennegrecidas)</span><span><b class="dk">Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc dk"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc dk"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc dk"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc dk"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc dk"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc dk"><span class="stl">CAR</span><span class="stv">28</span></div>
+    </div>
+    <div class="sec dk">Habilidades Principales</div>
+    <div class="ability dk">
+      <div class="ab-name">🌓 Lanza de Luz Corrompida</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>8d10 radiante + 4d10 oscuridad</b> — el mismo golpe inflige ambos tipos de daño simultáneamente, algo que ningún clérigo de ninguno de los dos gremios ha logrado replicar.</div>
+    </div>
+    <div class="ability dk">
+      <div class="ab-name">🖤 Ala Rota, Ala Entera</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia tanto a daño radiante como a daño de oscuridad. Ninguna de las dos resistencias interfiere con la otra.</div>
+    </div>
+    <div class="ability dk">
+      <div class="ab-name">⚖️ Sin Bando</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser detectado ni afectado por hechizos que identifiquen específicamente alineamiento angelical o demoníaco.</div>
+    </div>
+    <div class="ability dk">
+      <div class="ab-name">🌫️ Presencia Inestable</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Se vuelve parcialmente incorpóreo durante 1 ronda, ignorando el siguiente ataque físico que reciba.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — el Buró no ha podido confirmar la posesión de ningún objeto vinculado</div></div>
+    </div>
+    <div class="nota-orig dk"><b>// Razón del puesto 28:</b> Poder considerable de origen ambiguo, sin gremio dispuesto a respaldarlo formalmente ante el Buró. Caso abierto desde su primera aparición registrada.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Titanes y Sin Gremio · 19 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

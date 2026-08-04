@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 14 al 10</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Umbral del <span class="hi">Top 10</span></h1>
+  <div class="subtitle">// PUESTOS 14 → 10 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">Cúspide de la cúspide</span>
+    <span class="badge">Sin Divinidad Despertada</span>
+    <span class="badge">Olimpo · Egipto · Titanes</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN — TRANSICIÓN DE NIVEL //</b><br>
+  A partir de este tramo el registro entra en el verdadero top 10 de la Torre. Ninguno de los nombres que aparecen desde aquí en adelante ha despertado la Divinidad —esa distinción sigue siendo exclusiva del puesto 90—, pero todos son, sin excepción, de los seres más poderosos e influyentes que existen dentro del sistema de clasificación. Este tramo presenta a Dioniso y Thoth, dos nombres de Olimpo y Egipto que faltaban por revelar; a Temis, Titánide del orden y la ley anterior a cualquier institución de la Torre; a <b class="vd">el Trono Vacío</b>, registro dedicado al puesto que ocupaba Poseidón antes de su muerte a manos de Kronos; y cierra con Zeus, Rey de Olimpo, primer nombre de este registro que pertenece sin discusión a la cúspide de la cúspide. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <!-- 14 — DIONISO -->
+  <div class="rank-row" id="row14" onclick="toggleSheet('sheet14','row14')">
+    <div class="rn">14<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Dioniso</div>
+      <div class="row-title">«El Dios del Éxtasis» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Éxtasis / Locura Ritual</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 920</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet14" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #14 · CÚSPIDE · OLIMPO</span>
+    <h2 class="char-name">Dioniso</h2>
+    <div class="char-epithet">«El Dios del Éxtasis» · Olimpo</div>
+    <div class="char-quote">"Zeus gobierna con orden. Yo recuerdo, cada cierto tiempo, que todo Olimpo necesita también un poco de caos que elija libremente."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Dios del Vino, el Éxtasis y el Teatro</span><span class="ctag">PA: Éxtasis / Locura Ritual</span>
+      <span class="ctag">El más joven de los Doce reconocido plenamente</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Dioniso completa el círculo de los Doce Olímpicos con una función que ninguno de sus hermanos replica: libera. Su culto ritual, cuando se invoca en combate, puede transformar el estado mental de aliados y enemigos por igual, empujando a unos al frenesí de combate y a otros a una locura incapacitante, dependiendo enteramente de su voluntad.</p>
+      <p>Es, dentro de Olimpo, el más impredecible de los Doce reconocidos plenamente —no por debilidad, sino porque su propia naturaleza resiste la estructura que sostiene al resto del gremio. Hera lo tolera con más paciencia que la mayoría, y Hefesto es, quizás, su aliado más cercano entre los Doce, ambos unidos por una relación con Olimpo que nunca ha sido del todo convencional.</p>
+      <p class="hl">Su puesto marca la entrada de este registro en la verdadera cúspide de la Torre: poder ritual y de combate que pocos nombres fuera del top 15 pueden siquiera aspirar a igualar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 2.100</span><span><b>PA</b> 920</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">46</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🍇 Éxtasis del Frenesí</div>
+      <div class="ab-meta">Radio 18 m · PA: 45</div>
+      <div class="ab-desc">Hasta 6 criaturas (elige aliadas u hostiles) realizan SAL SAB CD 29. Los aliados que fallen ganan +4 FUE y +4 a golpear pero -4 CA durante 3 rondas; los enemigos que fallen quedan Confundidos durante el mismo tiempo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌿 Tirso del Éxtasis</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE contundente</b>. Si el objetivo está bajo efectos de locura o frenesí propio o ajeno, el daño aumenta a <b>12d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐆 Forma de Pantera</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Se transforma en pantera gigante durante 5 rondas: +6 FUE, +6 DES, 3 ataques de garra por turno (4d10+FUE cortante cada uno).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🍷 Liberación Ritual</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en salvaciones contra efectos de control mental o encantamiento; puede otorgar esa misma ventaja a un aliado en radio 9 m una vez por turno.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Tirso del Éxtasis (Legendario)</b> — bastón coronado de hojas de vid; potencia todos sus efectos rituales</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 14:</b> Poder ritual y de combate de cúspide, contenido por una naturaleza impredecible que ni el propio Olimpo ha logrado nunca estructurar del todo.</div>
+  </div>
+  </div>
+
+  <!-- 13 — THOTH -->
+  <div class="rank-row" id="row13" onclick="toggleSheet('sheet13','row13')">
+    <div class="rn">13<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Thoth</div>
+      <div class="row-title">«El Señor de la Sabiduría Escrita» · Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Escritura / Verdad Absoluta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet13" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #13 · CÚSPIDE · EGIPTO</span>
+    <h2 class="char-name">Thoth</h2>
+    <div class="char-epithet">«El Señor de la Sabiduría Escrita» · Egipto</div>
+    <div class="char-quote">"Ra cruza el cielo. Osiris gobierna la tierra. Yo escribo lo que ambos hacen, y en Egipto lo escrito pesa más que casi cualquier otra cosa."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Escriba de los dioses</span><span class="ctag">PA: Escritura / Verdad Absoluta</span>
+      <span class="ctag">Registra cada juicio de Anubis y Sejem-Ka</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Thoth registra, con precisión perfecta, cada juicio dictado en el bloque egipcio —el peso exacto de cada corazón pesado en la balanza de Sejem-Ka, cada sentencia ejecutada por Anubis, cada decreto emitido por Osiris o por Ra. Su papel no es dictar la ley, sino asegurarse de que quede registrada sin distorsión alguna, una función que le otorga un poder distinto pero comparable al de los propios gobernantes del bloque.</p>
+      <p>Su relación con Set es de tensión particular: Thoth documenta también los momentos en que el caos rompe el orden que Egipto intenta mantener, y Set sabe que ese registro nunca se altera a su favor. Con Isis mantiene una colaboración cercana, ambos maestros de un conocimiento que Egipto valora casi tanto como la fuerza bruta.</p>
+      <p class="hl">Su puesto refleja un poder de conocimiento y verdad absoluta de cúspide, aplicado en formas administrativas y rituales que rara vez se traducen en combate directo medible.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.950</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 12 m / vuelo (ibis) 24 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">52</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📜 Palabra Escrita, Ley Cumplida</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 31. Si falla, cualquier promesa o juramento formal que haya roto recientemente se manifiesta como <b>10d10 psíquico</b> contra él.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🖊️ Cálamo de la Verdad</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>7d10 fuerza</b>. No puede ser esquivado por criaturas que hayan mentido activamente durante el combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📖 Archivo Absoluto</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Recuerda con precisión perfecta cualquier juicio, decreto o registro oficial jamás emitido dentro del bloque egipcio.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐦 Forma de Ibis</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en ibis; vuelo a 24 m.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cálamo de la Verdad (Mítico)</b> — pluma con la que escribe cada decreto oficial de Egipto; no puede ser robada</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 13:</b> Poder de conocimiento y verdad absoluta de cúspide, aplicado en formas administrativas que rara vez se traducen en combate directo medible por el Buró.</div>
+  </div>
+  </div>
+
+  <!-- 12 — TEMIS -->
+  <div class="rank-row" id="row12" onclick="toggleSheet('sheet12','row12')">
+    <div class="rn">12<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Temis</div>
+      <div class="row-title">«La Ley Anterior a Toda Ley» · Titánide, sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titánide</span>
+        <span class="rtag rtag-pa">PA: Orden Primordial / Balanza</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.050</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet12" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #12 · CÚSPIDE · SIN GREMIO</span>
+    <h2 class="char-name">Temis</h2>
+    <div class="char-epithet">«La Ley Anterior a Toda Ley» · Titánide, sin gremio</div>
+    <div class="char-quote">"Los Administradores de la Torre aplican reglas que alguien escribió después de que yo existiera. Yo soy el principio que esas reglas intentan imitar, casi siempre sin lograrlo del todo."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titánide</span><span class="ctag">Orden y ley primordiales</span><span class="ctag">PA: Orden Primordial / Balanza</span>
+      <span class="ctag">Anterior a la propia administración de la Torre</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Temis representa el orden y la ley en su forma más primordial —un concepto anterior incluso a la administración formal que hoy regula el funcionamiento interno de la Torre. El Buró es explícito al señalar que Temis no es, bajo ninguna interpretación, una Administradora: su relación con la ley es conceptual y primordial, no institucional ni funcionarial.</p>
+      <p>Rea la conoce de la era anterior a Olimpo, y su relación con Hera es de respeto mutuo profundo —ambas entienden la legitimidad y el juramento desde ángulos que se complementan más de lo que cualquiera de las dos admitiría abiertamente. Su intervención directa es extremadamente rara, reservada para momentos en que el propio concepto de orden parece estar en juego a una escala que trasciende cualquier gremio individual.</p>
+      <p class="hl">Su puesto refleja poder conceptual y primordial de cúspide, contenido casi por completo por una intervención tan infrecuente que el Buró apenas dispone de datos de combate recientes.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 2.050</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Balanza del Orden Primordial</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 31. Si falla, sufre <b>11d10 fuerza</b> — el peso exacto de haber roto un orden establecido, calculado con precisión primordial.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Palabra del Orden</div>
+      <div class="ab-meta">Radio 15 m · PA: 45</div>
+      <div class="ab-desc">Restaura el orden natural del área: elimina hasta 3 efectos de caos, ilusión o transformación no consentida en radio 15 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo del Orden Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a efectos de caos, azar forzado o transformación involuntaria. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Juicio Anterior a la Ley</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce instintivamente si una acción propuesta rompe el equilibrio natural del orden, información que comparte a su entera discreción.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Temis no porta objetos; su propia existencia es la balanza</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 12:</b> Poder conceptual y primordial de cúspide, contenido por una intervención directa tan infrecuente que el Buró apenas dispone de datos recientes.</div>
+  </div>
+  </div>
+
+  <!-- 11 — EL TRONO VACÍO -->
+  <div class="rank-row vd-row" id="row11" onclick="toggleSheet('sheet11','row11')">
+    <div class="rn" style="color:var(--void)">11<small style="color:var(--void)">Registro histórico</small></div>
+    <div class="row-center">
+      <div class="row-name">El Trono Vacío</div>
+      <div class="row-title">«En Memoria de Poseidón» · Olimpo (puesto no ocupado)</div>
+      <div class="row-tags">
+        <span class="rtag rtag-void">Registro conservado tras la muerte de su titular</span>
+        <span class="rtag rtag-pa">Sin PA activo — puesto no ocupado</span>
+        <span class="rtag rtag-tipo">Cúspide · Registro histórico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--void)">— —</span>
+      <span class="row-pg">— —</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet11" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">PUESTO #11 · REGISTRO HISTÓRICO · OLIMPO</span>
+    <h2 class="char-name">El Trono Vacío</h2>
+    <div class="char-epithet">«En Memoria de Poseidón» · Puesto no ocupado</div>
+    <div class="char-quote">"Kronos lo mató en un instante de descuido. El Buró decidió, por primera vez en su historia, no reasignar un puesto de inmediato. Algunos silencios pesan más que cualquier nombre nuevo."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Puesto no ocupado</span><span class="ctag vd">Poseidón, uno de los Tres Grandes de Olimpo</span>
+      <span class="ctag vd">Muerto a manos de Kronos</span><span class="ctag vd">Registro conservado por decisión del Buró</span>
+    </div>
+    <div class="lore">
+      <p>El Buró no suele conservar puestos vacíos —cuando un Ranker muere o desaparece, su lugar se reasigna en la siguiente revisión del registro. El puesto 11 es la única excepción documentada en este tramo de la tabla. Perteneció a Poseidón, uno de los Tres Grandes de Olimpo, hasta que Kronos lo mató en un enfrentamiento que la Torre entera sigue analizando por su brevedad.</p>
+      <p>El propio Hades, hermano de Poseidón, solicitó formalmente que el Buró no reasignara el puesto de inmediato —una petición que la institución, sorprendentemente, aceptó sin oponer resistencia burocrática. Oceanus ha insinuado, sin declararlo abiertamente, interés en el dominio que Poseidón dejó vacante; el Buró, por ahora, se limita a documentar ese silencio.</p>
+      <p class="hl">Este registro no representa un poder activo, sino la memoria de uno que existió y fue detenido de forma abrupta y definitiva — un recordatorio, en medio de la cúspide de la cúspide, de que ni siquiera los Tres Grandes de Olimpo son intocables.</p>
+    </div>
+    <div class="nota-orig vd"><b>// Nota especial del Buró.</b> Este puesto no tiene estadísticas de combate activas porque no representa a un Ranker vivo. Se conserva como memorial, no como entrada jugable de esta tabla.</div>
+  </div>
+  </div>
+
+  <!-- 10 — ZEUS -->
+  <div class="rank-row zeus-row" id="row10" onclick="toggleSheet('sheet10','row10')">
+    <div class="rn" style="color:var(--gold)">10<small style="color:var(--gold)">Cúspide de la Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Zeus</div>
+      <div class="row-title">«El Rey del Trueno» · Rey de Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-gold">Olimpo — Rey</span>
+        <span class="rtag rtag-pa">PA: Trueno Absoluto / Autoridad Real</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.000</span>
+      <span class="row-pg">PG 2.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet10" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #10 · CÚSPIDE DE LA CÚSPIDE · OLIMPO</span>
+    <h2 class="char-name">Zeus</h2>
+    <div class="char-epithet">«El Rey del Trueno» · Rey de Olimpo</div>
+    <div class="char-quote">"Miguel me hizo pelear en serio una vez. Fue hace mucho tiempo. No he vuelto a necesitarlo desde entonces — hasta que alguien de este registro me convenza de lo contrario."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Rey de los Doce</span><span class="ctag">PA: Trueno Absoluto</span>
+      <span class="ctag">Se enfrentó a Miguel en el pasado</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Zeus gobierna Olimpo con una autoridad que ninguno de los Doce —ni siquiera Hera, ni Hades desde su distancia— cuestiona abiertamente. Es, dentro del sistema de puntuación del Buró, el primer nombre de este registro que pertenece sin discusión a la verdadera cúspide de la Torre: no ha despertado la Divinidad, pero su poder de combate y su autoridad institucional combinados no tienen comparación fácil entre el resto de nombres revelados hasta ahora.</p>
+      <p>Los archivos más antiguos del Reino Celestial registran un enfrentamiento entre Zeus y Miguel —el comandante independiente de las huestes celestiales— en una era que ninguna de las dos partes ha querido detallar públicamente. Ninguno reclama la victoria; ambos, según el registro, se retiraron del encuentro con el mismo respeto mutuo con el que empezaron.</p>
+      <p class="hl">Su puesto marca la entrada definitiva de este registro en la cúspide de la cúspide de la Torre. Por encima de él —y de aquí en adelante en este registro— solo quedan nombres capaces de rivalizar con reyes, fundadores de gremio, y algo que ni siquiera él ha logrado alcanzar del todo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.400</span><span><b>PA</b> 1.000</span>
+      <span><b>Mov.</b> 15 m / vuelo 36 m</span><span><b>Bonus golpear</b> +24</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">48</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚡ Rayo del Rey</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc"><b>13d10 eléctrico</b>. SAL CON CD 33 para mitad. Contra criaturas que hayan desafiado su autoridad directamente, el daño aumenta a <b>+5d10 adicional</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌩️ Tormenta del Trono</div>
+      <div class="ab-meta">Radio 30 m · PA: 70</div>
+      <div class="ab-desc"><b>12d10 eléctrico</b>. SAL CON CD 32 para mitad. Los objetivos que fallen por 10 o más quedan Aturdidos 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad Real Absoluta</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ningún Ranker de Olimpo puede actuar con hostilidad directa contra él sin desafiarlo formalmente primero. +6 CAR frente a cualquier miembro de Olimpo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦅 Forma de Águila Real</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Se transforma en águila gigante; vuelo a 36 m.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Rayo del Rey (Mítico)</b> — arma innata; no existe como objeto físico separable de Zeus</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Égida Real (Legendario)</b> — versión mayor del escudo que también porta Atenea, forjada por Hefesto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 10:</b> Poder y autoridad de cúspide absoluta dentro de Olimpo. Primer nombre de este registro perteneciente sin discusión a la verdadera cúspide de la Torre — sin necesidad de Divinidad Despertada.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 14 al 10 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Entrada oficial en la cúspide de la cúspide. Nueve nombres restantes antes del Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:2rem 1rem 3.5rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.4rem}
+.ch-num{font-family:'Cinzel',serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7F77DD;text-align:center;margin-bottom:.5rem}
+.ch-title{font-family:'Cinzel',serif;font-size:26px;font-weight:700;text-align:center;line-height:1.25;margin-bottom:.3rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:13px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.4rem}
+.orn{text-align:center;font-size:18px;color:#7F77DD;margin:1.2rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:15px;color:var(--color-text-secondary);text-align:center;max-width:560px;margin:0 auto 2rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:#3C3489;border-bottom:1.5px solid #AFA9EC;padding-bottom:5px;margin:2.5rem 0 1rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.6rem 0 .6rem}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.ch-num,.orn{color:#AFA9EC}}
+.prose p{margin-bottom:.9rem}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:3em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#7F77DD}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#AFA9EC}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.9rem 1.2rem;margin:1.5rem 0;font-style:italic;font-size:15px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin:1.5rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.7rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p{font-size:14.5px;margin-bottom:.5rem}
+.rule-box p:last-child{margin-bottom:0}
+.rule-box ul{font-size:14.5px;padding-left:1.2rem;margin-bottom:.5rem}
+.rule-box ul li{margin-bottom:.35rem}
+.race-header{display:flex;align-items:flex-start;gap:1.2rem;margin:2.8rem 0 1rem;padding-bottom:1rem;border-bottom:1.5px solid var(--color-border-tertiary)}
+.race-glyph{width:56px;height:56px;border-radius:var(--border-radius-lg);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.race-meta{flex:1}
+.race-name{font-family:'Cinzel',serif;font-size:20px;font-weight:700;line-height:1.1;margin-bottom:.3rem}
+.race-tagline{font-size:14px;font-style:italic;color:var(--color-text-secondary);margin-bottom:.4rem}
+.race-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-block;font-size:10px;font-weight:500;padding:2px 9px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+.stat-block{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:1.2rem 0}
+.stat-block-header{background:#EEEDFE;padding:.6rem 1rem;font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3C3489}
+@media(prefers-color-scheme:dark){.stat-block-header{background:#26215C;color:#CECBF6}}
+.stat-block-body{padding:.8rem 1rem;display:grid;grid-template-columns:1fr 1fr;gap:.3rem .8rem}
+.stat-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:.15rem 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.stat-row:last-child{border-bottom:none}
+.stat-label{color:var(--color-text-secondary)}
+.stat-val{font-family:'Cinzel',serif;font-weight:600;font-size:12.5px}
+.stat-pos{color:#0F6E56}.stat-neg{color:#993C1D}.stat-neu{color:var(--color-text-tertiary)}
+.trait-list{display:flex;flex-direction:column;gap:8px;margin:1rem 0}
+.trait-item{padding:.65rem 1rem;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.trait-name{font-family:'Cinzel',serif;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:.2rem}
+.trait-desc{font-size:13.5px;color:var(--color-text-secondary);line-height:1.55}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:1rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.09em;text-transform:uppercase;background:#EEEDFE;color:#3C3489;padding:6px 8px;text-align:left;border-bottom:1px solid #AFA9EC}
+@media(prefers-color-scheme:dark){.tbl th{background:#26215C;color:#CECBF6;border-bottom-color:#534AB7}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.race-divider{border:none;border-top:.5px solid var(--color-border-tertiary);margin:3rem 0 0}
+.fn{font-size:12.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:3rem;padding-top:.8rem;font-style:italic}
+.meta-line{font-size:13px;color:var(--color-text-secondary);font-style:italic;margin-top:.8rem}
+.lore-note{font-size:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.5rem .8rem;color:var(--color-text-tertiary);font-style:italic;margin:.8rem 0;border-left:2px solid var(--color-border-secondary)}
+</style>
+
+<div class="root">
+  <p class="eyebrow">Manual del Jugador · Libro I</p>
+  <p class="ch-num">Capítulo III</p>
+  <h1 class="ch-title">Razas Jugables</h1>
+  <p class="ch-sub">Las ocho especies que ascienden la Torre y los rasgos que las definen</p>
+  <div class="orn">✦ ✦ ✦</div>
+  <p class="intro">"La Torre convoca a todos por igual. Al humano y al demonio. Al gigante y al yokai. Al elfo y al enano. Ninguna raza tiene garantizado el éxito. Ninguna raza está condenada al fracaso. Lo único que importa es cuánto puedes crecer."<br><br>— Administrador del Piso 1, discurso de bienvenida</p>
+
+  <h2 class="h1">I. Las Razas de la Torre</h2>
+  <div class="prose">
+    <p>La Torre es el punto de convergencia de incontables mundos y especies. Sus pisos albergan seres de naturaleza radicalmente diferente: mortales convocados de sus mundos de origen, residentes nativos de la Torre, y criaturas cuya existencia desafía la categorización. Todas estas especies pueden convertirse en Jugadores. Todas pueden ascender.</p>
+    <p>Este capítulo presenta las <strong>ocho razas jugables base</strong> del sistema. Seis de ellas —Humano, Gigante, Demonio, Dracónido, Yokai y Ángel Descendido— están documentadas con detalle en los registros de los Rankers. Dos más —Elfo y Enano— son razas nativas de la Torre presentes en incontables pisos, mencionadas en los archivos como participantes frecuentes en los Tutoriales, pero cuya historia dentro del Sistema ha sido menos estudiada. El DM puede ampliar esta lista siguiendo la estructura aquí establecida como referencia de equilibrio.</p>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Regla de equilibrio para razas creadas por el DM</p>
+    <p>Ninguna raza puede tener una suma total de modificadores de estadística mayor a <strong>+6</strong>, y ninguna puede tener un PA inicial superior a <strong>15</strong>. Estas dos reglas son el techo de equilibrio del sistema y deben respetarse para evitar que una raza domine el resto del juego.</p>
+  </div>
+
+  <!-- ══════════ HUMANO ══════════ -->
+  <hr class="race-divider">
+  <div class="race-header">
+    <div class="race-glyph" style="background:#F1EFE8">⚔️</div>
+    <div class="race-meta">
+      <div class="race-name">Humano</div>
+      <div class="race-tagline">"La raza más numerosa. La más ambiciosa. Y, para sorpresa de muchos, la más peligrosa."</div>
+      <div class="race-tags"><span class="tag tt">Común</span><span class="tag td">Raza dominante</span><span class="tag tp">Versátil</span></div>
+    </div>
+  </div>
+  <div class="prose"><p>Los humanos son la raza más populosa de la Torre y, con el tiempo, se han convertido en sus gobernantes de facto. No poseen la fuerza bruta de los Gigantes, ni el PA innato de los Dragones, ni la energía demoníaca de los Demonios. Lo que los humanos tienen es adaptabilidad: la capacidad de aprender cualquier habilidad, dominar cualquier estilo de combate y desenvolverse en cualquier entorno político. Con determinación suficiente, un humano puede superar a cualquier otra raza. El ascenso de Kim YuWon es la prueba definitiva de este principio.</p></div>
+  <div class="read-aloud">"Los humanos no tienen rasgos excepcionales. No son los más fuertes, ni los más rápidos, ni los más mágicos. Pero llevan más Rankers en la cima de la Torre que cualquier otra raza. ¿Por qué? Porque nunca se conforman con lo que son."<br>— Ranker anónimo, Piso 74</div>
+  <div class="stat-block">
+    <div class="stat-block-header">Modificadores de Estadística — Humano</div>
+    <div class="stat-block-body">
+      <div class="stat-row"><span class="stat-label">Fuerza (FUE)</span><span class="stat-val stat-neu">+0 *</span></div>
+      <div class="stat-row"><span class="stat-label">Agilidad (AGI)</span><span class="stat-val stat-neu">+0 *</span></div>
+      <div class="stat-row"><span class="stat-label">Constitución (CON)</span><span class="stat-val stat-neu">+0 *</span></div>
+      <div class="stat-row"><span class="stat-label">Percepción (PER)</span><span class="stat-val stat-neu">+0 *</span></div>
+      <div class="stat-row"><span class="stat-label">Inteligencia (INT)</span><span class="stat-val stat-neu">+0 *</span></div>
+      <div class="stat-row"><span class="stat-label">Poder Árcano (PA)</span><span class="stat-val stat-neu">0 / Bloqueado</span></div>
+    </div>
+  </div>
+  <p class="lore-note">* En lugar de modificadores fijos, el jugador humano reparte 6 puntos adicionales libremente entre las cinco estadísticas base (máximo 3 en una misma estadística).</p>
+  <h3 class="h2">Rasgos Raciales</h3>
+  <div class="trait-list">
+    <div class="trait-item"><div class="trait-name">Potencial Ilimitado</div><div class="trait-desc">Una vez por Tramo, al alcanzar el primer nivel de un nuevo Tramo, puede reasignar gratuitamente hasta 3 Puntos de Estadística previamente distribuidos.</div></div>
+    <div class="trait-item"><div class="trait-name">Aprendizaje Acelerado</div><div class="trait-desc">El contador de usos para subir el rango de una Habilidad (Común→Raro, Raro→Épico) se reduce un 25%.</div></div>
+    <div class="trait-item"><div class="trait-name">Sin Restricciones de Atributo</div><div class="trait-desc">Pueden elegir cualquier Atributo Común al desbloquear su PA. Son los únicos que pueden acceder a Atributos Raros mediante entrenamiento, sin necesitar linaje racial.</div></div>
+    <div class="trait-item"><div class="trait-name">Longevidad Temprana</div><div class="trait-desc">Los humanos que superan el nivel 30 envejecen a la mitad de su velocidad natural, antes que la mayoría de razas.</div></div>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Poder Árcano — Humano</p>
+    <p><strong>PA inicio:</strong> 0 (bloqueado). Se desbloquea al superar la primera Prueba del Piso 1.<br><strong>Atributos:</strong> Todos los Comunes. Raros por entrenamiento a partir del nivel 41.<br><strong>Crecimiento:</strong> Normal, sin ventajas ni límites innatos.</p>
+  </div>
+  <p class="meta-line"><strong>Movimiento base:</strong> 9 m (30 ft) · <strong>Idiomas:</strong> Común + 1 idioma del mundo de origen</p>
+
+  <!-- ══════════ GIGANTE ══════════ -->
+  <hr class="race-divider">
+  <div class="race-header">
+    <div class="race-glyph" style="background:#F0EBE0">🪨</div>
+    <div class="race-meta">
+      <div class="race-name">Gigante</div>
+      <div class="race-tagline">"Fueron los reyes de la Torre. La Gigantomaquia los quebró. Pero no los extinguió."</div>
+      <div class="race-tags"><span class="tag ta">Poco común</span><span class="tag tc">Casta guerrera</span><span class="tag td">Física suprema</span></div>
+    </div>
+  </div>
+  <div class="prose"><p>Los Gigantes fueron una de las razas gobernantes de la Torre, alcanzando esa posición mediante su fuerza natural y su physique colosal. La Gigantomaquia —la guerra contra el Olimpo— casi los exterminó. Hoy son una especie menguante, cargada con el peso de una derrota histórica y la desconfianza de razas que los ven como una amenaza latente. Un Gigante en el Tutorial ya llega marcado: más poderoso que casi cualquier otro ser de su nivel, pero también más visible y más perseguido.</p></div>
+  <div class="read-aloud">"Cuando un Gigante entraba a un piso, la temperatura de la sala cambiaba. No por magia. Por presencia pura."<br>— Crónicas del Gremio de Asgard, archivo de observadores</div>
+  <div class="stat-block">
+    <div class="stat-block-header">Modificadores de Estadística — Gigante</div>
+    <div class="stat-block-body">
+      <div class="stat-row"><span class="stat-label">Fuerza (FUE)</span><span class="stat-val stat-pos">+4</span></div>
+      <div class="stat-row"><span class="stat-label">Agilidad (AGI)</span><span class="stat-val stat-neg">−2</span></div>
+      <div class="stat-row"><span class="stat-label">Constitución (CON)</span><span class="stat-val stat-pos">+3</span></div>
+      <div class="stat-row"><span class="stat-label">Percepción (PER)</span><span class="stat-val stat-neu">+0</span></div>
+      <div class="stat-row"><span class="stat-label">Inteligencia (INT)</span><span class="stat-val stat-neg">−1</span></div>
+      <div class="stat-row"><span class="stat-label">Poder Árcano (PA)</span><span class="stat-val stat-neu">0 / Bloqueado</span></div>
+    </div>
+  </div>
+  <h3 class="h2">Rasgos Raciales</h3>
+  <div class="trait-list">
+    <div class="trait-item"><div class="trait-name">Físico Colosal</div><div class="trait-desc">Ocupa espacio de criatura Grande (3×3 m). Alcance cuerpo a cuerpo de 3 m. Requiere equipo de tamaño Grande; las armas de tamaño Mediano infligen un dado de daño menos en sus manos.</div></div>
+    <div class="trait-item"><div class="trait-name">Sangre de Titán</div><div class="trait-desc">Suma el doble del modificador de CON a los PG máximos. Una vez entre descansos largos, al caer a 0 PG puede tirar CON (CD 15): éxito = queda a 1 PG.</div></div>
+    <div class="trait-item"><div class="trait-name">Resistencia Física</div><div class="trait-desc">Resistencia al daño contundente. Ventaja en salvaciones de FUE contra ser derribado, empujado o desplazado.</div></div>
+    <div class="trait-item"><div class="trait-name">Estigma de la Gigantomaquia</div><div class="trait-desc">Desventaja en Persuasión con afiliados al Olimpo salvo demostración previa de valía. Ventaja en Intimidación contra cualquier ser de tamaño Mediano o inferior.</div></div>
+    <div class="trait-item"><div class="trait-name">Visión en la Oscuridad</div><div class="trait-desc">Percibe en luz tenue como luz brillante, y en oscuridad como luz tenue, hasta 18 metros.</div></div>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Poder Árcano — Gigante</p>
+    <p><strong>PA inicio:</strong> 0 (bloqueado).<br><strong>Atributos:</strong> Tierra, Fuego, Viento. Oscuridad para el sublinaje de Muspelheim.<br><strong>Crecimiento:</strong> Lento. El PA gigante crece a la mitad de velocidad con eventos de entrenamiento.</p>
+    <p><strong>Variante — Gigante de Muspelheim:</strong> Sublinaje con sangre demoníaca. Sustituye Tierra por Oscuridad. Pierde el Estigma de la Gigantomaquia y gana tensión con Gremios celestiales.</p>
+  </div>
+  <p class="meta-line"><strong>Movimiento base:</strong> 10,5 m (35 ft) · <strong>Idiomas:</strong> Común + Lengua de los Gigantes</p>
+
+  <!-- ══════════ DEMONIO ══════════ -->
+  <hr class="race-divider">
+  <div class="race-header">
+    <div class="race-glyph" style="background:#F5EBE8">🔥</div>
+    <div class="race-meta">
+      <div class="race-name">Demonio</div>
+      <div class="race-tagline">"Nacidos para la batalla. La raza con más Rankers por habitante de toda la Torre."</div>
+      <div class="race-tags"><span class="tag ta">Poco común</span><span class="tag tc">Casta de combate</span><span class="tag td">Energía Demoníaca</span></div>
+    </div>
+  </div>
+  <div class="prose"><p>Los Demonios nacieron junto a los Gigantes y los Dragones en los primeros tiempos de la Torre. Son seres de prestige elevado, raramente vistos en los pisos bajos, que viven cada día como si fuera una batalla más. No guardan rencor ante la derrota —para ellos, morir o perder es simplemente parte del proceso de fortalecerse. Tras la Gran Guerra Celestial, su poder fue reducido a la mitad. Aun así, siguen siendo una de las razas más temidas de la Torre.</p></div>
+  <div class="read-aloud">"El Demonio no te odia cuando te mata. Te respeta. Eso, curiosamente, es mucho más aterrador."<br>— Kim YuWon, tras su primer encuentro con un Demonio Ranker</div>
+  <div class="stat-block">
+    <div class="stat-block-header">Modificadores de Estadística — Demonio</div>
+    <div class="stat-block-body">
+      <div class="stat-row"><span class="stat-label">Fuerza (FUE)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Agilidad (AGI)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Constitución (CON)</span><span class="stat-val stat-pos">+1</span></div>
+      <div class="stat-row"><span class="stat-label">Percepción (PER)</span><span class="stat-val stat-pos">+1</span></div>
+      <div class="stat-row"><span class="stat-label">Inteligencia (INT)</span><span class="stat-val stat-neg">−2</span></div>
+      <div class="stat-row"><span class="stat-label">Poder Árcano (PA)</span><span class="stat-val stat-pos">10 / Desbloqueado</span></div>
+    </div>
+  </div>
+  <h3 class="h2">Rasgos Raciales</h3>
+  <div class="trait-list">
+    <div class="trait-item"><div class="trait-name">Energía Demoníaca</div><div class="trait-desc">PA desbloqueado desde el nivel 1 con el Atributo especial Energía Demoníaca: daño necrótico que ignora resistencias a magia de origen mortal. No puede cambiarse ni sustituirse.</div></div>
+    <div class="trait-item"><div class="trait-name">Sed de Batalla</div><div class="trait-desc">Al reducir a 0 PG a un enemigo con un ataque, recupera 1d8 + mod. CON PG. Una vez por turno.</div></div>
+    <div class="trait-item"><div class="trait-name">Sin Rencor</div><div class="trait-desc">Ventaja en salvaciones contra el estado Asustado. Inmune a intimidación de criaturas de nivel igual o inferior.</div></div>
+    <div class="trait-item"><div class="trait-name">Visión del Infierno</div><div class="trait-desc">Visión en oscuridad total hasta 24 m, en color completo (sin degradación a escala de grises).</div></div>
+    <div class="trait-item"><div class="trait-name">Resistencia Demoníaca</div><div class="trait-desc">Resistencia a daño de fuego y necrótico. Vulnerabilidad al daño radiante (consecuencia de la Gran Guerra Celestial).</div></div>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Poder Árcano — Demonio</p>
+    <p><strong>PA inicio:</strong> 10 (desbloqueado desde nivel 1).<br><strong>Atributos:</strong> Energía Demoníaca (innato). Fuego u Oscuridad como segundo Atributo al nivel 41.<br><strong>Crecimiento:</strong> Rápido hasta 99; superar ese umbral es especialmente difícil para su naturaleza.</p>
+  </div>
+  <p class="meta-line"><strong>Movimiento base:</strong> 9 m (30 ft) · <strong>Idiomas:</strong> Común + Lengua Demoníaca</p>
+
+  <!-- ══════════ DRACÓNIDO ══════════ -->
+  <hr class="race-divider">
+  <div class="race-header">
+    <div class="race-glyph" style="background:#EAF0FB">🐉</div>
+    <div class="race-meta">
+      <div class="race-name">Dracónido</div>
+      <div class="race-tagline">"Los Dragones son los reyes de la magia. Sus herederos llevan esa llama en la sangre."</div>
+      <div class="race-tags"><span class="tag tp">Raro</span><span class="tag tg">Mago supremo</span><span class="tag td">Linaje dracónico</span></div>
+    </div>
+  </div>
+  <div class="prose"><p>Los Dragones puros son seres rankless que han acumulado poder durante milenios fuera del Sistema —Vritra y Fafnir son los más conocidos. Los Dracónidos son seres de linaje dracónico que sí han entrado al Tutorial, portando en su sangre el mayor depósito de Poder Árcano conocido en la Torre. Son los magos más poderosos que pueden existir como Jugadores.</p></div>
+  <div class="read-aloud">"Desde su nacimiento, los Dragones tienen magia. Con el tiempo, acumulan cantidades de Poder Árcano en sus corazones que ningún humano o demonio puede imaginar."<br>— Registros académicos del Piso 50, Archivo de Razas</div>
+  <div class="stat-block">
+    <div class="stat-block-header">Modificadores de Estadística — Dracónido</div>
+    <div class="stat-block-body">
+      <div class="stat-row"><span class="stat-label">Fuerza (FUE)</span><span class="stat-val stat-pos">+1</span></div>
+      <div class="stat-row"><span class="stat-label">Agilidad (AGI)</span><span class="stat-val stat-neg">−1</span></div>
+      <div class="stat-row"><span class="stat-label">Constitución (CON)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Percepción (PER)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Inteligencia (INT)</span><span class="stat-val stat-pos">+3</span></div>
+      <div class="stat-row"><span class="stat-label">Poder Árcano (PA)</span><span class="stat-val stat-pos">15 / Desbloqueado</span></div>
+    </div>
+  </div>
+  <h3 class="h2">Rasgos Raciales</h3>
+  <div class="trait-list">
+    <div class="trait-item"><div class="trait-name">Corazón Árcano</div><div class="trait-desc">PA desbloqueado con valor inicial de 15. En cada evento de mejora de PA, obtiene el doble de puntos que cualquier otra raza.</div></div>
+    <div class="trait-item"><div class="trait-name">Inteligencia Ancestral</div><div class="trait-desc">Ventaja en tiradas de INT (Historia) y Arcanos de identificación. Aprende una Habilidad Común adicional gratis al terminar el Tutorial.</div></div>
+    <div class="trait-item"><div class="trait-name">Aliento Dracónico</div><div class="trait-desc">Acción, una vez por descanso corto: cono de 4,5 m. Salvación de DES o CON (CD 8 + comp. + mod. INT): fallo = 2d6 daño del tipo de su Atributo, éxito = mitad. Escala +1d6 cada 10 niveles.</div></div>
+    <div class="trait-item"><div class="trait-name">Longevidad Dracónica</div><div class="trait-desc">Envejece a una décima parte de la velocidad humana desde el nivel 1.</div></div>
+    <div class="trait-item"><div class="trait-name">Resistencia Mágica</div><div class="trait-desc">Ventaja en salvaciones contra conjuros y Habilidades basadas en PA de otros Jugadores.</div></div>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Poder Árcano — Dracónido</p>
+    <p><strong>PA inicio:</strong> 15 (desbloqueado). El mayor PA inicial de todas las razas.<br><strong>Atributos:</strong> Un Atributo Común de inicio (por linaje). Acceso completo a Raros como segundo Atributo al nivel 41.<br><strong>Crecimiento:</strong> El más rápido de todas las razas.</p>
+  </div>
+  <p class="meta-line"><strong>Movimiento base:</strong> 9 m (30 ft) + vuelo 12 m al nivel 20 · <strong>Idiomas:</strong> Común + Dracónico + 1 libre</p>
+
+  <!-- ══════════ YOKAI ══════════ -->
+  <hr class="race-divider">
+  <div class="race-header">
+    <div class="race-glyph" style="background:#F0EEFA">🌀</div>
+    <div class="race-meta">
+      <div class="race-name">Yokai</div>
+      <div class="race-tagline">"Entre humanos y demonios. Casi extintos. Indomables."</div>
+      <div class="race-tags"><span class="tag tk">Muy raro</span><span class="tag td">En peligro de extinción</span><span class="tag tp">Transformación</span></div>
+    </div>
+  </div>
+  <div class="prose"><p>Los Yokai se sitúan entre los humanos y los demonios, heredando rasgos de ambas naturalezas sin pertenecer plenamente a ninguna. Son una raza en peligro de extinción: los únicos Yokai de rango conocido en los registros son Son OhGong y el Rey Demonio Toro. Elegir un Yokai como personaje carga con un peso narrativo inmediato: eres parte de un pueblo casi extinto, y cada Yokai que asciende la Torre es una de las últimas esperanzas de su especie.</p></div>
+  <div class="read-aloud">"Son OhGong no era un demonio. No era un humano. Era algo que la Torre apenas sabía cómo clasificar. Y eso, en la Torre, es la cosa más peligrosa que puedes ser."<br>— Archivo de Alto Rankers, entrada sin clasificar</div>
+  <div class="stat-block">
+    <div class="stat-block-header">Modificadores de Estadística — Yokai</div>
+    <div class="stat-block-body">
+      <div class="stat-row"><span class="stat-label">Fuerza (FUE)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Agilidad (AGI)</span><span class="stat-val stat-pos">+3</span></div>
+      <div class="stat-row"><span class="stat-label">Constitución (CON)</span><span class="stat-val stat-pos">+1</span></div>
+      <div class="stat-row"><span class="stat-label">Percepción (PER)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Inteligencia (INT)</span><span class="stat-val stat-neg">−1</span></div>
+      <div class="stat-row"><span class="stat-label">Poder Árcano (PA)</span><span class="stat-val stat-pos">8 / Desbloqueado</span></div>
+    </div>
+  </div>
+  <h3 class="h2">Rasgos Raciales</h3>
+  <div class="trait-list">
+    <div class="trait-item"><div class="trait-name">Transformación Yokai</div><div class="trait-desc">Acción bonus, una vez por descanso largo: Forma Verdadera durante un número de minutos igual al nivel. FUE y AGI +4, ataque adicional por turno, daño del Atributo en todos los ataques. Al terminar: 1 nivel de Agotamiento.</div></div>
+    <div class="trait-item"><div class="trait-name">Naturaleza Liminal</div><div class="trait-desc">Ventaja en salvaciones contra control mental y encantamiento. Percibe seres demoníacos o espirituales ocultos a 9 metros.</div></div>
+    <div class="trait-item"><div class="trait-name">Último de su Especie</div><div class="trait-desc">Una vez por descanso largo, al fallar una salvación de muerte, puede elegir tener éxito. Ventaja contra efectos de muerte instantánea.</div></div>
+    <div class="trait-item"><div class="trait-name">Agilidad Sobrehumana</div><div class="trait-desc">Reacción: reduce a la mitad el daño de un ataque físico que le impacte.</div></div>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Poder Árcano — Yokai</p>
+    <p><strong>PA inicio:</strong> 8 (desbloqueado).<br><strong>Atributos:</strong> Viento, Rayo, Oscuridad.<br><strong>Crecimiento:</strong> Media-alta, con explosión al activar la Transformación.</p>
+  </div>
+  <p class="meta-line"><strong>Movimiento base:</strong> 10,5 m (35 ft) · En Transformación: 15 m (50 ft) · <strong>Idiomas:</strong> Común + Lengua de los Espíritus</p>
+
+  <!-- ══════════ ÁNGEL DESCENDIDO ══════════ -->
+  <hr class="race-divider">
+  <div class="race-header">
+    <div class="race-glyph" style="background:#FEF9ED">✨</div>
+    <div class="race-meta">
+      <div class="race-name">Ángel Descendido</div>
+      <div class="race-tagline">"La raza está extinta. Pero la sangre, a veces, encuentra la manera de sobrevivir."</div>
+      <div class="race-tags"><span class="tag tk">Excepcional</span><span class="tag ta">Linaje perdido</span><span class="tag tg">Luz divina</span></div>
+    </div>
+  </div>
+  <div class="prose"><p>Los Ángeles fueron exterminados durante la Gran Guerra Celestial —su extinción fue registrada como absoluta. Y sin embargo existen Ángeles Descendidos: individuos en quienes el Sistema de la Torre ha despertado algo que debería estar muerto. Un Ángel Descendido no sabe lo que es hasta que el Tutorial lo revela. Es una sorpresa que cambia su vida, y que puede hacer de él un objetivo del propio Reino Celestial.</p></div>
+  <div class="read-aloud">"Los Ángeles estaban extintos. Raguel lo sabía. El Cielo lo sabía. La Torre lo sabía. Pero alguien, en algún lugar, había mentido."<br>— Registros del Reino Celestial, clasificado Alfa</div>
+  <div class="stat-block">
+    <div class="stat-block-header">Modificadores de Estadística — Ángel Descendido</div>
+    <div class="stat-block-body">
+      <div class="stat-row"><span class="stat-label">Fuerza (FUE)</span><span class="stat-val stat-neu">+0</span></div>
+      <div class="stat-row"><span class="stat-label">Agilidad (AGI)</span><span class="stat-val stat-pos">+1</span></div>
+      <div class="stat-row"><span class="stat-label">Constitución (CON)</span><span class="stat-val stat-pos">+1</span></div>
+      <div class="stat-row"><span class="stat-label">Percepción (PER)</span><span class="stat-val stat-pos">+3</span></div>
+      <div class="stat-row"><span class="stat-label">Inteligencia (INT)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Poder Árcano (PA)</span><span class="stat-val stat-pos">12 / Desbloqueado (Luz)</span></div>
+    </div>
+  </div>
+  <h3 class="h2">Rasgos Raciales</h3>
+  <div class="trait-list">
+    <div class="trait-item"><div class="trait-name">Luz Divina</div><div class="trait-desc">PA con Atributo Luz fijo. Acción: pulso de luz en radio de 6 m (salvación CON CD 8 + comp. + mod. PER o quedar Cegado hasta fin de su próximo turno). Criaturas del Vacío: desventaja en la tirada.</div></div>
+    <div class="trait-item"><div class="trait-name">Alas Vestigiales</div><div class="trait-desc">Nivel 10: planeo ilimitado. Nivel 30: vuelo 9 m. Nivel 60: vuelo 15 m + luz pasiva de 3 m de radio.</div></div>
+    <div class="trait-item"><div class="trait-name">Purificación</div><div class="trait-desc">Una vez por descanso largo: elimina por toque una condición negativa. Automático si proviene de Energía Demoníaca o Dioses Exteriores.</div></div>
+    <div class="trait-item"><div class="trait-name">Objetivo del Cielo</div><div class="trait-desc">Desventaja en Persuasión con funcionarios celestiales que conozcan su naturaleza. Ventaja con facciones que desafían al Cielo. Invertible con demostración de lealtad o poder.</div></div>
+    <div class="trait-item"><div class="trait-name">Resistencia al Vacío</div><div class="trait-desc">Ventaja en salvaciones contra efectos de los Dioses Exteriores. Resistencia al daño de tipo Caos.</div></div>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Poder Árcano — Ángel Descendido</p>
+    <p><strong>PA inicio:</strong> 12 (desbloqueado, Atributo Luz fijo e inamovible).<br><strong>Atributos:</strong> Luz (innato). Rayo o Hielo como segundo Atributo al nivel 41. Bloqueo permanente de Oscuridad y Muerte.<br><strong>Crecimiento:</strong> Medio y constante.</p>
+  </div>
+  <p class="meta-line"><strong>Movimiento base:</strong> 9 m (30 ft) · Vuelo según nivel · <strong>Idiomas:</strong> Común + Celestial + 1 libre</p>
+
+  <!-- ══════════ ELFO ══════════ -->
+  <hr class="race-divider">
+  <div class="race-header">
+    <div class="race-glyph" style="background:#EAF5EE">🌿</div>
+    <div class="race-meta">
+      <div class="race-name">Elfo</div>
+      <div class="race-tagline">"Presentes en la Torre desde antes de que los humanos supieran que existía. Y aún aquí."</div>
+      <div class="race-tags"><span class="tag tt">Común</span><span class="tag td">Raza nativa</span><span class="tag tp">Magia y precisión</span></div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Los Elfos son una de las razas nativas de la Torre, presentes en sus pisos desde tiempos anteriores a los registros del Sistema. No son convocados de mundos exteriores como los humanos de la Tierra: nacen y viven dentro de la Torre, conocen sus leyes mejor que cualquier recién llegado, y llevan siglos tejiendo alianzas con Gremios y Administradores. Su longevidad innata les otorga una perspectiva que ninguna otra raza posee: han visto ascender y caer a innumerables Rankers, y esa experiencia acumulada se traduce en una agilidad mental y mágica sin igual.</p>
+    <p>Existen dos sublinajes principales de Elfo jugable: el <strong>Elfo de la Torre</strong> —también llamado Elfo de Luz o Alto Elfo en los pisos superiores— de naturaleza arcana y equilibrada, y el <strong>Elfo Oscuro</strong> (Dalc Elf en los registros del Piso 50), cuya magia se tiñe de sombra y cuya relación con el poder es más pragmática y, a menudo, más peligrosa.</p>
+  </div>
+  <div class="read-aloud">"Elador y Paladinte llegaron al Tutorial como si ya hubieran hecho esto antes. Quizás lo habían hecho."<br>— Memorias de un Jugador del grupo de Hargan, Tutorial del Piso 1</div>
+
+  <h3 class="h2">Sublinaje I — Elfo de la Torre</h3>
+  <div class="stat-block">
+    <div class="stat-block-header">Modificadores de Estadística — Elfo de la Torre</div>
+    <div class="stat-block-body">
+      <div class="stat-row"><span class="stat-label">Fuerza (FUE)</span><span class="stat-val stat-neg">−1</span></div>
+      <div class="stat-row"><span class="stat-label">Agilidad (AGI)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Constitución (CON)</span><span class="stat-val stat-neu">+0</span></div>
+      <div class="stat-row"><span class="stat-label">Percepción (PER)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Inteligencia (INT)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Poder Árcano (PA)</span><span class="stat-val stat-pos">6 / Desbloqueado</span></div>
+    </div>
+  </div>
+  <div class="trait-list">
+    <div class="trait-item"><div class="trait-name">Memoria Ancestral</div><div class="trait-desc">Los Elfos de la Torre llevan siglos en sus pisos. Tienen ventaja en tiradas de INT (Historia) relacionadas con la Torre y sus Gremios, y en tiradas de PER (Perspicacia) para detectar engaños de Jugadores de Tramo inferior al suyo.</div></div>
+    <div class="trait-item"><div class="trait-name">Sintonía Arcana</div><div class="trait-desc">Los Elfos tienen una afinidad especial con el Sistema de la Torre. Una vez por descanso largo, pueden activar una Habilidad conocida sin coste de PA. Además, identifican objetos y habilidades de rango Común y Raro de forma automática sin tirada.</div></div>
+    <div class="trait-item"><div class="trait-name">Pies Ligeros</div><div class="trait-desc">El Elfo puede moverse a través del terreno difícil no mágico sin coste adicional de movimiento. Su paso no deja rastro en superficies naturales (tierra, hierba, nieve) salvo que elija lo contrario.</div></div>
+    <div class="trait-item"><div class="trait-name">Visión en la Oscuridad</div><div class="trait-desc">Hasta 18 metros, en escala de grises.</div></div>
+    <div class="trait-item"><div class="trait-name">Longevidad Élfica</div><div class="trait-desc">Los Elfos envejecen a un quinto de la velocidad humana desde el nivel 1, independientemente de si son Rankers. Un Elfo de aspecto joven puede tener varios siglos.</div></div>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Poder Árcano — Elfo de la Torre</p>
+    <p><strong>PA inicio:</strong> 6 (desbloqueado). Moderado pero constante.<br><strong>Atributos:</strong> Viento, Agua, Luz. Acceso a Rayo como segundo Atributo al nivel 41.<br><strong>Crecimiento:</strong> Constante y eficiente. El PA élfico crece de forma pareja con el nivel sin picos ni mesetas.</p>
+  </div>
+  <p class="meta-line"><strong>Movimiento base:</strong> 9 m (30 ft) · <strong>Idiomas:</strong> Común + Élfico + 1 idioma de la Torre</p>
+
+  <h3 class="h2">Sublinaje II — Elfo Oscuro (Dalc Elf)</h3>
+  <div class="stat-block">
+    <div class="stat-block-header">Modificadores de Estadística — Elfo Oscuro</div>
+    <div class="stat-block-body">
+      <div class="stat-row"><span class="stat-label">Fuerza (FUE)</span><span class="stat-val stat-neg">−1</span></div>
+      <div class="stat-row"><span class="stat-label">Agilidad (AGI)</span><span class="stat-val stat-pos">+3</span></div>
+      <div class="stat-row"><span class="stat-label">Constitución (CON)</span><span class="stat-val stat-neg">−1</span></div>
+      <div class="stat-row"><span class="stat-label">Percepción (PER)</span><span class="stat-val stat-pos">+1</span></div>
+      <div class="stat-row"><span class="stat-label">Inteligencia (INT)</span><span class="stat-val stat-pos">+3</span></div>
+      <div class="stat-row"><span class="stat-label">Poder Árcano (PA)</span><span class="stat-val stat-pos">8 / Desbloqueado</span></div>
+    </div>
+  </div>
+  <div class="trait-list">
+    <div class="trait-item"><div class="trait-name">Magia de las Sombras</div><div class="trait-desc">El PA del Elfo Oscuro tiene afinidad natural con la Oscuridad. Sus Habilidades basadas en PA infligen adicionalmente un efecto de corrosión: el objetivo sufre desventaja en su siguiente tirada de CON si falla la salvación inicial. Este efecto no se acumula.</div></div>
+    <div class="trait-item"><div class="trait-name">Paso entre Sombras</div><div class="trait-desc">Como acción bonus, el Elfo Oscuro puede teletransportarse hasta 9 metros a un espacio en sombra o oscuridad que pueda ver. Puede usarse una vez por descanso corto.</div></div>
+    <div class="trait-item"><div class="trait-name">Pragmatismo Oscuro</div><div class="trait-desc">El Elfo Oscuro no tiene restricciones de alineamiento que afecten el funcionamiento de sus habilidades. Tiene ventaja en tiradas de Engaño y en tiradas de INT para resolver acertijos o Pruebas de la Torre con soluciones no convencionales.</div></div>
+    <div class="trait-item"><div class="trait-name">Visión en la Oscuridad Superior</div><div class="trait-desc">Hasta 27 metros, en color completo incluso en oscuridad total.</div></div>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Poder Árcano — Elfo Oscuro</p>
+    <p><strong>PA inicio:</strong> 8 (desbloqueado).<br><strong>Atributos:</strong> Oscuridad (innato). Maldición o Fuego como segundo Atributo al nivel 41. Acceso bloqueado a Luz.<br><strong>Crecimiento:</strong> Medio-alto, especialmente eficiente en Habilidades de control y debilitamiento.</p>
+  </div>
+  <p class="meta-line"><strong>Movimiento base:</strong> 9 m (30 ft) · <strong>Idiomas:</strong> Común + Élfico + Lengua de las Sombras</p>
+
+  <!-- ══════════ ENANO ══════════ -->
+  <hr class="race-divider">
+  <div class="race-header">
+    <div class="race-glyph" style="background:#F0EBE0">⚒️</div>
+    <div class="race-meta">
+      <div class="race-name">Enano</div>
+      <div class="race-tagline">"La Torre tiene pisos de roca, túneles y forjas. Los Enanos llevan más tiempo en ellos que nadie."</div>
+      <div class="race-tags"><span class="tag tt">Común</span><span class="tag td">Raza nativa</span><span class="tag tc">Artesanos y Forjadores</span></div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Los Enanos son una raza nativa de la Torre, forjada —literalmente— en sus niveles más profundos. Mientras que los humanos ascendieron por fuerza de voluntad y los Elfos por longevidad y magia, los Enanos construyeron su posición en la Torre a golpe de martillo y yunque. Son los mejores herreros, ingenieros y fabricantes de artefactos que el Sistema ha registrado jamás. Sus objetos no son simples armas: son obras maestras que el Sistema reconoce y cataloga como de rango superior al de cualquier equivalente fabricado por otras razas.</p>
+    <p>Lo que los Enanos carecen en magia lo compensan con una tenacidad física que rivaliza con la de los Gigantes, y con una resistencia a las Habilidades de PA enemigas que hace de ellos objetivos notablemente difíciles de derribar con magia. En la Torre, un Enano forjador es tan valioso como un Ranker de combate: sus creaciones pueden marcar la diferencia entre la vida y la muerte de un grupo entero.</p>
+  </div>
+  <div class="read-aloud">"Un Enano te vende una espada que corta el PA ajeno. Otro te construye una armadura que hace que la magia rebote. No los subestimes porque sean bajos. Subestímalos y te matarán con sus propias creaciones."<br>— Kim YuWon, reflexión sobre los artesanos de la Torre</div>
+  <div class="stat-block">
+    <div class="stat-block-header">Modificadores de Estadística — Enano</div>
+    <div class="stat-block-body">
+      <div class="stat-row"><span class="stat-label">Fuerza (FUE)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Agilidad (AGI)</span><span class="stat-val stat-neg">−2</span></div>
+      <div class="stat-row"><span class="stat-label">Constitución (CON)</span><span class="stat-val stat-pos">+3</span></div>
+      <div class="stat-row"><span class="stat-label">Percepción (PER)</span><span class="stat-val stat-pos">+1</span></div>
+      <div class="stat-row"><span class="stat-label">Inteligencia (INT)</span><span class="stat-val stat-pos">+2</span></div>
+      <div class="stat-row"><span class="stat-label">Poder Árcano (PA)</span><span class="stat-val stat-neu">0 / Bloqueado</span></div>
+    </div>
+  </div>
+  <h3 class="h2">Rasgos Raciales</h3>
+  <div class="trait-list">
+    <div class="trait-item"><div class="trait-name">Maestro Artesano</div><div class="trait-desc">El Enano tarda la mitad del tiempo normal en fabricar, reparar o mejorar objetos en la Torre. Cuando fabrica un objeto con materiales de la Torre, ese objeto se considera de un rango superior al de sus materiales (Común → Raro, Raro → Épico). Este rasgo no puede aplicarse a objetos Míticos. Además, tiene competencia automática en todas las herramientas de artesano.</div></div>
+    <div class="trait-item"><div class="trait-name">Cuerpo de Roca</div><div class="trait-desc">Resistencia al daño de veneno y a los efectos de PA que causen aturdimiento, hechizo o parálisis. Si falla una salvación contra un efecto de PA, puede repetir la tirada al inicio de su siguiente turno. Solo puede repetir una vez por efecto.</div></div>
+    <div class="trait-item"><div class="trait-name">Estabilidad Enana</div><div class="trait-desc">El Enano nunca puede ser derribado ni desplazado por efectos de magia de nivel equivalente a su Tramo o inferior. Tiene ventaja en todas las tiradas de salvación de FUE contra efectos físicos de desplazamiento.</div></div>
+    <div class="trait-item"><div class="trait-name">Visión en la Oscuridad</div><div class="trait-desc">Hasta 18 metros, en escala de grises. Los Enanos nacen en los pisos más profundos y oscuros de la Torre: la luz no es necesaria para trabajar.</div></div>
+    <div class="trait-item"><div class="trait-name">Conocimiento de la Torre</div><div class="trait-desc">Como raza nativa, los Enanos conocen la estructura de la Torre mejor que nadie. Tienen ventaja en tiradas de PER para detectar pasajes ocultos, trampas estructurales o mecanismos construidos dentro de los pisos. El DM puede otorgar información adicional sobre la arquitectura de un piso a un Enano que la busque activamente.</div></div>
+  </div>
+  <div class="rule-box">
+    <p class="rb-title">Poder Árcano — Enano</p>
+    <p><strong>PA inicio:</strong> 0 (bloqueado). De todas las razas, el Enano es la que más tarde y con más dificultad desbloquea el PA.</p>
+    <p><strong>Atributos:</strong> Tierra y Fuego únicamente. Los Enanos tienen una afinidad casi exclusiva con los elementos físicos. Acceso bloqueado permanente a Oscuridad, Luz, Rayo, Tiempo y Caos.</p>
+    <p><strong>Crecimiento:</strong> Muy lento. El PA enano no está diseñado para ser la fuente de su poder: sus Habilidades activas son escasas pero contundentes. La fortaleza del Enano reside en sus objetos y su CON, no en su PA.</p>
+    <p><strong>Compensación de diseño:</strong> Precisamente porque el PA del Enano es limitado, sus objetos fabricados cuentan como extensiones de su poder en términos de juego. Un objeto Épico fabricado por un Enano puede infligir daño de PA sin que el Enano tenga PA propio.</p>
+  </div>
+  <p class="meta-line"><strong>Movimiento base:</strong> 7,5 m (25 ft) · <strong>Idiomas:</strong> Común + Lengua de los Enanos + 1 idioma de la Torre</p>
+
+  <!-- ══════════ TABLA COMPARATIVA ══════════ -->
+  <hr class="race-divider">
+  <h2 class="h1" style="margin-top:2.5rem">II. Tabla Comparativa de Razas</h2>
+  <table class="tbl">
+    <thead>
+      <tr><th>Raza</th><th>FUE</th><th>AGI</th><th>CON</th><th>PER</th><th>INT</th><th>PA</th><th>Rareza</th><th>Fortaleza</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Humano</strong></td><td>+0*</td><td>+0*</td><td>+0*</td><td>+0*</td><td>+0*</td><td>0 / bloq.</td><td><span class="tag tt">Común</span></td><td>Adaptabilidad total</td></tr>
+      <tr><td><strong>Gigante</strong></td><td>+4</td><td>−2</td><td>+3</td><td>+0</td><td>−1</td><td>0 / bloq.</td><td><span class="tag ta">Poco común</span></td><td>Combate físico</td></tr>
+      <tr><td><strong>Demonio</strong></td><td>+2</td><td>+2</td><td>+1</td><td>+1</td><td>−2</td><td>10 / desbl.</td><td><span class="tag ta">Poco común</span></td><td>Combate sostenido</td></tr>
+      <tr><td><strong>Dracónido</strong></td><td>+1</td><td>−1</td><td>+2</td><td>+2</td><td>+3</td><td>15 / desbl.</td><td><span class="tag tp">Raro</span></td><td>Magia y PA</td></tr>
+      <tr><td><strong>Yokai</strong></td><td>+2</td><td>+3</td><td>+1</td><td>+2</td><td>−1</td><td>8 / desbl.</td><td><span class="tag tk">Muy raro</span></td><td>Velocidad y transf.</td></tr>
+      <tr><td><strong>Ángel Descendido</strong></td><td>+0</td><td>+1</td><td>+1</td><td>+3</td><td>+2</td><td>12 / desbl.</td><td><span class="tag tk">Excepcional</span></td><td>Soporte y anti-Vacío</td></tr>
+      <tr><td><strong>Elfo de la Torre</strong></td><td>−1</td><td>+2</td><td>+0</td><td>+2</td><td>+2</td><td>6 / desbl.</td><td><span class="tag tt">Común</span></td><td>Magia y precisión</td></tr>
+      <tr><td><strong>Elfo Oscuro</strong></td><td>−1</td><td>+3</td><td>−1</td><td>+1</td><td>+3</td><td>8 / desbl.</td><td><span class="tag tt">Común</span></td><td>Sombra y control</td></tr>
+      <tr><td><strong>Enano</strong></td><td>+2</td><td>−2</td><td>+3</td><td>+1</td><td>+2</td><td>0 / bloq.</td><td><span class="tag tt">Común</span></td><td>Artesanía y resistencia</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--color-text-tertiary);font-style:italic">* El Humano reparte 6 puntos libres en lugar de modificadores fijos. · Elfo de la Torre y Elfo Oscuro son sublinajes de la misma raza; un grupo no debería tener ambos sin justificación narrativa.</p>
+
+  <!-- ══════════ NOTAS DM ══════════ -->
+  <h2 class="h1">III. Notas para el Dungeon Master</h2>
+  <div class="rule-box">
+    <p class="rb-title">Tensiones raciales en la Torre</p>
+    <ul>
+      <li><strong>Gigantes vs. Olimpo:</strong> La Gigantomaquia es una herida abierta. Un Gigante en territorio del Olimpo es un objetivo potencial.</li>
+      <li><strong>Demonios vs. Celestiales:</strong> La Gran Guerra Celestial dejó rencor profundo. Un Demonio en el Piso 50 necesita demostrar su valor antes de recibir trato justo.</li>
+      <li><strong>Yokai — neutralidad forzada:</strong> Tan pocos quedan que ninguna facción los persigue activamente, pero tampoco los protege.</li>
+      <li><strong>Ángel Descendido — secreto y revelación:</strong> Si el Reino Celestial descubre su existencia, la reacción puede ir desde el reclutamiento agresivo hasta la eliminación.</li>
+      <li><strong>Elfos de la Torre vs. Elfos Oscuros:</strong> Los dos sublinajes élfico son políticamente opuestos. En pisos donde uno tiene dominio, el otro suele ser persona non grata. Un grupo que incluya ambos tendrá una fuente de conflicto interno rica y constante.</li>
+      <li><strong>Enanos — neutrales con precio:</strong> Los Enanos no tienen alianzas fijas con ningún Gremio, pero sí tienen contratos. Cualquier Gremio que pague bien puede contar con artesanos enanos. Esto los convierte en una raza políticamente flexible pero comercialmente codiciada.</li>
+    </ul>
+  </div>
+
+  <div class="orn" style="margin-top:2.5rem">✦ ✦ ✦</div>
+  <p class="fn"><em>Leveling with the Gods</em> — Manual del Jugador, Libro I · Capítulo III: Razas Jugables (v2 — ocho razas).<br>Las Clases y Subclases del Sistema de la Torre se presentan en el Capítulo IV. Las interacciones entre razas y Gremios se desarrollan en el Capítulo V: Facciones y Política de la Torre.</p>
+</div>

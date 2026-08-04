@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 4 al 1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --white:    #FFFFFF;
+  --white-dim:#B8B8C8;
+  --white-glow:rgba(255,255,255,.15);
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(232,184,75,.08), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(255,255,255,.04), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline-gold{width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);margin:.5rem 0;opacity:.8}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--gold-dim)}
+.eyebrow::after{content:' ]';color:var(--gold-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(28px,6vw,48px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 50px rgba(232,184,75,.35), 0 0 90px rgba(232,184,75,.15);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:640px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+.badge-white{color:var(--white);border-color:var(--white-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.wh{color:var(--white)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--gold-dim);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.top1-row{border-color:var(--white);border-width:2px;box-shadow:0 0 30px rgba(255,255,255,.08)}
+.rank-row.top1-row::before{background:linear-gradient(180deg,var(--white),var(--gold));width:6px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:24px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--gold);line-height:1;flex-shrink:0;
+}
+.rn.top1{color:var(--white);font-size:30px;text-shadow:0 0 20px var(--white-glow)}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(232,184,75,.08);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-white{background:rgba(255,255,255,.08);color:var(--white);border-color:var(--white-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--gold-dim);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.07), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.top1-wrap{border-color:var(--white);border-top:4px solid var(--white)}
+.sheet-wrap.top1-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(255,255,255,.1), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.top1{background:var(--white);color:#000}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.25);line-height:1.2;
+}
+h2.char-name.top1{color:var(--white);text-shadow:0 0 30px var(--white-glow), 0 0 60px rgba(232,184,75,.3);font-size:30px}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:14px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.top1-wrap .char-quote{border-left-color:var(--white-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.wh{color:var(--white);border-color:var(--white-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.wh{border-left-color:var(--white-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.wh{color:var(--white)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.wh::before{background:var(--white);opacity:.6}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.wh .stv{color:var(--white)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.wh{color:var(--white)}
+.sec.wh::before{content:'✧';color:var(--white)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.wh{border-left-color:var(--white-dim)}
+.ability.wh::before{background:var(--white-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.wh .ab-meta{color:var(--white-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.wh .item-dot{background:var(--white)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.nota-admin{
+  background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(232,184,75,.04));
+  border:1px solid var(--white-dim);border-radius:4px;
+  padding:1.1rem 1.3rem;margin-top:1.2rem;
+  font-family:'EB Garamond',serif;font-size:13.5px;color:var(--ink-soft);line-height:1.8;
+  position:relative;
+}
+.nota-admin-title{
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--white);margin-bottom:.6rem;
+}
+.nota-admin-sig{
+  font-family:'Cinzel',serif;font-style:italic;font-size:12.5px;color:var(--gold);
+  text-align:right;margin-top:.8rem;
+}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:19px}
+  h2.char-name{font-size:20px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">El Final del <span class="hi">Registro</span></h1>
+  <div class="subtitle">// PUESTOS 4 → 1 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">Los cuatro nombres más poderosos de la Torre</span>
+    <span class="badge">Sin Divinidad Despertada</span>
+    <span class="badge badge-white">Nota firmada por un Administrador</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN — CIERRE DEL REGISTRO //</b><br>
+  El puesto 4 corresponde a Suhtahr, Campeón de los Gigantes, el mismo rival que Teseo (Puesto 91) enfrentó tres veces sin resolución definitiva. El puesto 3 es Hércules, cuya progresión a lo largo de generaciones de la Torre lo trajo hasta aquí. El puesto 2 pertenece a Vishnu, fundador de Veda — a quien la mayoría de la Torre asume, erróneamente, como el Alto Ranker número uno; el Buró nunca ha corregido públicamente esa suposición. El puesto 1 es, por primera vez en la historia de este registro, objeto de una nota personal escrita y firmada por <b class="wh">un Administrador</b> — algo que ningún otro nombre de esta tabla, ni siquiera Zeus o Magneto, ha recibido jamás.
+</div>
+
+<div class="scanline-gold"></div>
+
+<div class="rank-table">
+
+  <!-- 4 — SUHTAHR -->
+  <div class="rank-row" id="row4" onclick="toggleSheet('sheet4','row4')">
+    <div class="rn">4<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Suhtahr</div>
+      <div class="row-title">«El Campeón que Nunca Terminó un Combate» · Gigantes</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio territorial — Gigantes</span>
+        <span class="rtag rtag-pa">PA: Fuerza Colosal / Resistencia Absoluta</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.050</span>
+      <span class="row-pg">PG 2.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet4" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #4 · CÚSPIDE · GIGANTES</span>
+    <h2 class="char-name">Suhtahr</h2>
+    <div class="char-epithet">«El Campeón que Nunca Terminó un Combate»</div>
+    <div class="char-quote">"Teseo se enfrentó a mí tres veces. Tres veces me retiré antes del golpe final. No fue piedad. Fue la certeza de que ese golpe final nunca iba a hacer falta."</div>
+    <div class="char-tags">
+      <span class="ctag">Gigantes</span><span class="ctag">Campeón de su pueblo</span><span class="ctag">PA: Fuerza Colosal / Resistencia Absoluta</span>
+      <span class="ctag">Rival no resuelto de Teseo (Puesto 91)</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Suhtahr es el campeón de los Gigantes, un pueblo sin territorio fijo reconocido en el mapa oficial de la Torre pero cuya presencia en los pisos altos ningún gremio mayor se atreve a ignorar. Se enfrentó a Teseo, hijo de Poseidón, en tres ocasiones distintas por el control del Cristal del Mar Divino — y en las tres, los Gigantes se retiraron antes de que el combate llegara a su conclusión natural.</p>
+      <p>Teseo mismo ha admitido, en privado, que esas retiradas no fueron generosidad de Suhtahr: fueron el resultado de que ninguno de los tres combates habría terminado a su favor. La fuerza de Suhtahr no se mide solo en golpes — su resistencia es tal que ningún Ranker de este registro, salvo quizás los tres nombres que quedan por encima de él, podría afirmar con certeza haber logrado desgastarlo hasta el límite.</p>
+      <p class="hl">Su puesto refleja un poder físico y una resistencia de cúspide absoluta, sin ningún anclaje territorial o institucional formal en el mapa de la Torre — la prueba viviente de que el Buró reconoce el poder de los Gigantes incluso sin un gremio que los represente oficialmente.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.600</span><span><b>PA</b> 1.050</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +24</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">56</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">56</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👊 Golpe Colosal</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc"><b>14d10+FUE contundente</b>. SAL FUE CD 33 o el objetivo es lanzado 18 m y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Resistencia que No Cede</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño físico no mágico. Al llegar a 0 PG, realiza SAL CON CD 25; si tiene éxito, queda en 1 PG en su lugar (1/descanso largo).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌋 Pisada Sísmica</div>
+      <div class="ab-meta">Radio 15 m · PA: 40</div>
+      <div class="ab-desc"><b>9d10 contundente</b>. SAL FUE CD 30 o el objetivo queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Sabe Cuándo Retirarse</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca lucha hasta un resultado que considere seguro perder; puede retirarse de cualquier combate sin sufrir ataques de oportunidad una vez que decide hacerlo.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Suhtahr combate con su propio cuerpo; ningún arma de la Torre ha demostrado ser necesaria para él</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 4:</b> Poder físico y resistencia de cúspide absoluta, sin anclaje territorial o institucional formal en el mapa de la Torre — el Buró reconoce el poder de los Gigantes incluso sin gremio que los represente.</div>
+  </div>
+  </div>
+
+  <!-- 3 — HÉRCULES -->
+  <div class="rank-row" id="row3" onclick="toggleSheet('sheet3','row3')">
+    <div class="rn">3<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Hércules</div>
+      <div class="row-title">«El Segundo Rey de Olimpo» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Fuerza Heroica / Doce Trabajos</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.000</span>
+      <span class="row-pg">PG 2.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet3" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #3 · CÚSPIDE · OLIMPO</span>
+    <h2 class="char-name">Hércules</h2>
+    <div class="char-epithet">«El Segundo Rey de Olimpo»</div>
+    <div class="char-quote">"Empecé mucho más abajo de lo que la mayoría de este registro cree. Cada puesto que subí, lo subí encima de algo que casi me mata primero."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Segundo en poder tras Zeus</span><span class="ctag">PA: Fuerza Heroica</span>
+      <span class="ctag">Ascendió generación tras generación hasta la cúspide</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hércules no llegó al puesto 3 de un solo salto. Los registros más antiguos del Buró lo sitúan generaciones atrás muy por debajo de donde está hoy —y cada ascenso posterior ha sido el resultado de una prueba superada, un monstruo derrotado, un trabajo cumplido, hasta que ya nadie en Olimpo, salvo Zeus mismo, podía discutirle un lugar entre los más poderosos de toda la Torre.</p>
+      <p>Antes que fuerza física de Rey del Trueno de puesto 10, Hércules es, según muchos, el combatiente más completo de todo Olimpo: ha medido fuerzas con el Rey Demonio Toro en su mejor momento, ha sobrevivido a encuentros que habrían matado a cualquier otro Olímpico, y sigue, hasta hoy, buscando activamente el próximo desafío que valga la pena.</p>
+      <p class="hl">Su puesto refleja la culminación de generaciones de ascenso constante — el único nombre de este registro que llegó a la cúspide no por herencia divina, sino trabajo tras trabajo, monstruo tras monstruo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.700</span><span><b>PA</b> 1.000</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +25</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">58</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">54</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">💪 Fuerza de los Doce Trabajos</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Contra criaturas de tamaño Enorme o superior, o contra monstruos legendarios, gana +6 a golpear y +6 al daño.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏛️ Golpe del Segundo Rey</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc"><b>13d10+FUE contundente</b>. SAL FUE CD 33 o el objetivo es lanzado 20 m y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦁 Piel del León Invencible</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a daño físico no mágico. Inmune a efectos de miedo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Voluntad Inquebrantable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al llegar a 0 PG, puede realizar una última acción completa antes de caer, siempre que no haya usado esta habilidad en las últimas 24 horas.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Piel del León de Nemea (Mítico)</b> — capa impenetrable a daño físico convencional; nunca se la quita</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Maza de Bronce (Legendario)</b> — arma forjada especialmente para él; ningún otro Ranker ha logrado levantarla del suelo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 3:</b> Culminación de generaciones de ascenso constante hasta la cúspide de Olimpo — el único nombre de este registro que llegó aquí trabajo tras trabajo, no por herencia divina.</div>
+  </div>
+  </div>
+
+  <!-- 2 — VISHNU -->
+  <div class="rank-row" id="row2" onclick="toggleSheet('sheet2','row2')">
+    <div class="rn">2<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Vishnu</div>
+      <div class="row-title">«El Preservador» · Fundador de Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda — Fundador</span>
+        <span class="rtag rtag-pa">PA: Preservación Absoluta / Avatar</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.100</span>
+      <span class="row-pg">PG 2.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet2" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #2 · CÚSPIDE · VEDA</span>
+    <h2 class="char-name">Vishnu</h2>
+    <div class="char-epithet">«El Preservador» · Fundador de Veda</div>
+    <div class="char-quote">"Casi toda la Torre cree que ocupo el primer puesto. Nunca he sentido la necesidad de corregir ese error. Corregirlo no preservaría nada — y preservar es, precisamente, lo único que me importa."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Fundador del gremio</span><span class="ctag">PA: Preservación Absoluta / Avatar</span>
+      <span class="ctag">Creído por casi toda la Torre como Puesto #1</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Vishnu fundó Veda y sostiene, hasta hoy, la lealtad absoluta de Indra, Agni, Yama, Surya, Brahma, Shiva, Ganesha, Lakshmi y Kubera —cada uno de ellos ya presente en este registro. Su poder de preservación le permite mantener intacto lo que considera esencial, desde el equilibrio interno de su propio gremio hasta el propio orden de la Torre cuando algo verdaderamente lo amenaza.</p>
+      <p>Es, casi universalmente, asumido como el Alto Ranker número uno de toda la Torre —una creencia tan extendida que ni el propio Vishnu se ha molestado nunca en desmentirla públicamente. El Buró conoce la verdad desde hace generaciones y, por razones que nunca ha explicado del todo, ha optado por no corregir el error de forma oficial. Vishnu, por su parte, parece considerar ese malentendido colectivo una forma más de preservar la estabilidad de la Torre: mientras el mundo crea que la cúspide está ocupada, nadie se molesta en disputarla.</p>
+      <p class="hl">Su puesto real —el segundo, no el primero— es uno de los secretos peor guardados y a la vez más respetados de todo este registro. El Buró lo confirma aquí, por primera vez de forma explícita, sin que eso cambie nada de lo que la Torre entera sigue creyendo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 32</span><span><b>PG</b> 2.500</span><span><b>PA</b> 1.100</span>
+      <span><b>Mov.</b> 15 m / vuelo (Garuda) 36 m</span><span><b>Bonus golpear</b> +25</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">52</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">50</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌀 Preservación Absoluta</div>
+      <div class="ab-meta">PA: 65</div>
+      <div class="ab-desc">Restaura instantáneamente el estado anterior de un aliado, objeto o estructura en 24 m a como estaba hasta 1 minuto atrás, siempre que Vishnu decida que "merece ser preservado".</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦅 Avatar de Garuda</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Vuela a 36 m sobre Garuda; deja una estela que otorga ventaja en salvaciones a los aliados que la crucen.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💫 Chakra Sudarshana</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc"><b>12d10 fuerza</b>. Regresa a su mano tras ser lanzado, cortando cualquier trayectoria en línea recta que encuentre.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Lealtad Fundacional</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier Ranker de Veda, sin importar su propio poder, prioriza la seguridad de Vishnu por encima de la suya propia en combate.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Chakra Sudarshana (Mítico)</b> — disco cortante que jamás falla ni se pierde</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Caracola Panchajanya (Legendario)</b> — su sonido reconforta a todo aliado de Veda en un radio de varios kilómetros</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 2:</b> Preservación absoluta y lealtad fundacional sin igual dentro de Veda. Su puesto real —el segundo— es confirmado aquí de forma explícita por primera vez, sin que eso altere la creencia popular de toda la Torre.</div>
+  </div>
+  </div>
+
+  <!-- 1 — ZEPHIEL KORR -->
+  <div class="rank-row top1-row" id="row1" onclick="toggleSheet('sheet1','row1')">
+    <div class="rn top1">1<small style="color:var(--white)">PUESTO #1 · SIN DIVINIDAD</small></div>
+    <div class="row-center">
+      <div class="row-name">Zephiel Korr</div>
+      <div class="row-title">«El Filo que Ya Cortó» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-white">Sin gremio — reconocido por todos y reclamado por ninguno</span>
+        <span class="rtag rtag-pa">Ki / Poder Arcano: sin límite, sin control</span>
+        <span class="rtag rtag-tipo">PUESTO #1 · Original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">Ki/PA ∞</span>
+      <span class="row-pg">PG 2.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet1" class="sheet-panel">
+  <div class="sheet-wrap top1-wrap">
+    <span class="char-rank-badge top1">PUESTO #1 · MÁXIMO PODER, INFLUENCIA Y CONOCIMIENTO · SIN DIVINIDAD DESPERTADA</span>
+    <h2 class="char-name top1">Zephiel Korr</h2>
+    <div class="char-epithet">«El Filo que Ya Cortó»</div>
+    <div class="char-quote">"No puedo esconderme. Nunca he podido. Así que dejé de intentarlo, y en su lugar aprendí a estar ya donde tú vas a estar, antes de que decidas estar ahí."</div>
+    <div class="char-tags">
+      <span class="ctag wh">Sin gremio</span><span class="ctag wh">Maldición de nacimiento</span><span class="ctag wh">Ki y Poder Arcano simultáneos, sin control</span>
+      <span class="ctag wh">Camino de la Espada sin Forma</span><span class="ctag wh">Puesto #1 confirmado por un Administrador</span>
+    </div>
+    <div class="lore">
+      <p>Zephiel Korr nació con una maldición que ningún sanador de la Torre, de ningún gremio, ha logrado explicar del todo: su cuerpo genera y libera, de forma simultánea e incontrolable, Ki y Poder Arcano — dos fuentes de poder que en cualquier otro Ranker de este registro son mutuamente excluyentes o, como mínimo, cuidadosamente equilibradas. En Zephiel, ambas se desbordan a la vez, constantemente, sin que él pueda contenerlas ni ocultarlas.</p>
+      <p>Esto debería ser, en cualquier lectura razonable, una debilidad fatal: es, literalmente, imposible de emboscar en el sentido convencional, porque su propia presencia es un faro que cualquier sensor de Ki o de Poder Arcano detecta a kilómetros de distancia. Y sin embargo, Zephiel convirtió esa maldición en la base de un estilo de combate que ningún maestro de espada de ningún gremio de la Torre ha logrado replicar ni contrarrestar por completo: el Camino de la Espada sin Forma.</p>
+      <p>Su cuerpo se desplaza en Parpadeos erráticos —saltos instantáneos a puntos aleatorios cercanos, sin patrón discernible ni siquiera para él mismo— y su espada golpea desde cada uno de esos puntos como si el combate llevara ya, desde el primer instante, resuelto a su favor. No existe una "guardia" contra Zephiel Korr, porque no existe un "turno" reconocible en el que anticiparlo: cada golpe suyo llega como si ya hubiera llegado antes, penetrando cualquier armadura, cualquier escudo, cualquier reflejo entrenado.</p>
+      <p class="hl">No ha despertado la Divinidad. No tiene título de ningún gremio, ni gobierna ningún territorio, ni encabeza ninguna facción. Y sin embargo, el Buró de Clasificación —tras generaciones de registrar cada combate, cada rumor, cada Ranker que se cruzó en su camino y no volvió a subir de puesto nunca más— coloca a Zephiel Korr, sin ninguna disputa interna posible, en el Puesto Número Uno de toda la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="wh">CA</b> 33</span><span><b class="wh">PG</b> 2.800</span><span><b class="wh">Ki/PA</b> Sin límite (Maldición de Nacimiento)</span>
+      <span><b class="wh">Mov.</b> 18 m + Parpadeo errático</span><span><b class="wh">Bonus golpear</b> +26 (con ventaja constante)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc wh"><span class="stl">FUE</span><span class="stv">48</span></div>
+      <div class="stc wh"><span class="stl">DES</span><span class="stv">60</span></div>
+      <div class="stc wh"><span class="stl">CON</span><span class="stv">50</span></div>
+      <div class="stc wh"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc wh"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc wh"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+
+    <div class="sec wh">Rasgo — Maldición de Nacimiento</div>
+    <div class="ability wh">
+      <div class="ab-name">🌊 Difusión de Ki y Poder Arcano</div>
+      <div class="ab-meta">Rasgo racial permanente, no puede desactivarse</div>
+      <div class="ab-desc">El cuerpo de Zephiel almacena y expulsa constantemente cantidades masivas de Ki y Poder Arcano de forma simultánea. <b>Nunca sufre coste de recursos por sus habilidades</b> — no tiene un límite de Ki ni de PA que gastar. A cambio, <b>nunca puede ocultar su presencia</b>: cualquier efecto o sentido capaz de detectar Ki o PA lo localiza automáticamente dentro de varios kilómetros, sin posibilidad de sigilo, invisibilidad mágica parcial, ni sorpresa en su contra basada en ocultamiento de presencia. No es inmune a la sorpresa por otros medios (una emboscada puramente física y silenciosa sigue siendo posible), pero cualquier intento de rastrearlo por Ki o Arcano tiene éxito automático.</div>
+    </div>
+
+    <div class="sec wh">Movimiento — Parpadeo Errático</div>
+    <div class="ability wh">
+      <div class="ab-name">⚡ Blink (Parpadeo Errático)</div>
+      <div class="ab-meta">Acción libre, cada turno, sin coste</div>
+      <div class="ab-desc">Al inicio de cada uno de sus turnos y como parte de cualquier ataque, Zephiel se teletransporta a un punto aleatorio dentro de 12 m de su posición o de su objetivo (el DJ o un dado determina la dirección exacta). No puede elegir el punto exacto de llegada, pero siempre aparece en un espacio válido más cercano a un objetivo hostil que haya elegido atacar ese turno. Ignora terreno difícil, no provoca ataques de oportunidad al desplazarse de esta forma, y no puede ser interrumpido por efectos que impidan el movimiento convencional (aunque sí por efectos que impidan explícitamente la teletransportación).</div>
+    </div>
+
+    <div class="sec wh">Camino de la Espada sin Forma</div>
+    <div class="ability wh">
+      <div class="ab-name">⚔️ Golpe que Ya Cortó</div>
+      <div class="ab-meta">Ataque con arma, sin coste, cualquier cantidad de veces por turno según acciones disponibles</div>
+      <div class="ab-desc">Debido al Parpadeo Errático constante, cada ataque de Zephiel se resuelve como si atacara desde un ángulo y un instante que el objetivo no pudo prever ni bloquear a tiempo. <b>Todos sus ataques con arma tienen ventaja automática</b> y <b>ignoran la Clase de Armadura otorgada por armadura física o escudos</b> (el objetivo se defiende solo con su bonificador de Destreza y efectos mágicos de protección, no con placas, cotas o escudos). Daño: <b>9d10+DES cortante</b> por golpe.</div>
+    </div>
+    <div class="ability wh">
+      <div class="ab-name">🌀 Cadena sin Forma</div>
+      <div class="ab-meta">Hasta 4 ataques por turno, cada uno con su propio Parpadeo</div>
+      <div class="ab-desc">Puede repetir Golpe que Ya Cortó hasta 4 veces en su turno, cada uno precedido de un nuevo Parpadeo Errático, pudiendo aparecer y golpear desde ángulos completamente distintos en la misma secuencia de ataques.</div>
+    </div>
+    <div class="ability wh">
+      <div class="ab-name">🩸 Presencia que No se Esconde</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier criatura en 3 km sabe, en términos generales, dónde se encuentra Zephiel en todo momento (posición aproximada, no exacta). A cambio, nunca puede ser afectado por efectos que dependan de "encontrar" u "detectar" su presencia mediante Ki o magia — ya lo han encontrado, siempre.</div>
+    </div>
+
+    <div class="sec">Objetos Relevantes — Artefactos que Desafían el Sistema</div>
+    <div class="item-list">
+      <div class="item wh"><div class="item-dot"></div><div class="item-text"><b>El Filo que Ya Cortó (Mítico, único en la Torre)</b> — la espada de Zephiel no se defiende con un bloqueo ni se esquiva con un movimiento: la herida que provoca ya existe en el objetivo desde el instante en que Zephiel decide atacar, sin importar cuánto se mueva después. Mecánicamente, sus ataques con esta espada no pueden fallar por ningún efecto que module la probabilidad tras la tirada (como Suerte de Halfling o similares) y nunca pueden ser bloqueados por un Escudo como Reacción.</div></div>
+      <div class="item wh"><div class="item-dot"></div><div class="item-text"><b>Grilletes Rotos del Nacimiento (Mítico, único en la Torre)</b> — restos de las cadenas que los sanadores de su infancia usaron, sin éxito, para intentar contener su maldición. Fusionados a sus muñecas desde entonces, ya no contienen nada — en su lugar, canalizan el desbordamiento de Ki y Poder Arcano y lo convierten en el flujo constante que alimenta cada uno de sus Parpadeos y golpes sin coste alguno.</div></div>
+      <div class="item wh"><div class="item-dot"></div><div class="item-text"><b>La Brújula que Nunca Señala el Norte (Mítico, único en la Torre)</b> — el único objeto capaz de anclar, por una sola vez al día, un Parpadeo Errático a un destino elegido conscientemente por Zephiel en lugar de al azar. Es, según él mismo admite, lo más parecido que tiene a un control real sobre su propia maldición — y la única razón por la que puede prometerle a alguien "estaré ahí" y cumplirlo.</div></div>
+    </div>
+
+    <div class="nota-admin">
+      <div class="nota-admin-title">// Nota personal — no generada por el protocolo estándar del Buró //</div>
+      <p>He supervisado el Piso 100 desde antes de que el primer Jugador cruzara el Piso 1. He visto subir y caer a Reyes, a Titanes, a Dioses recién nacidos y a otros más viejos que la propia Torre. Nunca había escrito una nota personal en un expediente del Buró de Clasificación. Rompo esa costumbre hoy, y solo hoy, por Zephiel Korr.</p>
+      <p>No puede ocultarse. Nunca podrá. Y aun así, en cientos de intentos documentados de anticiparlo, rodearlo o emboscarlo, ninguno ha funcionado dos veces seguidas. No he intervenido. No romperé mi neutralidad por él — eso no ha cambiado, y no cambiará. Pero quería que constara, en algún lugar de este registro, que un Administrador se detuvo el tiempo suficiente para dejar esto por escrito: si alguna vez algo obliga a uno de nosotros a intervenir directamente en la Torre, espero, sinceramente, que ese "algo" nunca sea él.</p>
+      <div class="nota-admin-sig">— El Administrador del Piso 100</div>
+    </div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 4 al 1 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Registro completo: Puestos 100 al 1. Fin de la Tabla de Clasificación Oficial.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

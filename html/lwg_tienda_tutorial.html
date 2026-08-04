@@ -1,0 +1,850 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#0F6E56;margin:.4rem 0;letter-spacing:.4em}
+
+/* TABS */
+.nav{display:flex;flex-wrap:wrap;gap:4px;margin:.8rem 0 1rem;border-bottom:1px solid var(--color-border-secondary);padding-bottom:.4rem}
+.nav button{font-family:'Cinzel',serif;font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:#0F6E56}
+.panel{display:none}.panel.active{display:block}
+
+/* HEADER INFO */
+.shop-banner{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:.6rem 0 1rem;border-left:4px solid #0F6E56}
+.sb-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#0F6E56;margin-bottom:.25rem}
+@media(prefers-color-scheme:dark){.sb-title{color:#9FE1CB}}
+.sb-body{font-size:12.5px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+
+/* TABLA BASE */
+.t{width:100%;border-collapse:collapse;font-size:12px;margin:.4rem 0 1rem}
+.t th{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:.09em;text-transform:uppercase;padding:5px 7px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:6px 7px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{background:var(--color-background-secondary);opacity:.85}
+
+/* celdas especiales */
+.n{font-weight:700;color:var(--color-text-primary);font-size:12.5px}
+.d{color:var(--color-text-secondary);font-size:11px;margin-top:2px;line-height:1.45}
+.pr{font-family:'Cinzel',serif;font-size:11px;font-weight:700;white-space:nowrap;color:#0F6E56}
+@media(prefers-color-scheme:dark){.pr{color:#9FE1CB}}
+.cp{font-size:10px;font-style:italic;color:var(--color-text-tertiary)}
+
+/* rangos */
+.tag{display:inline-block;font-size:8px;font-weight:700;padding:1px 6px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.tc{background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-secondary)}
+.ts{background:#E5E7EB;color:#374151}
+.to{background:#FAEEDA;color:#854F0B}
+@media(prefers-color-scheme:dark){.tc{background:#1F2937;color:#9CA3AF}.ts{background:#374151;color:#D1D5DB}.to{background:#412402;color:#FAC775}}
+
+/* separador de sección */
+.sec{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F6E56;margin:1.2rem 0 .4rem;padding-bottom:3px;border-bottom:.5px solid #9FE1CB;display:flex;align-items:center;gap:.5rem}
+@media(prefers-color-scheme:dark){.sec{color:#9FE1CB;border-color:#04342C}}
+
+/* nota al pie */
+.nota{font-size:11px;color:var(--color-text-tertiary);font-style:italic;margin:.3rem 0 .8rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.5rem .8rem;font-size:11.5px;color:var(--color-text-secondary);margin:.4rem 0;line-height:1.55}
+.alerta strong{color:var(--color-text-primary)}
+
+/* AUDIENCIA CARD */
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0;background:var(--color-background-primary)}
+.aud-title{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:#0F6E56;margin-bottom:.4rem}
+@media(prefers-color-scheme:dark){.aud-title{color:#9FE1CB}}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.3rem 0;font-size:12px}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary)}
+.aud-val{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:#0F6E56}
+@media(prefers-color-scheme:dark){.aud-val{color:#9FE1CB}}
+
+.fn{font-size:10px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tienda del Tutorial</div>
+<div class="ch-sub">Administrador del Tutorial · Emisarios: hadas menores · Pisos T1 al T4 · El primer catálogo de la Torre</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav">
+<button class="active" onclick="show('info')">📋 Información</button>
+<button onclick="show('consumibles')">🧪 Consumibles</button>
+<button onclick="show('armas')">🗡️ Armas</button>
+<button onclick="show('armaduras')">🛡️ Armaduras</button>
+<button onclick="show('accesorios')">💍 Accesorios</button>
+<button onclick="show('habilidades')">⚡ Habilidades</button>
+<button onclick="show('huevos')">🥚 Huevos</button>
+<button onclick="show('materiales')">⚒️ Materiales</button>
+<button onclick="show('audiencia')">📞 Audiencia Admin.</button>
+</div>
+
+<!-- INFO -->
+<div id="info" class="panel active">
+<div class="shop-banner">
+<div class="sb-title">🌿 Tienda del Tutorial — El Primer Escaparate de la Torre</div>
+<div class="sb-body">
+<p><strong>Canónico:</strong> Kim YuWon acaba el tercer Tutorial con 160.000 PT — cuando lo normal son entre 1.000 y 3.000 PT. El Administrador del Tutorial lo acusa directamente de ello. La tienda del Tutorial es la más pequeña de la Torre: YuWon tarda exactamente 30 minutos en revisar todo su catálogo. Los Emisarios del Administrador (hadas de tamaño reducido) gestionan la tienda y deben estar presentes para que funcione.</p>
+<p><strong>Moneda:</strong> Puntos Torre (PT). Los PT se ganan superando las Pruebas y completando objetivos opcionales del Tutorial. Un grupo estándar debería terminar el Tutorial con entre 800 y 4.000 PT. Un grupo excepcional puede llegar a 15.000-20.000 PT. Con más de 50.000 PT, el Administrador solicita una explicación.</p>
+<p><strong>CP Shop:</strong> La Tienda de Cumplimiento solo muestra objetos según la calificación más alta del grupo. Si todos los miembros tienen calificación Suficiente, el catálogo CP es idéntico al PT. Con Notable y Excelente aparecen objetos exclusivos. Con Mítico en alguna Prueba, el Administrador interviene personalmente para ofrecer un objeto único.</p>
+<p><strong>Restricción:</strong> Nada de lo que se vende en esta tienda tiene relación con los Exteriores ni con el material no catalogado de era anterior. El Sistema filtra esas referencias automáticamente.</p>
+</div>
+</div>
+
+<div class="alerta">
+<strong>Nota del DM:</strong> Los precios de esta tienda asumen un grupo de PT normales (800-4.000 PT). Si el grupo tiene más, el Emisario de la tienda lo notará y añadirá discretamente 1d3 objetos adicionales de rango Plata al catálogo sin comentario alguno — es el protocolo del Sistema cuando detecta Jugadores con potencial superior al estándar.
+</div>
+</div>
+
+<!-- CONSUMIBLES -->
+<div id="consumibles" class="panel">
+<div class="sec">🧪 Consumibles — La subsistencia básica</div>
+<p class="nota">Los consumibles del Tutorial son los más baratos y menos potentes de toda la Torre. Sin embargo, en el contexto del Tutorial donde los Jugadores tienen PG y PA muy bajos, marcan la diferencia entre sobrevivir y no hacerlo.</p>
+
+<table class="t">
+<thead>
+<tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="n">Poción de Curación Ínfima</div><div class="d">Botella de barro con líquido verdoso. Olor a pino quemado. La más básica de la Torre.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Recupera 1d4+1 PG al instante</td>
+<td class="pr">30 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Poción de Curación Menor</div><div class="d">Botella de vidrio grueso. Sabor dulce con regusto amargo. La versión estándar del Tutorial.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Recupera 2d6+2 PG al instante. Detiene hemorragias menores</td>
+<td class="pr">80 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Poción de PA Ínfima</div><div class="d">Vial de cristal con líquido azul muy tenue. Apenas detectable a simple vista.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Recupera 8 PA al instante</td>
+<td class="pr">50 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Poción de PA Menor</div><div class="d">Vial más grande, azul más intenso. Versión estándar del Tutorial.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Recupera 20 PA al instante</td>
+<td class="pr">120 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Antídoto de Veneno Básico</div><div class="d">Pasta amarilla en frasco pequeño. Funciona contra venenos de nivel de Tutorial solamente.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Elimina el estado Envenenado (venenos de nivel Tutorial). Recupera 1d4 PG/turno durante 2 turnos</td>
+<td class="pr">60 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Kit de Primeros Auxilios</div><div class="d">Tela, agujas de PA, ungüento de raíz. Canónico: el equivalente a un botiquín básico en la Torre.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>5 usos. Cada uso: 1d8+2 PG. Detiene hemorragias. No se puede usar en combate activo</td>
+<td class="pr">200 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Ración de Energía de la Torre</div><div class="d">Barra densa de color gris. Sin sabor. Pero funciona.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Elimina Hambre y Sed por 24 horas. +2 PG máximos temporales (duran 24h)</td>
+<td class="pr">25 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Poción de Curación Intermedia</div><div class="d">Solo disponible en el tercer Tutorial. Azul-verdosa, sabor herbal. Émisarios la guardan en la trastienda.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Recupera 3d8+5 PG. Elimina Envenenado, Sangrado y Quemado menor</td>
+<td class="pr">400 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Cristal de PA Fraccionado</div><div class="d">Un fragmento pequeño de cristal que emite luz azul tenue. Al consumirlo se integra al sistema del Jugador.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Aumenta el PA máximo del Jugador en +3 de forma permanente</td>
+<td class="pr">800 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Píldora de Foco Mental</div><div class="d">Pequeña cápsula blanca con un punto azul en el centro.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Durante 1 hora: +2 a tiradas de INT y PER. El Jugador tiene ventaja en tiradas de detección de trampas y peligros</td>
+<td class="pr">350 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Poción de Velocidad Mínima</div><div class="d">Líquido naranja que pica al tragar. El corazón se acelera inmediatamente.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Durante 1 minuto: +3 m de velocidad y +1 a tiradas de AGI. Al expirar: 1 nivel de Agotamiento</td>
+<td class="pr">500 PT</td>
+<td class="cp">CP Shop — Notable</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ARMAS -->
+<div id="armas" class="panel">
+<div class="sec">🗡️ Armas — El primer arsenal de la Torre</div>
+<p class="nota">Las armas del Tutorial son funcionales pero básicas. Ninguna tiene propiedades de PA activo — solo algunas tienen infusión pasiva mínima. Canónico: en el primer Tutorial los jugadores suelen llegar con las manos vacías y necesitan comprar armas desde cero.</p>
+
+<table class="t">
+<thead>
+<tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="n">Daga de Hierro</div><div class="d">La más básica. Sin adorno, sin PA. Pero corta.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>1d4+1 córtante. +0 a golpear</td>
+<td class="pr">80 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Espada Corta de Hierro</div><div class="d">El arma estándar de quien llega al Tutorial sin preparación.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>1d6+1 córtante. +0 a golpear</td>
+<td class="pr">150 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Lanza de Madera Reforzada</div><div class="d">Madera de roble con punta de hierro. Ligera, alcance de 3 m.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>1d6+0 perforante. Alcance 3 m. +0 a golpear</td>
+<td class="pr">100 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Arco Corto</div><div class="d">Madera curvada, cuerda de tendón. Viene con 20 flechas.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>1d6+AGI perforante. Alcance 18/60 m. +1 a golpear a distancia</td>
+<td class="pr">250 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Hacha de Mano</div><div class="d">Hierro sin refinar. Pesada pero efectiva contra armaduras ligeras.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>1d6+2 córtante. +1 a golpear contra armaduras de cuero</td>
+<td class="pr">180 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Bastón de PA Mínimo</div><div class="d">Madera con un cristal de PA incrustado en la punta. El cristal brilla levemente.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>1d4+INT de daño de PA puro. Alcance 1 m (cuerpo a cuerpo). Proyectil de PA básico: +2 a golpear, 1d4+INT, 9 m (PA: 3)</td>
+<td class="pr">300 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Espada Larga de Hierro</div><div class="d">Más equilibrada que la corta. Requiere espacio para blandirla correctamente.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>1d8+1 córtante. +1 a golpear. A dos manos: 1d10+1</td>
+<td class="pr">280 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Daga Gemela (par)</div><div class="d">Dos dagas idénticas equilibradas para combate dual. Más baratas juntas que por separado.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>1d4+1 cada una. +1 a golpear con la mano secundaria. Precio incluye las dos</td>
+<td class="pr">140 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Espada Corta con Infusión de PA</div><div class="d">Una mejora menor sobre el estándar. El filo tiene una capa fina de PA que no se gasta al atacar.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>1d6+2 córtante + 1 de PA puro. +1 a golpear. El PA no puede ser bloqueado por escudos de nivel Común</td>
+<td class="pr">1.200 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Arco de PA Básico</div><div class="d">Las flechas se cargan con PA al disparar. No necesitan flechas físicas (genera 10 por descanso corto).</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>1d8+AGI de PA. +2 a golpear a distancia. Alcance 24/90 m. Las flechas de PA ignoran escudos físicos convencionales</td>
+<td class="pr">2.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Bastón del Primer Mago</div><div class="d">Canónico en la novela como objeto de inicio para usuarios de PA. Cristal de PA más grande y más estable.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>1d6+INT de PA. +2 a golpear con Habilidades de PA. Reduce el coste de PA de todas las Habilidades en 2 PA mientras se empuñe</td>
+<td class="pr">2.500 PT</td>
+<td class="cp">CP Shop — Notable</td>
+</tr>
+<tr>
+<td><div class="n">Guanteletes del Principiante</div><div class="d">Cuero reforzado con placas de hierro en los nudillos. Para combatientes de cuerpo a cuerpo sin arma.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>1d6+FUE contundente (puñetazo). Los ataques desarmados del portador cuentan como armas simples. +1 FUE mientras se lleven</td>
+<td class="pr">1.500 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+</tbody>
+</table>
+
+<div class="alerta">
+<strong>Objetos de la novela presentes en esta tienda:</strong> El Bastón del Primer Mago es el tipo de objeto con el que Kim YuWon empieza su primer Tutorial antes de desarrollar los Golden Cinder Eyes. La Daga Gemela corresponde al estilo de combate inicial de varios personajes secundarios del Tutorial canónico.
+</div>
+</div>
+
+<!-- ARMADURAS -->
+<div id="armaduras" class="panel">
+<div class="sec">🛡️ Armaduras y Protecciones</div>
+<p class="nota">Las armaduras del Tutorial son pesadas, funcionales y sin PA. Ninguna tiene propiedades mágicas activas. La única excepción es el Escudo de PA Básico, que entra en la CP Shop con calificación Notable.</p>
+
+<table class="t">
+<thead>
+<tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="n">Ropa Reforzada</div><div class="d">Tela gruesa con costuras dobles. No es armadura real, pero algo protege.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>+1 CA. Sin penalización de movimiento</td>
+<td class="pr">60 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Chaleco de Cuero</div><div class="d">El estándar de protección del Tutorial. Ligero y cómodo.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>+2 CA. Sin penalización de movimiento ni Sigilo</td>
+<td class="pr">180 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Armadura de Cuero Completa</div><div class="d">Cubre torso, brazos y piernas. El máximo del Tutorial en protección física.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>+3 CA. −1 m de velocidad</td>
+<td class="pr">350 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Casco de Hierro Básico</div><div class="d">Protección craneal. Visión ligeramente reducida.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>+1 CA. −1 a tiradas de PER pasiva. Reduce el daño de críticos en la cabeza en 1d4</td>
+<td class="pr">120 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Escudo de Madera con Herraje</div><div class="d">Roble con refuerzo de hierro. Estándar para combatientes que prefieren defensa sobre movilidad.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>+2 CA. Reacción: reduce daño de un ataque físico en 1d4. Ocupa la mano secundaria</td>
+<td class="pr">200 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Guanteletes de Hierro</div><div class="d">Protección de manos. No aumenta el daño desarmado directamente pero protege las manos.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>+1 CA. Los ataques desarmados del portador no reciben daño de rebote en superficies metálicas o piedra</td>
+<td class="pr">90 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Botas de Cuero Reforzadas</div><div class="d">Suela gruesa, protección en tobillos. El estándar de movilidad del Tutorial.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>+1 m de velocidad permanente. El portador no sufre penalización de terreno difícil menor (barro, gravilla)</td>
+<td class="pr">150 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Armadura de Cuero Tratado con PA</div><div class="d">El cuero fue tratado con PA básico durante la curtición. Más rígido, más duradero.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+4 CA. Sin penalización de movimiento. Resistencia a daño físico de nivel Común (reduce en 2 el daño de ataques sin PA)</td>
+<td class="pr">1.800 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Escudo de PA Básico</div><div class="d">Placa delgada de madera con un cristal de PA incrustado. Al activarlo, genera un campo protector.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+2 CA pasivo. Activo (PA: 8): reduce el daño del siguiente ataque recibido en 1d10+INT. 3 usos/descanso corto</td>
+<td class="pr">2.200 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Capa del Primer Ascendente</div><div class="d">Canónico: el tipo de capa que usan los participantes del Tutorial que superaron el primer desafío. Símbolo de supervivencia básica.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+1 CA. El portador tiene ventaja en la primera tirada de salvación de cualquier combate donde no haya atacado primero</td>
+<td class="pr">1.500 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ACCESORIOS -->
+<div id="accesorios" class="panel">
+<div class="sec">💍 Accesorios, Objetos de Utilidad e Inventario</div>
+<p class="nota">Los accesorios son el tipo de compra más estratégica del Tutorial. El Inventario Personal es el primero que casi todos los Jugadores competentes compran — sin él, cargar objetos es físicamente agotador. Canónico: el Kit de Jugador viene integrado en el sistema de cada Jugador pero el inventario dimensional debe comprarse.</p>
+
+<table class="t">
+<thead>
+<tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="n">Mochila de Lona Reforzada</div><div class="d">Sin PA. Sin magia. Solo una buena mochila. Capacidad: 20 kg visible y con peso real.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Capacidad 20 kg. Sin propiedades. Destruible si recibe más de 30 puntos de daño</td>
+<td class="pr">40 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Linterna de PA</div><div class="d">Un disco de metal con un cristal de PA en el centro. Ilumina sin consumir aceite.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Ilumina radio de 9 m. Dura indefinidamente. Se apaga al recibir daño físico de 5+ puntos. Recargable con 2 PA</td>
+<td class="pr">70 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Cuerda de PA (15 m)</div><div class="d">Cuerda que no se rompe por tensión normal. El PA la hace más resistente que el acero del mismo grosor.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Resistencia: soporta hasta 500 kg de tensión. Se puede usar para escalar, atar o como trampa. PA (3): la cuerda se contrae automáticamente al punto de anclaje</td>
+<td class="pr">90 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Tienda de Campaña Ligera</div><div class="d">Se despliega sola con un toque de PA. Cabe en el inventario comprimida.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Capacidad 4 personas. Montaje/desmontaje: 1 acción. El interior tiene +2 a salvaciones de CON para los descansos largos dentro de ella (temperatura regulada)</td>
+<td class="pr">200 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Kit de Identificación</div><div class="d">Un lector de PA básico. Muestra la información básica de cualquier objeto que toca.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Revela el nombre y rango de cualquier objeto de la Torre. No revela propiedades ocultas ni precio de CP Shop. 30 usos</td>
+<td class="pr">150 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Inventario Personal Básico</div><div class="d">Un espacio dimensional vinculado al Kit del Jugador. No visible externamente. Canónico: el primer objeto que compra cualquier Jugador competente.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Capacidad 50 kg sin peso físico para el portador. Acceso instantáneo. El inventario no puede ser robado — solo el Jugador puede abrirlo</td>
+<td class="pr">900 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Anillo de PA +2</div><div class="d">Un anillo de hierro con un cristal de PA mínimo. El primer objeto permanente de mejora de estadística.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+2 PA máximo permanente mientras se lleve puesto</td>
+<td class="pr">600 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Amuleto de Protección Menor</div><div class="d">Un disco de madera grabada con runas básicas del Sistema.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>+1 a todas las salvaciones mientras se lleve puesto</td>
+<td class="pr">700 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Gafas de Visión Nocturna de PA</div><div class="d">Montura de cuero con lentes de cristal de PA. Permiten ver en la oscuridad completa hasta 18 m.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Visión en oscuridad total hasta 18 m. En oscuridad parcial: visión normal. Sin penalización de PER en espacios oscuros</td>
+<td class="pr">1.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Inventario Personal Mejorado</div><div class="d">La versión de segunda categoría. Más espacio, compartimentos separados por tipo de objeto.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Capacidad 150 kg sin peso. Compartimentos separados (consumibles, armas, armaduras, materiales). El Sistema organiza automáticamente los objetos por categoría</td>
+<td class="pr">2.500 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Brújula del Sistema</div><div class="d">Señala siempre la salida más cercana del piso actual y la ubicación del punto de Prueba activo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Permanente. Indica la dirección de la salida del piso activo y del punto de Prueba. No revela distancia ni peligros en el camino</td>
+<td class="pr">1.200 PT</td>
+<td class="cp">CP Shop — Notable</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- HABILIDADES -->
+<div id="habilidades" class="panel">
+<div class="sec">⚡ Habilidades — El primer catálogo de PA</div>
+<p class="nota">Las habilidades del Tutorial son las más limitadas de toda la Torre. Solo hay dos rangos disponibles: Común y Plata. Canónico: al llegar al nivel 20 en el Tutorial, el Sistema desbloquea automáticamente una habilidad gratuita de rango Plata de entre tres opciones según el Atributo del Jugador. Las que se compran aquí son adicionales.</p>
+
+<div class="sec">⚡ Habilidades Comunes — Universales</div>
+<table class="t">
+<thead>
+<tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="n">Refuerzo Físico I</div><div class="d">La habilidad más básica del Sistema. Todos los Jugadores deberían tenerla.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 5): +2 FUE o +2 AGI (elegir al activar) durante 1 minuto. 3 usos por descanso corto</td>
+<td class="pr">250 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Pulso de PA I</div><div class="d">Primer ataque de PA a distancia. Requiere tener un Atributo de PA activo.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 6): +3 a golpear, 1d6+INT de daño de PA del Atributo del Jugador. Alcance 9 m</td>
+<td class="pr">300 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Paso Silencioso</div><div class="d">Reduce el sonido del movimiento del Jugador. Primera habilidad de Sigilo.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Pasiva: −3 a las tiradas de detección de sonido contra el portador. Activo (PA: 4): insonorización completa durante 1 turno (sin sonido de pasos)</td>
+<td class="pr">200 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Ojo Alerta</div><div class="d">Agudiza la percepción. El primer paso hacia habilidades de análisis más avanzadas.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Pasiva: +2 a PER pasiva. Activo (PA: 3): el Jugador detecta automáticamente trampas y emboscadas de nivel Tutorial durante 1 minuto</td>
+<td class="pr">180 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Paso Rápido</div><div class="d">Un pequeño salto de velocidad. Muy útil para escapar o para cerrar distancia.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 4): como acción bonus, el Jugador puede moverse 4 m adicionales sin provocar ataques de oportunidad. 2 usos por turno máximo</td>
+<td class="pr">220 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Escudo de PA I</div><div class="d">La primera barrera defensiva. Mínima pero presente.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 8): crea una barrera que absorbe el siguiente ataque recibido: reduce daño en 1d8+INT. 2 usos por descanso corto</td>
+<td class="pr">350 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Análisis Básico</div><div class="d">Canónico: habilidad precursora de Análisis de Primera Vista del Creador de Quimeras, en su forma más rudimentaria.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 5): el Jugador ve el nivel aproximado de un objetivo (bajo/medio/alto respecto al propio nivel) y detecta si porta objetos de rango Plata o superior. 1 uso por objeto/criatura por combate</td>
+<td class="pr">280 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Curación de PA I</div><div class="d">El primer intento de magia curativa del Sistema. Mínima pero funcional.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Activo (PA: 10): toca a un aliado, recupera 1d8+INT PG. No funciona en el propio Jugador. 2 usos por descanso corto</td>
+<td class="pr">400 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec">✨ Habilidades de Plata — CP Shop requerida</div>
+<table class="t">
+<thead>
+<tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="n">Regeneración Pasiva I</div><div class="d">El cuerpo del Jugador empieza a auto-repararse a nivel básico. La primera pasiva de sustentación.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva: el Jugador recupera 1 PG por ronda fuera de combate activo. En descanso corto: recupera un dado de golpe adicional</td>
+<td class="pr">1.000 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Sentido de Combate I</div><div class="d">El cuerpo empieza a anticipar el peligro antes de que la mente lo procese. Muy codiciada en el Tutorial.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva: +2 a Iniciativa permanente. El Jugador no puede ser Sorprendido si hay al menos 1 enemigo en radio de 9 m que ya detectó</td>
+<td class="pr">1.500 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Refuerzo Físico II</div><div class="d">La versión mejorada. Más duración, más efecto.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 8): +3 FUE y +2 AGI simultáneamente durante 2 minutos. Sustituye a Refuerzo I (no acumulable). 3 usos por descanso corto</td>
+<td class="pr">2.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Pulso de PA II</div><div class="d">La versión mejorada. Más alcance, más daño, más control.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 12): +5 a golpear, 2d8+INT de PA. Alcance 18 m. El objetivo realiza SAL AGI CD 13 o queda ralentizado (−3 m de velocidad) 1 turno</td>
+<td class="pr">2.200 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Endurecimiento del Cuerpo I</div><div class="d">El cuerpo absorbe parte del impacto. La primera habilidad que mejora la resistencia al daño bruto.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva: +4 PG máximos permanentes. +1 a salvaciones de CON</td>
+<td class="pr">1.800 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Reconocimiento de PA</div><div class="d">Canónico: habilidad precursora de la Lectura de Karma del bloque Egipcio. En su forma más básica.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 10): al tocar a un ser, el Jugador detecta su Atributo de PA principal (el tipo de PA que usa) y una de sus Habilidades activas al azar. No revela nivel ni estadísticas. 1 uso por ser por combate</td>
+<td class="pr">2.500 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Refugio de Emergencia</div><div class="d">Una burbuja de PA que crea un espacio temporal seguro. Solo defensivo — no puede atacarse desde dentro.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Activo (PA: 20): crea una burbuja de 3 m de radio durante 3 rondas. Nada puede entrar ni salir mientras dura. Al expirar, todo lo que estaba fuera puede entrar normalmente. 1 uso por combate</td>
+<td class="pr">3.000 PT</td>
+<td class="cp">CP Shop — Excelente</td>
+</tr>
+<tr>
+<td><div class="n">Primera Divinidad — Chispa</div><div class="d">Canónico: la versión más embrionaria del sistema de Divinidad. Solo disponible con calificación Mítico en el Tutorial.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Pasiva: el Jugador tiene una chispa de Divinidad registrada en el Sistema. +1 a una estadística de su elección permanentemente. El Administrador notará este objeto en la revisión post-Tutorial</td>
+<td class="pr">15.000 PT</td>
+<td class="cp">CP Shop — Solo calificación Mítico en al menos una Prueba</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- HUEVOS -->
+<div id="huevos" class="panel">
+<div class="sec">🥚 Huevos de Criaturas — El primer bestiario de la Torre</div>
+<p class="nota">Los huevos del Tutorial son los más pequeños y básicos disponibles. Las criaturas que nacen de ellos son compañeras que crecen con el Jugador pero parten de niveles muy bajos. En la Torre, las criaturas domesticadas tienen la misma progresión de niveles que el Jugador que las cuida — si se cuidan bien.</p>
+
+<div class="alerta">
+<strong>Mecánica de huevos:</strong> Todos los huevos requieren incubación (1-7 días según el tipo). La criatura que nace tiene estadísticas mínimas pero escala con el nivel del Jugador al 50% de ratio (cada 2 niveles del Jugador, la criatura sube 1 nivel). Los huevos míticos escalan al 80% de ratio. Un huevo no eclosionado puede ser vendido o intercambiado — una vez eclosionado, el vínculo es permanente y no puede venderse.
+</div>
+
+<table class="t">
+<thead>
+<tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="n">Huevo de Lobo Menor</div><div class="d">Huevo gris moteado. Del tamaño de un melón. Incubación: 2 días.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Lobo de la Torre: CA 12, PG 18, Mordisco +3 (1d6+2), Velocidad 12 m. Pasiva: rastreo por olfato hasta 1 km. Escala hasta nivel equiv. 25 máximo</td>
+<td class="pr">500 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Serpiente de PA</div><div class="d">Huevo negro brillante con venas azules de PA visibles. Incubación: 3 días.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Serpiente de PA: CA 11, PG 12, Mordisco venenoso +4 (1d4+2 + 1d6 Veneno de PA). Puede infiltrarse en espacios de 5 cm. Escala hasta nivel equiv. 20 máximo</td>
+<td class="pr">450 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Halcón de Viento</div><div class="d">Huevo blanco-azulado. Ligero, casi sin peso. Incubación: 1 día.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Halcón de Viento: CA 13, PG 8, Garra +4 (1d4+3), Vuelo 24 m. Pasiva: puede llevar mensajes a cualquier punto del piso activo. Visión a 300 m de detalle. Escala hasta nivel equiv. 15</td>
+<td class="pr">380 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Oso de la Torre</div><div class="d">Huevo marrón oscuro casi del tamaño de una pelota de rugby. Incubación: 4 días. Pesa mucho.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Oso de la Torre: CA 14, PG 30, Zarpazo +5 (2d6+3), Velocidad 9 m. Pasiva: puede cargar hasta 100 kg adicionales del Jugador sin penalización. Escala hasta nivel equiv. 30</td>
+<td class="pr">700 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Araña de Seda de PA</div><div class="d">Huevo blanco opaco. Pequeño, casi transparente. Incubación: 1 día.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Araña de Seda: CA 12, PG 10, Mordisco +3 (1d4+1 + Parálisis menor CD 12). Produce seda de PA: 3 m/día, resistencia de cuerda de PA. Escala hasta nivel equiv. 18</td>
+<td class="pr">320 PT</td>
+<td class="cp">Abierta a todos</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Basilisco Joven</div><div class="d">Huevo verde oscuro con escamas en la superficie. Incubación: 5 días. Requiere luz solar para incubar.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Basilisco Joven: CA 15, PG 40, Mordisco +6 (2d8+4), Velocidad 9 m. Mirada de Petrificación (1 uso/descanso largo): SAL CON CD 14 o Petrificado 1 ronda. Escala hasta nivel equiv. 40</td>
+<td class="pr">2.000 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Fénix Menor</div><div class="d">Huevo dorado-naranja que emite calor constante. Incubación: 7 días. El huevo no puede enfriarse o la cría muere.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Fénix Menor: CA 14, PG 25, Garra de Fuego +5 (1d8+3 + 1d4 Fuego). Vuelo 18 m. Resurrección: si la fénix muere, renace en 1d4 rondas con 10 PG (1 vez por descanso largo). Escala hasta nivel equiv. 45</td>
+<td class="pr">4.000 PT</td>
+<td class="cp">CP Shop — Excelente</td>
+</tr>
+<tr>
+<td><div class="n">Huevo de Dragón de Agua Menor</div><div class="d">Huevo azul oscuro con venas de luz. Húmedo al tacto. Incubación: 7 días en agua. Canónico: los dragones de agua son los más comunes de los clanes de dragones del Piso 38-40.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Dragón de Agua Joven: CA 16, PG 50, Mordisco +6 (2d10+4), Aliento de Agua (cono 6 m, 3d8, DES CD 13). Vuelo 15 m a los 2 meses de vida. Escala hasta nivel equiv. 55. El Sistema registra al portador como "afiliado al linaje de los Dragones"</td>
+<td class="pr">8.000 PT</td>
+<td class="cp">CP Shop — Solo calificación Mítico en el Tutorial</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- MATERIALES -->
+<div id="materiales" class="panel">
+<div class="sec">⚒️ Materiales de Artesanía — La base de la economía de la Torre</div>
+<p class="nota">Los materiales del Tutorial son los más básicos disponibles. Sin embargo, algunos de ellos — especialmente el Adamantium de nivel Tutorial y el Cristal de PA fraccionado — son los únicos materiales del Tutorial que pueden ser procesados por herreros de rangos superiores para crear objetos mejores en pisos posteriores. Guardarlos tiene sentido.</p>
+
+<div class="sec">🪨 Materiales Básicos</div>
+<table class="t">
+<thead>
+<tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="n">Hierro Bruto (lingote, 1 kg)</div><div class="d">El metal más básico de la Torre. Sin propiedades mágicas.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Material estándar para armas y armaduras de nivel Común. Un lingote alcanza para una arma pequeña o 2 kg de armadura. Herrero requerido: nivel básico</td>
+<td class="pr">20 PT</td>
+</tr>
+<tr>
+<td><div class="n">Madera de Roble Tratada (tabla, 2 kg)</div><div class="d">Madera cortada de los árboles del Tutorial, seca y tratada para trabajo de artesanía.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Arcos, mangos, escudos y estructuras. Una tabla alcanza para un arco completo o un escudo de madera. Sin propiedades mágicas</td>
+<td class="pr">15 PT</td>
+</tr>
+<tr>
+<td><div class="n">Cuero Crudo (pieza, 1 m²)</div><div class="d">Piel de criaturas del Tutorial sin curtir. Requiere procesado antes de usar.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Base para armaduras de cuero. Una pieza alcanza para un chaleco de cuero. Sin curtir: −1 CA al resultado final. Herrero básico puede curtirlo (1 hora de trabajo, sin coste adicional)</td>
+<td class="pr">25 PT</td>
+</tr>
+<tr>
+<td><div class="n">Cuero Curtido de PA (pieza, 1 m²)</div><div class="d">Ya procesado. Listo para usar. El curtido con PA le da rigidez adicional.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Armaduras de cuero de rango Común directamente. Resultado final +1 CA respecto al cuero sin curtir. Más caro pero listo para usar</td>
+<td class="pr">60 PT</td>
+</tr>
+<tr>
+<td><div class="n">Cuerda de Cáñamo (10 m)</div><div class="d">La más básica. Se rompe con tensión excesiva.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Uso general. Soporta hasta 100 kg de tensión. Se rompe con más de 150 kg o daño físico de 3+ puntos</td>
+<td class="pr">10 PT</td>
+</tr>
+<tr>
+<td><div class="n">Cuerda de Tendón Reforzado (10 m)</div><div class="d">Hecha de tendones de criaturas del Tutorial. Más resistente que el cáñamo.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Soporta hasta 300 kg. Resistente a daño físico de hasta 8 puntos. Usada también como cuerda de arco (duración: 100 disparos)</td>
+<td class="pr">40 PT</td>
+</tr>
+<tr>
+<td><div class="n">Plumas de Halcón (x5)</div><div class="d">Plumas del Tutorial. Ligeras y resistentes. Buenas para flechas.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Materiales para flechas de rango Común (5 plumas = 10 flechas con madera). Sin propiedades mágicas. Los Jugadores con Atributo Viento pueden infundirlas</td>
+<td class="pr">30 PT</td>
+</tr>
+<tr>
+<td><div class="n">Aceite de PA Básico (frasco)</div><div class="d">Se aplica sobre cualquier arma. Dura 1 hora. El filo brilla levemente.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Aplica sobre un arma: +1 de daño de PA puro durante 1 hora. Puede apilarse con otras propiedades del arma. 3 aplicaciones por frasco</td>
+<td class="pr">80 PT</td>
+</tr>
+<tr>
+<td><div class="n">Pegamento de Resina de PA (tarro)</div><div class="d">Resina de árbol del Tutorial enriquecida con PA básico. Une materiales de forma casi permanente.</div></td>
+<td><span class="tag tc">Común</span></td>
+<td>Une materiales de forma permanente (solo se separa con disolvente específico o fuerza de 15+ en salvación de FUE). Útil para reparar armas y armaduras dañadas. 5 usos por tarro</td>
+<td class="pr">50 PT</td>
+</tr>
+</tbody>
+</table>
+
+<div class="sec">✨ Materiales de Plata — Mayor calidad</div>
+<table class="t">
+<thead>
+<tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><div class="n">Cristal de PA Fraccionado (fragmento)</div><div class="d">Un trozo pequeño del cristal que el Sistema usa para generar PA en los objetos. Iridiscente, azul.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Material de crafting: añade +5 PA de carga a cualquier arma o armadura (permanente). En objetos de rango Plata: añade +8 PA. Un herrero de nivel básico puede trabajarlo. Límite: 2 cristales por objeto</td>
+<td class="pr">800 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Hierro de PA (lingote, 1 kg)</div><div class="d">Hierro con PA ya integrado en la estructura molecular. Más brillante que el hierro normal.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Material estándar para objetos de rango Plata. Propiedades: los objetos fabricados con Hierro de PA tienen automáticamente +1 a golpear y +1 de PA pasivo al daño. Herrero requerido: nivel Plata (hay uno en el Tutorial)</td>
+<td class="pr">500 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Hilo de Seda de Araña de PA (10 m)</div><div class="d">Producido por las arañas del Tutorial. Más resistente que el acero del mismo grosor. Ligerísimo.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Soporta hasta 800 kg. Resistencia a daño físico de hasta 15 puntos. Puede usarse como cuerda de arco de alta calidad (duración: 500 disparos) o como hilo para armaduras (+1 CA si se usa como refuerzo)</td>
+<td class="pr">600 PT</td>
+<td class="cp">Suficiente o superior</td>
+</tr>
+<tr>
+<td><div class="n">Gema de PA Elemental (tamaño guisante)</div><div class="d">Una pequeña gema que contiene PA elemental del Atributo del piso donde se formó. El color varía (verde = naturaleza, azul = agua, rojo = fuego).</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Incrustada en un arma: +1d4 de daño elemental correspondiente al tipo de gema. En una armadura: +1 a salvaciones contra ese elemento. No acumulable — solo 1 gema por objeto</td>
+<td class="pr">1.200 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Fragmento de Hueso de Criatura de Élite</div><div class="d">Hueso de una criatura que superaba el nivel estándar del Tutorial. Denso, casi indestructible.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Material para armas cuerpo a cuerpo: +2 de daño adicional en cada ataque. El arma fabricada con este hueso nunca se rompe por uso normal (solo por fuerzas de PA superiores a su rango). Herrero nivel Plata requerido</td>
+<td class="pr">1.500 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Escama de Basilisco del Tutorial (x3)</div><div class="d">Escamas de color verde-grisáceo. Duras como el hierro pero la mitad de ligeras.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Material de armadura: 3 escamas usadas como refuerzo en cualquier armadura dan +1 CA adicional y resistencia a daño perforante (reduce en 3 el daño perforante recibido). Herrero básico puede trabajarlas</td>
+<td class="pr">900 PT</td>
+<td class="cp">Notable o superior</td>
+</tr>
+<tr>
+<td><div class="n">Adamantium — Grado Tutorial (5g)</div><div class="d">Canónico: el Adamantium que Kim YuWon recupera para Hefesto en el Piso 3 es de grado superior. Este es el equivalente de Tutorial — 5 gramos, imposible de procesar sin un herrero de nivel Alto o superior. Pero guardarlo para llevar a Hefesto es una opción.</div></td>
+<td><span class="tag ts">Plata</span></td>
+<td>Por sí solo no puede ser trabajado en el Tutorial — requiere un herrero de nivel Alto Ranker (Hefesto o equivalente). Llevado a Hefesto: puede ser incorporado como componente secundario a cualquier objeto Raro o superior que él esté forjando, añadiéndole la propiedad "Indestructible por daño físico convencional"</td>
+<td class="pr">5.000 PT</td>
+<td class="cp">CP Shop — Solo calificación Mítico</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- AUDIENCIA -->
+<div id="audiencia" class="panel">
+<div class="sec">📞 Audiencia con el Administrador del Tutorial</div>
+<p class="nota">Canónico: el Administrador del Tutorial es el que acusa a Kim YuWon de tener 160.000 PT cuando lo normal son 1.000-3.000 PT, y le exige una explicación. Una Audiencia con el Administrador del Tutorial cuesta relativamente poco en PT — es el Administrador de más bajo rango y sus intervenciones son las más limitadas de toda la Torre.</p>
+
+<div class="aud-card">
+<div class="aud-title">📋 Coste de Audiencia — Administrador del Tutorial</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val">3.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en al menos una Prueba</span><span class="aud-val">2.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en al menos una Prueba</span><span class="aud-val">1.500 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico en alguna Prueba</span><span class="aud-val">500 PT — el Administrador llega solo</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera estándar</span><span class="aud-val">Inmediato — el Tutorial es pequeño</span></div>
+<div class="aud-row"><span class="aud-label">Cancelación</span><span class="aud-val">No reembolsable</span></div>
+</div>
+
+<div class="alerta" style="margin-top:.8rem">
+<strong>Qué puede ofrecer el Administrador del Tutorial:</strong>
+<ul style="margin-top:.4rem;padding-left:1.1rem;font-size:12px;color:var(--color-text-secondary);line-height:1.8">
+<li>Información sobre los tres pisos restantes del Tutorial (revelar dónde están las condiciones ocultas de las Pruebas).</li>
+<li>Modificar la dificultad de la siguiente Prueba del Tutorial una única vez — reducir la escala del enemigo central en 1 nivel de dificultad.</li>
+<li>Revelar si hay más Jugadores del Tutorial activos en el mismo piso y sus posiciones aproximadas.</li>
+<li>Acceso directo a la CP Shop completa sin necesidad de superar las Pruebas (el grupo paga los PT pero puede ver todo el catálogo).</li>
+<li><strong>Solo con calificación Mítico:</strong> El Administrador puede revelar la existencia del objeto de rango Oro que dejó escondido en el tercer Tutorial como "recompensa para quien llegue allí" — sin decir dónde está, solo que existe.</li>
+</ul>
+</div>
+
+<div class="alerta" style="margin-top:.8rem">
+<strong>Nota canónica:</strong> Si el grupo tiene más de 30.000 PT al final del Tutorial, el Administrador solicita una audiencia sin coste — el Sistema detecta una anomalía y el Administrador está obligado a investigarla. En ese caso la audiencia ocurre independientemente de si el grupo la pagó o no.
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tienda del Tutorial. Próxima tienda: Olimpo I (Pisos 1-12). Los precios están calibrados para un grupo con PT normales (800-4.000 PT). Grupos con PT extraordinarios verán el catálogo ampliarse automáticamente.</p>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

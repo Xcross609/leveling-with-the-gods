@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 84 al 80</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 84 → 80 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Asgard · Veda · Elfos · Dragones</span>
+    <span class="badge">NPCs canónicos del sourcebook</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo reúne a Loki de Asgard, Indra de Veda, y tres nombres ya conocidos por cualquier grupo que haya cruzado el bloque de los Pisos 33–40: Vaelindra, Archivista de los Tres Bosques; la Reina de los Elfos Oscuros, cuyo nombre verdadero no figura en ningún registro del Buró por decisión propia; y Arathos, guardián de la Biblioteca-Laberinto de los Dragones. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 84 — LOKI -->
+  <div class="rank-row" id="row84" onclick="toggleSheet('sheet84','row84')">
+    <div class="rn">84<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Loki</div>
+      <div class="row-title">«El Príncipe que Nadie Invita» · Hijo adoptivo de Odín</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Ilusión / Metamorfosis</span>
+        <span class="rtag rtag-tipo">Familia Real · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.300</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet84" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #84 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Loki</h2>
+    <div class="char-epithet">«El Príncipe que Nadie Invita» · Hijo adoptivo de Odín</div>
+    <div class="char-quote">"Thor gana las guerras que se ven. Yo gano las que nadie sabe que empezaron."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Familia Real (adoptivo)</span><span class="ctag">Origen Jötunn</span>
+      <span class="ctag">PA: Ilusión / Metamorfosis</span><span class="ctag">Reputación bajo vigilancia</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Loki es, técnicamente, de la familia real de Asgard — hermano adoptivo de Thor, hijo de Odín en todo salvo en sangre. Nacido Jötunn, criado como Aesir, nunca ha dejado de ser tratado como ambas cosas y ninguna al mismo tiempo, algo que él mismo explota mejor que cualquiera que intente definirlo.</p>
+      <p>No combate como Thor ni gobierna como Odín. Su guerra se libra en susurros, favores cobrados con años de retraso, e ilusiones tan perfectas que la víctima nunca llega a saber que lo fueron. El Buró tiene constancia de al menos media docena de conflictos internos de Asgard resueltos —o provocados— por su mano, sin que ninguno pueda probarse formalmente.</p>
+      <p class="hl">Su puesto se mantiene deliberadamente bajo por decisión de Odín: reconocerlo oficialmente como un Alto Ranker de primer nivel significaría legitimar métodos que Asgard prefiere no admitir que usa. Loki no protesta. Un rango bajo es, para él, la mejor de las coberturas.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 1.300</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +14</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🎭 Rostro Prestado</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Se transforma en cualquier criatura o persona que haya visto de cerca, incluyendo su voz y PA superficial. La ilusión resiste inspección casual; requiere prueba de INT CD 28 para detectarla activamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Espejismo del Salón</div>
+      <div class="ab-meta">Radio 18 m · PA: 40</div>
+      <div class="ab-desc">Crea hasta 6 duplicados ilusorios de sí mismo indistinguibles a distancia (SAL INT CD 27 para identificar al real al tacto o con daño directo).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Golpe del Impostor</div>
+      <div class="ab-meta">PA: 20 · requiere sorpresa</div>
+      <div class="ab-desc">Si ataca desde una ilusión no detectada: <b>7d10 daño de su arma + 4d10 psíquico</b>, con ventaja automática.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗝️ Deuda Guardada</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mantiene favores pendientes con NPCs de casi cualquier gremio mayor. Una vez por sesión de juego (a discreción del DJ), puede "cobrar" uno de esos favores para obtener información, un pequeño objeto o acceso a un lugar restringido.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Capa de Mil Rostros (Legendario)</b> — potencia Rostro Prestado, elimina el rastro de PA residual de la transformación</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Daga Jötunn (Raro)</b> — inflige daño de frío adicional; se enfría al tacto solo para quien la empuña con intención hostil</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 84:</b> Poder real de manipulación e influencia muy por encima de lo que su rango sugiere. Odín mantiene su clasificación baja a propósito — reconocerlo más alto sería reconocer cuánto de Asgard funciona gracias a él.</div>
+  </div>
+  </div>
+
+  <!-- 83 — INDRA -->
+  <div class="rank-row" id="row83" onclick="toggleSheet('sheet83','row83')">
+    <div class="rn">83<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Indra</div>
+      <div class="row-title">«El Señor de las Tormentas» · General de Veda, bajo Vishnu</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Rayo / Tormenta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 720</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet83" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #83 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Indra</h2>
+    <div class="char-epithet">«El Señor de las Tormentas» · General de Veda</div>
+    <div class="char-quote">"Vishnu ve el todo. Yo solo necesito ver la tormenta que se acerca a nuestras fronteras."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">General bajo Vishnu</span><span class="ctag">PA: Rayo / Tormenta</span>
+      <span class="ctag">Portador del Vajra</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Indra comanda las fuerzas de frontera de Veda bajo la autoridad de Vishnu, el fundador del gremio y Alto Ranker número uno de toda la Torre. Empuña el Vajra, el rayo forjado que da nombre a uno de los objetos más buscados que ha salido alguna vez de Veda — el mismo cuya réplica circula ocasionalmente en tiendas de pisos altos, siempre a un precio que refleja lo poco dispuesto que está Veda a dejarlo ir con facilidad.</p>
+      <p>A diferencia de otros generales de otros gremios, Indra no busca protagonismo. Su rol es defensivo por elección propia: mantiene estables las fronteras de Veda, resuelve incursiones antes de que lleguen a oídos de Vishnu, y evita cualquier conflicto que pudiera desestabilizar la paz que su fundador ha cultivado durante siglos.</p>
+      <p class="hl">El Buró reconoce abiertamente que su puesto podría ser mucho más alto si Indra buscara reconocimiento activo. No lo hace. Para él, la tormenta que nadie ve llegar es la que mejor ha hecho su trabajo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.500</span><span><b>PA</b> 720</span>
+      <span><b>Mov.</b> 15 m / vuelo 24 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚡ Vajra, el Rayo Forjado</div>
+      <div class="ab-meta">PA: 30 · arma vinculada</div>
+      <div class="ab-desc"><b>8d10+FUE eléctrico</b>. Regresa a su mano tras ser lanzado. Contra criaturas voladoras o de origen elemental, el daño aumenta a <b>10d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌩️ Muro de Tormenta</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Crea un muro de tormenta de hasta 30 m de largo y 9 m de alto que bloquea vuelo y visión. Quien lo atraviese recibe <b>6d10 eléctrico</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Guardián de Frontera</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras defienda territorio de Veda, gana +4 a golpear y +4 CA. Detecta cualquier incursión hostil en un radio de 5 km alrededor de una frontera de Veda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☁️ Monta las Nubes</div>
+      <div class="ab-meta">PA: 15</div>
+      <div class="ab-desc">Vuelo a 24 m sobre una nube de tormenta; deja una estela eléctrica que inflige <b>3d10 eléctrico</b> a quien la atraviese.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vajra Original (Legendario)</b> — el arma de la que derivan todas las réplicas que circulan por la Torre; no puede ser robada mientras Indra viva</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Tormenta (Raro)</b> — insignia de general de Veda; otorga resistencia a daño eléctrico</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 83:</b> Poder militar y mítico muy por encima de su rango oficial. No asciende porque nunca ha pedido subir — su lealtad a Vishnu y su preferencia por el anonimato defensivo pesan más para él que cualquier puesto en esta tabla.</div>
+  </div>
+  </div>
+
+  <!-- 82 — VAELINDRA -->
+  <div class="rank-row" id="row82" onclick="toggleSheet('sheet82','row82')">
+    <div class="rn">82<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Vaelindra</div>
+      <div class="row-title">«La Archivista del Cruce» · Guardiana de los Tres Bosques</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos (Pisos 33–36)</span>
+        <span class="rtag rtag-pa">PA: Memoria / Naturaleza</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 560</span>
+      <span class="row-pg">PG 1.250</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet82" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #82 · ALTO RANKER · ELFOS</span>
+    <h2 class="char-name">Vaelindra</h2>
+    <div class="char-epithet">«La Archivista del Cruce» · Guardiana de los Tres Bosques</div>
+    <div class="char-quote">"¿Qué os enseñó Murim que ninguna Habilidad puede enseñaros? No hay respuesta correcta. Solo respuesta honesta."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos</span><span class="ctag">Archivista de los Tres Bosques</span><span class="ctag">Guardiana del Piso 33</span>
+      <span class="ctag">PA: Memoria / Naturaleza</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Todo grupo que cruza del bloque de Murim hacia el territorio élfico se encuentra primero con ella: sentada en una raíz del diámetro de un carro, en el primer cruce del sendero principal del Piso 33, con la paciencia de quien sabía exactamente cuándo iban a llegar. Vaelindra no es sovereign de ninguno de los tres bosques —el del Amanecer, el de Genosha en el umbral, o la Noche Sin Fin— sino su archivista compartida, la única figura élfica con acceso reconocido a los tres.</p>
+      <p>Su Prueba no exige combate ni destreza: exige honestidad. Una sola pregunta, formulada con calma, cuya respuesta el Kit registra y guarda hasta el Piso 100. Los Elfos confían en su juicio precisamente porque nunca ha buscado nada para sí misma —ni territorio, ni título, ni ejército— más allá de la memoria que custodia.</p>
+      <p class="hl">Su puesto en el ranking refleja esa elección: influencia real sobre el acceso a todo el bloque élfico, pero ningún interés en el poder político que ese acceso podría darle si quisiera ejercerlo con otra intención.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 23</span><span><b>PG</b> 1.250</span><span><b>PA</b> 560</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +12</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📖 Memoria Guardada</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Recuerda con precisión perfecta cualquier evento que haya presenciado, incluyendo respuestas dadas por Rankers en su Prueba años atrás. Ventaja permanente en pruebas de INT relacionadas con historia de los Tres Bosques.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌿 Susurro de la Raíz</div>
+      <div class="ab-meta">PA: 25 · radio 30 m</div>
+      <div class="ab-desc">Consulta a las raíces del bosque bajo sus pies para detectar cualquier movimiento hostil en el área, incluso invisible o subterráneo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🍃 Barrera de Espinas Vivas</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Radio 12 m. <b>5d10 perforante</b> a quien intente cruzar sin su permiso. SAL FUE CD 24 para atravesar de todos modos con la mitad del movimiento.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Juicio del Cruce</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede negar el paso a cualquier individuo hacia los tres bosques élficos, decisión que ningún Elfo cuestiona abiertamente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Báculo del Archivo Vivo (Raro)</b> — almacena fragmentos de memoria vegetal; puede reproducir un evento pasado presenciado por un árbol cercano</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 33).</b> Su puesto refleja autoridad de acceso, no ambición de poder. No sube más alto porque jamás lo ha pedido — su lealtad es a la memoria de los Tres Bosques, no a esta tabla.</div>
+  </div>
+  </div>
+
+  <!-- 81 — LA REINA DE LOS ELFOS OSCUROS -->
+  <div class="rank-row" id="row81" onclick="toggleSheet('sheet81','row81')">
+    <div class="rn">81<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">La Reina de los Elfos Oscuros</div>
+      <div class="row-title">«La Reina de las Sombras» · Nombre no registrado por decisión propia</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos Oscuros (Piso 36 — Noche Sin Fin)</span>
+        <span class="rtag rtag-pa">PA: Bioluminiscencia / Raíz</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.550</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet81" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #81 · ALTO RANKER · ELFOS OSCUROS</span>
+    <h2 class="char-name">La Reina de los Elfos Oscuros</h2>
+    <div class="char-epithet">«La Reina de las Sombras» · Piso 36, Noche Sin Fin</div>
+    <div class="char-quote">"Las raíces de este árbol llegan a un lugar que no debería existir bajo este piso. Llevamos generaciones sin entender eso."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos Oscuros</span><span class="ctag">Reside en el árbol más antiguo del Piso 36</span>
+      <span class="ctag">PA: Bioluminiscencia / Raíz</span><span class="ctag">Nombre no público</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>El Buró no tiene su nombre real registrado — y no por negligencia. En el lenguaje de los Elfos Oscuros, el nombre propio es algo privado que se comparte solo en confianza absoluta, y la Reina jamás lo ha entregado a ninguna institución de la Torre. Para todo registro oficial, incluido este, es simplemente «la Reina».</p>
+      <p>Reside en el núcleo del árbol más antiguo del bosque de la Noche Sin Fin — el mismo cuyas raíces descienden más profundo de lo que el piso debería permitir físicamente. Ha pasado generaciones intentando entender por qué, sin éxito, y ha llegado a aceptar que la respuesta podría no estar destinada a ella. Solo recibe audiencia a quienes llegan guiados por un Elfo Oscuro de confianza, o a quienes demuestran ser capaces de cruzar su bosque sin luz artificial.</p>
+      <p class="hl">Su puesto en el ranking es, en parte, un reflejo de su propia opacidad: el Buró solo puede evaluar lo que puede observar, y la Reina se ha asegurado, durante siglos, de que eso sea muy poco.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.550</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌑 Manto de Oscuridad Absoluta</div>
+      <div class="ab-meta">PA: 30 · radio 24 m</div>
+      <div class="ab-desc">Extingue toda luz no mágica en el área. Quien no tenga visión en la oscuridad sufre desventaja en ataques y percepción mientras dure.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✨ Bioluminiscencia Dirigida</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Su propio brillo tenue puede intensificarse como arma: <b>6d10 radiante</b> en línea de 18 m contra quien la mire directamente sin protección.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌳 Voz de las Raíces</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede comunicarse y percibir a través de cualquier raíz del árbol más antiguo, sin importar la profundidad. Nunca es sorprendida dentro de su propio bosque.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐺 Guardia Silenciosa</div>
+      <div class="ab-meta">PA: 40 · 1/combate</div>
+      <div class="ab-desc">Invoca hasta 3 Elfos Oscuros guardianes (CA 20, PG 90, ataque +12, 3d10+6 cortante) desde la oscuridad circundante.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Raíz Viva (innata)</b> — no puede ser retirada por nadie salvo por la propia Reina; la conecta directamente con el árbol más antiguo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Piso 36).</b> Su puesto bajo no refleja debilidad, sino secretismo deliberado durante generaciones. El Buró la clasifica con la información mínima que ha logrado reunir — que es, deliberadamente, muy poca.</div>
+  </div>
+  </div>
+
+  <!-- 80 — ARATHOS -->
+  <div class="rank-row" id="row80" onclick="toggleSheet('sheet80','row80')">
+    <div class="rn">80<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Arathos</div>
+      <div class="row-title">«El Guardián del Nivel II» · Bibliotecario del Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Dragones (Pisos 38–40)</span>
+        <span class="rtag rtag-pa">PA: Conocimiento / Aliento Dracónico</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 680</span>
+      <span class="row-pg">PG 1.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet80" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #80 · ALTO RANKER · DRAGONES</span>
+    <h2 class="char-name">Arathos</h2>
+    <div class="char-epithet">«El Guardián del Nivel II» · Bibliotecario del Consejo de Dragones</div>
+    <div class="char-quote">"El conocimiento no se organiza por nombre, ni por fecha, ni por tema. Se organiza por lo que dejó atrás de sí mismo."</div>
+    <div class="char-tags">
+      <span class="ctag">Dragones</span><span class="ctag">Bibliotecario del Nivel II</span><span class="ctag">PA: Conocimiento / Aliento Dracónico</span>
+      <span class="ctag">Guardián de la Biblioteca-Laberinto</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Arathos custodia el Nivel II de la Biblioteca-Laberinto de los Dragones, la sección que ningún visitante público puede alcanzar sin guía. Su sistema de clasificación —organizado por el patrón de PA residual de cada volumen, no por nombre ni fecha ni tema— no tiene equivalente en ningún otro archivo de la Torre, y solo tiene sentido para quien, como él, puede percibir directamente esos patrones como colores.</p>
+      <p>Fue Arathos quien guio a los primeros grupos que llegaron buscando el texto de 800 años escrito por el Dragón Kaelos, y quien decide, en última instancia, qué conocimiento del Consejo se comparte y con quién. No es el Dragón más poderoso del Consejo en combate directo —esa distinción pertenece a otros, incluido el anciano del Piso 40— pero es, sin comparación, el que más sabe.</p>
+      <p class="hl">Su puesto refleja exactamente eso: un poder de combate respetable pero no excepcional, sostenido por un valor casi inconmensurable como guardián del conocimiento que el Consejo de Dragones ha decidido no dejar en manos de nadie más.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.600</span><span><b>PA</b> 680</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m</span><span><b>Bonus golpear</b> +14</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">24</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📚 Lectura de PA Residual</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Percibe el patrón de PA de cualquier objeto o texto como un color específico, permitiéndole identificar origen, edad aproximada y conexión con otros objetos de PA similar —incluido el material no catalogado que aparece en varios pisos de la Torre.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Aliento del Archivo</div>
+      <div class="ab-meta">Cono 18 m · PA: 35</div>
+      <div class="ab-desc"><b>7d10 fuego</b>. SAL DES CD 25 para mitad. No afecta a los textos ni estanterías de la Biblioteca —su aliento ha sido entrenado durante siglos para reconocerlos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Forma Dracónica Menor</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Se transforma en un dragón de tamaño Grande durante hasta 10 minutos. +8 FUE, +6 CON, garras 3d10+FUE cortante.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗺️ Guía del Laberinto</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca se pierde ni es engañado dentro de la Biblioteca-Laberinto. Puede guiar hasta a 6 personas directamente a cualquier sección que conozca, ignorando cualquier trampa o desvío del lugar.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lente de PA Residual (Raro)</b> — permite a un no-Dragón percibir temporalmente los patrones de PA que Arathos ve de forma natural</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sello del Nivel II (Único)</b> — autoriza el acceso a la sección restringida de la Biblioteca; solo Arathos puede concederlo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (Pisos 38–39).</b> Su puesto refleja valor como guardián del conocimiento del Consejo, no supremacía en combate. Por encima de él, en pisos posteriores de este registro, aparecerán Dragones de mayor poder militar directo —incluido el anciano del Piso 40.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 84 al 80 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Tres entradas de este tramo son personajes ya presentes en la narración de mesa del bloque de los Pisos 33–40.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

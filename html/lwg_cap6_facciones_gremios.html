@@ -1,0 +1,371 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7F77DD;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#7F77DD;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#3C3489;border-bottom:1px solid #AFA9EC;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.4rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.ch-num,.orn{color:#AFA9EC}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#7F77DD}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#AFA9EC}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+
+/* tags */
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* Jerarquía de gremios */
+.tier-section{margin:1rem 0}
+.tier-label{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem}
+.tier-label::after{content:'';flex:1;height:.5px;background:var(--color-border-tertiary)}
+
+/* guild card */
+.guild-card{border-radius:var(--border-radius-lg);margin:.6rem 0;overflow:hidden;border:.5px solid var(--color-border-secondary)}
+.guild-card.locked{border-color:#7F77DD;border-width:1.5px}
+.guild-header{display:flex;align-items:center;gap:.9rem;padding:.75rem 1rem;background:var(--color-background-secondary)}
+.guild-icon{font-size:22px;flex-shrink:0}
+.guild-title-block{flex:1}
+.guild-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:.15rem}
+.guild-subtitle{font-size:12.5px;font-style:italic;color:var(--color-text-secondary)}
+.guild-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.25rem}
+.guild-body{padding:.75rem 1rem;font-size:13.5px;line-height:1.65}
+.guild-body p{margin-bottom:.5rem;color:var(--color-text-secondary)}
+.guild-body p:last-child{margin-bottom:0}
+.guild-body strong{color:var(--color-text-primary)}
+.locked-badge{background:#EEEDFE;color:#3C3489;font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.locked-badge{background:#26215C;color:#CECBF6}}
+
+/* stat mini grid */
+.guild-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin:.5rem 0}
+.gs-item{background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:.35rem .6rem;font-size:12px}
+.gs-label{color:var(--color-text-tertiary);font-size:10.5px;font-family:'Cinzel',serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.1rem}
+.gs-val{color:var(--color-text-primary);font-weight:500}
+
+/* tabla */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#EEEDFE;color:#3C3489;padding:5px 8px;text-align:left;border-bottom:1px solid #AFA9EC}
+@media(prefers-color-scheme:dark){.tbl th{background:#26215C;color:#CECBF6;border-bottom-color:#534AB7}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+
+/* creation template */
+.template-box{border:.5px solid #1D9E75;border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.template-box .rb-title{color:#0F6E56}
+@media(prefers-color-scheme:dark){.template-box{border-color:#04342C}.template-box .rb-title{color:#9FE1CB}}
+.template-box p,.template-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.template-box ul{padding-left:1.1rem}
+.template-box p:last-child{margin-bottom:0}
+
+/* relations matrix */
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:7px;margin:.8rem 0}
+.rel-card{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.6rem .8rem;background:var(--color-background-primary)}
+.rel-name{font-family:'Cinzel',serif;font-size:11px;font-weight:700;margin-bottom:.3rem}
+.rel-row{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);padding:.1rem 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.rel-row:last-child{border-bottom:none}
+.rel-status{font-size:11px;font-weight:500}
+.s-ally{color:#0F6E56}.s-tense{color:#854F0B}.s-enemy{color:#993C1D}.s-neutral{color:var(--color-text-tertiary)}
+
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+.divider{border:none;border-top:.5px solid var(--color-border-tertiary);margin:2rem 0 0}
+</style>
+
+<div class="root">
+<p class="eyebrow">Manual del Jugador · Libro I</p>
+<p class="ch-num">Capítulo VI</p>
+<div class="ch-title">Facciones y Gremios</div>
+<p class="ch-sub">La política de la Torre, los Grandes Gremios y las normas para crear los tuyos</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"Los Gremios no son simples organizaciones. Son reinos. Tienen fronteras, tienen ejércitos, tienen deudas de sangre. Entrar en uno sin entender eso es el error más rápido que puede cometer un Jugador."<br><br>— Kim YuWon</p>
+
+<!-- ══════ I. QUÉ ES UN GREMIO ══════ -->
+<div class="h1">I. Qué es un Gremio</div>
+<div class="prose">
+<p>Los Gremios son las organizaciones políticas fundamentales de la Torre. No son clubs ni asociaciones: son facciones de poder real que controlan pisos enteros, cobran tributo a los Jugadores que ascienden por sus territorios, reclutan entre los más prometedores del Tutorial, y libran guerras frías —y a veces calientes— por la influencia sobre los Administradores. Los Gremios establecen reinos como Asgard u Olimpo y cobran impuestos en forma de tasas de protección.</p>
+<p>Un personaje jugador puede pertenecer a un Gremio, trabajar para él sin ser miembro, enfrentarse a él, o intentar fundar el suyo propio. Las tres opciones tienen consecuencias mecánicas y narrativas que el DM debe tener en cuenta desde el momento en que los personajes superan el Piso 10.</p>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica de Gremio en mesa</p>
+<p><strong>Afiliación:</strong> Un Jugador puede unirse a un Gremio a partir del nivel 11 (Tramo Ascendente). La afiliación otorga acceso a los recursos del Gremio (objetos, entrenamiento, información) pero también obliga a cumplir sus misiones y respetar sus alianzas.</p>
+<p><strong>Rango dentro del Gremio:</strong> Recluta → Miembro → Oficial → Élite → Comandante → Alto Mando. Cada rango otorga más recursos y más responsabilidades. Subir de rango requiere superar una prueba interna o un servicio destacado.</p>
+<p><strong>Reputación:</strong> El DM lleva un marcador de Reputación con cada Gremio relevante (de −5 a +5). La Reputación afecta a precios, acceso a pisos controlados, y la disposición de los PNJs del Gremio.</p>
+<p><strong>Consecuencias de abandono:</strong> Abandonar un Gremio sin permiso reduce la Reputación con ese Gremio a −3 de forma automática, y puede atraer represalias activas si el personaje conocía secretos internos.</p>
+</div>
+
+<!-- ══════ II. JERARQUÍA ══════ -->
+<div class="h1">II. La Jerarquía de los Gremios</div>
+<div class="prose">
+<p>Los Gremios de la Torre se dividen en tres categorías según su tamaño, influencia y número de Alto Rankers en sus filas. Esta jerarquía no es oficial —los Administradores no la reconocen formalmente— pero es la realidad política de facto que gobierna la vida en los pisos altos.</p>
+</div>
+
+<div class="tier-section">
+<div class="tier-label">Gremios Supremos — varios Alto Rankers, dominan múltiples pisos</div>
+<div class="guild-stats" style="margin-bottom:.4rem">
+<div class="gs-item"><div class="gs-label">Tamaño</div><div class="gs-val">10.000+ miembros</div></div>
+<div class="gs-item"><div class="gs-label">Alto Rankers</div><div class="gs-val">3 o más</div></div>
+<div class="gs-item"><div class="gs-label">Pisos controlados</div><div class="gs-val">5 o más</div></div>
+<div class="gs-item"><div class="gs-label">Ejemplos canónicos</div><div class="gs-val">Olimpo · Asgard · Reino Celestial</div></div>
+</div>
+
+<div class="tier-label">Grandes Gremios — un Alto Ranker, dominan uno o dos pisos</div>
+<div class="guild-stats" style="margin-bottom:.4rem">
+<div class="gs-item"><div class="gs-label">Tamaño</div><div class="gs-val">1.000–10.000</div></div>
+<div class="gs-item"><div class="gs-label">Alto Rankers</div><div class="gs-val">1</div></div>
+<div class="gs-item"><div class="gs-label">Pisos controlados</div><div class="gs-val">1–2</div></div>
+<div class="gs-item"><div class="gs-label">Ejemplos canónicos</div><div class="gs-val">Nibelung · Mesa Redonda · Zodíaco</div></div>
+</div>
+
+<div class="tier-label">Gremios Menores — un Ranker al mando, pisos bajos y medios</div>
+<div class="guild-stats" style="margin-bottom:.4rem">
+<div class="gs-item"><div class="gs-label">Tamaño</div><div class="gs-val">300–1.000</div></div>
+<div class="gs-item"><div class="gs-label">Alto Rankers</div><div class="gs-val">0</div></div>
+<div class="gs-item"><div class="gs-label">Pisos controlados</div><div class="gs-val">0 (influencia en zona)</div></div>
+<div class="gs-item"><div class="gs-label">Ejemplos canónicos</div><div class="gs-val">Lobo Carmesí · Nova · Doce Arcos</div></div>
+</div>
+</div>
+
+<!-- ══════ III. EL OLIMPO ══════ -->
+<div class="h1">III. El Olimpo — El Gremio Inamovible</div>
+
+<div class="guild-card locked">
+<div class="guild-header">
+<div class="guild-icon">⚡</div>
+<div class="guild-title-block">
+<div class="guild-name">Olimpo</div>
+<div class="guild-subtitle">"El resultado justifica el medio. Siempre."</div>
+<div class="guild-tags">
+<span class="tag tp">Gremio Supremo</span>
+<span class="tag tc">Canónico · Inamovible</span>
+<span class="tag td">Griego · Mitología</span>
+<div class="locked-badge">⚓ Presente en toda Torre</div>
+</div>
+</div>
+</div>
+<div class="guild-body">
+<p>El Olimpo es uno de los gremios más grandes de la Torre. Gobiernan como seres divinos sobre múltiples pisos y junto a Asgard se sitúa entre los más grandes. Es el antagonista inicial de Kim YuWon. El Olimpo es un lugar donde el resultado o el fin es más importante que la causa o la justicia. Lo que se hace para llegar allí se hace sin consideración por las consecuencias.</p>
+<p>Zeus, el Rey del Olimpo, es el vencedor de la Gigantomaquia y el Soberano de los Cielos. Aunque fue un tirano, construyó un gremio colosal que creció muy rápido en comparación con Asgard. Sus tres pilares son Zeus, Poseidón y Hades —los Tres Grandes— cada uno un Alto Ranker por derecho propio.</p>
+<p><strong>Pisos controlados:</strong> Múltiples pisos en el Tramo Ranker. Sus territorios incluyen réplicas del Monte Olimpo, el Submundo de Hades y los dominios del mar de Poseidón, distribuidos en distintos pisos.</p>
+<p><strong>Postura política:</strong> El Olimpo estaba bajo vigilancia especial de los Administradores tras la interferencia de Hypnos en una prueba del Piso 11 y otros excesos de poder en pisos inferiores. Son pragmáticos, expansionistas, y dispuestos a sacrificar aliados cuando conviene.</p>
+</div>
+</div>
+
+<div class="guild-stats">
+<div class="gs-item"><div class="gs-label">Líder</div><div class="gs-val">Zeus (rango 9) / Hades tras la caída</div></div>
+<div class="gs-item"><div class="gs-label">Alto Rankers</div><div class="gs-val">Zeus · Poseidón · Hades + varios</div></div>
+<div class="gs-item"><div class="gs-label">Atributo dominante</div><div class="gs-val">Rayo · Agua · Muerte</div></div>
+<div class="gs-item"><div class="gs-label">Relación con PJs</div><div class="gs-val">Antagonista inicial</div></div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Olimpo en mesa — Norma inamovible</p>
+<p>El Olimpo es el único Gremio que debe existir en toda Torre, independientemente de los gremios que el DM haya creado o sustituido. Su presencia es parte del esqueleto canónico del sistema (ver Capítulo I, Elementos Canónicos Inamovibles).</p>
+<p>El DM puede ajustar libremente su estado interno: el Olimpo puede estar en auge o en declive, unificado o fracturado entre Zeus y Hades, en guerra abierta con Asgard o en tregua tensa. Lo que no puede eliminarse es su existencia como facción reconocible con ese nombre y con su mitología griega como base.</p>
+<p>En términos de juego, los personajes que entren en conflicto con el Olimpo en los pisos bajos deben hacerlo con cautela: incluso sus agentes de rango medio son Rankers con poder muy superior al de un grupo de nivel Tutorial.</p>
+</div>
+
+<!-- ══════ IV. GREMIOS CANÓNICOS (SUSTITUIBLES) ══════ -->
+<div class="h1">IV. Gremios Canónicos Sustituibles</div>
+<div class="prose">
+<p>Los siguientes Gremios aparecen en la novela y forman el mapa político de la Torre canónica. El DM puede usarlos tal como están, modificarlos, o sustituirlos por creaciones propias siguiendo la estructura del Capítulo VII de este mismo capítulo. La única regla es que el número total de Gremios Supremos en una Torre no debería bajar de dos ni superar cinco: la tensión política entre ellos es el motor narrativo de los pisos altos.</p>
+</div>
+
+<!-- ASGARD -->
+<div class="guild-card">
+<div class="guild-header">
+<div class="guild-icon">🌩️</div>
+<div class="guild-title-block">
+<div class="guild-name">Asgard</div>
+<div class="guild-subtitle">"El gremio más antiguo. El más grande. El que más ha perdido."</div>
+<div class="guild-tags"><span class="tag tp">Gremio Supremo</span><span class="tag td">Nórdico · Mitología</span><span class="tag ta">Sustituible</span></div>
+</div>
+</div>
+<div class="guild-body">
+<p>El gremio más antiguo de la Torre, con historia que precede a casi todas las otras facciones. Odin lo fundó y sigue siendo su figura central aunque raramente actúa de forma directa. Junto a Olimpo y Murim, Asgard es uno de los reinos y gremios que dominan la Torre. Fueron los Asgardians quienes resistieron la primera oleada de los Dioses Exteriores con la ayuda de Hercules y Son OhGong.</p>
+<p><strong>Pisos controlados:</strong> Cinco pisos continuos (60–65 en la Torre canónica) que forman el reino de Asgard. <strong>Líder:</strong> Odin (Alto Ranker, rango en los primeros 10). <strong>Atributos dominantes:</strong> Rayo · Viento · Oscuridad. <strong>Relación con PJs:</strong> Potencialmente aliado si el grupo demuestra valía en combate. Neutrales por defecto.</p>
+</div>
+</div>
+
+<!-- REINO CELESTIAL -->
+<div class="guild-card">
+<div class="guild-header">
+<div class="guild-icon">☁️</div>
+<div class="guild-title-block">
+<div class="guild-name">Reino Celestial</div>
+<div class="guild-subtitle">"El Cielo tiene sus propias leyes. Y las hace cumplir."</div>
+<div class="guild-tags"><span class="tag tp">Gremio Supremo</span><span class="tag td">Mitología china · Budista</span><span class="tag ta">Sustituible</span></div>
+</div>
+</div>
+<div class="guild-body">
+<p>El gremio del Piso 50. El Reino Celestial no es simplemente una facción política: es una estructura burocrática divina con sus propias cortes, jerarquías y leyes que coexisten con —y a veces desafían— las Leyes de la Torre. Los Tres Tesoros son sus figuras más visibles. Son OhGong tiene una relación de tensión permanente con esta facción.</p>
+<p><strong>Pisos controlados:</strong> Piso 50 como sede central + varios pisos auxiliares. <strong>Líderes:</strong> Los Tres Tesoros (Alto Rankers colectivos). <strong>Atributos dominantes:</strong> Luz · Viento · Tierra. <strong>Relación con PJs:</strong> Formalmente neutros, en la práctica exigentes. Requieren demostración de respeto protocolario antes de cualquier negociación.</p>
+</div>
+</div>
+
+<!-- MURIM -->
+<div class="guild-card">
+<div class="guild-header">
+<div class="guild-icon">🥋</div>
+<div class="guild-title-block">
+<div class="guild-name">Murim / Alianza Marcial</div>
+<div class="guild-subtitle">"La espada es el camino. El camino no tiene fin."</div>
+<div class="guild-tags"><span class="tag tg">Gran Gremio</span><span class="tag td">Artes marciales · Wuxia</span><span class="tag ta">Sustituible</span></div>
+</div>
+</div>
+<div class="guild-body">
+<p>Murim fue uno de los primeros refuerzos en llegar a Asgard durante la Guerra Exterior. Está dividido en escuelas de artes marciales que compiten entre sí pero se unen ante amenazas externas. Su sede de referencia es el Piso 10 (el Reino Marcial). Los personajes que quieran aprender técnicas de Artista Marcial tienen una fuerte razón narrativa para buscar a Murim.</p>
+<p><strong>Pisos de influencia:</strong> Pisos 10–30 principalmente. <strong>Atributos dominantes:</strong> Viento · Tierra · Fuego. <strong>Relación con PJs:</strong> Favorables a Jugadores que demuestren habilidad marcial. La mejor forma de ganar su respeto es ganar un torneo de su estilo.</p>
+</div>
+</div>
+
+<!-- MESA REDONDA -->
+<div class="guild-card">
+<div class="guild-header">
+<div class="guild-icon">⚔️</div>
+<div class="guild-title-block">
+<div class="guild-name">Mesa Redonda</div>
+<div class="guild-subtitle">"Ningún caballero está por encima de otro. Eso es lo que nos hace invencibles."</div>
+<div class="guild-tags"><span class="tag tg">Gran Gremio</span><span class="tag td">Artúrico · Medieval</span><span class="tag ta">Sustituible</span></div>
+</div>
+</div>
+<div class="guild-body">
+<p>El gremio de los Caballeros de la Mesa Redonda. Liderado por Arturo y formado por los mejores espadachines del Tramo Ascendente. No buscan controlar pisos: buscan ser los mejores combatientes individuales de la Torre. Su filosofía igualitaria —ningún caballero está por encima de otro— los hace extrañamente democráticos en un entorno de jerarquías rígidas.</p>
+<p><strong>Pisos de influencia:</strong> Camelot (piso flotante, no fijo en un número). <strong>Atributos dominantes:</strong> Luz · Rayo. <strong>Relación con PJs:</strong> Muy favorables a Luchadores y Cazadores de clase alta. Desconfían de los Invocadores. Para unirse, un combate singular contra un Caballero es el rito de entrada estándar.</p>
+</div>
+</div>
+
+<!-- NIBELUNG -->
+<div class="guild-card">
+<div class="guild-header">
+<div class="guild-icon">🐉</div>
+<div class="guild-title-block">
+<div class="guild-name">Nibelung</div>
+<div class="guild-subtitle">"El oro de los Nibelungos no es riqueza. Es poder acumulado durante siglos."</div>
+<div class="guild-tags"><span class="tag tg">Gran Gremio</span><span class="tag td">Germánico · Mítico</span><span class="tag ta">Sustituible</span></div>
+</div>
+</div>
+<div class="guild-body">
+<p>El gremio de los enanos y guerreros del norte que custodian el tesoro legendario de los Nibelungos. Son los mejores proveedores de artefactos y armas de rango Épico de toda la Torre. Su relación con los Dracónidos es tensa —compiten por los mismos materiales de forja— pero su relación con los Enanos es casi simbiótica.</p>
+<p><strong>Pisos de influencia:</strong> Pisos subterráneos del Tramo Ascendente. <strong>Atributos dominantes:</strong> Tierra · Fuego. <strong>Relación con PJs:</strong> Comerciales ante todo. Un grupo con dinero o con materiales raros siempre es bienvenido. Un grupo que les haya robado, nunca.</p>
+</div>
+</div>
+
+<!-- ══════ V. MAPA DE RELACIONES ══════ -->
+<div class="h1">V. Mapa de Relaciones entre Gremios</div>
+<div class="prose"><p>Las relaciones entre Gremios no son estáticas. El DM puede modificarlas según los eventos de su campaña. La tabla siguiente refleja el estado de las relaciones en la Torre canónica al inicio de la novela, antes de los eventos protagonizados por Kim YuWon.</p></div>
+
+<div class="rel-grid">
+<div class="rel-card">
+<div class="rel-name">⚡ Olimpo</div>
+<div class="rel-row"><span>Asgard</span><span class="rel-status s-tense">Tensión activa</span></div>
+<div class="rel-row"><span>Reino Celestial</span><span class="rel-status s-neutral">Neutral</span></div>
+<div class="rel-row"><span>Mesa Redonda</span><span class="rel-status s-tense">Tensión (deuda)</span></div>
+<div class="rel-row"><span>Nibelung</span><span class="rel-status s-neutral">Neutral / comercial</span></div>
+<div class="rel-row"><span>Murim</span><span class="rel-status s-neutral">Neutral</span></div>
+</div>
+<div class="rel-card">
+<div class="rel-name">🌩️ Asgard</div>
+<div class="rel-row"><span>Olimpo</span><span class="rel-status s-tense">Tensión activa</span></div>
+<div class="rel-row"><span>Reino Celestial</span><span class="rel-status s-tense">Rivalidad histórica</span></div>
+<div class="rel-row"><span>Mesa Redonda</span><span class="rel-status s-ally">Alianza táctica</span></div>
+<div class="rel-row"><span>Nibelung</span><span class="rel-status s-ally">Aliado proveedor</span></div>
+<div class="rel-row"><span>Murim</span><span class="rel-status s-ally">Respeto mutuo</span></div>
+</div>
+<div class="rel-card">
+<div class="rel-name">☁️ Reino Celestial</div>
+<div class="rel-row"><span>Olimpo</span><span class="rel-status s-neutral">Neutral</span></div>
+<div class="rel-row"><span>Asgard</span><span class="rel-status s-tense">Rivalidad histórica</span></div>
+<div class="rel-row"><span>Mesa Redonda</span><span class="rel-status s-neutral">Neutral</span></div>
+<div class="rel-row"><span>Nibelung</span><span class="rel-status s-neutral">Neutral</span></div>
+<div class="rel-row"><span>Murim</span><span class="rel-status s-ally">Aliados culturales</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Cómo cambian las relaciones en mesa</p>
+<p>Las relaciones entre Gremios pueden cambiar durante la campaña como consecuencia de las acciones de los personajes jugadores. Si el grupo ayuda al Olimpo a recuperar un objeto robado por Asgard, la Tensión activa entre ambos puede convertirse en conflicto abierto —y el grupo habrá elegido un bando sin darse cuenta. El DM debe comunicar estas consecuencias de forma orgánica, no como penalización arbitraria.</p>
+<p><strong>Escala de relaciones (−5 a +5):</strong> −5 Guerra abierta · −3 Hostilidad activa · −1 Tensión · 0 Neutral · +1 Cooperación puntual · +3 Alianza · +5 Hermandad de pacto.</p>
+</div>
+
+<!-- ══════ VI. GREMIOS MENORES CANÓNICOS ══════ -->
+<div class="h1">VI. Gremios Menores — Referencia Rápida</div>
+<table class="tbl"><thead><tr><th>Gremio</th><th>Tipo</th><th>Pisos</th><th>Especialidad</th><th>Sustituible</th></tr></thead><tbody>
+<tr><td><strong>Zodíaco</strong></td><td>Gran Gremio</td><td>Tramo Alto</td><td>Los 12 signos como Alto Rankers colectivos. Estrategas y adivinos.</td><td><span class="tag ta">Sí</span></td></tr>
+<tr><td><strong>Cuatro Bestias Divinas</strong></td><td>Gran Gremio</td><td>Tramo Alto</td><td>Cuatro guardianes míticos del Este. Protección y lealtad como valores.</td><td><span class="tag ta">Sí</span></td></tr>
+<tr><td><strong>Lemegeton</strong></td><td>Gran Gremio</td><td>Tramos medios</td><td>72 demonios del grimorio de Salomón. Invocadores supremos.</td><td><span class="tag ta">Sí</span></td></tr>
+<tr><td><strong>Escuelas de Murim</strong></td><td>Menor</td><td>Pisos 10–30</td><td>Escuelas individuales de artes marciales. Rivales entre sí.</td><td><span class="tag ta">Sí</span></td></tr>
+<tr><td><strong>Lobo Carmesí</strong></td><td>Menor</td><td>Pisos bajos</td><td>Mercenarios de los pisos inferiores. Leales al mejor postor.</td><td><span class="tag ta">Sí</span></td></tr>
+<tr><td><strong>Doce Arcos</strong></td><td>Menor</td><td>Pisos medios</td><td>Doce arqueros élite. Reclutan exclusivamente Cazadores de AGI alta.</td><td><span class="tag ta">Sí</span></td></tr>
+<tr><td><strong>Nova</strong></td><td>Menor</td><td>Pisos bajos</td><td>Gremio de Jugadores recientes. Ambicioso, sin historia, sin enemigos.</td><td><span class="tag ta">Sí</span></td></tr>
+</tbody></table>
+
+<!-- ══════ VII. CREAR TU PROPIO GREMIO ══════ -->
+<div class="h1">VII. Crear tu Propio Gremio — Normas para el DM</div>
+<div class="prose">
+<p>Esta sección es la más importante del capítulo para los Dungeon Masters que quieran construir una Torre original. Todos los Gremios canónicos descritos anteriormente —salvo el Olimpo— pueden ser sustituidos por creaciones propias del DM. La Torre no es griega, ni nórdica, ni china por naturaleza: es un escenario que absorbe mitologías de todos los mundos convocados. Un DM puede construir una Torre donde el Gremio Supremo rival del Olimpo sea una facción azteca, una jerarquía de inteligencias artificiales de un mundo futurista, o un consejo de reyes artúricos oscuros. Lo que importa no es la mitología: es la función estructural del Gremio.</p>
+</div>
+
+<div class="template-box">
+<p class="rb-title">Plantilla de creación de Gremio</p>
+<p>Todo Gremio creado por el DM debe responder a las siguientes preguntas antes de introducirse en la campaña:</p>
+<ul>
+<li><strong>Nombre y mitología de origen:</strong> ¿De qué mundo o cultura proviene? ¿Tiene un nombre que suene a poder?</li>
+<li><strong>Categoría:</strong> ¿Es un Gremio Supremo, Gran Gremio o Gremio Menor? (Recuerda: un DM no debería tener más de 5 Gremios Supremos en total, incluyendo el Olimpo.)</li>
+<li><strong>Pisos controlados:</strong> ¿Qué pisos o zonas son su territorio? ¿Cobran tributo en ellos?</li>
+<li><strong>Líder y Alto Rankers:</strong> ¿Quién lo dirige? ¿Cuántos Alto Rankers tiene? Un Gremio Supremo necesita al menos 3.</li>
+<li><strong>Atributos de PA dominantes:</strong> ¿Qué tipo de PA usan sus miembros más fuertes? Esto define su estética de combate.</li>
+<li><strong>Filosofía o código:</strong> ¿Cuál es su lema o principio rector? Define cómo tratan a los PJs y qué les piden a sus miembros.</li>
+<li><strong>Función narrativa:</strong> ¿Es el aliado principal del grupo, el antagonista político, el proveedor de recursos, o el misterio a resolver?</li>
+<li><strong>Relación con el Olimpo:</strong> Todo Gremio debe tener definida su postura hacia el Olimpo, ya que este es el constante fijo de la Torre.</li>
+<li><strong>Qué ofrece a los PJs:</strong> ¿Entrenamiento? ¿Objetos? ¿Información? ¿Acceso a pisos restringidos? Un Gremio que no ofrece nada tangible a los jugadores no tiene presencia real en la campaña.</li>
+<li><strong>Qué pide a los PJs:</strong> ¿Misiones? ¿Lealtad exclusiva? ¿Secretos? La tensión entre lo que ofrece y lo que exige define la calidad narrativa del Gremio.</li>
+</ul>
+</div>
+
+<div class="template-box">
+<p class="rb-title">Ejemplo de Gremio creado — Los Hijos del Jaguar</p>
+<p><strong>Nombre:</strong> Los Hijos del Jaguar · <strong>Mitología:</strong> Mesoamericana (azteca/maya) · <strong>Categoría:</strong> Gremio Supremo (sustituye a Asgard en esta Torre)</p>
+<p><strong>Pisos controlados:</strong> Pisos 60–64. Pirámides escalonadas, selvas perpetuas, cielos que jamás amanecen del todo.</p>
+<p><strong>Líder:</strong> Tezcatlipoca, Alto Ranker de rango 7. Espejo humeante, maestro de la Oscuridad y el Caos. <strong>Alto Rankers adicionales:</strong> Quetzalcóatl (Viento + Luz) · Huitzilopochtli (Fuego).</p>
+<p><strong>Atributos de PA dominantes:</strong> Oscuridad · Fuego · Caos.</p>
+<p><strong>Filosofía:</strong> "El sacrificio alimenta al sol. Sin sacrificio, no hay amanecer." La guerra es sagrada. La victoria es ofrenda.</p>
+<p><strong>Función narrativa:</strong> Antagonista ambiguo. No son crueles por sadismo: son crueles por convicción cosmológica. Pueden ser aliados contra el Olimpo.</p>
+<p><strong>Relación con el Olimpo:</strong> Hostilidad activa (−3). Compiten por el control de los pisos entre el 55 y el 65.</p>
+<p><strong>Qué ofrecen:</strong> Acceso a Habilidades de Oscuridad y Caos únicas. Objetos de sacrificio ritual con efectos únicos en combate.</p>
+<p><strong>Qué piden:</strong> Participación en la Guerra Floral: combates rituales contra enemigos del Gremio donde el objetivo es capturar, no matar.</p>
+</div>
+
+<!-- ══════ VIII. FUNDAR UN GREMIO ══════ -->
+<div class="h1">VIII. Los Jugadores pueden fundar un Gremio</div>
+<div class="prose">
+<p>Si Poseidón, considerado invencible, se convirtiera en el centro de un gremio, no sería demasiado difícil crear uno que rivalizara con Asgard. Había muchos gremios insatisfechos con los Administradores. Del mismo modo, un grupo de Jugadores con suficiente poder, reputación y recursos puede fundar su propio Gremio durante la campaña. No es un objetivo de nivel bajo: pero es un objetivo legítimo y con mecánicas propias.</p>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Requisitos para fundar un Gremio</p>
+<ul>
+<li><strong>Al menos un Ranker</strong> en el grupo fundador (nivel 60+). Un Gremio sin Rankers no es reconocido por el Sistema.</li>
+<li><strong>Sede física:</strong> Un piso o zona del piso que el grupo controle o tenga permiso para ocupar.</li>
+<li><strong>Mínimo 50 miembros registrados</strong> en el Kit de Jugador del fundador. El Sistema no reconoce Gremios menores.</li>
+<li><strong>Registro ante un Administrador:</strong> El Administrador del piso donde se encuentra la sede valida el Gremio. Este proceso puede convertirse en una misión narrativa si el DM lo desea.</li>
+<li><strong>Nombre y símbolo:</strong> El Kit de Jugador asigna un identificador único. El nombre no puede coincidir con el de ningún Gremio existente reconocido.</li>
+</ul>
+<p>Una vez fundado, el Gremio del grupo funciona con las mismas mecánicas de Reputación que los demás. Otros Gremios reaccionarán a su existencia según sus intereses: el Olimpo puede verlos como una amenaza o como una oportunidad, dependiendo de sus acciones anteriores.</p>
+</div>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Manual del Jugador, Libro I · Capítulo VI: Facciones y Gremios.<br>El Capítulo VII cierra el Manual del Jugador con los Objetos y Artefactos de la Torre. La Guía del DM (Libro II) desarrolla las mecánicas avanzadas de política entre Gremios, los Administradores como personajes, y cómo construir los pisos de la Torre.</p>
+</div>

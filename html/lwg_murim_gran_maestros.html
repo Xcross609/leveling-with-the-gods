@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Los Grandes Maestros de Murim — Fichas Originales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050C12;--bg2:#081018;--card:#0A1520;--card2:#0D1B28;
+  --border:#0E2A3A;--border2:#163A50;
+  --cyan:#00D4FF;--cyan-dim:#006B80;--cyan-soft:#00A8CC;--cyan-pale:#B8F0FF;
+  --gold:#E8B84B;--gold-dim:#7A5C1A;
+  --red:#FF3E3E;--green:#39E07A;--green-dim:#0E3A20;
+  --purple:#A855F7;--purple-dim:#2E1065;
+  --ink:#D6EEF5;--ink-soft:#7DAABB;--ink-faint:#3D6070;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),var(--bg);font-family:'EB Garamond',Georgia,serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.2rem 5rem}
+.scanline{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);margin:.5rem 0;opacity:.6}
+.masthead{padding:2.6rem 0 1rem;text-align:center}
+.eyebrow{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.7rem}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+h1.title{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(22px,5vw,36px);letter-spacing:.03em;text-shadow:0 0 40px rgba(0,212,255,.3);margin-bottom:.3rem;text-align:center}
+.title .hi{color:var(--cyan)}
+.subtitle{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);letter-spacing:.05em;margin:.5rem auto 0;max-width:600px;line-height:1.7;text-align:center}
+
+.card{border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:6px;background:linear-gradient(180deg,var(--card2),var(--bg2));margin:1.6rem 0;overflow:hidden}
+.card-head{padding:1.2rem 1.4rem 0}
+.rank-badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem}
+h2.char-name{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:var(--ink);text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6}
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);border:1px solid var(--border2)}
+.card-body{padding:0 1.4rem 1.4rem}
+.lore{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+.stats-core{display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft)}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{background:var(--card2);border:1px solid var(--border2);border-radius:3px;padding:7px 4px;text-align:center}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+.sec{font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan-soft);margin:1.4rem 0 .6rem;padding-bottom:4px;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:.5rem}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+.nota-orig{background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;padding:.6rem .9rem;margin-top:.9rem;font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6}
+.nota-orig b{color:var(--gold)}
+.footnote{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--ink-faint);text-align:center;margin-top:2rem;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+<div class="eyebrow">Torre II · Murim · Personajes Originales</div>
+<h1 class="title">Los Grandes <span class="hi">Maestros</span></h1>
+<p class="subtitle">Los cuatro Gran Maestro de las escuelas de Murim que aún no tenían rostro. Cada uno domina el Rango 5 de su escuela — la habilidad definitiva que un Jugador solo alcanza tras derrotar o ser designado por ellos.</p>
+</div>
+<div class="scanline"></div>
+
+<!-- VIENTO DEL SUR -->
+<div class="card">
+<div class="card-head">
+<span class="rank-badge">GRAN MAESTRO · ESCUELA DEL VIENTO DEL SUR</span>
+<h2 class="char-name">Hwang Seol-Ah</h2>
+<div class="char-epithet">«La Que No Deja Rastro»</div>
+<div class="char-quote">"Me preguntas cómo gano. La respuesta es que tú ya perdiste antes de decidir atacar."</div>
+<div class="char-tags"><span class="ctag">Escuela del Viento del Sur</span><span class="ctag">PA: Viento / Velocidad</span><span class="ctag">Ranker humana · Murim</span><span class="ctag">✦ Personaje original</span></div>
+</div>
+<div class="card-body">
+<div class="lore">
+<p>La quinta Gran Maestra de la Escuela del Viento del Sur desde su fundación. Hwang Seol-Ah heredó el título a los 19 años tras derrotar a su propio maestro en un combate que, según los pocos testigos, duró menos de tres segundos visibles — el resto fue movimiento que nadie pudo seguir.</p>
+<p>No enseña con palabras. Cuando acepta a un discípulo, lo hace correr detrás de ella durante meses antes de mostrarle una sola técnica — su filosofía es que el cuerpo debe entender la velocidad antes de que la mente intente explicarla.</p>
+<p class="hl">No aparece en el Buró de Clasificación oficial: la Escuela del Viento del Sur evita deliberadamente la visibilidad política de Murim. Solo quienes entrenan bajo ella conocen su verdadero nivel.</p>
+</div>
+<div class="stats-core"><span><b>CA</b> 27</span><span><b>PG</b> 620</span><span><b>PA</b> 280</span><span><b>Mov.</b> 24 m</span><span><b>Bonus golpear</b> +17</span></div>
+<div class="stat-grid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">20</span></div>
+<div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">20</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">18</span></div>
+<div class="stc"><span class="stl">SAB</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">16</span></div>
+</div>
+<div class="sec">Habilidades Principales</div>
+<div class="ability"><div class="ab-name">🌪 Instante de Vacío — máxima expresión</div><div class="ab-meta">Sin coste · Ilimitado</div><div class="ab-desc">A diferencia de sus discípulos, que usan la técnica una vez por combate, Hwang Seol-Ah puede activarla <b>cada vez que es impactada</b>, sin límite. Simplemente no está donde el golpe llega.</div></div>
+<div class="ability"><div class="ab-name">💨 Cien Pasos Silenciosos</div><div class="ab-meta">PA: 20</div><div class="ab-desc">Se mueve 30 m sin ser detectada por ningún sentido convencional ni la mayoría de Habilidades de percepción. Puede terminar el movimiento con un ataque que ignora la CA por sorpresa (ventaja + crítico en 19-20).</div></div>
+<div class="ability"><div class="ab-name">🍃 El Ojo de la Calma</div><div class="ab-meta">Pasiva</div><div class="ab-desc">Nunca puede ser ralentizada, atrapada en terreno difícil ni afectada por efectos de control de movimiento de rango Épico o inferior.</div></div>
+<div class="sec">Objetos Relevantes</div>
+<div class="item-list"><div class="item"><div class="item-dot"></div><div class="item-text"><b>Sandalias del Viento Eterno (Legendario)</b> — no dejan huella ni sonido; +6 m de velocidad adicional</div></div></div>
+<div class="nota-orig"><b>// Personaje original.</b> Gran Maestra de la Escuela del Viento del Sur. No ocupa puesto en el ranking oficial por elección propia de la escuela — su poder real es comparable a un Alto Ranker de tramo medio-alto.</div>
+</div>
+</div>
+
+<!-- ROCA INAMOVIBLE -->
+<div class="card">
+<div class="card-head">
+<span class="rank-badge">GRAN MAESTRO · ESCUELA DE LA ROCA INAMOVIBLE</span>
+<h2 class="char-name">Baek Cheol-Ung</h2>
+<div class="char-epithet">«El Yunque Eterno»</div>
+<div class="char-quote">"Golpéame. Otra vez. Cuando te canses de intentarlo, hablamos."</div>
+<div class="char-tags"><span class="ctag">Escuela de la Roca Inamovible</span><span class="ctag">PA: Piedra / Resistencia</span><span class="ctag">Ranker humano · Murim</span><span class="ctag">✦ Personaje original</span></div>
+</div>
+<div class="card-body">
+<div class="lore">
+<p>Lleva cuarenta y un años como Gran Maestro de la Roca Inamovible — el mandato más largo de cualquier Gran Maestro vivo en Murim. Nadie lo ha derrotado nunca; los últimos tres candidatos a sucederlo se retiraron de la prueba antes de terminarla, no por miedo, sino porque comprendieron que aún no estaban listos.</p>
+<p>Su cuerpo lleva décadas absorbiendo golpes que matarían a cualquier Ranker de nivel inferior sin que su expresión cambie. Los discípulos de la escuela cuentan que la primera lección no es una técnica: es quedarse de pie frente a él y no moverse durante una hora.</p>
+<p class="hl">Su filosofía ha definido la escuela entera: la fuerza que no se puede quebrar no necesita demostrarse dos veces.</p>
+</div>
+<div class="stats-core"><span><b>CA</b> 24 <em>(30 en Postura de Raíz)</em></span><span><b>PG</b> 1.250</span><span><b>PA</b> 220</span><span><b>Mov.</b> 9 m</span><span><b>Bonus golpear</b> +16</span></div>
+<div class="stat-grid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+<div class="stc"><span class="stl">DES</span><span class="stv">14</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">14</span></div>
+<div class="stc"><span class="stl">SAB</span><span class="stv">22</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">18</span></div>
+</div>
+<div class="sec">Habilidades Principales</div>
+<div class="ability"><div class="ab-name">🗿 Inmovible — máxima expresión</div><div class="ab-meta">Pasiva definitiva</div><div class="ab-desc">Además del efecto estándar de la escuela, el rebote de daño contundente que provoca al ser movido por la fuerza sube a <b>4d10</b> en lugar de 2d6.</div></div>
+<div class="ability"><div class="ab-name">⛰️ Golpe que Parte la Montaña</div><div class="ab-meta">PA: 40 · 1/combate</div><div class="ab-desc">Golpe al suelo: <b>8d10 contundente</b> en radio 6 m, todos los objetivos en el área realizan salvación FUE o quedan Derribados y con Terreno Difícil hasta el final de su próximo turno.</div></div>
+<div class="ability"><div class="ab-name">🪨 Cuerpo que No Cede</div><div class="ab-meta">Pasiva</div><div class="ab-desc">Resistencia a todo daño físico (no solo contundente). Inmunidad a Derribado, Aturdido y Asustado.</div></div>
+<div class="sec">Objetos Relevantes</div>
+<div class="item-list"><div class="item"><div class="item-dot"></div><div class="item-text"><b>Brazales del Yunque (Legendario)</b> — +4 a la CD de salvación de sus propias técnicas de golpe</div></div></div>
+<div class="nota-orig"><b>// Personaje original.</b> Gran Maestro de la Roca Inamovible. Su longevidad en el cargo y su cuerpo prácticamente indestructible lo convierten en una leyenda viva del bloque marcial, aunque no participa en política de Murim.</div>
+</div>
+</div>
+
+<!-- DOS RÍOS -->
+<div class="card">
+<div class="card-head">
+<span class="rank-badge">GRAN MAESTRO · ESCUELA DE LOS DOS RÍOS</span>
+<h2 class="char-name">Ryu Ha-Eun & Ryu Ji-Eun</h2>
+<div class="char-epithet">«Las Gemelas del Delta»</div>
+<div class="char-quote">Ha-Eun: "Nunca peleamos solas." · Ji-Eun: "Nunca hemos tenido que aprender a hacerlo."</div>
+<div class="char-tags"><span class="ctag">Escuela de los Dos Ríos</span><span class="ctag">PA: Sincronía / Agua</span><span class="ctag">Rankers humanas · Murim</span><span class="ctag">✦ Personajes originales</span></div>
+</div>
+<div class="card-body">
+<div class="lore">
+<p>La escuela de los Dos Ríos solo acepta parejas — y sus fundadoras, gemelas idénticas, siguen siendo Gran Maestras siglo tras generación de discípulos. Nacieron sincronizadas de una forma que ni la propia escuela puede explicar del todo: cuando una habla, la otra a veces termina la frase sin haberla escuchado.</p>
+<p>Enseñan juntas, combaten juntas y, según cuentan los discípulos más antiguos, jamás se han separado más de un piso de distancia entre sí en toda su vida en la Torre.</p>
+<p class="hl">Son la prueba viviente de la filosofía de la escuela: ningún combatiente, por poderoso que sea en solitario, iguala a un par que se conoce perfectamente.</p>
+</div>
+<div class="stats-core"><span><b>CA</b> 25 (c/u)</span><span><b>PG</b> 780 (c/u)</span><span><b>PA</b> 260 (c/u)</span><span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +15</span></div>
+<div class="stat-grid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+<div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">22</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">20</span></div>
+<div class="stc"><span class="stl">SAB</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">22</span></div>
+</div>
+<div class="sec">Habilidades Principales</div>
+<div class="ability"><div class="ab-name">🌊 Un Solo Cuerpo — máxima expresión</div><div class="ab-meta">Pasiva definitiva del par</div><div class="ab-desc">Además del efecto estándar, cuando una de las dos actúa, la otra puede usar una reacción idéntica <b>sin gastar su propia reacción</b> del turno.</div></div>
+<div class="ability"><div class="ab-name">💧 Corriente Gemela</div><div class="ab-meta">PA: 30 c/u · requiere que ambas estén conscientes</div><div class="ab-desc">Ataque combinado simultáneo contra el mismo objetivo: <b>6d10 + 6d10</b> (una tirada cada una), ambas con ventaja si la otra ya impactó este turno.</div></div>
+<div class="ability"><div class="ab-name">🌀 Reflejo en el Agua</div><div class="ab-meta">Reacción</div><div class="ab-desc">Si una es reducida a 0 PG, la otra puede intercambiar posiciones con ella instantáneamente (sin provocar ataques de oportunidad) y recibir el golpe en su lugar.</div></div>
+<div class="sec">Objetos Relevantes</div>
+<div class="item-list"><div class="item"><div class="item-dot"></div><div class="item-text"><b>Brazaletes Gemelos del Delta (Legendario)</b> — un par vinculado; mientras ambas los lleven, se comunican telepáticamente sin límite de distancia dentro de la Torre</div></div></div>
+<div class="nota-orig"><b>// Personajes originales.</b> Gran Maestras de la Escuela de los Dos Ríos. Su combate solo puede evaluarse como par — jamás han sido registradas combatiendo por separado.</div>
+</div>
+</div>
+
+<!-- SUSURRO VACÍO -->
+<div class="card">
+<div class="card-head">
+<span class="rank-badge">GRAN MAESTRO · ESCUELA DEL SUSURRO VACÍO</span>
+<h2 class="char-name">Pak Sun-Woo</h2>
+<div class="char-epithet">«El Anciano Pak» — mencionado en el canon de la escuela como guardián de entrada</div>
+<div class="char-quote">"No te voy a enseñar a usar tu PA. Te voy a enseñar a dejar de notar la diferencia."</div>
+<div class="char-tags"><span class="ctag">Escuela del Susurro Vacío</span><span class="ctag">PA: Integrado / indetectable</span><span class="ctag">Ranker humano · Murim</span><span class="ctag">✦ Personaje original — nombre ya presente en el sistema de Murim</span></div>
+</div>
+<div class="card-body">
+<div class="lore">
+<p>El Anciano Pak ya existía como referencia en el sistema de Murim — el maestro que decide quién es digno de entrar a la escuela con el umbral de aceptación más alto de los cuatro clanes. Esta ficha le da nombre completo y rostro: Pak Sun-Woo, Gran Maestro desde hace veintitrés años.</p>
+<p>Su PA es tan indistinguible de su cuerpo que ni siquiera los propios discípulos de la escuela pueden detectarlo activo salvo que él lo permita. Habla poco, evalúa mucho — cada candidato que rechaza recibe una explicación exacta de qué diferencia notó entre "usar" el PA y "ser" el PA.</p>
+<p class="hl">Es, según Carpes, uno de los pocos seres de Murim capaces de ocultar su presencia incluso de un dragón anciano.</p>
+</div>
+<div class="stats-core"><span><b>CA</b> 26</span><span><b>PG</b> 700</span><span><b>PA</b> 340</span><span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +16</span></div>
+<div class="stat-grid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+<div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+<div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">20</span></div>
+</div>
+<div class="sec">Habilidades Principales</div>
+<div class="ability"><div class="ab-name">🌀 PA Invisible — máxima expresión</div><div class="ab-meta">Pasiva definitiva</div><div class="ab-desc">Además del efecto estándar de la escuela, puede ocultar temporalmente el PA de <b>un aliado adyacente</b> durante 1 minuto, 1/descanso corto.</div></div>
+<div class="ability"><div class="ab-name">🕳️ Golpe sin Origen</div><div class="ab-meta">PA: 35</div><div class="ab-desc">Ataque cuyo origen de PA es indetectable incluso durante el impacto: <b>7d10 de daño integrado</b> (ignora resistencias físicas y de PA simultáneamente), y el objetivo no puede identificar qué tipo de daño recibió.</div></div>
+<div class="ability"><div class="ab-name">👁️ Silencio Absoluto</div><div class="ab-meta">Pasiva</div><div class="ab-desc">Inmune a toda forma de lectura, escaneo o detección de PA, incluidos Cinder Eyes, Sensory Field y Ojos de Estrella.</div></div>
+<div class="sec">Objetos Relevantes</div>
+<div class="item-list"><div class="item"><div class="item-dot"></div><div class="item-text"><b>Túnica sin Nombre (Legendario)</b> — no aparece en ningún sistema de identificación mágica ni de Kit mientras la lleva puesta</div></div></div>
+<div class="nota-orig"><b>// Personaje original — desarrolla un nombre ya presente en el canon del sourcebook.</b> Gran Maestro del Susurro Vacío. El clan de umbral más alto de Murim, coherente con un maestro casi imposible de detectar incluso para otros Alto Rankers.</div>
+</div>
+</div>
+
+<div class="scanline"></div>
+<p class="footnote">LEVELING WITH THE GODS — Personajes originales · Los Grandes Maestros de las cuatro escuelas de Murim</p>
+
+</div>
+</body>
+</html>

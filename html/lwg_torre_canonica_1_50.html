@@ -1,0 +1,645 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.7;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.2rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:11px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1rem}
+.orn{text-align:center;font-size:14px;color:#854F0B;margin:.6rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#854F0B;border-bottom:1px solid #FAEEDA;padding-bottom:3px;margin:1.8rem 0 .7rem;letter-spacing:.04em}
+@media(prefers-color-scheme:dark){.h1{color:#FAC775;border-bottom-color:#412402}.orn,.ch-num{color:#FAC775}}
+
+/* tutorial prueba */
+.prueba-card{border-radius:var(--border-radius-lg);overflow:hidden;border:.5px solid var(--color-border-secondary);margin:.7rem 0}
+.prueba-header{display:flex;align-items:center;gap:.8rem;padding:.65rem 1rem;background:var(--color-background-secondary)}
+.prueba-num{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:#854F0B;flex-shrink:0;min-width:36px}
+@media(prefers-color-scheme:dark){.prueba-num{color:#FAC775}}
+.prueba-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;margin-bottom:.1rem}
+.prueba-sub{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.prueba-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.25rem}
+.prueba-body{padding:.7rem 1rem;font-size:13px;line-height:1.65;color:var(--color-text-secondary)}
+.prueba-body p{margin-bottom:.4rem}
+.prueba-body p:last-child{margin-bottom:0}
+.prueba-body strong{color:var(--color-text-primary)}
+.prueba-jefe{background:var(--color-background-primary);border-left:3px solid #993C1D;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.5rem .9rem;margin:.4rem 0;font-size:12.5px;color:var(--color-text-secondary)}
+.prueba-jefe strong{color:#993C1D}
+@media(prefers-color-scheme:dark){.prueba-jefe strong{color:#F5C4B3}}
+
+/* floor row */
+.floor-list{display:flex;flex-direction:column;gap:5px;margin:.5rem 0}
+.floor-row{display:flex;gap:.7rem;padding:.5rem .8rem;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);align-items:flex-start}
+.floor-row.key-floor{border-color:#854F0B;border-width:1px;background:var(--color-background-secondary)}
+.floor-row.olimpo{border-left:3px solid #FAEEDA}
+.floor-row.murim{border-left:3px solid #E1F5EE}
+.floor-row.celestial{border-left:3px solid #E8F0FE}
+.floor-row.demonio{border-left:3px solid #FBEAF0}
+.floor-row.elfo{border-left:3px solid #E1F5EE}
+.floor-row.elfo-o{border-left:3px solid #26215C}
+.floor-row.egipcio{border-left:3px solid #FAEEDA}
+.floor-row.veda{border-left:3px solid #FAEEDA}
+.floor-row.dragon{border-left:3px solid #534AB7}
+.floor-row.asgard{border-left:3px solid #AFA9EC}
+.floor-row.infierno{border-left:3px solid #993C1D}
+.floor-num{font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:var(--color-text-tertiary);flex-shrink:0;min-width:34px;margin-top:.05rem}
+.floor-num.key{color:#854F0B}
+@media(prefers-color-scheme:dark){.floor-num.key{color:#FAC775}}
+.floor-content{flex:1}
+.floor-name{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.1rem}
+.floor-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.floor-prueba{font-size:11px;color:#854F0B;font-style:italic;margin-top:.15rem;font-family:'Cinzel',serif}
+@media(prefers-color-scheme:dark){.floor-prueba{color:#FAC775}}
+
+/* tags */
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+.leyenda{display:flex;flex-wrap:wrap;gap:6px;margin:.8rem 0;padding:.7rem .9rem;background:var(--color-background-secondary);border-radius:var(--border-radius-lg)}
+.ley-item{display:flex;align-items:center;gap:.35rem;font-size:11px;color:var(--color-text-secondary)}
+.ley-bar{width:3px;height:14px;border-radius:2px;flex-shrink:0}
+.fn{font-size:11.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.6rem;font-style:italic}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #854F0B;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.7rem 1rem;margin:.8rem 0;font-style:italic;font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+</style>
+
+<div class="root">
+<p class="eyebrow">Guía del Dungeon Master · Libro II · Capítulo IX</p>
+<p class="ch-num">Parte I de II</p>
+<div class="ch-title">La Torre Canónica — Referencia Completa</div>
+<p class="ch-sub">Tutorial + Pisos 1 al 50 · Mapa detallado con Pruebas, facciones y eventos clave</p>
+<div class="orn">✦ ✦ ✦</div>
+
+<!-- LEYENDA -->
+<div class="leyenda">
+<div class="ley-item"><div class="ley-bar" style="background:#FAEEDA"></div>Olimpo</div>
+<div class="ley-item"><div class="ley-bar" style="background:#E1F5EE"></div>Murim</div>
+<div class="ley-item"><div class="ley-bar" style="background:#E8F0FE"></div>Reino Celestial</div>
+<div class="ley-item"><div class="ley-bar" style="background:#FBEAF0"></div>Infierno / Demoniaco</div>
+<div class="ley-item"><div class="ley-bar" style="background:#9FE1CB"></div>Elfos (claro)</div>
+<div class="ley-item"><div class="ley-bar" style="background:#26215C"></div>Elfos Oscuros</div>
+<div class="ley-item"><div class="ley-bar" style="background:#FAC775"></div>Egipcio</div>
+<div class="ley-item"><div class="ley-bar" style="background:#F5C4B3"></div>Veda</div>
+<div class="ley-item"><div class="ley-bar" style="background:#534AB7"></div>Dragones</div>
+<div class="ley-item"><div class="ley-bar" style="background:#AFA9EC"></div>Asgard</div>
+</div>
+
+<!-- TUTORIAL -->
+<div class="h1">⬛ TUTORIAL — Las Cuatro Pruebas de la Torre</div>
+<div class="read-aloud">"El Tutorial no es la Torre. Es la pregunta que la Torre te hace antes de dejarte entrar. Cuatro veces. En cuatro formas distintas. Y solo al final, cuando crees que has terminado, te presenta la pregunta que nadie esperaba."</div>
+
+<!-- PRUEBA 1 -->
+<div class="prueba-card">
+<div class="prueba-header">
+<div class="prueba-num">T1</div>
+<div>
+<div class="prueba-name">El Campo de los Mil</div>
+<div class="prueba-sub">Prueba de Supervivencia Grupal · Duración: hasta 72 horas</div>
+<div class="prueba-tags"><span class="tag td">Supervivencia</span><span class="tag tt">PA bloqueado</span><span class="tag tc">Eliminación</span></div>
+</div>
+</div>
+<div class="prueba-body">
+<p><strong>Escenario:</strong> Una llanura árida bajo un cielo permanentemente gris. Mil convocados aparecen dispersos. No hay instrucciones del Administrador más allá de tres palabras en el Kit: <em>"Sobrevivid hasta el alba."</em> El alba llega cuando el 30% de los participantes ha sido eliminado o ha renunciado.</p>
+<p><strong>Mecánica:</strong> El campo contiene zonas de recursos escasos (agua, comida, refugio). Las criaturas del Tutorial —lobos de PA residual, elementales de tierra menores— patrullan el terreno de noche. Los Jugadores pueden cooperar o competir entre sí: las alianzas se forman aquí, y los enemigos de los primeros pisos también.</p>
+<p><strong>Condición pública:</strong> Sobrevivir hasta el alba. <strong>Condición oculta I:</strong> Salvar a un convocado que habría muerto sin intervención del grupo (calificación Notable). <strong>Condición oculta II:</strong> Llegar al alba con todos los miembros del grupo original con más del 50% de PG (calificación Excelente).</p>
+<div class="prueba-jefe">⚔️ <strong>Sin jefe oculto.</strong> Primera prueba de orientación — las amenazas son criaturas estándar del Tutorial.</div>
+</div>
+</div>
+
+<!-- PRUEBA 2 -->
+<div class="prueba-card">
+<div class="prueba-header">
+<div class="prueba-num">T2</div>
+<div>
+<div class="prueba-name">La Ciudad Sin Nombre</div>
+<div class="prueba-sub">Prueba de Exploración e Investigación · Entorno urbano laberíntico</div>
+<div class="prueba-tags"><span class="tag tp">Exploración</span><span class="tag td">Enigma</span><span class="tag tt">PA bloqueado</span></div>
+</div>
+</div>
+<div class="prueba-body">
+<p><strong>Escenario:</strong> Una ciudad amurallada y aparentemente abandonada. Sus calles se reorganizan cada vez que el grupo no las está mirando directamente. En el centro hay un edificio visible desde cualquier punto — pero ningún camino lleva directamente a él. La ciudad está habitada por sombras que tienen forma humana y replican los movimientos de los Jugadores con un segundo de retraso.</p>
+<p><strong>Mecánica:</strong> El grupo debe encontrar los cuatro medallones ocultos en los cuatro puntos cardinales de la ciudad antes de que amanezca. Cada medallón está en un edificio diferente, protegido por un enigma distinto. Las sombras no atacan directamente, pero si el grupo las imita (copia sus movimientos en lugar de ignorarlas) revelan pistas sobre la ubicación del próximo medallón.</p>
+<p><strong>Condición pública:</strong> Encontrar los cuatro medallones e insertarlos en las cuatro ranuras del edificio central. <strong>Condición oculta I:</strong> No usar ningún ataque ofensivo durante toda la Prueba — las sombras son los guardianes anteriores que completaron este Tutorial (calificación Excelente automático). <strong>Condición oculta II:</strong> Encontrar el quinto medallón oculto, que no aparece en ninguna pista convencional y requiere que el grupo deje un medallón ya encontrado de vuelta en su lugar original (calificación Mítico).</p>
+<div class="prueba-jefe">👁️ <strong>Sin jefe oculto.</strong> Las sombras no son enemigos — son el corazón de la prueba. Atacarlas es un error, no una victoria.</div>
+</div>
+</div>
+
+<!-- PRUEBA 3 -->
+<div class="prueba-card">
+<div class="prueba-header">
+<div class="prueba-num">T3</div>
+<div>
+<div class="prueba-name">El Desfiladero de los Cien Pasos</div>
+<div class="prueba-sub">Prueba de Combate Físico · PA se desbloquea parcialmente</div>
+<div class="prueba-tags"><span class="tag tc">Combate</span><span class="tag ta">PA parcial (Atributo elegido, sin Habilidades)</span></div>
+</div>
+</div>
+<div class="prueba-body">
+<p><strong>Escenario:</strong> Un desfiladero de paredes de roca negra, exactamente cien pasos de largo. En cada paso hay una criatura o trampa diferente. Las criaturas escalan en dificultad de forma no lineal — el paso 50 es el más peligroso antes del paso 100. El Kit de Jugador, por primera vez, muestra las estadísticas del personaje y desbloquea el PA (sin Habilidades activas aún — solo el Atributo puede infundirse en ataques físicos de forma instintiva).</p>
+<p><strong>Mecánica:</strong> El grupo debe avanzar los cien pasos completos. No hay restricción de tiempo — pueden descansar brevemente entre pasos. Sin embargo, cada 10 pasos retrocedidos (por muerte temporal o retirada), 3 pasos adicionales se añaden al final. Morir aquí no es definitivo: el Jugador reaparece en el paso donde cayó con el 50% de sus PG, pero pierde todos los Puntos Torre ganados en esa Prueba.</p>
+<p><strong>Condición pública:</strong> Completar los cien pasos sin retroceder más de 20 pasos en total. <strong>Condición oculta I:</strong> Completar sin retroceder ningún paso (calificación Excelente). <strong>Condición oculta II:</strong> Completar en menos de 60 pasos efectivos usando atajos ocultos (requiere tirada de PER CD 16 en los pasos 33 y 67 para detectarlos). Calificación Mítico.</p>
+<div class="prueba-jefe">⚔️ <strong>Sin jefe oculto.</strong> El paso 100 presenta un Guardián de Tutorial estándar — un Lobo de Hierro de nivel 10 equivalente.</div>
+</div>
+</div>
+
+<!-- PRUEBA 4 -->
+<div class="prueba-card">
+<div class="prueba-header">
+<div class="prueba-num">T4</div>
+<div>
+<div class="prueba-name">El Laboratorio de los Inocentes</div>
+<div class="prueba-sub">Prueba de Rescate · El Creador de Quimeras como jefe oculto</div>
+<div class="prueba-tags"><span class="tag tc">Combate</span><span class="tag td">Exploración</span><span class="tag tp">PA activo por primera vez</span><span class="tag tc">Jefe oculto</span></div>
+</div>
+</div>
+<div class="prueba-body">
+<p><strong>Escenario:</strong> Una instalación subterránea de aspecto orgánico — paredes que parecen vivas, pasillos que se contraen y expanden. El Kit de Jugador desbloquea por primera vez las Habilidades activas: cada Jugador recibe su primera Habilidad Común al entrar. El objetivo declarado es rescatar a los convocados capturados que se encuentran en las celdas interiores de la instalación.</p>
+<p><strong>Mecánica:</strong> La instalación tiene cuatro niveles de profundidad. Cada nivel tiene criaturas quiméricas de mayor complejidad biológica. Los convocados capturados están en distintos niveles — cuántos se rescaten determina la calificación base. En el cuarto nivel, si el grupo llega, las puertas se sellan automáticamente y el ambiente cambia: la temperatura baja, las luces orgánicas se apagan. El Administrador de Prueba envía un mensaje único al Kit: <em>"Hay algo que no debería estar aquí."</em></p>
+<p><strong>Condición pública:</strong> Rescatar a al menos el 50% de los convocados capturados y salir de la instalación. <strong>Condición oculta I:</strong> Rescatar al 100% de los capturados antes de llegar al nivel 4 (calificación Notable). <strong>Condición oculta II:</strong> Descubrir y destruir el Núcleo de Quimera oculto en el nivel 3, que el Creador de Quimeras usa para regenerar criaturas eliminadas (calificación Excelente).</p>
+<div class="prueba-jefe">🧬 <strong>JEFE OCULTO — El Creador de Quimeras (forma menor).</strong> Solo aparece si el grupo llega al nivel 4. No es su forma completa — es una proyección de PA que ha infiltrado la instalación usando a los convocados capturados como material de experimentación. <strong>No puede ser derrotado permanentemente en el Tutorial</strong>: si el grupo lo reduce a 0 PG, se disuelve dejando un mensaje en el Kit: <em>"Primera muestra: prometedores. Nos veremos en el Piso 50."</em> Calificación Mítico automático si el grupo llega a esta confrontación. Esta es la primera advertencia de que algo en la Torre va más allá de sus propias reglas.</div>
+</div>
+</div>
+
+<!-- PISOS 1-10 -->
+<div class="h1">🟩 TRAMO TUTORIAL — Pisos 1 al 10</div>
+<div class="floor-list">
+
+<div class="floor-row key-floor olimpo">
+<div class="floor-num key">P.1</div>
+<div class="floor-content">
+<div class="floor-name">⚡ El Gran Coliseo — Dominio del Olimpo</div>
+<div class="floor-desc">Piso de influencia absoluta del Olimpo. Un continente de clima mediterráneo dominado por un Coliseo central de dimensiones imposibles — sus paredes son de un material más duro que cualquier cosa forjada en la Torre. Hefesto lo construyó y Zeus lo utiliza como escenario de demostración de poder. En las gradas exteriores, Rankers del Olimpo observan a los recién llegados. Sede del primer examinador oficial de la Torre: Vulcaro (pseudónimo de Hefesto en su exilio).</div>
+<div class="floor-prueba">⚔️ Prueba del Piso 1: "La Primera Sangre" — Sobrevivir 5 rondas en el Coliseo contra oponentes de nivel equivalente. Condición oculta: ganar 3 de 5 rondas sin recibir ningún golpe en la ronda final (Excelente). Llave de la Mazmorra de Susanoo como recompensa Mítico.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.2</div>
+<div class="floor-content">
+<div class="floor-name">🌾 Las Llanuras Gemelas</div>
+<div class="floor-desc">Dos llanuras separadas por un río de PA residual que brilla de noche. Una es fértil y habitada por granjeros de varios mundos. La otra es árida y recorrida por nómadas guerreros. La tensión entre ambas comunidades es el motor narrativo del piso. El río no puede cruzarse sin permiso de ambas comunidades simultáneamente.</div>
+<div class="floor-prueba">🤝 Prueba: "El Puente de los Dos Mundos" — Negociar el acceso al río para ambas comunidades. Condición oculta: descubrir que el río no es natural sino un artefacto del Olimpo (INT CD 16).</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.3</div>
+<div class="floor-content">
+<div class="floor-name">🏔️ Las Montañas de los Primeros Gigantes</div>
+<div class="floor-desc">Territorio montañoso habitado por Gigantes de linajes primitivos. El piso tiene una atmósfera de grandeza perdida — ruinas de una civilización de Gigantes que fue casi extinguida durante la Gigantomaquia. Los Gigantes supervivientes son cautelosos pero no hostiles si el grupo demuestra respeto por sus costumbres. Los Enanos de Nibelung tienen una prospección minera en el sector sur del piso.</div>
+<div class="floor-prueba">🗺️ Prueba: "El Corazón de la Montaña" — Alcanzar la cima del pico más alto donde se encuentra el Altar de los Primeros. Condición oculta: convencer a un Gigante de acompañar al grupo como guía en lugar de forzar el ascenso.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.4</div>
+<div class="floor-content">
+<div class="floor-name">🐉 La Biblioteca-Laberinto de los Dragones</div>
+<div class="floor-desc">Un edificio de proporciones imposibles — la biblioteca más grande de la Torre, cuya arquitectura interior no corresponde a su exterior. Sus estantes tienen kilómetros de largo, sus pasillos se reorganizan según la voluntad de sus habitantes: los Dragones, que viven en el núcleo central y son los únicos que conocen la estructura real del laberinto. Las razas Dracónidas tienen acceso automático al primer nivel. El resto del grupo debe ganárselo.</div>
+<div class="floor-prueba">🧩 Prueba: "El Camino al Núcleo" — Llegar al centro de la Biblioteca donde reside el Consejo de Dragones. Cada sección del laberinto tiene su propio enigma vinculado al conocimiento de un tema específico. Condición oculta I: responder correctamente a un Dragón sin consultar ninguna sección de la Biblioteca (solo con conocimiento propio). Condición oculta II: descubrir la sección prohibida del nivel subterráneo donde los Dragones guardan los registros anteriores a la Torre.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.5</div>
+<div class="floor-content">
+<div class="floor-name">🌊 El Archipiélago de las Mareas Vivas</div>
+<div class="floor-desc">Un océano poco profundo con cientos de islas de tamaño variable que aparecen y desaparecen según el ciclo de marea del piso — que no corresponde a ningún patrón natural conocido. Criaturas acuáticas de PA de Agua habitan las aguas entre islas. Los Yokai de sublinaje marino dominan la isla principal.</div>
+<div class="floor-prueba">⏳ Prueba: "La Ruta de las Mareas" — Encontrar la isla que solo emerge durante la marea más alta del ciclo y plantar una baliza antes de que vuelva a sumergirse. Condición oculta: encontrar la isla sin usar el Kit de Jugador como brújula (solo observación natural).</div>
+</div>
+</div>
+
+<div class="floor-row elfo">
+<div class="floor-num">P.6</div>
+<div class="floor-content">
+<div class="floor-name">🌅 El Bosque del Amanecer Perpetuo — Reino Élfico I</div>
+<div class="floor-desc">Un bosque de árboles blancos y plateados donde siempre es la hora del amanecer: el sol nunca sube del todo, pero nunca desaparece. La luz es cálida y constante. Los Elfos de la Torre llaman a este piso su hogar original. Los árboles tienen memoria y pueden mostrar visiones del pasado del piso si el grupo toca su corteza con PA activo. Sede de los Archivistas Élficos — los custodios del conocimiento de los pisos bajos.</div>
+<div class="floor-prueba">🌿 Prueba: "La Memoria del Bosque" — Encontrar y reconstruir la historia de un Jugador del pasado cuya historia el bosque ha fragmentado en cinco visiones dispersas. Condición oculta: encontrar la sexta visión que los Archivistas Élficos han ocultado deliberadamente por considerarla peligrosa.</div>
+</div>
+</div>
+
+<div class="floor-row elfo">
+<div class="floor-num">P.7</div>
+<div class="floor-content">
+<div class="floor-name">🌄 El Bosque del Crepúsculo — Reino Élfico II · El Umbral</div>
+<div class="floor-desc">El piso central de los tres pisos élficos. Único en la Torre: tiene dos mitades permanentes. La mitad occidental siempre es ocaso — colores cálidos, sombras largas, atmósfera de despedida. La mitad oriental siempre es amanecer — luz incipiente, niebla, promesa. La línea que divide ambas mitades es visible a simple vista como una franja de luz y sombra perfectamente recta que atraviesa el bosque de norte a sur. Los Elfos del Umbral son una subcultura propia que vive exactamente en esa línea — ni en la luz total ni en la oscuridad total.</div>
+<div class="floor-prueba">🤝 Prueba: "La Línea del Equilibrio" — Convencer a las dos mitades del Bosque (representadas por sus Archivistas respectivos) de cooperar para desbloquear el paso al piso siguiente, que ninguno de los dos puede abrir solo. Condición oculta: encontrar a los Elfos del Umbral, que son el tercer factor que ambas mitades han estado ignorando, y traerlos a la negociación.</div>
+</div>
+</div>
+
+<div class="floor-row elfo-o">
+<div class="floor-num">P.8</div>
+<div class="floor-content">
+<div class="floor-name">🌑 El Bosque de la Noche Sin Fin — Reino Élfico Oscuro III</div>
+<div class="floor-desc">El tercer piso élfico: un bosque de árboles negros con hojas que absorben la luz. Aquí siempre es de noche — no la noche del Infierno (que tiene lunas), sino una oscuridad absoluta salvo por la bioluminiscencia de los propios árboles y de los Elfos Oscuros que lo habitan. La visión normal no funciona en este piso — el grupo debe usar PA, antorchas de cristal de PA, o la guía de un Elfo Oscuro para navegar. El Bosque de la Noche tiene su propia fauna: criaturas de PA de Oscuridad que conviven pacíficamente con los Elfos Oscuros pero son hostiles a intrusos con luz activa.</div>
+<div class="floor-prueba">🌑 Prueba: "La Audiencia con la Reina de las Sombras" — Alcanzar el árbol más antiguo del bosque donde reside la Reina de los Elfos Oscuros. Solo puede hacerse sin luz artificial — cualquier fuente de luz hace que las criaturas del bosque ataquen automáticamente. Condición oculta: apagar voluntariamente todas las fuentes de PA del grupo al entrar (desventaja en combate durante toda la Prueba) — los Elfos Oscuros lo consideran un acto de confianza y ofrecen escolta segura.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.9</div>
+<div class="floor-content">
+<div class="floor-name">🌋 El Mundo de los Cien Volcanes</div>
+<div class="floor-desc">Un piso prácticamente sin población estable debido a los miles de volcanes activos. No tiene ciudades — tiene refugios temporales dentro de estructuras de roca volcánica. El calor es sofocante. Las criaturas son elementales de fuego y bestias de lava de tamaño variable. Rumores entre los Jugadores dicen que los volcanes siguen un patrón y que en su confluencia hay algo enterrado desde antes de que existiera la Torre.</div>
+<div class="floor-prueba">🌿 Prueba: "El Ojo del Volcán" — Sobrevivir una erupción coordinada de los cuatro volcanes principales que ocurre exactamente una vez por ciclo del piso. El grupo debe encontrar la única zona segura — el centro exacto de los cuatro — y mantenerla durante la erupción. Condición oculta: llegar al centro antes de que comience la erupción y descubrir el objeto enterrado bajo él.</div>
+</div>
+</div>
+
+<div class="floor-row key-floor murim">
+<div class="floor-num key">P.10</div>
+<div class="floor-content">
+<div class="floor-name">🥋 El Reino Marcial — Murim</div>
+<div class="floor-desc">Un continente gigante rodeado de océano. Una sociedad de artes marciales donde la fuerza es la única ley real. Docenas de escuelas compiten por estudiantes y reputación. La ciudad de Murim es el núcleo comercial y diplomático. El Gran Torneo Marcial se celebra tres veces al año y es el evento más visto en los pisos bajos. La única forma de pasar la Prueba es demostrar maestría marcial — los Jugadores que solo dependen del PA sin técnica física quedan en clara desventaja aquí.</div>
+<div class="floor-prueba">⚔️ PRUEBA DE PISO DÉCIMO: "El Torneo de los Tres Nombres" — Ganar combates en el Gran Torneo representando a una escuela de Murim. El grupo debe unirse a una escuela primero (negociación o combate de ingreso). Guardián: El Jabalí de Colmillos de Hierro (ver Capítulo IV). Condición oculta: ganar el torneo usando exclusivamente técnicas aprendidas en el piso, sin Habilidades previas al Piso 10. Llave de una Sala de Entrenamiento Secreta de Murim como recompensa Mítico.</div>
+</div>
+</div>
+
+</div><!-- /floor-list 1-10 -->
+
+<!-- PISOS 11-20 -->
+<div class="h1">🟦 TRAMO ASCENDENTE — Pisos 11 al 20</div>
+<div class="floor-list">
+
+<div class="floor-row">
+<div class="floor-num">P.11</div>
+<div class="floor-content">
+<div class="floor-name">⚡ El Examen del Olimpo — Piso de Hypnos</div>
+<div class="floor-desc">El piso donde Hypnos actúa como examinador oficial del Olimpo. Un mundo de ciudades flotantes conectadas por puentes de PA. Olympus tiene presencia directa — sus agentes observan y evalúan a los Jugadores prometedores para potencial reclutamiento. Hypnos, mago de corto alcance especializado en ilusiones, manipula los resultados de las Pruebas secundarias para favorecer a los Jugadores afines al Olimpo.</div>
+<div class="floor-prueba">🌀 Prueba: "El Laberinto de Hypnos" — Atravesar una ilusión de laberinto sin salida aparente que Hypnos controla. La única forma de escapar es identificar el punto real del laberinto (no la ilusión) usando PER CD 17. Condición oculta: exponer el favoritismo de Hypnos ante el Administrador de Prueba.</div>
+</div>
+</div>
+
+<div class="floor-row veda">
+<div class="floor-num">P.12</div>
+<div class="floor-content">
+<div class="floor-name">🌺 El Reino Veda I — Los Tres Mundos</div>
+<div class="floor-desc">Primer piso del Reino Veda (mitología hindú). Un mundo dividido en tres capas verticales visibles simultáneamente: el cielo dorado de los Devas en lo alto, el plano terrestre habitado por humanos en el medio, y el submundo de los Asuras en las profundidades. Las tres facciones están en guerra fría permanente. Brahma, Vishnu y Shiva son figuras míticas de este piso — ninguno aparece directamente, pero sus templos tienen efectos mecánicos según el Atributo de PA del Jugador.</div>
+<div class="floor-prueba">🤝 Prueba: "La Audiencia de los Tres Mundos" — Conseguir que representantes de las tres capas firmen una tregua temporal. Condición oculta: descubrir que la guerra no es natural sino provocada por un agente exterior (primer indicio de nivel 1 de presencia del Vacío Exterior).</div>
+</div>
+</div>
+
+<div class="floor-row veda">
+<div class="floor-num">P.13</div>
+<div class="floor-content">
+<div class="floor-name">🔱 El Reino Veda II — El Océano de Leche</div>
+<div class="floor-desc">Segundo piso del Reino Veda. Un océano de líquido blanco y brillante de propiedades curativas y purificadoras — y también tóxicas si se consume en exceso. En su fondo descansa el objeto más buscado del piso: el Amrita, el néctar de inmortalidad. Los Devas y los Asuras han estado intentando batir el océano durante siglos para extraerlo, sin éxito.</div>
+<div class="floor-prueba">⏳ Prueba: "El Batido del Océano" — Ayudar a ambas facciones a completar el ritual de Batido sin que ninguna se apodere del Amrita al terminar. Condición oculta: ser el grupo quien extrae el Amrita y reparte una dosis a cada facción simultáneamente.</div>
+</div>
+</div>
+
+<div class="floor-row egipcio">
+<div class="floor-num">P.14</div>
+<div class="floor-content">
+<div class="floor-name">☀️ El Reino Egipcio I — La Tierra del Sol Doble</div>
+<div class="floor-desc">Primer piso del bloque egipcio. Un mundo de desierto con dos soles que se mueven en direcciones opuestas, creando sombras que apuntan en dos direcciones simultáneamente. Las ciudades están construidas siguiendo la geometría de esas sombras dobles — cada templo y cada pirámide tiene dos orientaciones sagradas. Ra y Osiris son figuras de este piso, representadas por sus sacerdotes. Los muertos de este piso no desaparecen: se quedan como ecos de PA que pueden ser interrogados si se conoce el ritual correcto.</div>
+<div class="floor-prueba">🧩 Prueba: "El Juicio de las Dos Sombras" — Superar el Juicio de Anubis: el corazón del grupo es pesado contra una pluma. Si la suma de Penalizaciones recibidas por el grupo desde el Piso 1 supera cierto umbral, el Juicio falla automáticamente. Condición oculta: hablar con el eco de un Jugador muerto para obtener información sobre cómo inclinar el Juicio a favor del grupo.</div>
+</div>
+</div>
+
+<div class="floor-row egipcio">
+<div class="floor-num">P.15</div>
+<div class="floor-content">
+<div class="floor-name">🐍 El Reino Egipcio II — El Inframundo de Osiris</div>
+<div class="floor-desc">Segundo piso del bloque egipcio. El Inframundo: un reino subterráneo iluminado por luz dorada que viene de ninguna dirección aparente. Los muertos que no pudieron pasar el Juicio del piso anterior viven aquí en un estado de espera indefinida. Osiris gobierna este piso con ecuanimidad — no es cruel, pero sus leyes son absolutas. Set tiene presencia en las zonas fronterizas del piso como perturbador del orden.</div>
+<div class="floor-prueba">🌿 Prueba: "El Camino de Regreso" — Guiar a tres almas perdidas desde el Inframundo hasta la salida del piso. Cada alma tiene una razón diferente para no poder partir sola. Condición oculta: encontrar el camino que permite salir sin que ninguna de las tres almas quede atrás, incluyendo la que Set ha encadenado deliberadamente.</div>
+</div>
+</div>
+
+<div class="floor-row egipcio">
+<div class="floor-num">P.16</div>
+<div class="floor-content">
+<div class="floor-name">🦅 El Reino Egipcio III — El Cielo de Horus</div>
+<div class="floor-desc">Tercer piso del bloque egipcio. Un cielo sin suelo — el grupo se desplaza entre plataformas flotantes de piedra arenisca. Horus y su ejército de guerreros-halcón patrullan el piso. El conflicto entre Horus y Set es el eje narrativo: este piso es el campo de batalla eterno de su guerra. El grupo llega justo antes de una gran batalla.</div>
+<div class="floor-prueba">⚔️ Prueba: "El Ojo de Horus" — Participar en la batalla o encontrar la forma de evitarla. El grupo puede elegir bando, mediar, o descubrir que la batalla puede terminarse si se devuelve el Ojo de Horus (un objeto robado que está en manos de un tercero neutral en el piso). Condición oculta: devolver el Ojo sin combatir a ninguno de los dos bandos.</div>
+</div>
+</div>
+
+<div class="floor-row egipcio">
+<div class="floor-num">P.17</div>
+<div class="floor-content">
+<div class="floor-name">⚖️ El Reino Egipcio IV — La Sala de las Verdades</div>
+<div class="floor-desc">Cuarto y último piso del bloque egipcio. Una sala infinita de columnas de papiro donde están escritas todas las verdades que los Jugadores han declarado desde el Piso 1 de este bloque. Thoth es el guardian y archivista de este piso. El piso actúa como cierre del arco egipcio: cada decisión tomada en los tres pisos anteriores tiene un peso aquí. Los objetos y habilidades obtenidos en el bloque egipcio se amplifican o reducen según la consistencia de las acciones del grupo.</div>
+<div class="floor-prueba">🧩 Prueba: "El Archivo de Thoth" — Responder tres preguntas de Thoth sobre las decisiones del grupo en los pisos 14-16. No hay respuesta correcta objetiva — hay respuestas consistentes con las acciones tomadas, y respuestas que las contradicen. Las contradicciones reducen la calificación. Condición oculta: Thoth hace una cuarta pregunta no prevista que no tiene relación con ninguna decisión pasada — es sobre el futuro del grupo. Responder con honestidad sobre una intención real (no óptima) otorga calificación Mítico.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.18</div>
+<div class="floor-content">
+<div class="floor-name">🌧️ El Mundo de la Lluvia Perpetua</div>
+<div class="floor-desc">Un piso donde llueve sin interrupción. El suelo es siempre barro. Los ríos cambian de curso constantemente. Los habitantes son anfibios humanoides que han construido ciudades sobre palafitos. La lluvia tiene propiedades de PA de Agua — quien la absorbe demasiado tiempo puede sentir sus propios pensamientos ralentizarse (efectos de Ralentización mental si el grupo no tiene coberturas de PA activas).</div>
+<div class="floor-prueba">🌿 Prueba: "La Fuente de la Lluvia" — Encontrar el origen de la lluvia perpetua en lo alto del único pico que sobresale del aguacero permanente. Condición oculta: descubrir que la lluvia es un luto — un ritual de los anfibios por un Jugador que murió hace siglos en este piso y cuyo nombre nadie recuerda ya.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.19</div>
+<div class="floor-content">
+<div class="floor-name">🌀 El Piso del Tiempo Roto</div>
+<div class="floor-desc">Un piso donde el tiempo no fluye de forma lineal. En algunas zonas, un minuto equivale a una hora en el mundo del juego. En otras, es al revés. Los habitantes han construido su civilización en torno a esta anomalía — algunos son literalmente más viejos que sus propios padres. Los Rankers con Habilidades relacionadas con el tiempo (como Clock Movement) tienen reacciones extrañas en este piso.</div>
+<div class="floor-prueba">⏳ Prueba: "El Punto de Convergencia" — Estar en un lugar específico del piso en un momento específico que el grupo debe calcular usando las anomalías temporales como pistas. Condición oculta: llegar al lugar con exactamente 0 segundos de margen (calculo perfecto) — el administrador del piso revela entonces la segunda capa del piso: un futuro posible visible por un instante.</div>
+</div>
+</div>
+
+<div class="floor-row key-floor olimpo">
+<div class="floor-num key">P.20</div>
+<div class="floor-content">
+<div class="floor-name">🏛️ Camelot — El Reino de la Mesa Redonda</div>
+<div class="floor-desc">El piso flotante de Camelot — una ciudad de torres blancas y estandartes dorados que existe sobre nubes perpetuas. El hogar de la Mesa Redonda y de Arturo como Alto Ranker. Zeus atacó Camelot usando rayos en la línea temporal original. En esta Torre, Camelot está en paz tensa con el Olimpo. La Mesa Redonda recluta exclusivamente entre los mejores combatientes que pasan por sus puertas — el piso 20 es donde el grupo, si ha demostrado valía, recibe su primera oferta de afiliación a un Gran Gremio.</div>
+<div class="floor-prueba">⚔️ PRUEBA DE PISO DÉCIMO (doble): "El Torneo de los Caballeros" — Combate singular contra un Caballero de la Mesa Redonda. Cada miembro del grupo elige su oponente de una lista. El combate no es a muerte — es a primera incapacitación. Guardián oculto: el Caballero Sin Nombre, un participante enmascarado cuya identidad es un secreto del piso que puede descubrirse con PER CD 19. Condición oculta: ganar sin usar ninguna Habilidad de PA — solo técnica marcial pura (condición de Murim resuelta).</div>
+</div>
+</div>
+
+</div><!-- /floor-list 11-20 -->
+
+<!-- PISOS 21-30 -->
+<div class="h1">🟦 TRAMO ASCENDENTE — Pisos 21 al 30</div>
+<div class="floor-list">
+
+<div class="floor-row infierno">
+<div class="floor-num">P.21</div>
+<div class="floor-content">
+<div class="floor-name">🔥 El Infierno Superior — Reino Demoniaco I</div>
+<div class="floor-desc">Inicio del bloque del Infierno. Un mundo de noche perpetua con lunas rojas y tierra agrietada de la que emana calor constante. Los Demonios son la raza dominante — algunos hostiles, otros organizados en facciones políticas complejas. El Infierno tiene su propio sistema de jerarquía: los Demonios de mayor nivel de PA controlan territorios que los más débiles deben tributar.</div>
+<div class="floor-prueba">🤝 Prueba: "El Tributo del Sangre" — El grupo llega durante la ceremonia de Tributo anual. Deben participar (como tributantes, recaudadores o testigos) sin romper el equilibrio demoniaco. Condición oculta: descubrir que el Tributo tiene un segundo propósito — seleccionar candidatos para experimentación.</div>
+</div>
+</div>
+
+<div class="floor-row infierno">
+<div class="floor-num">P.22</div>
+<div class="floor-content">
+<div class="floor-name">🌑 El Infierno Profundo — Reino Demoniaco II</div>
+<div class="floor-desc">El núcleo del bloque demoniaco: un abismo sin fondo visible, con ciudades construidas en las paredes verticales del abismo mismo. La gravedad es lateral — los habitantes caminan por las paredes como si fueran el suelo. El Rey Demonio gobierna desde su trono en la pared más profunda del abismo, accesible solo por quienes demuestran poder suficiente para no ser consumidos por la oscuridad del descenso.</div>
+<div class="floor-prueba">⚔️ Prueba: "La Audiencia del Abismo" — Descender hasta el trono del Rey Demonio. El descenso mismo es la Prueba: criaturas de Oscuridad pura atacan durante el descenso, y el ambiente aplica 1 punto de Corrupción por cada hora de descenso sin protección. Condición oculta: llegar al trono con 0 puntos de Corrupción acumulados — el Rey Demonio los reconoce como "puros en la oscuridad" y ofrece un pacto.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.23</div>
+<div class="floor-content">
+<div class="floor-name">🌊 El Mar Interior</div>
+<div class="floor-desc">Un océano sin costas visibles. En su centro hay una isla que aparece solo durante la luna llena del piso. Los navegantes del piso construyen sus vidas alrededor de ese ciclo de aparición. El piso tiene una ciudad flotante — una plataforma enorme de madera y metal que lleva siglos navegando sin tocar tierra.</div>
+<div class="floor-prueba">⏳ Prueba: "La Isla del Centro" — Encontrar y llegar a la isla durante el ciclo de luna llena. La isla es visible durante exactamente 6 horas del mundo del juego. Condición oculta: la isla tiene una habitación sellada en su interior que solo puede abrirse si el grupo ha acumulado menos de 5 puntos de Penalización total en toda la campaña hasta este piso.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.24</div>
+<div class="floor-content">
+<div class="floor-name">🌿 El Jardín de los Venenos</div>
+<div class="floor-desc">Un piso de vegetación exuberante y toxicidad extrema. Cada planta tiene efectos de PA distintos al contacto — desde curación hasta parálisis total. Los Elfos de la Torre que migraron aquí desarrollaron inmunidad a todos los venenos y ahora actúan como guías a cambio de favores. El piso produce los ingredientes más raros para pociones de toda la Torre.</div>
+<div class="floor-prueba">🧩 Prueba: "El Antídoto del Archivista" — El Archivista Élfico del piso ha sido envenenado por una combinación de tres plantas cuyo antídoto requiere una cuarta planta que solo crece en la zona más peligrosa del jardín. Condición oculta: descubrir quién envenenó al Archivista antes de que el tiempo del antídoto expire.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.25</div>
+<div class="floor-content">
+<div class="floor-name">🏙️ Vaelmark — La Ciudad de las Tres Mareas</div>
+<div class="floor-desc">Una ciudad portuaria que cambia de dueño tres veces al día según el ciclo de marea (desarrollada completamente en el Capítulo I de esta Guía como ejemplo de piso Ascendente). Tres facciones rivales controlan los niveles de marea. La Reliquia de las Tres Mareas es un fragmento menor del Cristal del Mar Divino.</div>
+<div class="floor-prueba">⏳ Prueba: "La Hora de la Cripta" — Recuperar la Reliquia durante la marea alta. Condición oculta: negociar con las tres facciones antes de entrar.</div>
+</div>
+</div>
+
+<div class="floor-row murim">
+<div class="floor-num">P.26</div>
+<div class="floor-content">
+<div class="floor-name">🥋 La Extensión de Murim — Tierra de las Escuelas Perdidas</div>
+<div class="floor-desc">Territorio de influencia de Murim: un continente secundario donde las escuelas de artes marciales que fueron expulsadas del Reino Marcial del Piso 10 se reorganizaron. Hay tensión constante con las escuelas establecidas. Susanoo tiene una base de operaciones discreta en este piso — para quienes tienen la Llave de la Mazmorra obtenida en el Piso 1 (calificación Mítico), hay una ruta oculta que lleva directamente a su mazmorra personal.</div>
+<div class="floor-prueba">⚔️ Prueba: "El Torneo de los Olvidados" — Un torneo entre las escuelas perdidas para determinar cuál puede volver al Reino Marcial. El grupo puede participar o manipular el resultado desde fuera. Condición oculta: descubrir que el torneo es una trampa del Olimpo para identificar y eliminar a los guerreros más prometedores de las escuelas perdidas.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.27</div>
+<div class="floor-content">
+<div class="floor-name">🌪️ El Mundo de los Cuatro Vientos</div>
+<div class="floor-desc">Un piso sin suelo sólido visible desde arriba — todo es nubes y corrientes de viento de PA. El movimiento es completamente vertical y horizontal mediante corrientes. Caer no es peligroso directamente, pero caer fuera de las corrientes conocidas puede llevar a zonas del piso sin retorno aparente. Los habitantes son criaturas aladas y Jugadores que llevan tiempo aquí y han aprendido a moverse por las corrientes sin equipo.</div>
+<div class="floor-prueba">🌿 Prueba: "El Vórtice Central" — Alcanzar el vórtice central del piso donde convergen los cuatro vientos. En su interior hay un objeto que solo puede recogerse si el grupo llega en formación sin separarse — requiere coordinación constante durante el descenso. Condición oculta: llegar al vórtice usando exclusivamente las corrientes naturales del piso (sin Flying Nimbus, sin Habilidades de vuelo).</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.28</div>
+<div class="floor-content">
+<div class="floor-name">❄️ El Glaciar Viviente</div>
+<div class="floor-desc">Un continente cubierto de hielo que se mueve, fractura y reconstruye constantemente. Ningún mapa del piso es fiable por más de un día. La fauna son criaturas de hielo de PA — algunos gigantescos, demasiado grandes para el combate convencional. Los Enanos tienen sus minas de Cristal de Hielo más productivas aquí y pagan bien a quien los protege durante las extracciones.</div>
+<div class="floor-prueba">⏳ Prueba: "El Corazón del Glaciar" — Alcanzar el núcleo del glaciar antes de que el ciclo de fractura lo entierre definitivamente. El grupo tiene una ventana de tiempo medida por el sonido de crujidos — cuando el último crujido suena, el camino colapsa. Condición oculta: el núcleo tiene dos cámaras — encontrar la segunda requiere dividir al grupo de forma específica.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.29</div>
+<div class="floor-content">
+<div class="floor-name">🐺 El Bosque de los Yokai</div>
+<div class="floor-desc">Un bosque antiguo habitado por una concentración excepcional de Yokai de todos los sublinajes. Aquí conviven el Yokai de montaña, de río, de fuego y de niebla. Es uno de los pisos más respetados de la Torre por los Jugadores de raza Yokai — es un lugar de peregrinaje. Los no-Yokai son tolerados pero vigilados con desconfianza. El Gran Kitsune es el habitante de más alto nivel del piso.</div>
+<div class="floor-prueba">🤝 Prueba: "El Contrato del Bosque" — El bosque está siendo invadido desde sus bordes por cazadores que buscan los Yokai de mayor PA. El grupo debe o bien expulsar a los cazadores, o bien encontrar la forma de hacer que el bosque se vuelva inaccesible para ellos permanentemente. Condición oculta: el Gran Kitsune ofrece una transformación temporal (24 horas de aspecto Yokai) a quien demuestre que protegería el bosque incluso sin recompensa.</div>
+</div>
+</div>
+
+<div class="floor-row key-floor murim">
+<div class="floor-num key">P.30</div>
+<div class="floor-content">
+<div class="floor-name">🐍 El Gran Canal Olvidado — Segunda Sede de Murim</div>
+<div class="floor-desc">Un piso acuático de canales interconectados de PA azul intenso. El Gran Torneo Marcial de los pisos medios se celebra aquí. Las escuelas de Murim compiten en combate acuático y terrestre simultáneamente. Nibelung tiene un puesto de comercio permanente en el mercado flotante central. El guardián Ophis, la Serpiente del Canal Olvidado, vive en los canales más profundos.</div>
+<div class="floor-prueba">⚔️ PRUEBA DE PISO DÉCIMO: "El Gran Canal" — Ganar la competición de combate acuático entre tres equipos de la Torre. El guardián Ophis (ver Capítulo IV) aparece si el grupo intenta usar el canal más profundo sin permiso del guardián de la escuela de élite que lo controla. Condición oculta: encontrar la madriguera de Ophis antes de que comience el torneo y negociar con ella en lugar de combatirla (ella respeta la sutileza por encima del poder bruto).</div>
+</div>
+</div>
+
+</div><!-- /floor-list 21-30 -->
+
+<!-- PISOS 31-40 -->
+<div class="h1">🟦 TRAMO ASCENDENTE — Pisos 31 al 40</div>
+<div class="floor-list">
+
+<div class="floor-row olimpo">
+<div class="floor-num">P.31</div>
+<div class="floor-content">
+<div class="floor-name">🌿 El Edén en Guerra</div>
+<div class="floor-desc">Un piso de una belleza extraordinaria — jardines perfectos, aire puro, luz siempre agradable. Pero el Olimpo y un Gremio rival se disputan su control. En la línea temporal original, el Olimpo devastó este piso. En esta Torre, la guerra está en sus primeras fases — el grupo puede elegir influir en su resultado. Los habitantes del Edén son seres pacíficos sin capacidad de combate que serán inevitablemente absorbidos por quien gane.</div>
+<div class="floor-prueba">🤝 Prueba: "El Acuerdo del Edén" — Negociar una zona de no-conflicto antes de que la guerra escale. Condición oculta: encontrar el núcleo de poder del Edén que ambos Gremios desconocen — su posesión cambiaría completamente el equilibrio.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.32</div>
+<div class="floor-content">
+<div class="floor-name">☮️ El Mundo de la Paz Frágil</div>
+<div class="floor-desc">El piso conocido como "el de la palabra paz". Un mundo agradable donde los conflictos se resolvieron hace siglos mediante un tratado. La paz es tan frágil, sin embargo, que cualquier incidente menor puede romperla. Los Jugadores son tratados como potenciales perturbadores — los habitantes los observan con una sonrisa nerviosa. El símbolo del tratado es un árbol en el centro de la ciudad principal cuyas raíces llegan a todos los edificios importantes.</div>
+<div class="floor-prueba">🧩 Prueba: "El Árbol del Tratado" — El árbol está muriendo. Sus raíces se están corrompiendo por un veneno de PA que alguien está inyectando deliberadamente. El grupo tiene 72 horas antes de que el árbol muera y el tratado colapse. Condición oculta: el envenenador es un Jugador del piso anterior que se quedó atrapado aquí y busca venganza.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.33</div>
+<div class="floor-content">
+<div class="floor-name">🏜️ El Desierto de los Diez Mil Años</div>
+<div class="floor-desc">Un desierto sin oasis visibles donde el sol nunca se mueve del cenit. El calor es constante. Bajo el desierto hay una red de cuevas habitadas por una civilización que nunca ha visto la superficie — llevan milenios viviendo subterráneamente. Los Enanos que exploraron este piso establecieron rutas de comercio con los subterráneos.</div>
+<div class="floor-prueba">🗺️ Prueba: "El Primer Rayo" — Guiar a un representante de la civilización subterránea hasta la superficie por primera vez. El representante no puede tolerar la luz directa — el grupo debe encontrar una ruta que llegue a la superficie en un punto de sombra permanente. Condición oculta: la civilización subterránea tiene un archivo de los primeros 100 años de la Torre — información que los Administradores no saben que existe.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.34</div>
+<div class="floor-content">
+<div class="floor-name">🌌 El Piso del Cielo Invertido</div>
+<div class="floor-desc">La gravedad apunta hacia arriba. El "suelo" es el cielo — nubes bajo los pies, espacio abierto sobre la cabeza. Las ciudades están construidas colgando de plataformas de roca que flotan con la base hacia arriba. Los habitantes usan equipamiento especial para orientarse. Los Jugadores que no tienen Habilidades de vuelo deben negociar transporte o aprender a moverse en las primeras horas.</div>
+<div class="floor-prueba">🌿 Prueba: "La Raíz del Cielo" — Encontrar el anclaje gravitacional del piso — un objeto que mantiene la gravedad invertida — y determinar si debe preservarse o destruirse. Tres facciones del piso quieren cosas distintas: dos quieren destruirlo, una quiere preservarlo. Solo una tiene razón. Condición oculta: ninguna tiene razón completa.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.35</div>
+<div class="floor-content">
+<div class="floor-name">🌊 El Mundo de las Corrientes Subterráneas</div>
+<div class="floor-desc">Un piso completamente subterráneo donde no existe el concepto de superficie — solo cavernas iluminadas por cristales de PA de Luz natural. Los ríos subterráneos transportan a los habitantes entre zonas en barcas de roca pulida. La fauna son criaturas ciegas de gran tamaño y PA de Tierra. Los Yokai de cueva tienen aquí su mayor concentración fuera del Bosque de Yokai.</div>
+<div class="floor-prueba">🗺️ Prueba: "El Río Madre" — El río principal del piso ha comenzado a fluir en sentido inverso, aislando a comunidades enteras. El grupo debe seguir el río hasta su origen y descubrir qué lo ha revertido. Condición oculta: el origen del problema es un objeto de PA Mítico atrapado en una caverna que nadie ha visitado en siglos.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.36</div>
+<div class="floor-content">
+<div class="floor-name">🎭 El Piso del Teatro Eterno</div>
+<div class="floor-desc">Un único edificio de teatro que ocupa todo el piso. Sus pasillos son ciudades, su escenario es un continente, sus camerinos son laberintos. Todo el piso vive en función de una obra teatral que se representa sin parar desde que la Torre existe — los actores son los habitantes del piso, atrapados en sus roles desde el primer día. Los Jugadores pueden entrar como espectadores, o pueden ser asignados a un rol.</div>
+<div class="floor-prueba">🎭 Prueba: "El Final del Acto" — La obra no tiene final escrito. Los actores llevan siglos esperando que alguien escriba el último acto. El grupo debe crear el final de la obra usando sus acciones reales dentro del teatro como el texto del último acto. Condición oculta: el final escrito por el grupo queda grabado permanentemente en el teatro — el DM puede hacer que sea consultado en pisos futuros.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.37</div>
+<div class="floor-content">
+<div class="floor-name">🌿 Los Campos del Legado</div>
+<div class="floor-desc">Un piso agrícola de gran belleza donde los campos producen cosechas de PA cristalizado en forma de frutas y granos. Los Gigantes que sobrevivieron a la Gigantomaquia se establecieron aquí como agricultores — en aparente contradicción con su naturaleza guerrera. Aquí hay una cultura única: Gigantes pacifistas que usan su fuerza solo para cultivar.</div>
+<div class="floor-prueba">🤝 Prueba: "La Cosecha del Conflicto" — El piso tiene su primera crisis en siglos: una plaga de PA que destruye los cultivos está extendiéndose. Los Gigantes pacifistas no saben combatirla. El grupo debe encontrar la solución sin usar combate (la naturaleza pacífica de los Gigantes es contagiosa — el piso aplica un efecto de disuasión al combate ofensivo). Condición oculta: la plaga tiene origen en las semillas que el Olimpo distribuyó hace 50 años como "regalo".</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.38</div>
+<div class="floor-content">
+<div class="floor-name">👥 El Mundo de los Dos Pueblos</div>
+<div class="floor-desc">Un mundo donde los Humanos habitan durante la primera quincena del mes y los Gigantes durante la segunda quincena. El momento de cambio es dramático — en cuestión de horas, toda la población intercambia literalmente. Las ciudades están diseñadas para ambas razas: muebles dobles, puertas de dos tamaños, herramientas duplicadas. Los conflictos surgen cuando algún grupo quiere quedarse durante "el tiempo del otro".</div>
+<div class="floor-prueba">⏳ Prueba: "El Cambio de Guardia" — El grupo llega justo antes del cambio. Deben completar la Prueba en la franja exacta del cambio: cuando ni Humanos ni Gigantes controlan el piso — un período de exactamente una hora en que el piso está técnicamente vacío de nativos. Condición oculta: durante esa hora, algo que normalmente está oculto se vuelve visible en el centro del piso.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.39</div>
+<div class="floor-content">
+<div class="floor-name">🏙️ La Gran Ciudad Fronteriza</div>
+<div class="floor-desc">El último piso del Tramo Ascendente: una metrópolis que actúa como punto de cruce entre el Tramo Ascendente y el Tramo Alto. Aquí convergen representantes de todos los grandes Gremios buscando reclutar a los Jugadores que están a punto de dar el salto. El ambiente es de mercado de talentos — cada Gremio tiene su sede de reclutamiento, cada una más elaborada que la anterior. El Olimpo tiene el edificio más alto.</div>
+<div class="floor-prueba">🤝 Prueba: "La Oferta Final" — El grupo debe rechazar o aceptar una oferta de afiliación antes de que expire el tiempo del piso. La Prueba no es el combate ni el enigma: es la negociación. El Administrador de Prueba evalúa si el grupo entendió lo que cada oferta realmente implicaba a largo plazo. Condición oculta: el mejor trato disponible no es de ninguno de los Gremios visibles — un representante sin identificación ofrece el trato más ventajoso si el grupo lo encuentra.</div>
+</div>
+</div>
+
+<div class="floor-row key-floor">
+<div class="floor-num key">P.40</div>
+<div class="floor-content">
+<div class="floor-name">⚡ El Cielo Dividido — Inicio del Tramo Alto</div>
+<div class="floor-desc">Primer piso del Tramo Alto. Un mundo donde el cielo está literalmente partido en dos — la mitad es de día permanente, la mitad es de noche permanente. La línea divisoria es una tormenta de PA constante que nadie ha podido cruzar desde que la Torre existe. Los Jugadores que llegan aquí por primera vez notan que sus estadísticas base han cambiado de forma permanente — el Sistema registra el inicio del Tramo Alto y reajusta los parámetros de dificultad.</div>
+<div class="floor-prueba">🌿 PRUEBA DE PISO CUADRAGÉSIMO: "La Tormenta del Umbral" — Cruzar la tormenta de PA divisoria. Es la primera Prueba del Tramo Alto: requiere que cada miembro del grupo contribuya con su Atributo de PA de forma coordinada para crear un corredor de paso. Fallo parcial: si el grupo no puede coordinarse, la tormenta los expulsa al Piso 39. Condición oculta: en el centro exacto de la tormenta hay una zona de calma perfecta — si el grupo la encuentra, el cruce es inmediato y sin coste de PA.</div>
+</div>
+</div>
+
+</div><!-- /floor-list 31-40 -->
+
+<!-- PISOS 41-50 -->
+<div class="h1">🟧 TRAMO ALTO — Pisos 41 al 50</div>
+<div class="floor-list">
+
+<div class="floor-row">
+<div class="floor-num">P.41</div>
+<div class="floor-content">
+<div class="floor-name">🌋 Los Volcanes de Hefesto — Dominio del Olimpo Profundo</div>
+<div class="floor-desc">Territorio controlado directamente por Hefesto, con tensión latente respecto a Zeus. Un piso volcánico donde los mejores artesanos de la Torre trabajan bajo la supervisión del Forjador Divino. La calidad de los objetos disponibles aquí no tiene parangón en los pisos anteriores. Hefesto trabaja en el Yunque Eterno — solo los grupos con suficiente reputación con él pueden acceder.</div>
+<div class="floor-prueba">🔨 Prueba: "El Metal del Trueno" — Recuperar para Hefesto un material robado de su forja personal. El grupo descubre en el proceso que el robo fue orquestado por un agente de Zeus. Condición oculta: revelar esto a Hefesto inicia la grieta narrativa entre Hefesto y Zeus (ver Capítulo I, ejemplo de Pyrgos).</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.42</div>
+<div class="floor-content">
+<div class="floor-name">🌿 El Piso de los Mil Espíritus</div>
+<div class="floor-desc">Un mundo habitado por espíritus de naturaleza que los Jugadores normalmente no pueden ver sin Sensory Field activo o PER 20+. Para las razas Yokai, este piso es completamente visible en toda su complejidad. Para los demás, es un piso aparentemente vacío con efectos inexplicables. La fauna física son animales de PA de Naturaleza — pacíficos salvo si se disturba su territorio. Los Elfos de la Torre visitan este piso en peregrinaje.</div>
+<div class="floor-prueba">🌿 Prueba: "El Lenguaje de los Espíritus" — Comunicarse con el espíritu ancestral del piso que tiene información crítica sobre el Piso 50. Solo puede verse sin ayuda si el personaje es Yokai, Elfo o Ángel Descendido. Condición oculta: el espíritu solo da su información si se le hace una ofrenda específica que requiere objetos obtenidos en los Pisos 6, 7 y 8 (los pisos élficos).</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.43</div>
+<div class="floor-content">
+<div class="floor-name">⚖️ El Tribunal de los Tres Códigos</div>
+<div class="floor-desc">Un piso de aspecto judicial — un único edificio que ocupa todo el territorio disponible. En su interior, tres sistemas legales distintos operan simultáneamente: el código del Olimpo (resultado sobre proceso), el código de Murim (honor y deuda), y el código del Reino Celestial (jerarquía y protocolo). Los Jugadores que entran son automáticamente sujetos a los tres simultáneamente.</div>
+<div class="floor-prueba">🧩 Prueba: "El Veredicto Imposible" — El grupo debe resolver un caso en que los tres códigos dan veredictos opuestos. El Administrador de Prueba evalúa no el veredicto elegido sino la lógica del proceso. Condición oculta: hay un cuarto código que ninguna de las tres facciones menciona — el código original de la Torre, que supera a todos los demás.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.44</div>
+<div class="floor-content">
+<div class="floor-name">🌑 El Umbral del Vacío — Primera Filtración Canónica</div>
+<div class="floor-desc">Un piso que parece normal en sus primeras horas pero donde las anomalías de Vacío Exterior se manifiestan por primera vez de forma directa: objetos que desaparecen sin causa, criaturas locales con comportamiento imposible de predecir, una zona del piso donde los Kits de Jugador muestran errores de lectura. Este es el primer contacto de Nivel 2 de presencia del Vacío (Capítulo VI). El Administrador del piso es inusualmente silencioso — sus registros tienen huecos.</div>
+<div class="floor-prueba">🌑 Prueba: "Lo que no debería estar aquí" — Identificar la fuente de la filtración sin ser consumido por ella. Requiere tiradas de INT CD 18 para analizar las anomalías y CON CD 16 para resistir sus efectos mientras se investiga. Condición oculta: la fuente no es una grieta — es un objeto traído por un Jugador anterior que nunca supo lo que llevaba consigo.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.45</div>
+<div class="floor-content">
+<div class="floor-name">🗝️ El Laberinto Sin Muros</div>
+<div class="floor-desc">El territorio que se reconfigura según las decisiones del grupo (desarrollado completamente en el Capítulo V de esta Guía como ejemplo del Tramo Alto). Un mapa que solo existe si el grupo lo construye. Los Dragones de la Biblioteca del Piso 4 tienen un satélite de conocimiento en la zona profunda de este piso.</div>
+<div class="floor-prueba">🧩 Prueba: "El Camino al Núcleo" — Alcanzar el centro del Laberinto sin que se reconfigure en contra del grupo.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.46</div>
+<div class="floor-content">
+<div class="floor-name">⚔️ La Ciudad de los Rankers en Retiro</div>
+<div class="floor-desc">Una ciudad donde los Rankers que han decidido no seguir ascendiendo viven en retiro activo. No es un piso de jubilados — es un piso de veteranos que eligieron quedarse aquí porque este mundo tiene algo que los demás no tienen. Algunos ofrecen entrenamiento. Otros guardan secretos. La Mazmorra de Susanoo está conectada a este piso mediante un túnel que solo la Llave del Piso 1 puede abrir.</div>
+<div class="floor-prueba">🤝 Prueba: "El Favor del Veterano" — Ganarse la confianza de un Ranker en retiro para que comparta su conocimiento. No es una prueba de combate — es una prueba de carácter. El Ranker observa el grupo durante toda su estancia en el piso antes de dar su respuesta. Condición oculta: el Ranker elegido por el grupo tiene una conexión directa con el Creador de Quimeras del Piso 50.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.47</div>
+<div class="floor-content">
+<div class="floor-name">⛰️ El Coliseo de Hierro de Murim</div>
+<div class="floor-desc">La arena de torneos perpetuos en el interior de una montaña hueca (desarrollada completamente en el Capítulo I de esta Guía como ejemplo del Tramo Alto). Murim controla el piso. El Torneo de los Tres Golpes tiene como recompensa Mítico una invitación al Reino Celestial del Piso 50.</div>
+<div class="floor-prueba">⚔️ Prueba: "El Torneo de los Tres Golpes" — Ganar tres combates consecutivos. Condición oculta: el tercer combate ganado sin PA otorga la Habilidad Mítica de Artista Marcial.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.48</div>
+<div class="floor-content">
+<div class="floor-name">🌊 El Océano Sobre las Nubes</div>
+<div class="floor-desc">Un océano que flota en el aire — sin suelo debajo, sin cielo visible arriba, solo agua en todas las direcciones salvo donde las plataformas de roca emergen. Los Ángeles Descendidos que viven en este piso consideran que el agua en el aire es el entorno más próximo al cielo que la Torre puede ofrecer. El piso tiene los templos de PA de Agua más elaborados de la Torre.</div>
+<div class="floor-prueba">🗺️ Prueba: "El Templo Sumergido" — Encontrar el templo más profundo del océano aéreo, que está técnicamente sumergido en el agua pero flotando sobre el vacío. Requiere poder respirar bajo el agua o crear una burbuja de PA. Condición oculta: el templo tiene en su interior una cámara que solo los Ángeles Descendidos pueden abrir — pero el grupo puede convencer a uno de los del piso de que los acompañe si han demostrado respeto por su cultura.</div>
+</div>
+</div>
+
+<div class="floor-row">
+<div class="floor-num">P.49</div>
+<div class="floor-content">
+<div class="floor-name">🌑 El Antesala del Piso Cincuenta</div>
+<div class="floor-desc">Un piso que existe exclusivamente como preparación para el Piso 50. Sus habitantes son Jugadores que han intentado y fallado la Prueba del Piso 50 repetidamente — algunos llevan décadas aquí. Son la mejor fuente de información sobre lo que el Piso 50 realmente exige, pero también los más traumatizados y menos confiables. La presencia del Creador de Quimeras se siente incluso aquí — algunos habitantes muestran modificaciones físicas que no son naturales.</div>
+<div class="floor-prueba">🤝 Prueba: "El Consejo de los Caídos" — Recopilar información de al menos cinco de los Jugadores en retiro sobre el Piso 50. Cada uno da una versión diferente y contradictoria. La Prueba es determinar cuál versión es correcta. Condición oculta: la versión correcta no es ninguna de las cinco — es la síntesis de todas ellas.</div>
+</div>
+</div>
+
+<div class="floor-row key-floor celestial">
+<div class="floor-num key">P.50</div>
+<div class="floor-content">
+<div class="floor-name">☁️ El Reino Celestial — El Cementerio de los Prometedores</div>
+<div class="floor-desc">El piso construido como el mundo de los Tres Tesoros Preciosos. Su influencia es la más fuerte de toda la Torre en este piso. También el cementerio de los Jugadores más prometedores de cada generación — muchos de los más talentosos murieron aquí. El Creador de Quimeras infiltró este piso y usó a sus Jugadores como material experimental. Son OhGong está sellado en este piso bajo la Montaña de los Cinco Elementos — Kim YuWon rompe su sello aquí. La prueba del Piso 50 es considerada la más mortífera antes del Piso 99.</div>
+<div class="floor-prueba">⚔️+🤝 PRUEBA DE PISO QUINCUAGÉSIMO: "Los Tres Tesoros Preciosos" — El grupo debe superar las tres Pruebas de los Tres Tesoros simultáneamente, una por miembro del grupo (el grupo se divide). Guardián: El Centinela de los Tres Tesoros (ver Capítulo IV). JEFE OCULTO: El Creador de Quimeras — su forma completa aparece al final de la Prueba si el grupo ha acumulado calificación Notable o superior. Derrotarlo aquí (solo posible con calificación Excelente o superior) desbloquea Son OhGong como posible aliado de campaña. Condición oculta: si el grupo libera el sello de Son OhGong antes de enfrentarse al Creador de Quimeras, él participa en el combate como aliado temporal.</div>
+</div>
+</div>
+
+</div><!-- /floor-list 41-50 -->
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">La Torre Canónica — Parte I de II · Tutorial y Pisos 1-50. Continúa en la Parte II con los Pisos 51-100: Asgard, el Infierno Superior, el Vacío y el Techo.</p>
+</div>

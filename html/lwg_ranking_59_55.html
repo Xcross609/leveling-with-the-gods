@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 59 al 55</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 59 → 55 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Asgard · Cielos · Murim · Titanes · Veda</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo cierra el bloque de los Pisos 42–55 con Metatrón, autoridad última sobre Raguel, Sariel y Uriel, y presenta a Odín, padre de Thor, Loki y Freya y señor de Heimdall. Se suma El Delta, tercer Gran Maestro de Murim en este registro, y dos nombres que no pertenecen a ningún gremio de la Torre en sentido estricto: Kronos, el Titán, y Yama, señor de la muerte en Veda. A partir de aquí, cada nombre nuevo se acerca un poco más al Puesto 1. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 59 — ODÍN -->
+  <div class="rank-row" id="row59" onclick="toggleSheet('sheet59','row59')">
+    <div class="rn">59<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Odín</div>
+      <div class="row-title">«El Padre de Todo» · Rey de Asgard</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Sabiduría / Runas</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet59" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #59 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Odín</h2>
+    <div class="char-epithet">«El Padre de Todo» · Rey de Asgard</div>
+    <div class="char-quote">"Sacrifiqué un ojo por sabiduría y colgué nueve días de un árbol por las runas. Perdóname si ya no me impresiona con facilidad un desafío en un piso cualquiera de esta Torre."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Rey de Asgard</span><span class="ctag">PA: Sabiduría / Runas</span>
+      <span class="ctag">Padre de Thor, Loki y Freya (adoptiva)</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Odín gobierna Asgard con una autoridad que ninguno de sus hijos —ni siquiera Loki en sus momentos más ambiciosos— ha intentado seriamente disputar. Su sabiduría, comprada literalmente al precio de un ojo y de nueve días de sacrificio suspendido en Yggdrasil, le da acceso a un conocimiento rúnico que ningún otro Ranker de Asgard puede igualar.</p>
+      <p>Es plenamente consciente del papel que cada uno de sus hijos juega: la fuerza pública de Thor, la manipulación privada de Loki, la magia invisible de Freya. Los deja actuar con relativa libertad porque entiende que un reino gobernado únicamente desde el trono es, tarde o temprano, un reino más frágil que uno gobernado desde múltiples direcciones a la vez.</p>
+      <p class="hl">Su puesto refleja poder y sabiduría de primer nivel, contenidos por una preferencia deliberada de gobernar desde la distancia y dejar que otros —incluidos sus propios hijos— libren las batallas visibles en su nombre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.900</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 15 m / vuelo (Sleipnir) 30 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Gungnir, la Lanza que Nunca Falla</div>
+      <div class="ab-meta">PA: 40 · arma vinculada</div>
+      <div class="ab-desc">Nunca falla su objetivo una vez lanzada. <b>10d10+FUE perforante</b>. Regresa a su mano automáticamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Runas del Padre de Todo</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 30. Si falla, queda Aturdido 1 ronda y pierde acceso a su fuente de poder principal (PA, ED, etc.) durante ese tiempo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👁️ Ojo del Sacrificio</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de SAB e INT relacionadas con el destino o el futuro próximo de cualquier criatura que haya observado directamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐦 Huginn y Muninn</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Envía a sus dos cuervos a observar cualquier punto de la Torre a hasta 10.000 km de distancia; recibe la información al final de su turno siguiente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Gungnir (Mítico)</b> — no puede ser robada ni empuñada por nadie más</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sleipnir (Único)</b> — montura de ocho patas; ignora terreno difícil y ralentización mágica por completo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 59:</b> Poder y sabiduría de primer nivel dentro de Asgard, contenidos por preferencia deliberada de gobernar desde la distancia antes que ocupar el frente de cada conflicto.</div>
+  </div>
+  </div>
+
+  <!-- 58 — METATRÓN -->
+  <div class="rank-row" id="row58" onclick="toggleSheet('sheet58','row58')">
+    <div class="rn">58<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Metatrón</div>
+      <div class="row-title">«La Voz del Trono» · Líder del Reino Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial (Pisos 42–55)</span>
+        <span class="rtag rtag-pa">PA: Autoridad Absoluta / Luz</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 880</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet58" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #58 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Metatrón</h2>
+    <div class="char-epithet">«La Voz del Trono» · Líder del Reino Celestial</div>
+    <div class="char-quote">"Raguel administra en mi nombre. Sariel comanda en mi nombre. Uriel supervisa en mi nombre. Yo simplemente recuerdo, en todo momento, de quién es ese nombre."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Líder Supremo</span><span class="ctag">PA: Autoridad Absoluta / Luz</span>
+      <span class="ctag">Superior directo de Raguel, Sariel y Uriel</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Metatrón ocupa la cúspide del Reino Celestial, la autoridad final ante la que Raguel, Sariel y Uriel responden sin excepción. No es el Ángel más visible en el campo de batalla —esa función la delega deliberadamente en Sariel— ni el más activo en la administración diaria —eso es trabajo de Raguel—, pero ninguna decisión de peso dentro del gremio se toma sin que, en última instancia, lleve su aprobación tácita o explícita.</p>
+      <p>Su poder de combate, aunque rara vez demostrado, es del nivel que se espera de quien gobierna el gremio angelical con más peso institucional de la Torre. Cuando interviene personalmente, es porque la estructura de mando que él mismo diseñó —Raguel, Sariel, Uriel, y todo lo que hay debajo— ha llegado a su límite.</p>
+      <p class="hl">Su puesto refleja autoridad absoluta sobre uno de los mayores gremios de la Torre, con una intervención directa tan infrecuente que el Buró rara vez tiene actividad reciente que evaluarle.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 1.950</span><span><b>PA</b> 880</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">44</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📜 Voz del Trono</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier orden emitida en su nombre por Raguel, Sariel o Uriel puede ser confirmada o revocada por él instantáneamente, sin importar la distancia.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Juicio de Luz Absoluta</div>
+      <div class="ab-meta">Radio 24 m · PA: 60</div>
+      <div class="ab-desc"><b>12d10 radiante</b>. SAL CON CD 32 para mitad. Los no-muertos y demonios que fallen quedan Cegados y Aturdidos 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Legión Completa</div>
+      <div class="ab-meta">PA: 70 · 1/día</div>
+      <div class="ab-desc">Invoca a toda la jerarquía disponible del Reino Celestial en el área durante 1 ronda: 6 Ángeles menores (CA 18, PG 90, 3d10+6 radiante cada uno) aparecen y actúan de inmediato.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Presencia Inquebrantable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a miedo, encantamiento y control mental. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de la Voz del Trono (Mítico)</b> — símbolo de autoridad absoluta del Reino Celestial; no puede ser retirada por la fuerza</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 58:</b> Autoridad absoluta sobre el Reino Celestial, con intervención directa tan poco frecuente que el Buró apenas puede evaluar actividad reciente más allá de lo estructural.</div>
+  </div>
+  </div>
+
+  <!-- 57 — EL DELTA -->
+  <div class="rank-row" id="row57" onclick="toggleSheet('sheet57','row57')">
+    <div class="rn">57<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Delta</div>
+      <div class="row-title">«Gran Maestro de los Dos Ríos» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Escuela de los Dos Ríos</span>
+        <span class="rtag rtag-pa">PA: Agua / Qi</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.550</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet57" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #57 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">El Delta</h2>
+    <div class="char-epithet">«Gran Maestro de los Dos Ríos» · Murim</div>
+    <div class="char-quote">"La Montaña resiste. El Viento evita. Yo simplemente encuentro el camino entre ambos, porque todo camino, tarde o temprano, termina llevando al mismo mar."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Escuela de los Dos Ríos</span><span class="ctag">Único Gran Maestro de su clan</span>
+      <span class="ctag">PA: Agua / Qi</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>La Escuela de los Dos Ríos enseña adaptabilidad por encima de cualquier otra virtud: ni la resistencia absoluta de la Roca ni la evasión absoluta del Viento, sino la capacidad de fluir hacia la forma que cada combate exige. El Delta actual alcanzó su título demostrando algo que ningún otro Gran Maestro de Murim ha repetido desde entonces: derrotó en el mismo día a un aspirante que peleaba como la Roca y a otro que peleaba como el Viento, adaptando su propio estilo a cada uno en tiempo real.</p>
+      <p>Mantiene una relación cordial con La Montaña y con El Viento —los tres Grandes Maestros coinciden en que sus escuelas, juntas, representan una comprensión más completa de Murim que cualquiera de ellas por separado, aunque ninguno lo diría en voz alta delante de sus propios discípulos.</p>
+      <p class="hl">Su puesto refleja versatilidad de combate de primer nivel, ligeramente por encima de sus dos homólogos gracias a una capacidad de adaptación que ningún estilo fijo puede igualar del todo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.550</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 15 m / natación 30 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌊 Estilo de los Dos Ríos</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al inicio de cada uno de sus turnos, elige: modo Roca (resistencia a daño físico, -4 m movimiento) o modo Viento (+8 m movimiento, ventaja en salvaciones de DES). Puede cambiar de modo una vez por turno como acción libre.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💧 Corriente Cruzada</div>
+      <div class="ab-meta">PA: 35 · 3 impactos</div>
+      <div class="ab-desc">Cada impacto: <b>5d10+FUE contundente/cortante</b>, alternando entre golpe firme y corte fluido según el modo activo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Confluencia</div>
+      <div class="ab-meta">PA: 45 · 1/combate</div>
+      <div class="ab-desc">Activa ambos modos simultáneamente durante 1 ronda: resistencia física y +8 m de movimiento a la vez.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧘 Lectura del Cauce</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en pruebas de SAB para predecir el estilo de combate de un oponente tras verlo actuar una sola vez.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de los Dos Ríos (Legendario)</b> — insignia del Gran Maestro; permite cambiar de modo sin gastar la acción libre disponible ese turno</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (sistema de clanes de Murim).</b> Versatilidad de combate de primer nivel, ligeramente por encima de La Montaña y El Viento gracias a su capacidad de adaptación.</div>
+  </div>
+  </div>
+
+  <!-- 56 — KRONOS -->
+  <div class="rank-row" id="row56" onclick="toggleSheet('sheet56','row56')">
+    <div class="rn">56<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Kronos</div>
+      <div class="row-title">«El Titán Encadenado» · Fuera de todo gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — Titán</span>
+        <span class="rtag rtag-pa">PA: Tiempo / Destrucción Primordial</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 920</span>
+      <span class="row-pg">PG 2.200</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet56" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #56 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Kronos</h2>
+    <div class="char-epithet">«El Titán Encadenado» · Fuera de todo gremio</div>
+    <div class="char-quote">"Maté a un dios del mar por una fracción de segundo de descuido. Imagina lo que haría con un minuto entero de libertad completa."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — Titán</span><span class="ctag">Responsable confirmado de la muerte de Poseidón</span>
+      <span class="ctag">PA: Tiempo / Destrucción Primordial</span><span class="ctag">Contenido, no derrotado</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Kronos no pertenece a ningún gremio de la Torre, ni Olimpo, ni ningún otro —es, en el sentido más literal, anterior a todos ellos. Fue él quien dio muerte a Poseidón, uno de los Tres Grandes de Olimpo, en un instante de descuido que la Torre entera sigue analizando. No fue una batalla larga. Fue, según los pocos registros que existen, casi instantánea.</p>
+      <p>Su libertad de movimiento está limitada —no por falta de poder, sino por las contenciones que Olimpo y otros gremios mayores mantienen activas sobre él desde hace generaciones, un acuerdo tácito entre facciones que normalmente no colaborarían en nada. Esa contención, más que cualquier derrota real, es la única razón de que su puesto no sea significativamente más alto.</p>
+      <p class="hl">Su puesto refleja poder de un nivel que pocos nombres de este registro pueden igualar, contenido casi por completo por fuerzas externas antes que por cualquier límite propio.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.200</span><span><b>PA</b> 920</span>
+      <span><b>Mov.</b> 15 m (contenido)</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⏳ Guadaña del Tiempo Primordial</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc"><b>11d10+FUE cortante + 5d10 verdadero</b>. Un objetivo que reciba el golpe envejece o rejuvenece violentamente, sufriendo -4 en todas sus salvaciones durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕐 Fractura Temporal</div>
+      <div class="ab-meta">Radio 12 m · PA: 55</div>
+      <div class="ab-desc">Todas las criaturas en el área, salvo Kronos, actúan a la mitad de velocidad durante 1 ronda. SAL SAB CD 30 para resistir.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⛓️ Cadenas de Contención Activas</div>
+      <div class="ab-meta">Rasgo permanente impuesto</div>
+      <div class="ab-desc">Mientras las contenciones de los gremios mayores permanezcan activas, no puede abandonar la región de la Torre donde está confinado ni usar habilidades de PA superior a 60 sin activar una alarma que Olimpo detecta de inmediato.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🩸 Cuerpo Primordial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a todo daño no verdadero. Inmune a envejecimiento, veneno y enfermedad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Guadaña del Tiempo Primordial (Mítico)</b> — arma anterior a la fundación de Olimpo; nadie más puede empuñarla</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 56:</b> Poder que pocos nombres de este registro pueden igualar, contenido casi en su totalidad por acuerdos de contención activos entre gremios mayores, no por derrota real.</div>
+  </div>
+  </div>
+
+  <!-- 55 — YAMA -->
+  <div class="rank-row" id="row55" onclick="toggleSheet('sheet55','row55')">
+    <div class="rn">55<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Yama</div>
+      <div class="row-title">«El Señor del Dharma y la Muerte» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Muerte / Dharma</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 800</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet55" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #55 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Yama</h2>
+    <div class="char-epithet">«El Señor del Dharma y la Muerte» · Veda</div>
+    <div class="char-quote">"Osiris renace. Anubis juzga después de morir. Yo decido, antes de que nada de eso ocurra, si te correspondía morir en absoluto."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Señor de la Muerte y el Dharma</span><span class="ctag">PA: Muerte / Dharma</span>
+      <span class="ctag">Primer mortal en morir, según el mito</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Yama gobierna la muerte dentro de Veda con una lógica distinta a la de Osiris o Anubis en Egipto: no juzga tras el hecho ni resucita después de él, sino que determina, con precisión absoluta, si la muerte de una criatura corresponde al orden natural del dharma o si constituye una ruptura que debe corregirse. Fue, según el mito fundacional de Veda, el primer ser mortal en morir —y por tanto, el primero en trazar el camino que todos los demás siguen desde entonces.</p>
+      <p>Su relación con Indra y Agni es de respeto distante: los tres sirven a Vishnu de formas completamente distintas, y ninguno interfiere en el dominio del otro sin razón grave. Yama rara vez abandona su función para intervenir en conflictos convencionales, reservando su presencia activa para casos donde el propio orden de la muerte está en juego.</p>
+      <p class="hl">Su puesto refleja autoridad absoluta sobre un dominio fundamental, con una intervención tan selectiva que el Buró apenas dispone de actividad de combate reciente que evaluar con precisión.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.850</span><span><b>PA</b> 800</span>
+      <span><b>Mov.</b> 12 m / vuelo (búfalo) 18 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Sentencia del Dharma</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 30. Si falla y su muerte "correspondería al orden natural" (a discreción del DJ), sufre <b>10d10 necrótico</b> sin posibilidad de resistencia adicional.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐃 Nandi, el Búfalo del Juicio</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Monta a Nandi para volar a 18 m; los ataques realizados mientras lo cabalga ganan +3 a golpear.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🪢 Lazo del Alma</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Ata el alma de un objetivo en 12 m. SAL CON CD 28 o queda Sujeto e Incapacitado durante 1 ronda, incapaz de regenerar PG.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📖 Registro del Dharma</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce con precisión si una criatura ha vivido más allá de lo que su propio destino natural dictaba, información que puede compartir o retener a su entera discreción.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lazo del Alma (Mítico)</b> — no puede ser robado ni replicado por ningún artesano de la Torre</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 55:</b> Autoridad absoluta sobre el orden de la muerte dentro de Veda, con intervención tan selectiva que el Buró rara vez tiene actividad reciente sustancial que evaluar.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 59 al 55 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  El registro entra en territorio de máximo poder. Aún quedan 54 nombres por revelar antes del Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

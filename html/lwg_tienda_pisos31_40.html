@@ -1,0 +1,568 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;margin:.4rem 0;letter-spacing:.4em}
+
+/* TABS PRINCIPALES — tres bloques */
+.nav-main{display:flex;gap:3px;margin:.6rem 0 .4rem;border-bottom:2px solid var(--color-border-secondary);padding-bottom:.4rem;flex-wrap:wrap}
+.nav-main button{font-family:'Cinzel',serif;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;border:.5px solid var(--color-border-secondary);border-bottom:none;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav-main button.active{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-main button.btn-f.active{border-color:#374151;color:#374151}
+.nav-main button.btn-e.active{border-color:#0F6E56;color:#0F6E56}
+.nav-main button.btn-d.active{border-color:#B45309;color:#B45309}
+@media(prefers-color-scheme:dark){.nav-main button.btn-f.active{color:#D1D5DB}.nav-main button.btn-e.active{color:#9FE1CB}.nav-main button.btn-d.active{color:#FCD34D}}
+.block{display:none}.block.active{display:block}
+
+/* TABS SECUNDARIOS */
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:.5px solid var(--color-border-secondary)}
+.nav button{font-family:'Cinzel',serif;font-size:7.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.panel{display:none}.panel.active{display:block}
+
+/* BANNER */
+.shop-banner{border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0 .9rem}
+.sb-f{background:var(--color-background-secondary);border-left:4px solid #374151}
+.sb-e{background:var(--color-background-secondary);border-left:4px solid #0F6E56}
+.sb-d{background:var(--color-background-secondary);border-left:4px solid #B45309}
+.sb-title-f{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#374151;margin-bottom:.2rem}
+.sb-title-e{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#0F6E56;margin-bottom:.2rem}
+.sb-title-d{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#B45309;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.sb-title-f{color:#D1D5DB}.sb-title-e{color:#9FE1CB}.sb-title-d{color:#FCD34D}}
+.sb-body{font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+
+/* TABLA */
+.t{width:100%;border-collapse:collapse;font-size:11px;margin:.4rem 0 .9rem}
+.t th{font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:.09em;text-transform:uppercase;padding:4px 6px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:5px 6px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{opacity:.88}
+.n{font-weight:700;color:var(--color-text-primary);font-size:11.5px}
+.d{color:var(--color-text-secondary);font-size:10px;margin-top:2px;line-height:1.4}
+.pr-f{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#374151}
+.pr-e{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#0F6E56}
+.pr-d{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#B45309}
+@media(prefers-color-scheme:dark){.pr-f{color:#D1D5DB}.pr-e{color:#9FE1CB}.pr-d{color:#FCD34D}}
+.cp{font-size:9px;font-style:italic;color:var(--color-text-tertiary)}
+
+/* rangos */
+.tag{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.tc{background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-secondary)}
+.ts{background:#E5E7EB;color:#374151}
+.to{background:#FAEEDA;color:#854F0B}
+.tr2{background:#E8F0FE;color:#1A56BD}
+.trr{background:#F3E8FF;color:#7C3AED}
+@media(prefers-color-scheme:dark){.tc{background:#1F2937;color:#9CA3AF}.ts{background:#374151;color:#D1D5DB}.to{background:#412402;color:#FAC775}.tr2{background:#0D2451;color:#93B8F5}.trr{background:#2E1065;color:#D8B4FE}}
+.canon{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}}
+.excl{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#E1F5EE;color:#0F6E56;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.blk{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FEF3C7;color:#92400E;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.excl{background:#04342C;color:#9FE1CB}.blk{background:#422006;color:#FCD34D}}
+
+/* sección interna */
+.sec{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .3rem;padding-bottom:2px;border-bottom:.5px solid}
+.sec-f{color:#374151;border-color:#9CA3AF}
+.sec-e{color:#0F6E56;border-color:#9FE1CB}
+.sec-d{color:#B45309;border-color:#FCD34D}
+@media(prefers-color-scheme:dark){.sec-f{color:#D1D5DB;border-color:#374151}.sec-e{color:#9FE1CB;border-color:#04342C}.sec-d{color:#FCD34D;border-color:#422006}}
+
+.nota{font-size:10px;color:var(--color-text-tertiary);font-style:italic;margin:.2rem 0 .5rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.4rem .7rem;font-size:10.5px;color:var(--color-text-secondary);margin:.3rem 0 .6rem;line-height:1.5}
+.alerta strong{color:var(--color-text-primary)}
+
+/* AUDIENCIA */
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;margin:.5rem 0}
+.aud-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;margin-bottom:.3rem}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.25rem 0;font-size:11px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary);flex:1;font-size:10.5px}
+.aud-val-f{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#374151;white-space:nowrap}
+.aud-val-e{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#0F6E56;white-space:nowrap}
+.aud-val-d{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#B45309;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val-f{color:#D1D5DB}.aud-val-e{color:#9FE1CB}.aud-val-d{color:#FCD34D}}
+
+.fn{font-size:9.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tiendas de los Pisos 31 al 40</div>
+<div class="ch-sub">Tres bloques · Frontera-Murim Final (31-32) · Elfos y Genosha (33-37) · Dragones (38-40)</div>
+<div class="orn" style="color:#B45309">✦ ✦ ✦</div>
+
+<div class="nav-main">
+<button class="btn-f active" onclick="showBlock('bl_f')">⚔️ Frontera · Pisos 31-32</button>
+<button class="btn-e" onclick="showBlock('bl_e')">🌿 Elfos y Genosha · Pisos 33-37</button>
+<button class="btn-d" onclick="showBlock('bl_d')">🐉 Dragones · Pisos 38-40</button>
+</div>
+
+<!-- ═══════════ BLOQUE FRONTERA 31-32 ═══════════ -->
+<div id="bl_f" class="block active">
+<div class="nav">
+<button class="active" onclick="showPanel('f_info','bl_f')">📋 Info</button>
+<button onclick="showPanel('f_consumibles','bl_f')">🧪 Consumibles</button>
+<button onclick="showPanel('f_armas','bl_f')">🗡️ Armas</button>
+<button onclick="showPanel('f_armaduras','bl_f')">🛡️ Armaduras</button>
+<button onclick="showPanel('f_accesorios','bl_f')">💍 Accesorios</button>
+<button onclick="showPanel('f_habilidades','bl_f')">⚡ Habilidades</button>
+<button onclick="showPanel('f_huevos','bl_f')">🥚 Huevos</button>
+<button onclick="showPanel('f_materiales','bl_f')">⚒️ Materiales</button>
+<button onclick="showPanel('f_audiencia','bl_f')">📞 Audiencia</button>
+</div>
+
+<div id="f_info" class="panel active">
+<div class="shop-banner sb-f">
+<div class="sb-title-f">⚔️ Tienda de la Frontera Neutral Final y Murim Tardío — Pisos 31 y 32</div>
+<div class="sb-body">
+<p><strong>El Piso 32 canónico:</strong> Un mundo fértil, rico y poblado que fue completamente arrasado por la guerra que el Olimpo desencadenó contra el bloque de Murim hace siglos. No está vacío — sus habitantes sobrevivientes construyeron sobre las ruinas. Pero las cicatrices de PA del conflicto olímpico-marcial todavía son visibles en el suelo. Los materiales extraídos de esas cicatrices tienen propiedades únicas que no existen en ningún otro piso.</p>
+<p><strong>Dos pisos, una tienda:</strong> El Piso 31 es la Cuarta Frontera Neutral — un bloque de transición entre Murim y los Elfos. El Piso 32 es el último piso narrativo de influencia de Murim antes de que el bosque de los Elfos empiece. El Lackey gestiona ambos como una tienda de cierre de bloque.</p>
+<p><strong>PT esperados:</strong> 80.000 – 250.000 PT. Los precios más altos del tramo Ascendente — el grupo ya lleva mucho tiempo acumulando PT y los objetos de este bloque son significativamente más caros que los de Murim. Primer tramo donde los objetos de rango Épico aparecen en la CP Shop de calificación Mítico.</p>
+</div>
+</div>
+<div class="alerta"><strong>Nota canónica:</strong> Los objetos fabricados con materiales de las "Cicatrices del Conflicto" del Piso 32 tienen propiedades duales — reflejan tanto el PA olímpico como el Qi marcial de la guerra que formó esas cicatrices. El Lackey los describe como "materiales de guerra" y los tiene en una sección aparte con precio fijo no negociable.</div>
+</div>
+
+<div id="f_consumibles" class="panel">
+<div class="sec sec-f">🧪 Consumibles — Frontera y Piso 32</div>
+<p class="nota">Los consumibles de este bloque combinan la filosofía de Murim (recuperación interna) con los primeros consumibles de transición hacia el bloque élfico (purificación y agudeza). Primer tramo con pociones de rango Épico en tienda.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Gran Elixir de Qi de Cierre de Murim</div><div class="d">La versión definitiva del Elixir de Qi disponible en tienda. Solo aquí, en el último piso con influencia marcial.</div></td><td><span class="tag to">Oro</span></td><td>Recupera 150 PA al instante. Si el usuario tiene Arte Marcial de los Cinco Puntos (cualquier nivel): +50 PA adicional. El exceso sobre el máximo dura 8 rondas como PA de Tormenta</td><td class="pr-f">20.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Poción de Cicatriz del Piso 32 <span class="excl">EXCLUSIVO</span></div><div class="d">Preparada con el PA residual de las zonas de guerra. El color es mitad dorado (olímpico) mitad azul oscuro (Qi). Extraña.</div></td><td><span class="tag to">Oro</span></td><td>Recupera todos los PG y 120 PA. Durante 10 minutos: el portador tiene resistencia al daño de PA de Olimpo Y resistencia al daño de Qi marcial simultáneamente. Bonus de guerra: si el portador ha combatido a representantes de ambos bloques, el bonus de resistencia sube a inmunidad parcial (reduce 12 en vez de mitad)</td><td class="pr-f">18.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Píldora de Memoria Marcial Definitiva</div><div class="d">El último consumible de este tipo antes del bloque Élfico. Después de este piso, los consumibles de aprendizaje marcial dejan de estar disponibles.</div></td><td><span class="tag to">Oro</span></td><td>Consumible post-entrenamiento: el portador puede estudiar cualquier técnica marcial de tienda durante 2 semanas adicionales de forma intensiva sin penalización de fatiga. La habilidad progresa como si se entrenara 30 horas adicionales. Compatible con habilidades de escuelas extintas</td><td class="pr-f">12.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Tintura de las Ruinas del Piso 32 <span class="excl">EXCLUSIVO</span></div><div class="d">Extraída de plantas que crecen en las cicatrices de PA de la guerra olímpico-marcial. Amarga. Muy amarga.</div></td><td><span class="tag tr2">Raro</span></td><td>Consumible de combate: durante 5 rondas, todos los ataques del portador tienen +2d10 de daño de PA mezclado (Rayo Olímpico + Qi puro — tipo dual que ignora resistencias a uno u otro por separado). El portador se convierte en un "punto de conflicto andante" que el Sistema registra como anomalía menor. 1 por grupo por bloque</td><td class="pr-f">35.000 PT</td><td class="cp">Notable o superior · 1 por grupo</td></tr>
+<tr><td><div class="n">Elixir de Transición — Primer Bosque</div><div class="d">Preparado por los Emisarios del bloque 33 con anticipación. Los Elfos lo envían al Piso 32 para quien venga.</div></td><td><span class="tag to">Oro</span></td><td>Prepara el PA del portador para los entornos del bosque Élfico: durante 24 horas, el PA del portador es compatible con los sistemas de PA natural de los Elfos (normalmente incompatibles con el Qi de Murim). Permite usar objetos Élficos sin penalización de Atributo</td><td class="pr-f">8.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="f_armas" class="panel">
+<div class="sec sec-f">🗡️ Armas — Cierre de Murim + Ruinas del Piso 32</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Espada del Duelo Final de Murim</div><div class="d">La mejor espada de tienda del bloque marcial. Forjada en la fragua del Piso 32 usando el último stock de Acero Celestial.</div></td><td><span class="tag to">Oro</span></td><td>+7 a golpear. 4d10+12 córtante + 2d8 de Qi puro. El filo conduce todas las técnicas marciales del portador con pérdida cero de PA — las habilidades de arte marcial que usen esta espada cuestan 5 PA menos. En manos de quien conozca el Arte de los Cinco Puntos Nivel II: el bonus de daño sube a +3d8</td><td class="pr-f">80.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Lanza de las Cicatrices del Piso 32 <span class="excl">EXCLUSIVO</span></div><div class="d">Forjada con metal extraído de las zonas de conflicto. El PA dual que contiene hace que el filo emita chispas de colores inconsistentes.</div></td><td><span class="tag tr2">Raro</span></td><td>+7 a golpear. 4d8+11 perforante + 2d6 de PA Olímpico + 2d6 de Qi puro (daño total dual). Los dos tipos de daño se aplican por separado — si el objetivo tiene resistencia a uno, el otro sigue haciendo daño completo. Técnica única: 1/combate, la lanza puede "separar" los dos tipos de PA en direcciones opuestas, afectando a dos objetivos diferentes en el mismo ataque</td><td class="pr-f">120.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Bastón del Último Maestro del Vacío</div><div class="d">Bambú de hierro del Piso 27 procesado en el Piso 32 con PA de las ruinas. El último bastón disponible con propiedades de Murim.</div></td><td><span class="tag to">Oro</span></td><td>+6 a golpear con habilidades. 3d8+INT contundente + 1d12 de PA fluido. Las habilidades de Susurro Vacío o similares cuestan 6 PA menos. Pasiva: el portador detecta el flujo de PA de cualquier ser en radio 15 m sin activar habilidad (el bastón conduce la información)</td><td class="pr-f">70.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Guanteletes del Coliseo de las Ruinas <span class="excl">EXCLUSIVO</span></div><div class="d">Recuperados del coliseo destruido del Piso 32 — el que Olimpo arrasó durante la guerra. PA dual pegado en el metal.</div></td><td><span class="tag tr2">Raro</span></td><td>+7 a golpear desarmado. 3d10+FUE contundente + 1d8 de PA dual. La onda de choque de cada golpe tiene un área de 1.5 m. Si el portador conecta 3 golpes consecutivos al mismo objetivo: explosión de PA dual de 4d10 en radio 3 m del objetivo (SAL AGI CD 21 para mitad). El coliseo destruido les recuerda: no hay espectadores en esta guerra</td><td class="pr-f">110.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="f_armaduras" class="panel">
+<div class="sec sec-f">🛡️ Armaduras — Cierre de Murim</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura de las Ruinas — Grado Guerrero</div><div class="d">Metal de las zonas de conflicto del Piso 32, procesado con Acero Celestial. Protege contra los dos tipos de PA que la formaron.</div></td><td><span class="tag to">Oro</span></td><td>+9 CA. Sin penalización de movimiento. Resistencia a daño físico (reduce 10), a PA Olímpico (reduce 6) y a Qi marcial (reduce 6). Pasiva: cuando el portador recibe un crítico, absorbe parte del daño como PA (+15 PA al portador por cada crítico recibido)</td><td class="pr-f">85.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Cinturón de Qi — Rango Celestial <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">El rango más alto disponible en tienda para un cinturón de Qi. El último símbolo de competencia marcial antes del bloque Élfico.</div></td><td><span class="tag tr2">Raro</span></td><td>+3 FUE y +3 AGI permanentes. Los NPCs del Bloque Murim y del Bloque Élfico reconocen al portador como Maestro Practicante. En el Gran Torneo (si quedó pendiente): acceso a la categoría "Maestro Externo Celestial". Los Señores Celestiales y los Elfos mayores lo reconocen como alguien que superó el camino marcial</td><td class="pr-f">60.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Capucha de las Ruinas — Ocultamiento Dual</div><div class="d">Una capucha fabricada con tela impregnada de PA del conflicto. Oculta tanto al PA olímpico como al Qi marcial.</div></td><td><span class="tag to">Oro</span></td><td>+2 CA. El portador es indetectable para sistemas de detección de PA Olímpico y de Qi marcial simultáneamente. En territorio del Piso 32: el portador puede moverse como si llevara la Kyneé (invisibilidad para criaturas de nivel Plata o inferior). Fuera del Piso 32: mantiene la opacidad de PA</td><td class="pr-f">55.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="f_accesorios" class="panel">
+<div class="sec sec-f">💍 Accesorios — Piso 32 y Transición</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Anillo del Equilibrio de Guerra</div><div class="d">Un anillo con dos metales entrelazados — uno olímpico, uno de Acero de Murim. El PA de los dos no se cancela sino que coexiste.</div></td><td><span class="tag to">Oro</span></td><td>+8 PA máximo. Pasiva: el portador puede usar técnicas de Olimpo y técnicas de Murim en el mismo turno sin penalización de incompatibilidad de PA. Los ataques que combinen ambos tipos tienen +1d10 de daño adicional de conflicto</td><td class="pr-f">50.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Medallón del Piso 32 — Memoria de Guerra <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Medallón del Piso 36 del bosque Élfico es el objeto clave de la narrativa. Este Medallón del Piso 32 es un precursor narrativo — lleva grabado el símbolo del conflicto olímpico-marcial y sirve como llave de acceso a algunos registros del bosque.</div></td><td><span class="tag tr2">Raro</span></td><td>Accesorio: +4 CA. Permite al portador acceder al Archivo de Guerra del Piso 32 (registros del conflicto, nombres de los caídos de ambos lados). En el Bloque Élfico: los Elfos Archivistas reconocen este medallón y pueden vincularlo con el Medallón del Piso 36 para revelar información combinada. El Sistema lo registra como "objeto de memoria histórica"</td><td class="pr-f">80.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Inventario del Guerrero de la Frontera</div><div class="d">La versión premium de los inventarios del bloque Ascendente. Diseñado para quien lleva objetos de múltiples culturas de PA.</div></td><td><span class="tag to">Oro</span></td><td>Capacidad 1.000 kg sin peso. Sistema de categorización automática multi-cultural (Olimpo, Murim, Veda, Egipcio — cada uno en sección propia). 5 ranuras rápidas. Protección especial: los materiales de PA incompatible almacenados no interactúan entre sí (evita explosiones de PA accidentales en el inventario)</td><td class="pr-f">45.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Broche de la Última Escuela Extinta</div><div class="d">Un fragmento del río de estilos extintos del Piso 27, procesado en joya portable. El Lackey del Piso 32 lo consiguió como recuerdo del Gran Torneo.</div></td><td><span class="tag tr2">Raro</span></td><td>+6 PA máximo. Las habilidades de estilos extintos del portador tienen +2d6 de daño adicional del estilo específico. Si el portador tiene el Libro de los Estilos Extintos Tomo I: el estudio del Tomo II es un 30% más rápido mientras lleve este broche. El estilo del broche es el "Estilo del Umbral" — se activa solo cuando el portador está en una zona de transición entre dos bloques distintos</td><td class="pr-f">90.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="f_habilidades" class="panel">
+<div class="sec sec-f">⚡ Habilidades — Cierre de Murim</div>
+<p class="nota">Las últimas habilidades del bloque marcial antes del Bosque Élfico. Incluyen las versiones finales del Arte de los Cinco Puntos disponibles en tienda y la primera habilidad de PA dual de la Torre.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Arte Marcial de los Cinco Puntos — Nivel III <span class="canon">CANÓNICO</span></div><div class="d">El tercer escalón. Requiere Nivel II. En el Culto Divino del Dragón, el Tercer Punto se llama "La Desviación". Esta versión de tienda es el equivalente abierto.</div></td><td><span class="tag tr2">Raro</span></td><td>Requiere Nivel I y II. El portador puede desviar ataques de PA en lugar de bloquearlos — la energía del ataque es redirigida hacia el atacante (no daño reflejado: literalmente el vector del PA cambia de dirección). PA: 18 (reacción). 2 usos por ronda. Si el portador está en el Culto Divino del Dragón: este escalón actúa como base para el Cuarto Punto con 25% menos de tiempo de aprendizaje</td><td class="pr-f">160.000 PT</td><td class="cp">Solo calificación Mítico en Piso 30 o superior</td></tr>
+<tr><td><div class="n">Conflicto Interiorizado — PA Dual <span class="excl">EXCLUSIVO</span></div><div class="d">Única habilidad en la Torre que permite usar dos tipos de PA incompatibles simultáneamente. Desarrollada por un Ranker que pasó décadas en el Piso 32 estudiando las cicatrices de guerra.</div></td><td><span class="tag tr2">Raro</span></td><td>Pasiva permanente: el portador puede cargar dos tipos de PA diferentes de forma simultánea en un ataque o habilidad. Los dos tipos no se cancelan — se potencian mutuamente (+2d8 de daño adicional cuando se usan dos tipos distintos). Restricción: requiere que el portador haya adquirido habilidades de al menos dos bloques distintos (Olimpo + Murim, Murim + Veda, etc.)</td><td class="pr-f">140.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Endurecimiento del Cuerpo IV — Piel de Acero Vivo</div><div class="d">La versión definitiva disponible en tienda. Más allá de este nivel, el endurecimiento solo puede conseguirse a través de métodos no comerciales.</div></td><td><span class="tag to">Oro</span></td><td>Mejora del III. Pasiva: +15 PG máximos permanentes, +4 a salvaciones de CON. Activo (PA: 25): durante 4 rondas, resistencia absoluta a todos los daños físicos (no reducción — inmunidad temporal) y resistencia a PA de Plata (reduce 15). En esas 4 rondas: no se puede Derribar ni Mover al portador por ningún medio de nivel Oro o inferior</td><td class="pr-f">100.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="f_huevos" class="panel">
+<div class="sec sec-f">🥚 Huevos — Piso 32 y Frontera</div>
+<p class="nota">Los últimos huevos del bloque marcial. Aparecen las primeras criaturas de PA mixto marcial-élfico como transición al siguiente bloque.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo de Fénix de las Ruinas <span class="excl">EXCLUSIVO</span></div><div class="d">Fénix nacida en las cicatrices de guerra del Piso 32. Su plumaje es mitad dorado (Olimpo) mitad negro (Qi). Incubación: 21 días.</div></td><td><span class="tag tr2">Raro</span></td><td>Fénix de las Ruinas: CA 22, PG 220. Garra +14 (4d10+11 + PA dual 2d8). Vuelo 45 m. Resurrección: renace en 1 ronda con todos los PG (2 veces por combate). Aura de Conflicto: radio 9 m, los ataques de Olimpo y de Qi en el área hacen +1d10 adicional. Escala al 80% hasta nivel equiv. 85</td><td class="pr-f">130.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Huevo de Lobo de la Frontera</div><div class="d">Lobo de la zona neutra entre Murim y los Elfos. Instinto de adaptación notable. Incubación: 8 días.</div></td><td><span class="tag to">Oro</span></td><td>Lobo de Frontera: CA 19, PG 160. Mordisco +12 (3d10+9). Velocidad 21 m. Adaptación: cambia su PA de Qi a PA de Naturaleza (y viceversa) según el entorno donde esté. En Murim: todas las propiedades de Qi. En el bosque Élfico: PA de Naturaleza. Rastreo: detecta criaturas en radio 2 km. Escala al 80% hasta nivel equiv. 70</td><td class="pr-f">65.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Huevo de Dragón de las Ruinas — Linaje Dual <span class="excl">EXCLUSIVO</span></div><div class="d">Los Dragones de Murim que sobrevivieron la guerra se mezclaron con los que huían del bloque Olímpico. Este huevo es de esa mezcla. Incubación: 28 días. Entrenamiento marcial diario durante la incubación.</div></td><td><span class="tag tr2">Raro</span></td><td>Dragón de las Ruinas: CA 23, PG 280. Zarpazo +15 (5d10+12). Aliento Dual (cono 12 m, 4d12 de Rayo + 4d12 de Qi puro, SAL CON CD 23 para mitad). Vuelo 33 m. Inmunidad a PA dual (absorbe tanto Olimpo como Qi sin sufrir daño). El Sistema lo registra como "Dragón de Linaje Conflictivo" — los Dragones del Piso 40 lo reconocerán. Escala al 80% hasta nivel equiv. 90</td><td class="pr-f">180.000 PT</td><td class="cp">Solo Mítico en Piso 31 o 32</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="f_materiales" class="panel">
+<div class="sec sec-f">⚒️ Materiales — Las Cicatrices del Piso 32</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Metal de las Cicatrices — Lingote Dual (1 kg) <span class="excl">EXCLUSIVO</span></div><div class="d">Metal extraído de las zonas de conflicto. Contiene PA olímpico y Qi marcial fundidos. Raro en cualquier otra circunstancia.</div></td><td><span class="tag tr2">Raro</span></td><td>Material de crafting único: los objetos fabricados tienen daño dual automático (PA Olímpico + Qi puro) sin necesidad de técnicas especiales. Conducción de PA ×1.6 (supera al Adamantium en conducción de PA de dos tipos). En Hefesto con Adamantium: resultado garantizado de rango Épico si el herrero es de nivel Alto o superior</td><td class="pr-f">40.000 PT por lingote</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Ceniza de las Ruinas del Piso 32 (frasco)</div><div class="d">Ceniza del suelo quemado de la guerra. Las plantas que crecen en ella tienen PA dual. La ceniza misma es útil en alquimia.</div></td><td><span class="tag to">Oro</span></td><td>Reactivo alquímico: mezclado con cualquier poción de curación, añade la propiedad de curar además los estados de PA dual (maldiciones que combinan dos tipos de PA, que los antídotos convencionales no pueden eliminar). También puede usarse como pintura sobre cualquier armadura: añade +1 CA contra ataques de cualquier tipo de PA durante 24 horas (5 aplicaciones por frasco)</td><td class="pr-f">15.000 PT por frasco</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Núcleo de Qi Celestial Maestro <span class="excl">EXCLUSIVO MURIM</span></div><div class="d">El último stock del material más valioso de Murim. Este Lackey tiene las últimas tres unidades disponibles en los pisos del bloque.</div></td><td><span class="tag tr2">Raro</span></td><td>Versión premium del Núcleo Celestial del bloque anterior: +18 PA permanente al portador e inmunidad a drenaje de PA (ningún efecto puede reducir el PA del portador por debajo del 15% del máximo). Si el portador tiene Arte de los Cinco Puntos Nivel III o superior: el Arte ya no tiene coste de PA al activarse — fluye gratis. Máximo 3 disponibles en total</td><td class="pr-f">150.000 PT</td><td class="cp">Solo Mítico</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="f_audiencia" class="panel">
+<div class="sec sec-f">📞 Audiencia — Administrador Pisos 31-32</div>
+<div class="aud-card">
+<div class="aud-title" style="color:#374151">📋 Coste de Audiencia — Administrador Pisos 31-32</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-f">450.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en Piso 31 o 32</span><span class="aud-val-f">300.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente</span><span class="aud-val-f">180.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico en alguna Prueba del bloque</span><span class="aud-val-f">60.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo derrotó a todos los Señores Celestiales de Murim</span><span class="aud-val-f">0 PT — audiencia automática</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-f">5-10 días</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer:</strong> Historia completa de la guerra olímpico-marcial del Piso 32. Acceso a los registros de guerra clasificados del Administrador (quién ordenó el ataque, qué ocurrió con los supervivientes, por qué el Olimpo nunca se responsabilizó). La información vincula directamente con Zeus y con la tensión entre Zeus y Hefesto que el grupo encontrará en el Segundo Bloque del Olimpo. <strong>Solo Mítico:</strong> El Administrador revela que hay un objeto escondido en las ruinas del coliseo del Piso 32 — el último trofeo del último campeón antes de la guerra, que nadie ha reclamado en siglos.</div>
+</div>
+</div>
+
+<!-- ═══════════ BLOQUE ELFOS + GENOSHA 33-37 ═══════════ -->
+<div id="bl_e" class="block">
+<div class="nav">
+<button class="active" onclick="showPanel('e_info','bl_e')">📋 Info</button>
+<button onclick="showPanel('e_consumibles','bl_e')">🧪 Consumibles</button>
+<button onclick="showPanel('e_armas','bl_e')">🗡️ Armas</button>
+<button onclick="showPanel('e_armaduras','bl_e')">🛡️ Armaduras</button>
+<button onclick="showPanel('e_accesorios','bl_e')">💍 Accesorios</button>
+<button onclick="showPanel('e_habilidades','bl_e')">⚡ Habilidades</button>
+<button onclick="showPanel('e_huevos','bl_e')">🥚 Huevos</button>
+<button onclick="showPanel('e_materiales','bl_e')">⚒️ Materiales</button>
+<button onclick="showPanel('e_audiencia','bl_e')">📞 Audiencia</button>
+</div>
+
+<div id="e_info" class="panel active">
+<div class="shop-banner sb-e">
+<div class="sb-title-e">🌿 Tienda del Bosque del Amanecer y Genosha — Pisos 33 al 37</div>
+<div class="sb-body">
+<p><strong>Los Elfos del Bosque del Amanecer:</strong> Archivistas y custodios de la memoria de la Torre. Los Elfos no venden armas de destrucción — venden conocimiento, precisión y herramientas para quien sabe usarlas bien. Su catálogo es el más especializado de toda la Torre hasta este punto: cada objeto tiene una función muy específica y ninguno sirve para "cualquier cosa". El Lackey Élfico espera que el comprador sepa exactamente qué necesita.</p>
+<p><strong>Genosha — el Piso 35 canónico:</strong> Los "mutantes" de Genosha son Alto Rankers cuyo PA no puede ser clasificado por el Sistema. Genosha negoció con los Administradores una soberanía sui géneris: pueden gobernar sus pisos sin interferencia siempre que no ataquen primero a Jugadores en tránsito. Magneto, su líder, tiene una relación de hostilidad contenida con el Olimpo y con cualquier facción que represente "el orden establecido". La tienda de Genosha (Piso 35-36) no está integrada en la tienda Élfica — es una sección separada con su propio Emisario de Genosha.</p>
+<p><strong>El Medallón del Piso 36 canónico:</strong> El objeto más importante del bloque narrativamente. El Lackey Élfico tiene información sobre él pero no lo vende — fue una recompensa de Prueba. Si el grupo lo obtuvo, el Lackey puede vincularlo con el Medallón del Piso 32 para ampliar la información que contiene.</p>
+<p><strong>PT esperados:</strong> 100.000 – 350.000 PT. Los objetos Élficos son los más caros del tramo por su rareza y especialización. Los de Genosha son más baratos pero tienen restricciones de acceso.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricción de Genosha:</strong> Los objetos de la tienda de Genosha tienen la marca de Genosha en el Kit. El Olimpo detecta esta marca y la relación diplomática del grupo con el Olimpo puede verse afectada negativamente si llevan objetos de Genosha al Segundo Bloque del Olimpo (Pisos 77-89). No es una prohibición del Sistema — es una consecuencia política.</div>
+</div>
+
+<div id="e_consumibles" class="panel">
+<div class="sec sec-e">🧪 Consumibles — Elfos y Genosha</div>
+<p class="nota">Los consumibles Élficos se dividen en dos filosofías opuestas: los de los Elfos buscan la precisión y la recuperación lenta pero total; los de Genosha son más bruscos, más inmediatos y más impredecibles.</p>
+<div class="sec sec-e">Élficos</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Savia del Árbol del Amanecer</div><div class="d">Savia dorada extraída de los árboles más antiguos del bosque. Los Elfos la usan como medicina primaria.</div></td><td><span class="tag to">Oro</span></td><td>Recupera 3d10 PG por turno durante 10 minutos (incluso en combate). Elimina todos los estados alterados de nivel Oro o inferior. El proceso de recuperación es gradual pero total — no puede ser interrumpido salvo muerte del portador</td><td class="pr-e">12.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Tinta de Memoria Élfica <span class="excl">EXCLUSIVO</span></div><div class="d">Los Archivistas Élficos usan esta tinta para preservar memorias. Al consumirla, preserva perfectamente cualquier experiencia reciente.</div></td><td><span class="tag tr2">Raro</span></td><td>Consumible de memoria: el portador puede elegir un recuerdo de las últimas 24 horas y preservarlo perfectamente — no puede ser borrado o alterado por habilidades de Ilusión o Magia Mental de ningún nivel. El Kit registra ese recuerdo como dato verificado. 5 usos de recuerdo por frasco. Los Elfos Archivistas reconocen la tinta y valoran a quien la usa</td><td class="pr-e">25.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Elixir de Agudeza Élfica</div><div class="d">Amarillo pálido, sabor a pino. Agudiza todos los sentidos durante horas.</div></td><td><span class="tag to">Oro</span></td><td>Durante 8 horas: +5 PER, +3 a tiradas de detección. El portador puede ver a través de camuflaje natural y detectar trampas de PA en radio de 9 m automáticamente. En combate: +2 a la CA efectiva (el portador anticipa todos los movimientos visibles con 0.3 segundos de antelación)</td><td class="pr-e">15.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Fruto del Árbol de la Memoria <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">El fruto más valioso del bosque. Un árbol tarda un siglo en producirlo. Los Elfos no los venden frecuentemente.</div></td><td><span class="tag tr2">Raro</span></td><td>Consumible permanente: el portador accede temporalmente (1 hora) a la memoria colectiva del Bosque del Amanecer — todos los eventos que los árboles presenciaron desde que el bosque existe. El DM revela 3 piezas de información que el grupo eligió buscar. 1 por bloque disponible en tienda</td><td class="pr-e">50.000 PT</td><td class="cp">Notable o superior · 1 por bloque</td></tr>
+</tbody>
+</table>
+<div class="sec sec-e">Genosha</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Cápsula de Campo Magnético <span class="excl">GENOSHA</span></div><div class="d">Desarrollada por los técnicos de Genosha. Al romperse, genera un campo magnético de PA que afecta a objetos metálicos en el área.</div></td><td><span class="tag to">Oro</span></td><td>Acción: lanzar en radio 12 m. Durante 3 rondas: todos los objetos metálicos en el área (armaduras, armas sin PA integrado, proyectiles metálicos) se vuelven pesados e incontrolables (−4 a todos los ataques con esos objetos). Los usuarios de Atributo Metálico o Magnético son inmunes. El portador del grupo puede ser inmune si lo declara antes de lanzar</td><td class="pr-e">18.000 PT</td><td class="cp">Abierta a todos (con marca Genosha)</td></tr>
+<tr><td><div class="n">Suero de Activación <span class="excl">GENOSHA</span></div><div class="d">Desarrollado por los científicos de Genosha. Amplifica temporalmente el PA del portador más allá de sus límites normales.</div></td><td><span class="tag tr2">Raro</span></td><td>Durante 5 rondas: el PA máximo del portador aumenta en +50 temporales y puede usar habilidades que normalmente no puede costear. Al expirar: pierde 30 PA de su máximo normal durante 1 hora (Agotamiento de PA, no PG). No puede usarse más de 1 vez por combate. El Kit registra el uso como "anomalía de PA de origen Genosha"</td><td class="pr-e">30.000 PT</td><td class="cp">Suficiente o superior · Marca Genosha</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="e_armas" class="panel">
+<div class="sec sec-e">🗡️ Armas — Élficas y de Genosha</div>
+<div class="sec sec-e">Arsenal Élfico — Precisión y PA Natural</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Arco del Bosque del Amanecer <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">Fabricado con la madera de los árboles más jóvenes del bosque, elegidos porque el árbol donó la rama voluntariamente. Las flechas de PA son de luz del bosque.</div></td><td><span class="tag to">Oro</span></td><td>+7 a golpear a distancia. 4d8+AGI de PA de Naturaleza. Alcance 60/240 m. Las flechas de PA no pueden ser bloqueadas por escudos físicos. Pasiva de precisión: si el portador no se movió en su turno anterior, el ataque es un crítico automático en objetivos que no detecten al portador (no hace falta tirada de ataque)</td><td class="pr-e">90.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Espada de Luz del Bosque</div><div class="d">Metal del bosque procesado con PA de Naturaleza. La hoja emite luz perpetua de intensidad regulable.</div></td><td><span class="tag to">Oro</span></td><td>+6 a golpear. 3d10+8 córtante + 2d6 de PA de Naturaleza. Las criaturas de Oscuridad y de PA de Sombra realizan SAL SAB CD 20 al recibir daño de esta espada o quedan Encandiladas 1 turno. En el bosque Élfico: el PA de Naturaleza se amplifica ×1.5</td><td class="pr-e">80.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Daga del Archivista — Silencio y Verdad <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">No es un arma de combate principal — es la daga que los Archivistas usan para el ritual de sellado de memorias. En combate, tiene propiedades únicas.</div></td><td><span class="tag tr2">Raro</span></td><td>+7 a golpear. 2d6+4 perforante + 3d8 de PA de Verdad (daño psíquico de PA). Un objetivo golpeado por la daga no puede mentir durante 1 turno (PA de Verdad suprime la capacidad de generar declaraciones falsas). Si golpea a un Doppelgänger o criatura bajo transformación: el disfraz colapsa instantáneamente sin salvación</td><td class="pr-e">100.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+<div class="sec sec-e">Arsenal de Genosha — PA No Clasificado</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Guanteletes de Campo Magnético — Réplica de Magneto <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Magneto controla el metal con su PA no clasificado. Estos guanteletes replican el 20% de esa capacidad para usuarios normales.</div></td><td><span class="tag to">Oro</span></td><td>+5 a golpear. 3d8+INT de PA Magnético (no clasificable por el Sistema — el Kit muestra "Atributo: no registrado"). Los ataques de los guanteletes atraen hacia sí los objetos metálicos en radio de 3 m del objetivo (efecto de disrupción). Activo (PA: 30): levita y lanza un objeto metálico de hasta 200 kg a 18 m como proyectil (+8 a golpear, 5d10+12 contundente). Marca Genosha</td><td class="pr-e">70.000 PT</td><td class="cp">Suficiente o superior · Marca Genosha</td></tr>
+<tr><td><div class="n">Cartas del Kinético <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Gambit (corrompido en esta Torre) usa cartas cargadas con PA cinético. Estas cartas son la versión no corrompida del mismo principio.</div></td><td><span class="tag to">Oro</span></td><td>Set de 52 cartas recargables. Cada carta lanzada: +6 a golpear, 3d6+INT de PA Cinético, alcance 24 m. Al impactar, la energía cinética explota en radio 1 m del impacto: 1d10 adicional de PA en el área. 5 cartas a la vez como acción completa. Las cartas se recargan con 3 PA cada una. Marca Genosha</td><td class="pr-e">60.000 PT</td><td class="cp">Abierta a todos · Marca Genosha</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="e_armaduras" class="panel">
+<div class="sec sec-e">🛡️ Armaduras — Élficas y de Genosha</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura del Guardián del Bosque <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">Fabricada con materiales del bosque que el bosque mismo eligió. Respira con el portador — literalmente viva.</div></td><td><span class="tag to">Oro</span></td><td>+8 CA. Sin penalización. Resistencia a daño de PA de Oscuridad (reduce 10) y daño de PA de Fuego (reduce 8). Pasiva viva: cuando el portador está en entorno natural, la armadura regenera 2 CA por turno que se pierda por críticos (vuelve a su base tras 3 turnos). En el bosque Élfico: +2 CA adicional. La armadura no puede ser replicada por técnicas de transformación</td><td class="pr-e">100.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Capa del Árbol de la Memoria <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">Tejida con fibras del árbol más antiguo del bosque. El tejido recuerda los patrones de movimiento del portador y se adapta.</div></td><td><span class="tag tr2">Raro</span></td><td>+3 CA. Adaptación de combate: después de la primera ronda de combate, la capa memoriza el estilo del portador y añade +1 CA adicional por cada técnica diferente que el portador use (máximo +4, se reinicia cada combate). No detectable por sistemas de detección convencional (parece ropa normal). En el bosque: +5 CA adicional</td><td class="pr-e">120.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Armadura de Aleación de Genosha <span class="excl">GENOSHA</span></div><div class="d">Metal procesado con PA no clasificado de Genosha. El Sistema no puede leer sus propiedades — el Kit muestra "material: no registrado".</div></td><td><span class="tag tr2">Raro</span></td><td>+9 CA. Sin penalización. El Sistema no puede detectar la armadura — invisible para la detección de PA convencional (el Kit de otros Jugadores no muestra que el portador lleva armadura). Resistencia a PA de cualquier Atributo clasificado (reduce 8 — el PA no clasificado crea una barrera contra lo que sí está registrado). Marca Genosha. El Olimpo detecta la aleación de Genosha aunque no detecte la armadura</td><td class="pr-e">110.000 PT</td><td class="cp">Notable o superior · Marca Genosha</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="e_accesorios" class="panel">
+<div class="sec sec-e">💍 Accesorios — Élficos y de Genosha</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Medallón del Archivo — Llave Élfica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Medallón del Piso 36 es el objeto clave narrativo del bloque. Este medallón de tienda es la versión comercial — no el original, sino un acceso parcial al Archivo del bosque. El original no se vende.</div></td><td><span class="tag tr2">Raro</span></td><td>Accesorio: +3 CA. El portador puede acceder al Archivo de los Elfos del Piso 33 — registros de todo lo que el bosque presenció desde su creación, en fragmentos. 3 consultas por descanso largo. Si el grupo tiene ya el Medallón del Piso 36 (recompensa de Prueba): los dos medallones se vinculan y el acceso es completo (sin límite de consultas, información combinada de ambos pisos)</td><td class="pr-e">90.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Pendiente de PA Natural Élfico</div><div class="d">Un pendiente con una gema del bosque. El PA de Naturaleza que contiene se sincroniza con el PA del portador.</div></td><td><span class="tag to">Oro</span></td><td>+6 PA máximo. Pasiva: en entornos naturales (bosques, jardines, cavernas naturales), el portador regenera +3 PA adicionales por ronda. En combate en el bosque Élfico: todas las habilidades del portador tienen +1d8 de PA de Naturaleza adicional. El pendiente no funciona en entornos artificiales (ciudades, mazmorras construidas por PA)</td><td class="pr-e">55.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Collar de Resistencia Magnética <span class="excl">GENOSHA</span></div><div class="d">Desarrollado para los ciudadanos de Genosha que no tienen PA Magnético pero necesitan protegerse del entrenamiento de Magneto.</div></td><td><span class="tag to">Oro</span></td><td>+3 salvaciones. Inmunidad completa a efectos de PA Magnético (incluyendo el de Magneto y sus réplicas). El portador no puede ser afectado por ningún efecto que controle o mueva objetos metálicos cerca de él. Como ventaja ofensiva: el portador puede tocar un objeto bajo efecto de PA Magnético y disipar ese efecto. Marca Genosha</td><td class="pr-e">45.000 PT</td><td class="cp">Abierta a todos · Marca Genosha</td></tr>
+<tr><td><div class="n">Kit de Absorción — Herencia de Rogue <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Rogue (corrompida en esta Torre) tiene la capacidad de absorber PA y memorias al contacto. Este kit replica una fracción de esa capacidad para usuarios normales, sin los efectos secundarios de la corrupción.</div></td><td><span class="tag tr2">Raro</span></td><td>3 usos por descanso largo. Al tocar a un objetivo (contacto físico, requiere ataque de toque exitoso o acuerdo del objetivo): el portador absorbe 30 PA del objetivo y copia temporalmente (1 hora) una Habilidad activa del objetivo al azar. El objetivo no sufre daño — solo pérdida de PA y acceso temporal a esa habilidad. La habilidad copiada tiene efectividad al 70% del original. No funciona en Doppelgängers ni en criaturas sin PA. Marca Genosha</td><td class="pr-e">100.000 PT</td><td class="cp">Excelente o superior · Marca Genosha</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="e_habilidades" class="panel">
+<div class="sec sec-e">⚡ Habilidades — Élficas y de Genosha</div>
+<p class="nota">Las habilidades Élficas se centran en el conocimiento, la precisión y el PA de Naturaleza. Las de Genosha son las primeras habilidades de PA no clasificado disponibles en tienda — el Sistema tiene problemas para registrarlas correctamente, lo que genera efectos únicos.</p>
+<div class="sec sec-e">Habilidades Élficas</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Visión del Archivista <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">La habilidad definitoria de los Archivistas Élficos. Permite leer el PA de todo lo que el portador toca.</div></td><td><span class="tag to">Oro</span></td><td>Pasiva: al tocar cualquier objeto, ser o superficie, el portador recibe la "historia de PA" del objeto — quién lo usó, qué PA pasó por él, cuándo fue la última vez que fue alterado por PA. Los Elfos Archivistas reconocen esta habilidad y la respetan. En combate: al golpear a un objetivo, el portador recibe inmediatamente su historial de combate en este encuentro (qué habilidades usó, cuánto PA le queda)</td><td class="pr-e">80.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Raíces del Bosque — Control de Naturaleza</div><div class="d">La primera habilidad de PA de Naturaleza real disponible en tienda. Solo disponible en el bloque Élfico.</div></td><td><span class="tag to">Oro</span></td><td>Activo (PA: 35): en entorno con tierra natural, el portador puede hacer crecer raíces de PA en radio de 12 m. Las raíces pueden Agarrar o Enredar a objetivos (SAL AGI CD 20). Las raíces duran 5 rondas y el portador puede moverlas como acción bonus. En el bosque Élfico: radio sube a 24 m y las raíces no requieren tierra — crecen en cualquier superficie</td><td class="pr-e">70.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Idioma de los Árboles <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">El idioma que los Elfos usan para comunicarse con el bosque. No es magia — es una técnica de PA que requiere sensibilidad específica.</div></td><td><span class="tag tr2">Raro</span></td><td>Pasiva permanente: el portador puede comunicarse con cualquier ser vegetal de PA (árboles del bosque, plantas de PA). Los árboles del bosque Élfico son fuentes de información — llevan siglos observando. En combate en entornos naturales: los árboles pueden alertar al portador de emboscadas en radio de 300 m. En los pisos del Bloque Élfico: el portador nunca puede ser sorprendido</td><td class="pr-e">90.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+<div class="sec sec-e">Habilidades de Genosha — PA No Clasificado</div>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Campo Magnético Básico <span class="excl">GENOSHA</span></div><div class="d">La versión básica del PA de Magneto adaptada para usuarios sin el PA nativo de Genosha.</div></td><td><span class="tag to">Oro</span></td><td>Activo (PA: 30, no clasificado): el portador genera un campo magnético de PA en radio 9 m. Los objetos metálicos en el área pueden ser movidos mentalmente (hasta 150 kg a velocidad 12 m/turno). Los ataques metálicos que entren al campo tienen −3 a golpear. El Sistema registra el uso como "PA de Atributo: error de clasificación". Marca Genosha</td><td class="pr-e">65.000 PT</td><td class="cp">Abierta a todos · Marca Genosha</td></tr>
+<tr><td><div class="n">Energía Cinética Acumulada <span class="excl">GENOSHA</span></div><div class="d">La técnica de Gambit en su versión de tienda. Acumula la energía del movimiento y la libera en un punto.</div></td><td><span class="tag to">Oro</span></td><td>Activo (PA: 25): el portador acumula PA cinético durante su movimiento en ese turno (por cada 3 m de movimiento: +1d8 de PA cinético acumulado, máximo 5d8 con movimiento completo). Al final del turno, libera toda la energía acumulada en un punto a 12 m de distancia: explosión de área 3 m de radio con todo el PA acumulado (SAL AGI CD 19 para mitad). Puede cargarse también en objetos al tocarlos. Marca Genosha</td><td class="pr-e">55.000 PT</td><td class="cp">Abierta a todos · Marca Genosha</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="e_huevos" class="panel">
+<div class="sec sec-e">🥚 Huevos — Bosque Élfico y Genosha</div>
+<p class="nota">Las criaturas del Bloque Élfico son las más silenciosas y las más letales en entornos naturales de toda la Torre. Las de Genosha tienen PA no clasificado — el Kit tiene problemas para analizarlas.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo de Ciervo del Amanecer</div><div class="d">Plateado con venas de luz verde. Incubación: 7 días en entorno natural.</div></td><td><span class="tag to">Oro</span></td><td>Ciervo del Amanecer: CA 18, PG 130. Cornamenta +12 (3d8+9 + PA de Naturaleza 2d6). Velocidad 24 m. Pasiva: en entornos naturales, es indetectable a PER menor de 25. Puede llevar hasta 3 personas en su lomo sin penalización de velocidad. Escala al 80% hasta nivel equiv. 65</td><td class="pr-e">40.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Huevo de Fenrir del Bosque <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">El lobo que los Elfos consideran el guardián del bosque. Incubación: 14 días. El futuro propietario debe meditar en el bosque durante la incubación.</div></td><td><span class="tag tr2">Raro</span></td><td>Fenrir del Bosque: CA 21, PG 220. Mordisco +14 (4d10+11). Velocidad 24 m. Rugido del Bosque: 1/combate, todos los seres en radio 15 m realizan SAL SAB CD 22 o quedan Aterrados 3 rondas. PA de Naturaleza al 100% — puede dañar entidades de Oscuridad ignorando resistencias. Los Elfos Archivistas lo reconocen como criatura sagrada. Escala al 80% hasta nivel equiv. 80</td><td class="pr-e">100.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Huevo de Entidad de PA No Clasificado <span class="excl">GENOSHA</span></div><div class="d">El Kit no puede clasificar el tipo de criatura. Solo muestra "PA: no registrado". Los ciudadanos de Genosha lo llaman "un compañero de PA". Incubación: 10 días en campo magnético activo.</div></td><td><span class="tag tr2">Raro</span></td><td>Entidad de PA No Clasificado: CA 20, PG 180. Ataque de PA No Clasificado +13 (4d8+10 — tipo: no registrado por el Sistema, ignora resistencias clasificadas). Velocidad 18 m, puede flotar. El Sistema no puede detectar su presencia en un radio de 9 m del propietario (anomalía de detección). Los Elfos la reconocerán como criatura extraña. Escala al 80% hasta nivel equiv. 75. Marca Genosha</td><td class="pr-e">90.000 PT</td><td class="cp">Notable o superior · Marca Genosha</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="e_materiales" class="panel">
+<div class="sec sec-e">⚒️ Materiales — Bosque Élfico y Genosha</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Madera del Árbol del Amanecer (tabla, 2 kg)</div><div class="d">Madera del árbol más joven del bosque — el único que los Elfos permiten talar. Impregna PA de Naturaleza en cualquier objeto que fabrique.</div></td><td><span class="tag to">Oro</span></td><td>Material para armas (arcos, bastones) y armaduras ligeras. Los objetos fabricados tienen PA de Naturaleza integrado: +1d8 de PA de Naturaleza por ataque o +2 CA pasivo. Los Elfos reconocen la madera en un objeto y tratan a su portador con respeto adicional</td><td class="pr-e">20.000 PT por tabla</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Seda del Gusano del Bosque <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">Producida por los gusanos que viven en los árboles del Amanecer. Más ligera que cualquier seda anterior y con PA de Naturaleza integrado.</div></td><td><span class="tag to">Oro</span></td><td>Armaduras de seda fabricadas con este material: +2 CA adicional respecto a la misma armadura con seda normal, resistencia a PA de Fuego (reduce 5). El portador puede moverse sin sonido en entornos naturales automáticamente (sin tirada de Sigilo)</td><td class="pr-e">25.000 PT por 10 m</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Aleación de Genosha — Fragmento (1 kg) <span class="excl">GENOSHA</span></div><div class="d">El metal con PA no clasificado de Genosha. El Kit muestra "material: no registrado en el Sistema".</div></td><td><span class="tag tr2">Raro</span></td><td>Material de crafting de PA no clasificado: los objetos fabricados son invisibles para los sistemas de detección de PA convencionales. El daño que infligen es de "tipo no registrado" — no tiene resistencias conocidas porque el Sistema no lo clasifica. En Hefesto: el herrero puede trabajarlo pero el resultado tiene propiedades que el propio Hefesto no puede predecir completamente. Marca Genosha en el producto final</td><td class="pr-e">60.000 PT por kg</td><td class="cp">Notable o superior · Marca Genosha</td></tr>
+<tr><td><div class="n">Resina del Árbol de la Memoria <span class="excl">EXCLUSIVO ÉLFICO</span></div><div class="d">La resina que el árbol de la memoria produce al ser herido levemente. Los Elfos la usan para sellar documentos y objetos de importancia.</div></td><td><span class="tag tr2">Raro</span></td><td>Aplicada sobre cualquier objeto: el objeto queda "sellado en memoria" — el árbol de la Memoria del Piso 36 lo registra y puede reproducir su estado actual si es destruido (la copia de memoria permite reconstruirlo en 24 horas con los materiales adecuados). También funciona como reactivo en el Medallón del Piso 36 para ampliar sus consultas en 5 adicionales</td><td class="pr-e">40.000 PT por frasco</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="e_audiencia" class="panel">
+<div class="sec sec-e">📞 Audiencia — Administrador Pisos 33-37</div>
+<div class="aud-card">
+<div class="aud-title" style="color:#0F6E56">📋 Coste de Audiencia — Administrador Pisos 33-37 (Bosque + Genosha)</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-e">550.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-e">380.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en alguna Prueba</span><span class="aud-val-e">220.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-e">70.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene el Medallón del Piso 36</span><span class="aud-val-e">−100.000 PT del coste total</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene objetos de Genosha (Marca)</span><span class="aud-val-e">+50.000 PT adicional (conflicto político)</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera estándar</span><span class="aud-val-e">7-14 días</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer:</strong>
+<ul style="padding-left:1.1rem;font-size:10.5px;color:var(--color-text-secondary);line-height:1.8;margin-top:.3rem">
+<li>Información sobre el Medallón del Piso 36 y su relación con el árbol de la Memoria: qué contiene, quién lo puso ahí y por qué el árbol lo lleva guardado desde antes de que los Elfos llegaran al bosque.</li>
+<li>Acceso al Archivo Completo del bosque sin límite de consultas (normalmente 3 por sesión).</li>
+<li>Mediación con Genosha: si el grupo tiene Marca Genosha y quiere entrar al Segundo Olimpo sin conflicto político, el Administrador puede gestionar una "limpieza" del registro de la Marca en el Kit. Precio adicional: 50.000 PT.</li>
+<li><strong>Solo con Mítico:</strong> El Administrador muestra al grupo el registro de lo que el árbol más antiguo del bosque presenció en el Piso 36 hace siglos: el momento en que alguien dejó el Medallón. No un Jugador, no un Ranker. Una presencia sin registro en el Sistema que depositó el Medallón y se marchó. El árbol no tiene imagen — solo tiene la sensación del PA de esa presencia, que el Administrador describe como "anterior a la Torre".</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ═══════════ BLOQUE DRAGONES 38-40 ═══════════ -->
+<div id="bl_d" class="block">
+<div class="nav">
+<button class="active" onclick="showPanel('d_info','bl_d')">📋 Info</button>
+<button onclick="showPanel('d_consumibles','bl_d')">🧪 Consumibles</button>
+<button onclick="showPanel('d_armas','bl_d')">🗡️ Armas</button>
+<button onclick="showPanel('d_armaduras','bl_d')">🛡️ Armaduras</button>
+<button onclick="showPanel('d_accesorios','bl_d')">💍 Accesorios</button>
+<button onclick="showPanel('d_habilidades','bl_d')">⚡ Habilidades</button>
+<button onclick="showPanel('d_huevos','bl_d')">🥚 Huevos</button>
+<button onclick="showPanel('d_materiales','bl_d')">⚒️ Materiales</button>
+<button onclick="showPanel('d_audiencia','bl_d')">📞 Audiencia</button>
+</div>
+
+<div id="d_info" class="panel active">
+<div class="shop-banner sb-d">
+<div class="sb-title-d">🐉 Tienda del Consejo de Dragones — Pisos 38 al 40</div>
+<div class="sb-body">
+<p><strong>Los Dragones de la Torre:</strong> Los dragones no tienen gremio convencional — tienen el Consejo de Dragones, una asamblea de los linajes mayores que gobierna los Pisos 38-40. Los tres linajes presentes son el Agua (el más común, con una colonia canónica en el Piso 38-40), el Fuego (más agresivo, menos cooperativo con los Jugadores) y el Celestial (el más poderoso, rarísimo, directamente vinculado al Culto Divino del Dragón de Murim).</p>
+<p><strong>Canónico — el Piso 40:</strong> Un árbol anciano que ha observado todo desde antes de que la Torre existiera en su forma actual. El árbol pronuncia un nombre — el mismo que el Kit no puede traducir, el mismo que en la historia del sourcebook corresponde al nombre de Caos Insensato en el idioma anterior a la Torre. El árbol del Piso 40 es el primer ser en la Torre que pronuncia ese nombre en voz alta.</p>
+<p><strong>La tienda del Consejo:</strong> Solo dos de los tres linajes tienen representación en tienda. El linaje del Fuego no comercia con Jugadores. El Consejo de Agua y el Consejo Celestial sí — con condiciones. Los objetos de dragón son los más caros del tramo Ascendente y los más poderosos antes del bloque del Reino Celestial.</p>
+<p><strong>PT esperados:</strong> 150.000 – 500.000 PT. El bloque más caro del tramo. Primer bloque donde los objetos de rango Épico aparecen en el catálogo estándar (sin CP Shop, aunque con precio muy elevado).</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricción del Consejo:</strong> El Consejo de Dragones no vende nada relacionado con el Dragón del Piso 47 del Reino Celestial — ese dragón es una entidad soberana y el Consejo no tiene autoridad sobre él. Tampoco vende nada del linaje del Fuego: sus objetos solo pueden obtenerse en combate o como recompensa de Prueba. Nada relacionado con el árbol anciano del Piso 40 está en tienda — el árbol no pertenece al sistema comercial de la Torre.</div>
+</div>
+
+<div id="d_consumibles" class="panel">
+<div class="sec sec-d">🧪 Consumibles — Consejo de Dragones</div>
+<p class="nota">Los consumibles del Consejo de Dragones son los más potentes del tramo Ascendente. Los Dragones de Agua producen los mejores elixires de recuperación de la Torre; los Celestiales producen los primeros consumibles de PA de Divinidad.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Lágrima de Dragón del Agua <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">Canónico: los dragones del Piso 38-40 son del linaje del Agua. Sus lágrimas tienen propiedades curativas extraordinarias — se dice que curan hasta lo que no puede curarse.</div></td><td><span class="tag tr2">Raro</span></td><td>Recupera todos los PG y todos los PA. Elimina TODOS los estados alterados incluyendo Maldición de nivel Épico y efectos de PA de Exterior (nivel básico). No puede usarse más de 1 vez por combate. Efecto secundario: el portador adquiere durante 24 horas el olor del Dragón del Agua — las criaturas de los Pisos 38-40 lo reconocen como "tocado por el linaje"</td><td class="pr-d">60.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Escama Molida de Dragón Celestial <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">Las escamas del linaje Celestial molidas tienen propiedades de PA de Divinidad pre-Ranker. La primera vez que un Jugador accede a ese nivel de PA.</div></td><td><span class="tag tr2">Raro</span></td><td>Consumible: durante 5 rondas, el portador tiene acceso a un nivel básico de PA de Divinidad — sus ataques hacen +3d10 de daño de Divinidad que solo puede ser resistido por entidades de nivel Ranker o superior. Al expirar: el portador no puede usar PA durante 3 rondas (sobrecarga del sistema). 1 por grupo por bloque</td><td class="pr-d">80.000 PT</td><td class="cp">Excelente o superior · 1 por grupo</td></tr>
+<tr><td><div class="n">Aliento de Dragón en Frasco</div><div class="d">Aliento del Dragón del Agua embotellado. Crea una zona de PA de Agua concentrado al abrirse.</div></td><td><span class="tag to">Oro</span></td><td>Acción: abrir en radio 9 m. El área queda inundada de PA de Agua durante 3 rondas. En el área: criaturas de Fuego tienen desventaja en todos los ataques. Los aliados del portador tienen +1d8 de daño de Agua adicional en sus ataques. El portador puede respirar el aliento sin efectos negativos (vinculación de PA). 1 uso</td><td class="pr-d">35.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Sangre de Dragón Celestial — Ampolla</div><div class="d">La sangre del linaje más poderoso. Solo el Consejo Celestial la ofrece en tienda, y raramente.</div></td><td><span class="tag trr">Épico</span></td><td>Consumible permanente (1 uso, efectos duraderos): el portador obtiene la "Marca del Dragón Celestial" — el Kit lo registra como "afiliado al linaje Celestial". Efectos permanentes: +10 PA máximo, los ataques del portador pueden dañar entidades con resistencia a PA convencional. El Culto Divino del Dragón Celestial puede detectar la Marca desde el Piso 22. 1 por campaña disponible en tienda</td><td class="pr-d">200.000 PT</td><td class="cp">Solo Mítico en alguna Prueba del Bloque de Dragones · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="d_armas" class="panel">
+<div class="sec sec-d">🗡️ Armas — Consejo de Dragones</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Garra de Dragón del Agua — Arma <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">Una garra real del Dragón del Agua, forjada como arma por los artesanos del Consejo. Conduce el PA de Agua del portador de forma excepcional.</div></td><td><span class="tag tr2">Raro</span></td><td>+8 a golpear. 4d10+12 córtante + 3d8 de PA de Agua. Las heridas infligidas por esta arma no pueden cerrarse por medios convencionales durante 2 rondas (el PA de Agua las mantiene abiertas). Activo (PA: 40): la garra libera un aliento de PA de Agua en cono de 9 m: 6d10 de Agua, DES CD 22 para mitad, los que fallen quedan Empapados (−3 a AGI durante 3 rondas)</td><td class="pr-d">150.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Bastón del Consejo Celestial <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">El bastón que los representantes del linaje Celestial portan en las reuniones del Consejo. Este es uno que el Consejo decidió vender al sistema de tienda.</div></td><td><span class="tag trr">Épico</span></td><td>+9 a golpear con habilidades. 4d8+INT de PA de Divinidad precursora. Reduce el coste de PA de todas las habilidades en 10. Pasiva: el portador puede ver la "Firma de Divinidad" de cualquier ser en radio de 30 m — qué tipo de Divinidad tienen, en qué nivel, si está desarrollada o latente. El Arte de los Cinco Puntos usado con este bastón tiene el daño aumentado en +2d12. 1 disponible en tienda</td><td class="pr-d">300.000 PT</td><td class="cp">Solo Mítico · 1 disponible</td></tr>
+<tr><td><div class="n">Espada de Escamas de Dragón — Linaje Agua</div><div class="d">Las escamas del Dragón del Agua integradas en la hoja. El resultado es una espada que parece hecha de agua solidificada.</div></td><td><span class="tag to">Oro</span></td><td>+7 a golpear. 4d8+10 córtante + 2d10 de Agua. Pasiva: la espada adapta su temperatura al PA del portador — en un portador con PA de Agua, el filo tiene +1d10 adicional. En entornos acuáticos: el portador puede usar la espada con plena efectividad sin penalización. La espada no puede ser corroída ni dañada por ningún agente físico convencional</td><td class="pr-d">120.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="d_armaduras" class="panel">
+<div class="sec sec-d">🛡️ Armaduras — Consejo de Dragones</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura de Escamas del Dragón del Agua <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">Armadura completa con escamas del Dragón del Agua. El Consejo la tiene como su protección estándar para quienes el linaje reconoce.</div></td><td><span class="tag tr2">Raro</span></td><td>+11 CA. Sin penalización. Resistencia a daño físico (reduce 12), PA de Fuego (reduce 10, inmunidad parcial), PA de Rayo (reduce 8). Pasiva: en entornos acuáticos, CA sube a +14. Respiración acuática permanente. El portador puede moverse en el agua a velocidad completa. Las escamas distribuyen el daño de área — reduce 5 puntos adicionales al daño de área de cualquier origen</td><td class="pr-d">200.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Capa del Dragón Celestial — Fragmento de Escama</div><div class="d">Una escama del linaje Celestial, la más pequeña que el Consejo acepta vender, montada como capa. Pero una escama de dragón Celestial sigue siendo extraordinaria.</div></td><td><span class="tag trr">Épico</span></td><td>+4 CA pasivo. La capa actúa como un campo de PA de Divinidad precursora — los ataques de PA de nivel Plata que golpeen al portador se reducen a la mitad antes de aplicar resistencias. Pasiva de divinidad: el portador recibe +3 PA de Divinidad precursora al inicio de cada turno (PA especial que solo puede usarse con habilidades que involucren el Arte de los Cinco Puntos o la Llama Divina). 1 disponible en tienda</td><td class="pr-d">250.000 PT</td><td class="cp">Solo Mítico · 1 disponible</td></tr>
+<tr><td><div class="n">Cinturón del Consejo de Dragones</div><div class="d">El símbolo de reconocimiento del Consejo. Quien lo lleva es tratado como "invitado con estatus" por todos los dragones del bloque.</div></td><td><span class="tag to">Oro</span></td><td>+2 FUE y +2 CON permanentes. Los Dragones de los Pisos 38-40 no atacarán al portador primero. El portador puede solicitar una audiencia con el Consejo sin coste de PT adicional (el cinturón es la invitación). El linaje Celestial del Culto Divino del Dragón en Murim reconocerá el cinturón como símbolo de alianza con los dragones físicos</td><td class="pr-d">70.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="d_accesorios" class="panel">
+<div class="sec sec-d">💍 Accesorios — Consejo de Dragones</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Ojo del Dragón del Agua — Gema <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">Un ojo de Dragón del Agua preservado con PA. Al portarlo, el portador ve como el Dragón ve.</div></td><td><span class="tag tr2">Raro</span></td><td>Pasiva permanente: el portador tiene visión perfecta bajo el agua y en oscuridad completa hasta 60 m. Puede ver a través de efectos de niebla y humo de PA. Activo (PA: 20): durante 3 rondas, la visión del portador se amplía a 360° (sin ángulo muerto). Los ataques recibidos por la espalda ya no obtienen ventaja. 3 usos por combate</td><td class="pr-d">100.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Escama Única del Dragón Celestial <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">Una escama del dragón Celestial más joven del Consejo, donada voluntariamente. Solo existe una en tienda en este ciclo.</div></td><td><span class="tag trr">Épico</span></td><td>Accesorio: +8 PA máximo. Vinculo de Divinidad: el portador tiene una conexión pasiva con el PA de Divinidad — +5 PA de Divinidad precursora por ronda de combate acumulados (máximo 30). El PA de Divinidad puede ser liberado como daño adicional en cualquier ataque (por cada 5 PA de Divinidad: +1d12 de daño). Compatible con Arte de los Cinco Puntos y Llama Divina. 1 disponible por campaña</td><td class="pr-d">350.000 PT</td><td class="cp">Solo Mítico · 1 por campaña</td></tr>
+<tr><td><div class="n">Señal del Consejo — Pase de Dragón</div><div class="d">Una tablilla de hueso de dragón que el Consejo emite para Jugadores reconocidos. Permite tránsito libre por los Pisos 38-40.</div></td><td><span class="tag to">Oro</span></td><td>Acceso garantizado a todos los pisos del Bloque de Dragones sin Prueba de combate (las Pruebas siguen existiendo pero el grupo puede elegir evitar el combate inicial). El Kit muestra "Reconocido por el Consejo de Dragones" a cualquier ser de los Pisos 38-40 que lo analice. Useful en negociación: +5 a tiradas sociales con dragones de cualquier linaje</td><td class="pr-d">50.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="d_habilidades" class="panel">
+<div class="sec sec-d">⚡ Habilidades — Consejo de Dragones</div>
+<p class="nota">Las habilidades del Consejo de Dragones son las más potentes del tramo Ascendente. Las del linaje del Agua son las más accesibles; las Celestiales son las más poderosas y las que conectan directamente con el Arte de los Cinco Puntos del Culto Divino.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Aliento del Dragón del Agua I <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">La versión de tienda del aliento de los Dragones del Agua. Solo usuarios con Atributo Agua/Océano o con la Marca del Dragón Celestial.</div></td><td><span class="tag to">Oro</span></td><td>Activo (PA: 45): cono de 12 m, 7d10+INT de Agua. DES CD 22 para mitad. Los que fallen quedan Empapados 3 rondas. Cadena acuática: si hay 2+ objetivos dentro del área, el PA de Agua "fluye" entre ellos — +2d10 adicional a cada objetivo adicional después del primero. Solo Atributo Agua o Marca Dragón Celestial</td><td class="pr-d">130.000 PT</td><td class="cp">Suficiente · Solo Agua o Marca Dragón</td></tr>
+<tr><td><div class="n">Armadura de Escamas de PA <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">El portador genera escamas de PA sobre su piel. No es una habilidad de dragón — es una adaptación de su principio de protección.</div></td><td><span class="tag tr2">Raro</span></td><td>Activo (PA: 30): durante 5 rondas, el portador genera una capa de escamas de PA que añade +6 CA, resistencia a daño físico (reduce 10) y resistencia a PA de nivel Plata (reduce 8). Las escamas se regeneran si son dañadas: si el portador recibe un crítico, las escamas absorben el daño extra del crítico sin coste adicional. 2 usos por combate</td><td class="pr-d">100.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Ojo del Dragón — Visión Celestial <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">La primera habilidad de percepción de nivel Épico disponible en tienda. El Consejo Celestial la ofrece como "regalo de bienvenida al siguiente nivel".</div></td><td><span class="tag trr">Épico</span></td><td>Pasiva permanente: el portador ve el PA de todos los seres en radio de 60 m con una claridad que supera incluso al Ojo Divino Nivel II — ve Atributos, Habilidades activas, PA máximo y actual, y el "linaje de PA" (de qué fuente proviene el PA del ser). Activo (PA: 25): durante 3 rondas, puede ver el próximo ataque de cada enemigo antes de que ocurra (ventaja en todas las salvaciones y reacciones durante esas rondas). Los dragones Celestiales que vean esta habilidad activa reconocen al portador como digno</td><td class="pr-d">280.000 PT</td><td class="cp">Solo Mítico en alguna Prueba del Bloque</td></tr>
+<tr><td><div class="n">Arte Marcial de los Cinco Puntos — Nivel IV <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Arte de los Cinco Puntos al 100% daña los núcleos de los Exteriores. Esta versión de tienda es el cuarto escalón — disponible solo aquí, en el bloque del Dragón Celestial, porque el Culto Divino del Dragón tiene su origen en este linaje.</div></td><td><span class="tag trr">Épico</span></td><td>Requiere Niveles I, II y III. El cuarto punto: el portador puede condensar todo su PA en un punto de contacto físico — un golpe que no tiene tipo de daño (el Sistema no puede clasificarlo). Daño: PA actual del portador × 0.3 (máximo 200 de daño de PA no clasificado por uso). Este ataque puede dañar entidades con inmunidad total a PA convencional. Si el portador también tiene la Llama Divina: los dos combinados en el mismo turno crean la Tormenta Interior — daño ×1.5. 1 uso por combate</td><td class="pr-d">400.000 PT</td><td class="cp">Solo Mítico + Marca Dragón Celestial o contacto previo con el Culto</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="d_huevos" class="panel">
+<div class="sec sec-d">🥚 Huevos — Consejo de Dragones</div>
+<p class="nota">Los huevos del Consejo de Dragones son los más valiosos disponibles en cualquier tienda de la Torre hasta este punto. Los del linaje del Agua son los más "asequibles"; los Celestiales son los más raros. El linaje del Fuego no tiene huevos en tienda — sus huevos solo pueden obtenerse en combate.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo de Dragón del Agua — Linaje Canónico <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los Dragones del Agua son los más comunes de los clanes de dragones del Piso 38-40. Azul oscuro con venas de agua. Incubación: 21 días en agua corriente.</div></td><td><span class="tag tr2">Raro</span></td><td>Dragón del Agua: CA 23, PG 350. Zarpazo +16 (5d10+13). Aliento de Agua (cono 15 m, 8d10 de Agua, DES CD 23 para mitad). Vuelo 36 m, nado ilimitado. Resistencia a PA de Fuego y de Rayo (reduce 12 cada uno). Pasiva: el portador tiene respiración acuática y visión perfecta en agua. El Consejo reconoce la criatura. Escala al 80% hasta nivel equiv. 95</td><td class="pr-d">250.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Huevo de Dragón Celestial — Linaje Joven <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">Un huevo del linaje Celestial más joven. Incubación: 42 días. El futuro propietario debe demostrar dominio de algún arte marcial avanzado diariamente. El Consejo verifica personalmente la incubación.</div></td><td><span class="tag trr">Épico</span></td><td>Dragón Celestial Joven: CA 25, PG 450. Zarpazo +18 (6d12+15). Aliento Celestial (cono 18 m, 8d12 de PA de Divinidad precursora + 4d10 de Qi puro, SAL CON CD 25 para mitad). Vuelo 42 m. PA de Divinidad precursora: sus ataques pueden dañar entidades con resistencia a PA convencional. Afinidad marcial: aprende 2 técnicas del Arte de los Cinco Puntos del portador por cada nivel de la criatura. El Culto Divino del Dragón lo reconoce como dragón del linaje sagrado. Escala al 80% hasta nivel equiv. 100+</td><td class="pr-d">500.000 PT</td><td class="cp">Solo Mítico en el bloque + Marca Dragón Celestial · 1 por campaña disponible</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="d_materiales" class="panel">
+<div class="sec sec-d">⚒️ Materiales — Consejo de Dragones</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Escamas del Dragón del Agua (x5)</div><div class="d">Las escamas del linaje más común. Pero "común" para un dragón del Piso 38-40 sigue siendo extraordinario para un artesano.</div></td><td><span class="tag tr2">Raro</span></td><td>Crafting de armadura: 5 escamas dan +3 CA, resistencia a daño físico (reduce 12) y resistencia a PA de Fuego (reduce 10). Los objetos fabricados no pueden ser dañados por ácido ni por agua (inmunidad a esos agentes). Herrero nivel Alto requerido. En Hefesto: el resultado tiene la propiedad "indestructible por medios convencionales"</td><td class="pr-d">100.000 PT por set de 5</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Hueso de Dragón del Agua — Fragmento</div><div class="d">La sustancia más dura disponible en tienda hasta este punto. El Sistema no tiene referencia de un material que lo supere en dureza hasta los rangos de Alto Ranker.</div></td><td><span class="tag tr2">Raro</span></td><td>El material de arma más resistente disponible en tienda. Los objetos fabricados son indestructibles por daño de PA de nivel Raro o inferior. En Hefesto con Adamantium: resultado garantizado de rango Épico con la propiedad "Indestructible Absoluto por daño de hasta nivel Épico". +5 de daño base permanente en armas. Herrero de nivel Alto requerido</td><td class="pr-d">150.000 PT por fragmento</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Escamas del Dragón Celestial (x2) <span class="excl">EXCLUSIVO DRAGONES</span></div><div class="d">Solo 2 escamas. El Consejo no ofrece más. Pero 2 escamas del Dragón Celestial son suficientes para cambiar la naturaleza de cualquier objeto.</div></td><td><span class="tag trr">Épico</span></td><td>2 escamas como refuerzo en cualquier objeto de rango Raro o superior: el objeto obtiene "PA de Divinidad precursora" — puede dañar entidades con resistencia a PA convencional, las habilidades del portador que usen ese objeto tienen +2d12 de daño de Divinidad. Si se usan con Adamantium en Hefesto: el resultado tiene el potencial de ser un objeto Divino, pero Hefesto advertirá que solo él puede trabajarlo y que será la obra más difícil que haya intentado. 1 set por campaña disponible</td><td class="pr-d">300.000 PT por set de 2</td><td class="cp">Solo Mítico · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="d_audiencia" class="panel">
+<div class="sec sec-d">📞 Audiencia — Consejo de Dragones</div>
+<p class="nota">La Audiencia con el Consejo de Dragones no sigue el formato estándar de los Administradores — el Consejo no es un Administrador. La "audiencia" aquí es una reunión con los representantes del Consejo, que tienen poder para ofrecer cosas que ningún Administrador puede.</p>
+<div class="aud-card">
+<div class="aud-title" style="color:#B45309">📋 Coste de Audiencia — Consejo de Dragones (Pisos 38-40)</div>
+<div class="aud-row"><span class="aud-label">Coste base (sin relación previa con el Consejo)</span><span class="aud-val-d">700.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con Señal del Consejo (cinturón del Consejo)</span><span class="aud-val-d">400.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en Prueba del bloque</span><span class="aud-val-d">250.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico en Prueba del bloque</span><span class="aud-val-d">80.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene un Dragón de cualquier linaje como compañero</span><span class="aud-val-d">−150.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera (sin señal del Consejo)</span><span class="aud-val-d">14-21 días</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera (con señal del Consejo)</span><span class="aud-val-d">3-5 días</span></div>
+<div class="aud-row"><span class="aud-label">Cancelación</span><span class="aud-val-d">No reembolsable · El Consejo lo registra como falta de respeto</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Consejo de Dragones:</strong>
+<ul style="padding-left:1.1rem;font-size:10.5px;color:var(--color-text-secondary);line-height:1.8;margin-top:.3rem">
+<li>Información sobre el árbol anciano del Piso 40: los Dragones lo conocen desde antes de que el Consejo existiera. Saben que el árbol pronuncia el nombre del "primer visitante" — el nombre que el Kit no puede traducir. El representante del Consejo Celestial lo pronuncia en voz alta una vez, en el idioma del árbol. El Kit de cada personaje muestra "error de traducción: idioma anterior a la Torre". El grupo escucha el sonido aunque no pueda guardarlo en el Kit.</li>
+<li>Acceso a la sección privada del Archivo del Consejo — registros que van más atrás que cualquier Archivo Élfico: el Consejo es más antiguo que el Bosque del Amanecer.</li>
+<li>La Marca del Dragón Celestial sin consumible, por mérito demostrado — si el grupo demostró ser digno en las Pruebas del bloque y el representante Celestial lo considera así. No garantizado.</li>
+<li>Acceso al Tomo II del Libro de los Estilos Extintos — si el grupo no lo obtuvo del Administrador del Piso 30, el Consejo Celestial tiene una copia. El conocimiento marcial que el Culto del Dragón preserva incluye registros de los estilos extintos.</li>
+<li><strong>Solo con Mítico:</strong> El representante Celestial del Consejo hace algo que nunca hizo con un Jugador: les muestra el símbolo del Arte de los Cinco Puntos en su nivel máximo — el que daña los núcleos de los Exteriores. No lo enseña (eso solo lo hace el Culto). Solo lo muestra. Y dice: <em>"Lo reconoceréis cuando lleguéis al Piso 93."</em></li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tiendas Pisos 31-40. Tres bloques: Frontera-Piso 32 (cicatrices de guerra), Bosque Élfico y Genosha, Consejo de Dragones. Próxima tienda: Pisos 41-55 — el Reino Celestial.</p>
+</div>
+
+<script>
+function showBlock(id){
+  document.querySelectorAll('.block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-main button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelectorAll('#'+id+' .panel').forEach(p=>p.classList.remove('active'));
+  const first=document.querySelector('#'+id+' .panel');
+  if(first)first.classList.add('active');
+  document.querySelectorAll('#'+id+' .nav button').forEach(b=>b.classList.remove('active'));
+  const firstBtn=document.querySelector('#'+id+' .nav button');
+  if(firstBtn)firstBtn.classList.add('active');
+}
+function showPanel(id,block){
+  document.querySelectorAll('#'+block+' .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+block+' .nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

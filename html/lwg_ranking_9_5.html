@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 9 al 5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --inf:      #FF3B3B;
+  --inf-dim:  #5A1414;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(232,184,75,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline-gold{width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);margin:.5rem 0;opacity:.7}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--gold-dim)}
+.eyebrow::after{content:' ]';color:var(--gold-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(232,184,75,.3), 0 0 80px rgba(232,184,75,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+.badge-inf{color:var(--inf);border-color:var(--inf-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.iv{color:var(--inf)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--gold-dim);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.inf-row{border-color:var(--inf-dim)}
+.rank-row.inf-row::before{background:var(--inf)}
+.rank-row.inf-row:hover, .rank-row.inf-row.active-row{border-color:var(--inf);background:var(--card2)}
+.rank-row.inf-row:hover::before, .rank-row.inf-row.active-row::before{background:var(--inf)}
+
+.rank-row.top5-row{border-color:var(--gold);border-width:2px}
+.rank-row.top5-row::before{background:var(--gold);width:5px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--gold);line-height:1;flex-shrink:0;opacity:.85;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(232,184,75,.08);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-inf{background:rgba(255,59,59,.1);color:var(--inf);border-color:var(--inf-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--gold-dim);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.07), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.inf-wrap{border-top:3px solid var(--inf);border-color:var(--inf-dim)}
+.sheet-wrap.inf-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(255,59,59,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.iv{background:var(--inf)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.25);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.inf-wrap .char-quote{border-left-color:var(--inf-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.iv{color:var(--inf);border-color:var(--inf-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.iv{border-left-color:var(--inf-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.iv{color:var(--inf)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.iv::before{background:var(--inf);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.iv .stv{color:var(--inf)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.iv{color:var(--inf)}
+.sec.iv::before{content:'🜏';color:var(--inf)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.iv{border-left-color:var(--inf-dim)}
+.ability.iv::before{background:var(--inf-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.iv .ab-meta{color:var(--inf-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.iv .item-dot{background:var(--inf-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.iv{border-color:var(--inf-dim);background:rgba(255,59,59,.05)}
+.nota-orig.iv b{color:var(--inf)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Umbral del <span class="hi">Top 5</span></h1>
+  <div class="subtitle">// PUESTOS 9 → 5 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">Los más influyentes de la Torre</span>
+    <span class="badge">Sin Divinidad Despertada</span>
+    <span class="badge badge-inf">Rey Demonio dormido</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN — UMBRAL DEL TOP 5 //</b><br>
+  Este tramo reúne, por primera vez en el registro, a Afrodita de Olimpo; a Amaterasu, la Gran Noble solar hermana de Susanoo; a la figura fundacional del Culto Divino del Demonio Celestial en Murim; y a <b class="iv">Belial, «Monarca de las Mentiras»</b>, Rey Demonio cuyo título formal técnicamente supera al de Diablo, pero que lleva generaciones dormido, ausente por completo de la política activa del Infierno. Cierra este tramo <b>Magneto</b>, Soberano de Genosha — el primer nombre de este registro que entra oficialmente en el top 5 de la Torre. Ninguno de los nombres de este tramo ha despertado la Divinidad. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline-gold"></div>
+
+<div class="rank-table">
+
+  <!-- 9 — AFRODITA -->
+  <div class="rank-row" id="row9" onclick="toggleSheet('sheet9','row9')">
+    <div class="rn">9<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Afrodita</div>
+      <div class="row-title">«La Diosa que Nadie Rechaza» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Deseo / Encanto Absoluto</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet9" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #9 · CÚSPIDE · OLIMPO</span>
+    <h2 class="char-name">Afrodita</h2>
+    <div class="char-epithet">«La Diosa que Nadie Rechaza» · Olimpo</div>
+    <div class="char-quote">"Zeus gobierna con el trueno. Yo gobierno con algo que ni siquiera un rey de Olimpo puede permitirse ignorar del todo: lo que la gente decide desear."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Diosa del Deseo y la Belleza</span><span class="ctag">PA: Deseo / Encanto Absoluto</span>
+      <span class="ctag">Influencia que trasciende gremios</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Afrodita ejerce un tipo de poder que ningún otro nombre de este registro replica del todo: su influencia no se detiene en las fronteras de Olimpo, y son pocos los Rankers de cualquier gremio —incluidos algunos que aparecen en este mismo registro— que puedan afirmar con total certeza no haber sido afectados jamás por su encanto. Esa influencia transversal es, según el Buró, la razón principal de su puesto tan alto pese a un perfil de combate directo relativamente discreto.</p>
+      <p>Su relación con Hefesto —su esposo según el mito fundacional de Olimpo— es complicada y rara vez pública. Con Ares mantiene una cercanía que Olimpo entero conoce y que nadie comenta abiertamente. Es, de los Doce, la que menos necesita imponer su voluntad por la fuerza: rara vez hace falta.</p>
+      <p class="hl">Su puesto refleja una influencia que trasciende gremios y fronteras, una de las formas de poder más difíciles de cuantificar que el Buró ha tenido que reconocer en toda la historia de este registro.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 2.000</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 12 m / vuelo (palomas) 21 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">54</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">💫 Encanto Absoluto</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 32. Si falla, no puede atacarla directamente ni actuar contra su voluntad expresa durante 3 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Cinturón de la Devoción</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Otorga ventaja permanente en todas las pruebas de CAR. Cualquier criatura que la haya visto una vez tiene desventaja en pruebas para resistir su influencia futura.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌊 Belleza que Desarma</div>
+      <div class="ab-meta">Radio 12 m · PA: 40</div>
+      <div class="ab-desc">Hasta 4 enemigos realizan SAL SAB CD 30 o bajan su arma durante 1 ronda, incapaces de atacarla directamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Palomas de Afrodita</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Vuelo a 21 m acompañada de sus palomas, que pueden distraer a un enemigo (desventaja en su próximo ataque).</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de la Devoción (Mítico)</b> — jamás se lo quita; potencia todo su encanto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 9:</b> Influencia que trasciende gremios y fronteras, una de las formas de poder más difíciles de cuantificar que el Buró reconoce en toda la historia de este registro.</div>
+  </div>
+  </div>
+
+  <!-- 8 — AMATERASU -->
+  <div class="rank-row" id="row8" onclick="toggleSheet('sheet8','row8')">
+    <div class="rn">8<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Amaterasu</div>
+      <div class="row-title">«La Gran Noble Solar» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — foránea</span>
+        <span class="rtag rtag-pa">PA: Sol Absoluto / Espejo Sagrado</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 980</span>
+      <span class="row-pg">PG 2.200</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet8" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #8 · CÚSPIDE · SIN GREMIO</span>
+    <h2 class="char-name">Amaterasu</h2>
+    <div class="char-epithet">«La Gran Noble Solar» · Sin gremio</div>
+    <div class="char-quote">"Mi hermano trae la tormenta a donde va. Yo simplemente decido, cada vez, si merece la pena que la luz vuelva a salir después."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — panteón foráneo</span><span class="ctag">Hermana mayor de Susanoo</span><span class="ctag">PA: Sol Absoluto / Espejo Sagrado</span>
+      <span class="ctag">Una de las Tres Grandes Nobles</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Amaterasu es una de las Tres Grandes Nobles de su panteón de origen, y su relación con Susanoo —presente ya en este registro— define buena parte de su historia dentro de la Torre. La tensión entre ambos, heredada de conflictos antiguos que ninguno de los dos ha resuelto del todo, es de sobra conocida entre quienes han tratado con cualquiera de los dos hermanos.</p>
+      <p>Su poder solar rivaliza, según algunos testimonios, con el de Ra o Surya —aunque a diferencia de ambos, Amaterasu no administra un bloque territorial fijo de la Torre. Se ha retirado en más de una ocasión de la vista pública durante periodos prolongados, un patrón que sus allegados atribuyen a la misma tensión que mantiene con su hermano.</p>
+      <p class="hl">Su puesto refleja poder solar de cúspide sin comparación fácil, sostenido por una influencia mítica que trasciende cualquier gremio territorial de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.200</span><span><b>PA</b> 980</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">46</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Amaterasu, el Sol Absoluto</div>
+      <div class="ab-meta">Radio 24 m · PA: 65</div>
+      <div class="ab-desc"><b>13d10 radiante</b>. SAL CON CD 33 para mitad. Los no-muertos y criaturas de oscuridad pura fallan automáticamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🪞 Espejo Sagrado</div>
+      <div class="ab-meta">Reacción · PA: 40</div>
+      <div class="ab-desc">Refleja un efecto mágico dirigido contra ella de vuelta a su origen, siempre que sea de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌒 Retirada Total</div>
+      <div class="ab-meta">Rasgo narrativo</div>
+      <div class="ab-desc">Puede retirarse de la vista pública por completo durante periodos prolongados; mientras lo hace, ninguna fuente de luz solar convencional funciona con normalidad en su ausencia (a discreción del DJ, para escenas narrativas).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Golpe del Amanecer</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE radiante</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espejo Sagrado (Mítico)</b> — reliquia que refleja tanto luz como magia; jamás se separa de ella</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 8:</b> Poder solar de cúspide sin comparación fácil, sostenido por una influencia mítica que trasciende cualquier gremio territorial de la Torre.</div>
+  </div>
+  </div>
+
+  <!-- 7 — EL DEMONIO CELESTIAL -->
+  <div class="rank-row" id="row7" onclick="toggleSheet('sheet7','row7')">
+    <div class="rn">7<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">El Demonio Celestial</div>
+      <div class="row-title">«El Fundador del Culto» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Culto Divino del Demonio Celestial</span>
+        <span class="rtag rtag-pa">PA: Qi Fundacional / Voluntad del Culto</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.000</span>
+      <span class="row-pg">PG 2.350</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet7" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #7 · CÚSPIDE · MURIM</span>
+    <h2 class="char-name">El Demonio Celestial</h2>
+    <div class="char-epithet">«El Fundador del Culto» · Murim</div>
+    <div class="char-quote">"Shin Mugeuk y Pung Baeklim son mis Señores Celestiales. El Señor de Guerra habla por toda la Alianza. Yo soy la razón por la que el Culto que ambos representan existe."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Fundador del Culto Divino del Demonio Celestial</span><span class="ctag">PA: Qi Fundacional</span>
+      <span class="ctag">Superior directo de los Cuatro Señores Celestiales</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El Demonio Celestial fundó, generaciones atrás, el Culto que hoy lideran los Cuatro Señores Celestiales —incluidos Shin Mugeuk y Pung Baeklim, ya presentes en este registro. Su Qi fundacional es la fuente original de la que deriva toda técnica del Culto, incluida la Semilla del Demonio que El Susurro emplea como su técnica más avanzada.</p>
+      <p>Rara vez interviene directamente en asuntos del Culto que ya no gestionen sus Señores Celestiales, prefiriendo una supervisión distante que solo rompe cuando algo amenaza la existencia misma de lo que fundó. Su relación con el Señor de Guerra de la Alianza Marcial es de respeto formal, ninguno de los dos subordinado al otro pero ambos reconociendo la autoridad del otro dentro de su propio ámbito.</p>
+      <p class="hl">Su puesto refleja poder fundacional de cúspide sobre todo el Culto Divino del Demonio Celestial, con una intervención tan infrecuente que el Buró apenas dispone de actividad de combate reciente que evaluar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.350</span><span><b>PA</b> 1.000</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +23</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🖤 Qi Fundacional del Culto</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc"><b>13d10 de tipo variable (cortante, oscuridad o psíquico, a elección)</b>. Contra discípulos del Culto de rango inferior, ignora toda resistencia.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👁️ Autoridad Fundacional</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier discípulo del Culto Divino del Demonio Celestial, incluidos los Cuatro Señores, obedece sus órdenes directas sin excepción.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌑 Técnica de las Cuatro Escuelas Unificadas</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Combina el estilo de la Roca, el Viento, los Dos Ríos y el Susurro en una única forma perfecta: <b>10d10+FUE de tipo variable</b> y aplica un efecto secundario de una de las cuatro escuelas a elección.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Voluntad Inquebrantable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a miedo y control mental. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — el Demonio Celestial no porta objetos; su propio Qi es su única arma reconocida</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 7:</b> Poder fundacional de cúspide sobre todo el Culto Divino del Demonio Celestial, con intervención directa tan infrecuente que el Buró apenas dispone de actividad reciente que evaluar.</div>
+  </div>
+  </div>
+
+  <!-- 6 — BELIAL -->
+  <div class="rank-row inf-row" id="row6" onclick="toggleSheet('sheet6','row6')">
+    <div class="rn" style="color:var(--inf)">6<small style="color:var(--inf)">Rey Demonio dormido</small></div>
+    <div class="row-center">
+      <div class="row-name">Belial</div>
+      <div class="row-title">«El Monarca de las Mentiras» · Gremio de los Demonios</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno — Rey Demonio dormido, ausente de la política activa</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Onírica / Ilusoria</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 1.000</span>
+      <span class="row-pg">PG 2.300</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet6" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #6 · CÚSPIDE · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Belial</h2>
+    <div class="char-epithet">«El Monarca de las Mentiras» · Padre de Mamos</div>
+    <div class="char-quote">"Diablo gobierna el Infierno despierto. Yo lo gobernaría dormido, si alguna vez decido que vale la pena volver a abrir los ojos del todo."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Rey Demonio — título formal superior al de Diablo</span>
+      <span class="ctag iv">Padre de Mamos</span><span class="ctag iv">Ausente de la política activa desde hace generaciones</span><span class="ctag iv">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Belial ostenta, formalmente, un título de Rey Demonio superior al de Diablo —un dato que el propio Gremio de los Demonios no discute ni oculta, pero que resulta casi irrelevante en la práctica: Belial lleva generaciones dormido, completamente ausente de la política activa del Infierno. Diablo gobierna hoy no porque haya superado a Belial en un desafío formal, sino porque Belial, simplemente, dejó de participar.</p>
+      <p>Su único vínculo activo conocido con el mundo despierto es Mamos, su hijo, un príncipe demonio que ha llegado a formar parte del círculo de aliados de Kim YuWon. A través de él llegan los escasos rumores sobre el estado de Belial —ninguno confirmado del todo, todos coincidiendo en que "el Monarca de las Mentiras" sigue siendo, incluso dormido, una de las presencias más poderosas de todo el Infierno.</p>
+      <p class="hl">Su puesto refleja un poder formal y potencial de cúspide absoluta, contenido casi por completo por su propia ausencia voluntaria de la política activa del gremio — el Buró lo mantiene alto precisamente porque nadie descarta qué ocurriría si despertara del todo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 30</span><span><b class="iv">PG</b> 2.300</span><span><b class="iv">Energía Demoníaca</b> 1.000</span>
+      <span><b class="iv">Mov.</b> 9 m (mientras permanece semiconsciente)</span><span><b class="iv">Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">42</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">42</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">46</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">44</span></div>
+    </div>
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🌙 Sueño del Monarca</div>
+      <div class="ab-meta">Rasgo permanente</div>
+      <div class="ab-desc">Belial permanece en un estado de semiconsciencia constante. Todas sus habilidades activas sufren desventaja al usarse, pero su Energía Demoníaca máxima y su daño base no se ven reducidos.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🎭 Mentira Hecha Realidad</div>
+      <div class="ab-meta">Energía Demoníaca: 50</div>
+      <div class="ab-desc">Un objetivo en 15 m realiza SAL SAB CD 32. Si falla, percibe una mentira como verdad absoluta durante 1 minuto, sufriendo <b>9d10 psíquico</b> al descubrir el engaño.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">👑 Título Superior</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier Rey Demonio, incluido Diablo, que intente ejercer autoridad formal directamente sobre Belial requiere el consenso unánime de los otros diez Reyes Demonio para que sea válido.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🌑 Golpe del Monarca Dormido</div>
+      <div class="ab-meta">Energía Demoníaca: 45</div>
+      <div class="ab-desc"><b>11d10 oscuridad + 5d10 psíquico</b>, incluso realizado a medias, dormido.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — nadie ha logrado catalogar objetos vinculados a Belial mientras permanece dormido</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Razón del puesto 6:</b> Poder formal y potencial de cúspide absoluta, contenido casi por completo por su propia ausencia voluntaria de la política activa del Infierno desde hace generaciones.</div>
+  </div>
+  </div>
+
+  <!-- 5 — MAGNETO -->
+  <div class="rank-row top5-row" id="row5" onclick="toggleSheet('sheet5','row5')">
+    <div class="rn" style="color:var(--gold)">5<small style="color:var(--gold)">TOP 5</small></div>
+    <div class="row-center">
+      <div class="row-name">Magneto</div>
+      <div class="row-title">«El Soberano de Genosha» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha — Soberano absoluto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Dominio Magnético Total</span>
+        <span class="rtag rtag-tipo">TOP 5 · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.050</span>
+      <span class="row-pg">PG 2.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet5" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #5 · TOP 5 · GENOSHA</span>
+    <h2 class="char-name">Magneto</h2>
+    <div class="char-epithet">«El Soberano de Genosha» · Erik Lehnsherr</div>
+    <div class="char-quote">"Coloso, Rogue, Gambit, Storm, Cíclope, Emma. Cada uno de ellos podría gobernar Genosha por sí solo. Y aun así, cuando el metal de esta isla entera responde a una sola voluntad, esa voluntad sigue siendo la mía."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Soberano absoluto e indiscutido</span><span class="ctag">PA: sin clasificar — Dominio Magnético Total</span>
+      <span class="ctag">Superior directo de todo el consejo de Genosha</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Magneto gobierna Genosha con una autoridad que ninguno de los nombres ya presentes en este registro —Coloso, Rogue, Gambit, Storm, Cíclope, Emma Frost, Wolverine— ha cuestionado jamás abiertamente. Su control del campo magnético no se limita al metal visible: puede sentir y manipular cualquier partícula ferromagnética en un radio que ningún otro Ranker de la Torre ha logrado medir con precisión, desde el hierro en la sangre de un enemigo hasta la estructura misma de una armadura completa.</p>
+      <p>Fundó Genosha como refugio y como declaración: un territorio dentro de la Torre gobernado enteramente por mutantes, sin necesidad de reconocimiento ni aprobación de ningún otro gremio mayor. Ese proyecto, sostenido durante generaciones, es tan parte de su poder como su propio dominio magnético — Genosha existe, en última instancia, porque Magneto decidió que existiera y se ha asegurado de que nadie más pueda deshacerlo.</p>
+      <p class="hl">Su puesto en el top 5 de la Torre refleja esa combinación excepcional: poder de combate de cúspide absoluta, sostenido por la fundación y gobierno indiscutido de un territorio soberano completo dentro de la Torre — un logro que ningún otro nombre foráneo o "sin gremio" de este registro ha replicado jamás.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 32</span><span><b>PG</b> 2.400</span><span><b>PA</b> 1.050</span>
+      <span><b>Mov.</b> 12 m / vuelo (campo magnético) 36 m</span><span><b>Bonus golpear</b> +24</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">48</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🧲 Dominio Magnético Total</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Controla todo material ferromagnético en un radio de varios kilómetros. Puede reorientar, atraer, repeler o destruir cualquier objeto metálico como acción a voluntad. Las armas o armaduras metálicas usadas en su contra sufren desventaja automática.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Tormenta de Metal Puro</div>
+      <div class="ab-meta">Radio 24 m · PA: 65</div>
+      <div class="ab-desc"><b>13d10 cortante/contundente</b>. SAL DES CD 33 para mitad. Requiere metal disponible en un radio amplio; en un entorno completamente libre de metal, su daño se reduce a la mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🩸 Manipulación de Hierro Vital</div>
+      <div class="ab-meta">PA: 55 · solo contra criaturas orgánicas con sangre ferrosa</div>
+      <div class="ab-desc">Un objetivo en 12 m realiza SAL CON CD 32. Si falla, sufre <b>10d10 daño verdadero</b> por la manipulación directa del hierro en su propia sangre.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Soberanía de Genosha</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Dentro del territorio de Genosha, su autoridad es absoluta e indiscutible. Cualquier mutante del Piso 35, incluidos los ya presentes en este registro, obedece sus órdenes directas sin excepción.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Casco de Campo Cerrado Mayor (Mítico)</b> — versión superior del casco de Lyra Voss; bloquea toda intrusión psíquica de nivel Legendario o inferior</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Trono de Genosha (Único)</b> — objeto de territorio; amplifica su Dominio Magnético mientras esté en el Piso 35</div></div>
+    </div>
+    <div class="nota-orig"><b>// Puesto #5 — Top 5 oficial de la Torre.</b> Poder de combate de cúspide absoluta, sostenido además por la fundación y gobierno indiscutido de un territorio soberano propio — logro sin equivalente entre el resto de nombres "sin gremio" de este registro.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 9 al 5 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Entrada oficial en el TOP 5 de la Torre. Solo cuatro nombres restantes antes del Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

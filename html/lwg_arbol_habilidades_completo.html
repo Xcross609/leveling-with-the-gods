@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Árbol de Habilidades — Manual del DM · Leveling with the Gods</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050C12;--bg2:#081018;--card:#0A1520;--card2:#0D1B28;
+  --border:#0E2A3A;--border2:#163A50;
+  --cyan:#00D4FF;--cyan-dim:#006B80;--cyan-soft:#00A8CC;--cyan-pale:#B8F0FF;
+  --gold:#E8B84B;--gold-dim:#7A5C1A;
+  --red:#FF3E3E;--green:#39E07A;--green-dim:#0E3A20;
+  --purple:#A855F7;--purple-dim:#2E1065;
+  --ink:#D6EEF5;--ink-soft:#7DAABB;--ink-faint:#3D6070;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),var(--bg);font-family:'EB Garamond',Georgia,serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.2rem 5rem}
+.scanline{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);margin:.5rem 0;opacity:.6}
+
+.masthead{padding:2.4rem 0 1rem;text-align:center}
+.eyebrow{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.7rem}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+h1.title{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(22px,5vw,36px);letter-spacing:.03em;text-shadow:0 0 40px rgba(0,212,255,.3);margin-bottom:.3rem}
+.title .hi{color:var(--cyan)}
+.subtitle{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);letter-spacing:.05em;margin:.5rem auto 0;max-width:640px;line-height:1.7}
+
+.rulebox{background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:1rem 1.2rem;margin:1.4rem 0;position:relative}
+.rulebox::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+.rulebox h3{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-pale);margin-bottom:.5rem}
+.rulebox p{font-size:14px;line-height:1.7;color:var(--ink-soft)}
+.rulebox p+p{margin-top:.4rem}
+.rulebox strong{color:var(--ink)}
+
+/* TABS */
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:1.6rem 0 2rem;position:sticky;top:0;z-index:5;background:var(--bg);padding:.7rem 0;border-bottom:1px solid var(--border)}
+.tab-btn{font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);background:var(--card);border:1px solid var(--border2);border-radius:99px;padding:.45rem 1rem;cursor:pointer;transition:.2s}
+.tab-btn:hover{border-color:var(--cyan-dim);color:var(--ink)}
+.tab-btn.active{background:var(--cyan-dim);border-color:var(--cyan);color:#fff}
+.category{display:none}
+.category.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.cat-title{font-family:'Cinzel',serif;font-size:19px;color:var(--cyan-pale);text-align:center;margin:1.6rem 0 .4rem;letter-spacing:.03em}
+.cat-desc{font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);text-align:center;margin-bottom:1.6rem;letter-spacing:.03em}
+
+/* LEYENDA */
+.legend{display:flex;gap:1.1rem;flex-wrap:wrap;margin:.4rem 0 1.6rem;justify-content:center}
+.legend-item{display:flex;align-items:center;gap:.4rem;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--ink-soft)}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex:none}
+.d-item{background:var(--gold)}.d-root{background:var(--cyan)}.d-branch{background:var(--purple)}.d-lock{background:var(--red)}.d-cap{background:#3FE0A0}
+
+/* TREE */
+.tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:1.4rem 0 2.4rem}
+.connector{width:2px;height:24px;background:linear-gradient(var(--cyan-dim),var(--cyan));position:relative}
+.connector::after{content:'▼';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);color:var(--cyan);font-size:9px}
+.fork-label{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;margin:.3rem 0;text-align:center}
+
+.node{width:100%;max-width:580px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border2);border-radius:12px;padding:.9rem 1.2rem;cursor:pointer;transition:.2s;position:relative}
+.node:hover{border-color:var(--cyan-dim);transform:translateY(-1px)}
+.node.open{border-color:var(--cyan);box-shadow:0 0 22px rgba(0,212,255,.1)}
+.node.item{border-left:4px solid var(--gold)}
+.node.root{border-left:4px solid var(--cyan)}
+.node.branch{border-left:4px solid var(--purple)}
+.node.locked{border-left:4px solid var(--red);opacity:.9}
+.node.cap{border-left:4px solid #3FE0A0}
+
+.node-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem}
+.node-tag{font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.2rem}
+.node-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;letter-spacing:.02em}
+.node.item .node-name{color:var(--gold)}
+.node.root .node-name{color:var(--cyan-pale)}
+.node.branch .node-name{color:#D8B9FF}
+.node.locked .node-name{color:#FF9B9B}
+.node.cap .node-name{color:#3FE0A0}
+.node-badges{display:flex;gap:5px;flex-wrap:wrap;flex:none}
+.badge{font-family:'Share Tech Mono',monospace;font-size:8.5px;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.b-oro{background:rgba(232,184,75,.14);color:var(--gold);border:1px solid var(--gold-dim)}
+.b-raro{background:rgba(0,212,255,.12);color:var(--cyan-pale);border:1px solid var(--cyan-dim)}
+.b-epico{background:var(--purple-dim);color:#D8B9FF;border:1px solid #5B21B6}
+.b-comun{background:var(--green-dim);color:var(--green);border:1px solid #1A6B3E}
+.b-excl{background:rgba(255,62,62,.12);color:#FF9B9B;border:1px solid #7A1F1F}
+
+.chevron{font-size:10px;color:var(--ink-faint);transition:transform .2s;margin-top:2px}
+.node.open .chevron{transform:rotate(90deg);color:var(--cyan)}
+.node-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.node.open .node-body{max-height:700px;margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--border)}
+
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.45rem;margin-bottom:.6rem}
+.meta-item{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:.35rem .55rem}
+.meta-label{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.meta-val{font-size:13px;margin-top:1px}
+
+.lore{font-style:italic;font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:.5rem;padding-left:.6rem;border-left:2px solid var(--border2)}
+.effect{font-size:13.5px;line-height:1.65}
+.effect strong{color:var(--cyan-pale)}
+.tier{margin-bottom:.5rem;padding-bottom:.5rem;border-bottom:1px dashed var(--border)}
+.tier:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.tier-name{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--cyan-soft);letter-spacing:.05em;text-transform:uppercase;margin-bottom:.2rem}
+
+.branches-row{display:flex;flex-direction:column;gap:1rem;width:100%;align-items:center}
+@media(min-width:760px){.branches-row{flex-direction:row;align-items:stretch;justify-content:center;flex-wrap:wrap}}
+@media(min-width:760px){.branches-row .node{flex:1;min-width:260px;max-width:330px}}
+
+.grid-simple{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0 2rem}
+
+.pending{font-family:'Share Tech Mono',monospace;font-size:10px;color:#FFD27A;background:rgba(232,184,75,.08);border:1px dashed var(--gold-dim);padding:.4rem .7rem;border-radius:6px;margin-top:.5rem}
+
+.footnote{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--ink-faint);text-align:center;margin-top:2rem;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+<div class="eyebrow">Sistema de la Torre · Manual del DM</div>
+<h1 class="title">Árbol de <span class="hi">Habilidades</span></h1>
+<p class="subtitle">Habilidades comunes que evolucionan según el uso · el DM asigna un % de Dominio narrativo tras cada sesión o uso destacado — sin contador fijo de usos</p>
+</div>
+<div class="scanline"></div>
+
+<div class="rulebox">
+<h3>◆ Cómo leer el árbol</h3>
+<p><strong>Objeto (dorado)</strong> — se compra en tienda; es requisito de entrada para la raíz que desbloquea.</p>
+<p><strong>Raíz (cian)</strong> — se aprende al cumplir nivel + (si aplica) objeto. Sin contador de usos: el <strong>DM asigna % de Dominio</strong> libremente tras cada sesión.</p>
+<p><strong>Rama (púrpura)</strong> — con Dominio Alto (orientativo 70%+) y nivel mínimo, el Jugador elige una especialización. El DM puede permitir una segunda si la narrativa lo justifica.</p>
+<p><strong>Nodo de Convergencia (verde)</strong> — no pertenece a una sola rama: se desbloquea por una condición que cruza cualquier árbol (ej. tener una Habilidad Épica, sin importar cuál).</p>
+<p><strong>Excepción (rojo)</strong> — no crece por Dominio. Se obtiene completa por objeto/lore y sustituye la rama activa del Jugador.</p>
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<!-- ══════════ ARMAS BÁSICAS ══════════ -->
+<div class="category" data-cat="armas">
+<div class="cat-title">🗡️ Básicas Marciales</div>
+<div class="cat-desc">Raíces universales de arma — cualquier clase puede tenerlas según su competencia de equipo</div>
+<div class="legend">
+<div class="legend-item"><div class="legend-dot d-root"></div>Raíz — toca para ver los 3 grados de Dominio</div>
+</div>
+<div class="grid-simple">
+
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · Cualquier clase</div><div class="node-name">⚔ Esgrima Básica</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Dominio Bajo</div><div class="effect">Competencia con armas de filo (espada, sable). Ataques sin penalización de desventaja.</div></div>
+<div class="tier"><div class="tier-name">Dominio Medio</div><div class="effect">Reacción 1/turno: <strong>parada</strong> — reduce a la mitad el daño de un ataque cuerpo a cuerpo recibido.</div></div>
+<div class="tier"><div class="tier-name">Dominio Alto</div><div class="effect"><strong>Riposte:</strong> tras una parada exitosa, ataque bonus gratuito contra el atacante.</div></div>
+<div class="pending" style="margin-top:.5rem">🎓 <strong>Maestro sugerido:</strong> Namgoong Jinwoon (Puesto 100) — Patriarca del Linaje Espada, arte de espada de familia con siglos de refinamiento.</div>
+</div></div>
+
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · Cualquier clase</div><div class="node-name">🏹 Tiro Certero</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Dominio Bajo</div><div class="effect">Sin desventaja a distancia larga con armas a distancia competentes.</div></div>
+<div class="tier"><div class="tier-name">Dominio Medio</div><div class="effect">Ignora cobertura media del objetivo.</div></div>
+<div class="tier"><div class="tier-name">Dominio Alto</div><div class="effect">Acción bonus: segundo disparo al mismo objetivo con -5 al impacto.</div></div>
+<div class="pending" style="margin-top:.5rem">🎓 <strong>Maestro sugerido:</strong> Vaelindra Ashveil (Puesto 98) — Alta Sacerdotisa del Bosque del Amanecer, porta el Arco del Amanecer Eterno.</div>
+</div></div>
+
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · Cualquier clase</div><div class="node-name">🔱 Manejo de Asta</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Dominio Bajo</div><div class="effect">+1,5 m de alcance con armas de asta.</div></div>
+<div class="tier"><div class="tier-name">Dominio Medio</div><div class="effect">Ataque de oportunidad cuando un enemigo <em>entra</em> en su alcance, no solo al salir.</div></div>
+<div class="tier"><div class="tier-name">Dominio Alto</div><div class="effect"><strong>Barrido:</strong> un ataque afecta hasta 2 objetivos adyacentes entre sí.</div></div>
+</div></div>
+
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · Cualquier clase</div><div class="node-name">👊 Combate Cuerpo a Cuerpo</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Dominio Bajo</div><div class="effect">Golpes desarmados usan dado 1d6 (en vez de 1) sin desventaja.</div></div>
+<div class="tier"><div class="tier-name">Dominio Medio</div><div class="effect">Acción bonus de derribo tras impactar.</div></div>
+<div class="tier"><div class="tier-name">Dominio Alto</div><div class="effect"><strong>Combo:</strong> tres golpes consecutivos al mismo objetivo — el tercero es Crítico automático.</div></div>
+<div class="pending" style="margin-top:.5rem">🎓 <strong>Maestro sugerido:</strong> Poong Baek-Rim (Puesto 97) — «El Rey del Puño», Kwon Cheonju del Culto del Demonio Celestial, Qi de Puño excepcional.</div>
+</div></div>
+
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · Cualquier clase</div><div class="node-name">🗡️🗡️ Doble Arma</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Dominio Bajo</div><div class="effect">Ataque bonus con arma ligera secundaria sin penalización al ataque principal.</div></div>
+<div class="tier"><div class="tier-name">Dominio Medio</div><div class="effect">El ataque bonus añade el modificador de característica al daño.</div></div>
+<div class="tier"><div class="tier-name">Dominio Alto</div><div class="effect"><strong>Torbellino:</strong> ambas armas atacan en la acción principal (dos ataques con el arma principal + uno bonus).</div></div>
+</div></div>
+
+</div>
+</div>
+
+<!-- ══════════ UNIVERSALES ══════════ -->
+<div class="category" data-cat="universales">
+<div class="cat-title">★ Universales</div>
+<div class="cat-desc">Disponibles para cualquier clase que despierte PA</div>
+<div class="tree">
+
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · Universal</div><div class="node-name">🛡 Mana Skin — Piel de PA</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="meta-grid"><div class="meta-item"><div class="meta-label">Coste</div><div class="meta-val">3 PA/turno</div></div><div class="meta-item"><div class="meta-label">Requisito</div><div class="meta-val">Nivel 10+, PA desbloqueado</div></div></div>
+<div class="tier"><div class="tier-name">Nivel 10+</div><div class="effect">Reduce el daño de ataques mágicos en 3 puntos mientras está activa.</div></div>
+<div class="tier"><div class="tier-name">Nivel 30+ (Dominio Medio)</div><div class="effect">Reducción sube a 5.</div></div>
+<div class="tier"><div class="tier-name">Nivel 60+ (Dominio Alto)</div><div class="effect">Reducción sube a 8.</div></div>
+</div></div>
+
+<div class="connector"></div>
+
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · Universal</div><div class="node-name">⚡ Battle Instinct — Instinto de Batalla</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común→Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="meta-grid"><div class="meta-item"><div class="meta-label">Coste</div><div class="meta-val">Sin coste</div></div><div class="meta-item"><div class="meta-label">Requisito</div><div class="meta-val">Nivel 5+</div></div></div>
+<div class="tier"><div class="tier-name">Dominio Bajo (Común)</div><div class="effect">No puede ser sorprendido. Siempre actúa en la primera ronda, sin importar iniciativa.</div></div>
+<div class="tier"><div class="tier-name">Dominio Alto (Raro)</div><div class="effect">Tira iniciativa con ventaja. Si su resultado es el más alto del combate, obtiene un turno gratuito antes de que el resto actúe.</div></div>
+<div class="pending" style="margin-top:.5rem">🎓 <strong>Maestro sugerido:</strong> Vaelindra Ashveil (Puesto 98) — en el bosque nunca puede ser sorprendida; su percepción es la referencia de esta raíz.</div>
+</div></div>
+
+<div class="connector"></div>
+
+<div class="node cap" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Nodo de Convergencia</div><div class="node-name">👑 Aura of Power — Aura de Poder</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="meta-grid"><div class="meta-item"><div class="meta-label">Coste</div><div class="meta-val">Sin coste</div></div><div class="meta-item"><div class="meta-label">Requisito</div><div class="meta-val">Nivel 50+ · 1 Habilidad Épica (de cualquier árbol)</div></div></div>
+<div class="effect">No pertenece a una rama concreta — se desbloquea al alcanzar cualquier rama Épica del árbol (Golden Cinder Eyes, Soul Shield, Undead Summon, Resonance, etc., cualquiera que sea). Emite un Aura perceptible en radio 9 m: ventaja en Intimidación e iniciativa contra oponentes 10+ niveles por debajo.</div>
+</div></div>
+
+</div>
+</div>
+
+<!-- ══════════ LUCHADOR / CAZADOR ══════════ -->
+<div class="category" data-cat="luchador">
+<div class="cat-title">⚔️ Luchador · Cazador</div>
+<div class="cat-desc">Tres raíces independientes de este bloque de clases</div>
+<div class="legend">
+<div class="legend-item"><div class="legend-dot d-item"></div>Objeto</div>
+<div class="legend-item"><div class="legend-dot d-root"></div>Raíz</div>
+<div class="legend-item"><div class="legend-dot d-branch"></div>Rama</div>
+<div class="legend-item"><div class="legend-dot d-lock"></div>Excepción</div>
+</div>
+
+<div class="tree">
+<div class="node item" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Objeto — Tienda Olimpo I · Pisos 1–10</div><div class="node-name">👁 Ojo Divino — Nivel I</div></div><div style="display:flex;gap:.5rem"><span class="badge b-oro">Oro · 30.000 PT</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="lore">Los Golden Cinder Eyes de Son OhGong — el Rey Mono — son el Ojo Divino en su forma máxima. Este objeto es el primer escalón del mismo linaje.</div>
+<div class="effect">Ve el PA de todos los seres en radio 18 m: Atributo, Habilidades activas, y si mienten. <strong>Desbloquea Cinder Eyes.</strong></div>
+</div></div>
+
+<div class="connector"></div>
+
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz</div><div class="node-name">🔥 Cinder Eyes — Ojos de Brasa</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="meta-grid"><div class="meta-item"><div class="meta-label">Requisito</div><div class="meta-val">Ojo Divino Nv.I + Nv.15+</div></div><div class="meta-item"><div class="meta-label">Coste</div><div class="meta-val">8 PA/turno</div></div></div>
+<div class="effect">Ventaja contra el objetivo analizado; el DM revela resistencias e inmunidades. 1/ronda: esquivar o contraatacar (doble daño).</div>
+<div class="pending" style="margin-top:.5rem">🎓 <strong>Maestro sugerido:</strong> Carpes (Puesto 96) — su Arte de los Cinco Puntos Nivel IV parte de la misma disciplina de lectura de puntos de presión. No enseña Cinder Eyes en sí, pero afina la percepción que la sostiene.</div>
+</div></div>
+
+<div class="connector"></div>
+<div class="fork-label">se ramifica en (Dominio Alto + Nv.40+) ▼</div>
+
+<div class="branches-row">
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama A · Análisis total</div><div class="node-name">✨ Golden Cinder Eyes</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Análisis simultáneo de todos los enemigos visibles. Predicción contra todos los ataques de la ronda.</div></div></div>
+
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama B · Ejecución</div><div class="node-name">⚖ Ojo del Juicio</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Requiere también Ojo Divino Nv.II. 1/combate: declara "punto de quiebre" — el próximo ataque contra el objetivo es Crítico automático.</div></div></div>
+
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama C · Vigilancia</div><div class="node-name">👁‍🗨 Ojo Vigilante</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Pasiva: el grupo en radio 9 m no puede ser sorprendido. Detecta invisibilidad y disfraces mágicos sin gastar acción.</div></div></div>
+</div>
+
+<div class="connector" style="margin-top:1rem"></div>
+<div class="node locked" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Excepción · Exclusivo Dragones</div><div class="node-name">🐉 Ojo del Dragón</div></div><div style="display:flex;gap:.5rem"><span class="badge b-excl">280.000 PT</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">No crece por Dominio: se compra completa en Dragones (Pisos 31–40, solo con Mítico en Prueba del Bloque) y sustituye cualquier rama activa. Ve PA en radio 60 m, linaje de PA, y anticipa el próximo ataque de cada enemigo 3 rondas.</div></div></div>
+</div>
+
+<div class="tree" style="margin-top:1rem">
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz</div><div class="node-name">🎯 Mark of the Hunt — Marca de Caza</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="meta-grid"><div class="meta-item"><div class="meta-label">Coste</div><div class="meta-val">Sin coste</div></div><div class="meta-item"><div class="meta-label">Requisito</div><div class="meta-val">Nivel 1+</div></div></div>
+<div class="effect">Marca un objetivo visible; el primer ataque contra él cada turno gana +1d4.</div>
+</div></div>
+<div class="connector"></div>
+<div class="fork-label">se ramifica en (Dominio Alto + Nv.20+) ▼</div>
+<div class="branches-row">
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama A · Control mental</div><div class="node-name">💀 Killing Intent</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Acción bonus: SAB CD (10+mod.PER) — fallo: desventaja en ataques contra el Jugador 1 minuto + velocidad -3m. Éxito: inmune 24h.</div>
+<div class="pending" style="margin-top:.5rem">🎓 <strong>Maestro sugerido:</strong> Poong Baek-Rim (Puesto 97) — su vínculo con el Culto del Demonio Celestial lo hace experto en imponer miedo.</div>
+</div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama B · Movilidad</div><div class="node-name">👻 Phantom Step</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Acción bonus: movimiento sin ataques de oportunidad + 2 imágenes fantasma que absorben golpes (1d3, imagen en 1-2).</div></div></div>
+</div>
+</div>
+
+<div class="tree" style="margin-top:1rem">
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · Atributo Hielo · Canónica</div><div class="node-name">❄️ Ice Crystals</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="lore">Habilidad del entorno del Tutorial; equipo estándar de jugadores de Hielo en los primeros pisos, junto a la Arctic Steel Sword (arma acompañante, no rama).</div>
+<div class="effect">Cono 6 m o 3 objetivos, 2d6 frío c/u. Si los tres impactan al mismo objetivo: Congelado.</div>
+</div></div>
+<div class="connector"></div>
+<div class="fork-label">se ramifica en (Dominio Alto + Nv.30+) ▼</div>
+<div class="node branch" onclick="toggle(this)" style="max-width:340px">
+<div class="node-head"><div><div class="node-tag">Rama única · Escarcha</div><div class="node-name">🧊 Eternal Frost</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Coloca hasta 3 cristales invisibles en 18 m; detonan al contacto o por acción bonus: 3d8 frío en radio 3 m + terreno difícil.</div></div></div>
+</div>
+
+<div class="pending" style="max-width:580px;margin:1.4rem auto 0">⏳ Shadow Step (Raro, Atributo Oscuridad) es una raíz canónica sin rama superior definida todavía — pendiente de que decidas su evolución.</div>
+
+</div>
+
+<!-- ══════════ MAGO ══════════ -->
+<div class="category" data-cat="mago">
+<div class="cat-title">🔮 Mago</div>
+<div class="cat-desc">Una raíz elemental que se especializa según el Atributo elegido</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · elige Atributo al aprenderla</div><div class="node-name">✳️ Spark Cantrip — Chispa Arcana</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="meta-grid"><div class="meta-item"><div class="meta-label">Requisito</div><div class="meta-val">Nivel 1+</div></div><div class="meta-item"><div class="meta-label">Elección</div><div class="meta-val">Fuego / Hielo / Rayo</div></div></div>
+<div class="effect">Descarga menor de energía elemental. El tipo elegido determina la rama disponible a nivel alto.</div>
+</div></div>
+<div class="connector"></div>
+<div class="fork-label">se ramifica según Atributo + Dominio Alto ▼</div>
+<div class="branches-row">
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Destrucción general</div><div class="node-name">💥 Arcane Shatter</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">CON CD(8+comp.+mod.INT): fallo 4d8 del Atributo + destruye barreras de PA activas. Éxito: mitad, barreras reducidas a la mitad.</div></div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Hielo</div><div class="node-name">🧊 Eternal Frost</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Nodo compartido con Cazador — mismo efecto: cristales de escarcha ocultos que detonan por contacto o a voluntad.</div></div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Rayo · Canónica</div><div class="node-name">⚡ Lightning Bolt</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="lore">El linaje de Zeus. YuWon lo obtiene de Zeus y lo absorbe con el Uranus Heart.</div><div class="effect">Línea 30 m o impacto radio 1,5 m. DES CD 20: fallo 8d10 rayo + Aturdido, éxito mitad. Bajo cielo abierto: 10d10.</div></div></div>
+</div>
+</div>
+
+<div class="pending" style="max-width:580px;margin:1.4rem auto 0">⏳ Mind Domain (Épico, Ilusión, INT 22+) es entrada directa sin raíz Común predecesora — pendiente de definir si quieres una raíz "Ecos Menores" o dejarla como acceso directo de subclase.</div>
+</div>
+
+<!-- ══════════ INVOCADOR ══════════ -->
+<div class="category" data-cat="invocador">
+<div class="cat-title">🌀 Invocador</div>
+<div class="cat-desc">El vínculo con un Vasallo crece hasta definir su forma final</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · nueva</div><div class="node-name">🐾 Bound Servant — Sirviente Ligado</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="meta-grid"><div class="meta-item"><div class="meta-label">Requisito</div><div class="meta-val">Nivel 1+</div></div></div>
+<div class="effect">Invoca un Vasallo menor (estadísticas de criatura débil) que combate por cuenta propia. Con Dominio, el Vasallo gana rasgos.</div>
+<div class="pending" style="margin-top:.5rem">🎓 <strong>Maestro sugerido:</strong> Kubera (Puesto 99) — Señor de los Yaksha, invocador con el vínculo más estable de guardianes de toda la Torre.</div>
+</div></div>
+<div class="connector"></div>
+<div class="fork-label">se ramifica en (Dominio Alto + Nv.30+/50+) ▼</div>
+<div class="branches-row">
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Fusión · Forjador</div><div class="node-name">🧬 Chimera Bind</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Requiere subclase Forjador. Fusiona dos Vasallos activos en una Quimera: PG combinados, mejor ataque, ambas pasivas.</div></div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · No-Muerte · Canónica</div><div class="node-name">☠️ Undead Summon</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="lore">YuWon convierte a Ares en su No-Muerto tras derrotarlo.</div><div class="effect">Tras reducir un enemigo a 0 PG: CON CD(10+nv/2) — fallo: resucita como No-Muerto con 60% de sus stats. Límite 1 por cada 20 niveles.</div></div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Vacío</div><div class="node-name">🌑 Void Tendril</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Requiere contacto previo con el Vacío. Tentáculo a 12 m; ataque bonus 4d8 necrótico. SAB CD 17 o Asustado.</div></div></div>
+</div>
+</div>
+</div>
+
+<!-- ══════════ GUARDIÁN ══════════ -->
+<div class="category" data-cat="guardian">
+<div class="cat-title">🛡️ Guardián</div>
+<div class="cat-desc">La postura defensiva raíz se especializa en tres formas de proteger</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · nueva</div><div class="node-name">🧱 Bulwark Stance — Postura de Baluarte</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="meta-grid"><div class="meta-item"><div class="meta-label">Requisito</div><div class="meta-val">Nivel 1+</div></div></div>
+<div class="effect">Acción: planta posición, ventaja en salvaciones de FUE/CON; enemigos adyacentes tienen desventaja para moverse más allá del Jugador.</div>
+<div class="pending" style="margin-top:.5rem">🎓 <strong>Maestro sugerido:</strong> Poong Baek-Rim (Puesto 97) — su Voluntad Indestructible es la referencia física de esta raíz. Para el Bloque de Murim, también aplica Baek Cheol-Ung, Gran Maestro de la Roca Inamovible.</div>
+</div></div>
+<div class="connector"></div>
+<div class="fork-label">se ramifica en (Dominio Alto + Nv.20+/50+) ▼</div>
+<div class="branches-row">
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Reducción</div><div class="node-name">🏰 Iron Fortress</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Reduce el daño recibido en una cantidad igual al nivel del Jugador (máx. 30), antes de resistencias normales.</div></div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Control de área</div><div class="node-name">💢 Seismic Slam</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Cono 9 m. FUE CD(8+comp.+mod.FUE): fallo 3d6 contundente + Derribado + terreno difícil 1 minuto.</div></div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Protección de grupo</div><div class="node-name">🌐 Soul Shield</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Reacción: cúpula que reduce 50% el daño de área a aliados en 6 m; el Guardián recibe 25% del daño evitado.</div></div></div>
+</div>
+</div>
+</div>
+
+<!-- ══════════ PORTADOR ══════════ -->
+<div class="category" data-cat="portador">
+<div class="cat-title">✨ Portador</div>
+<div class="cat-desc">La bendición menor crece hacia el apoyo de combate o el ritual</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz · nueva</div><div class="node-name">🕊️ Minor Blessing — Bendición Menor</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="meta-grid"><div class="meta-item"><div class="meta-label">Requisito</div><div class="meta-val">Nivel 1+</div></div></div>
+<div class="effect">Toque que cura una pequeña cantidad de PG, o da ventaja en la próxima tirada de un aliado.</div>
+<div class="pending" style="margin-top:.5rem">🎓 <strong>Maestro sugerido:</strong> Vaelindra Ashveil (Puesto 98) — Alta Sacerdotisa del Bosque del Amanecer, su SAB 32 y su rol religioso encajan directamente con este camino.</div>
+</div></div>
+<div class="connector"></div>
+<div class="fork-label">se ramifica en (Dominio Alto + Nv.25+/30+/60+) ▼</div>
+<div class="branches-row">
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Área ofensiva/curativa</div><div class="node-name">💫 Divine Pulse</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Radio 9 m: aliados curan 2d8+mod.PER; enemigos reciben 2d8 radiante (doble a Vacío/No-Muertos).</div></div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Ritual</div><div class="node-name">📜 Blessing of the Tower</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Ritual 10 min: bonus de competencia a salvaciones 24h, ventaja en iniciativa, sube un grado la próxima Prueba de piso.</div></div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Rama · Vínculo de grupo</div><div class="node-name">🔗 Resonance</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Sincroniza PA con aliados 10 min. Reacción: absorbe la mitad del daño de un aliado en 18 m. Si el Portador cae a 0 PG: aliados conectados recuperan 2d10 PG.</div></div></div>
+</div>
+</div>
+</div>
+
+<!-- ══════════ MURIM ══════════ -->
+<div class="category" data-cat="murim">
+<div class="cat-title">🐉 Murim — Clanes y Cultos</div>
+<div class="cat-desc">Cada clan ya es una cadena de 5 rangos, de débil a máxima expresión — no evoluciona por Dominio sino por prueba interna + entrenamiento del clan</div>
+<div class="legend">
+<div class="legend-item"><div class="legend-dot d-root"></div>Rango de clan (secuencial)</div>
+<div class="legend-item"><div class="legend-dot d-branch"></div>Camino A del culto (secuencial)</div>
+<div class="legend-item"><div class="legend-dot d-lock"></div>Camino B — máxima expresión, excepción narrativa</div>
+</div>
+
+<div class="cat-title" style="font-size:15px;margin-top:1.6rem">🌪️ Escuela del Viento del Sur</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 1 · Brisa</div><div class="node-name">Paso Ligero</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Movimiento +3 m como acción bonus 1/turno, sin provocar ataques de oportunidad.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 2 · Corriente</div><div class="node-name">Ráfaga del Sur</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Acción: dos ataques rápidos (−2 c/u, +1d4 daño), movimiento 4,5 m entre ambos.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 3 · Torbellino</div><div class="node-name">Velo de Viento</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Reacción 1/turno: reduce a la mitad el primer daño físico recibido.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 4 · Tifón</div><div class="node-name">Danza del Tifón</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">1 min: +6 m velocidad, ventaja en AGI, desventaja en ataques de oportunidad contra él. 1/descanso largo.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 5 · El Viento — máxima expresión</div><div class="node-name">Instante de Vacío</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Gran Maestro</span><div class="chevron">▶</div></div></div><div class="node-body"><div class="effect">1/combate, reacción ante cualquier impacto: desaparece y reaparece hasta 9 m — el ataque falla. Sin coste de PA.</div></div></div>
+</div>
+
+<div class="cat-title" style="font-size:15px;margin-top:1.6rem">🪨 Escuela de la Roca Inamovible</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 1 · Grava</div><div class="node-name">Piel de Piedra I</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">+1 CA natural o −1 daño físico recibido.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 2 · Piedra</div><div class="node-name">Postura de Raíz</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Postura estacionaria: enemigos cuerpo a cuerpo con desventaja, +1d6 daño de golpe propio.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 3 · Roca</div><div class="node-name">Golpe de Montaña</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">+8 tirada, 3d8+FUE. Fallo de salvación FUE: derribado y desplazado 3 m.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 4 · Peñasco</div><div class="node-name">Piel de Piedra II</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Resistencia permanente a contundente. 1/descanso largo: salvación CON para quedar en 1 PG al llegar a 0.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 5 · La Montaña — máxima expresión</div><div class="node-name">Inmovible</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Gran Maestro</span><div class="chevron">▶</div></div></div><div class="node-body"><div class="effect">Inmune a empuje/derribo/teletransporte forzado. Rebote automático 2d6 contundente a quien lo intente por medios físicos.</div></div></div>
+</div>
+
+<div class="cat-title" style="font-size:15px;margin-top:1.6rem">🌊 Escuela de los Dos Ríos</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 1 · Afluente</div><div class="node-name">Flujo Compartido</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">+2 al ataque para ambos si el par ataca al mismo objetivo el mismo turno.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 2 · Corriente</div><div class="node-name">Cubierta del Río</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Reacción: se interpone ante un ataque al compañero adyacente, recibe la mitad del daño.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 3 · Confluencia</div><div class="node-name">Ataque de Confluencia</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Acción bonus con ventaja si el compañero ya atacó al mismo objetivo este turno.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 4 · Caudal</div><div class="node-name">Sincronía Total</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">1/combate: el par comparte número de iniciativa durante 2 rondas, cada uno con turno completo.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 5 · El Delta — máxima expresión</div><div class="node-name">Un Solo Cuerpo</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Gran Maestro</span><div class="chevron">▶</div></div></div><div class="node-body"><div class="effect">Habilidades nuevas de la escuela se aprenden automáticamente en ambos. Si uno cae a 0 PG, el otro recupera 2d10 PG.</div></div></div>
+</div>
+
+<div class="cat-title" style="font-size:15px;margin-top:1.6rem">🌀 Escuela del Susurro Vacío</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 1 · Silencio</div><div class="node-name">Infusión Silenciosa</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Infunde PA en ataques físicos de forma imperceptible; tratan resistencia física como mitad.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 2 · Vacío</div><div class="node-name">Lectura del PA Enemigo</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">1/combate: revela Atributo, un rasgo pasivo y la estadística más alta de un enemigo.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 3 · Resonancia</div><div class="node-name">Golpe Resonante</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">10 PA extra al impactar: −2 salvación de PA y −1d4 al próximo ataque del objetivo.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 4 · Integración</div><div class="node-name">Cuerpo de PA</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">1 min, 1/descanso largo: todos sus ataques usan el mejor mod. entre FUE/AGI e INT; ignora campos de supresión.</div></div></div>
+<div class="connector"></div>
+<div class="node root" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Rango 5 · El Susurro — máxima expresión</div><div class="node-name">PA Invisible</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Gran Maestro</span><div class="chevron">▶</div></div></div><div class="node-body"><div class="effect">PA completamente indetectable — ni Cinder Eyes ni Sensory Field lo revelan. Parece pelear sin PA aunque lo use a máxima potencia.</div></div></div>
+</div>
+
+<div class="cat-title" style="font-size:15px;margin-top:1.8rem">🌑 Culto del Demonio Celestial</div>
+<div class="cat-desc" style="margin-bottom:1rem">Camino A = progresión débil que cualquier miembro alcanza · Camino B = excepción narrativa, no se sube por Dominio</div>
+<div class="tree">
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.1 Observador</div><div class="node-name">Lectura del Miedo</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Pasiva: percibe el miedo (leve/moderado/severo/terror) de enemigos en 9 m, sin coste ni tirada.</div></div></div>
+<div class="connector"></div>
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.2 Explorador</div><div class="node-name">Amplificar el Miedo</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">8 PA: SAB CD14 o el miedo del objetivo sube un grado 1 minuto.</div></div></div>
+<div class="connector"></div>
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.3 Conocedor</div><div class="node-name">Proyección Demoniaca</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">12 PA: enemigos de nivel −5 o más, SAB CD16 o Asustados 1 turno.</div></div></div>
+<div class="connector"></div>
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.4 Sabio</div><div class="node-name">Consumir el Miedo</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">15 PA: absorbe el miedo del objetivo, recupera PA = nivel de miedo × 5.</div></div></div>
+<div class="connector"></div>
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.5 Maestro del Culto</div><div class="node-name">Semilla del Demonio</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">25 PA: planta una Semilla indetectable (SAB CD18); genera 1 PA a distancia cada vez que el objetivo siente miedo. Máx. 3 activas.</div></div></div>
+<div class="connector"></div>
+<div class="fork-label">Camino B — solo si el grupo sorprende genuinamente a la jerarquía del culto ▼</div>
+<div class="node locked" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Camino B · Excepción — sustituye todas las Habilidades de Fuego</div><div class="node-name">🔥 Llama Divina</div></div><div style="display:flex;gap:.5rem"><span class="badge b-excl">Épico→Mítico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Escala con el miedo del objetivo: Leve 1d6 · Moderado 2d6 · Severo 3d8 · Terror 4d10 + quema 1d6 PA/turno. Contra el Vacío: ignora resistencias si el portador tiene 0 Puntos de Corrupción.</div></div></div>
+</div>
+
+<div class="cat-title" style="font-size:15px;margin-top:1.8rem">🐲 Culto Divino del Dragón Celestial</div>
+<div class="cat-desc" style="margin-bottom:1rem">El culto más raro de Murim — solo 1 o 2 personajes del grupo suelen cumplir la condición de visibilidad</div>
+<div class="tree">
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.1 Latente</div><div class="node-name">Pulso Interior</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Pasiva: siente el PA de seres en 6 m como vibración física, no bloqueable por interferencia.</div></div></div>
+<div class="connector"></div>
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.2 Despierto</div><div class="node-name">Flujo Natural</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Reacción 1/turno: reduce daño recibido 1d8+INT y añade +1d4 a su próximo ataque.</div></div></div>
+<div class="connector"></div>
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.3 Integrado</div><div class="node-name">Cuerpo-Río</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">1 min, 1/descanso corto: atraviesa ataques de PA de área sin daño si supera salvación AGI.</div></div></div>
+<div class="connector"></div>
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.4 Fundido</div><div class="node-name">Ataque del Dragón Interior</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">+INT al ataque además de FUE/AGI. Daño "PA integrado": ignora resistencias físicas y de PA a la vez.</div></div></div>
+<div class="connector"></div>
+<div class="node branch" onclick="toggle(this)"><div class="node-head"><div><div class="node-tag">Camino A · Nv.5 Completo</div><div class="node-name">Presencia del Dragón</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Pasiva: desventaja al primer ataque contra él cada combate; efectos de localización lo detectan con 1 turno de retraso.</div></div></div>
+<div class="connector"></div>
+<div class="fork-label">Camino B — condición del Piso 23 + sorprender genuinamente a sabios y líder ▼</div>
+<div class="branches-row">
+<div class="node locked" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Camino B · 1ª Habilidad</div><div class="node-name">✨ Ojos de Estrella</div></div><div style="display:flex;gap:.5rem"><span class="badge b-excl">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Ve puntos de presión de PA del objetivo. Debilitar: ventaja + −2 salvación de PA. Desviar: reacción, reduce daño 1d10+PER y anula efectos secundarios de PA.</div></div></div>
+<div class="node locked" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Camino B · 2ª Habilidad</div><div class="node-name">🐉 Arte Marcial de los Cinco Puntos</div></div><div style="display:flex;gap:.5rem"><span class="badge b-excl">S → Incalculable</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Progresa por <strong>calidad del desafío</strong>, no por Dominio: solo combates contra enemigos muy superiores suben el %. 0–19% Iniciado · 40–59% sin lanza necesaria · 80–99% daño no letal controlable · 100% Incalculable — único poder del sistema capaz de dañar el núcleo de un Dios Exterior.</div></div></div>
+</div>
+</div>
+
+</div>
+
+<!-- ══════════ CHIRON ══════════ -->
+<div class="category" data-cat="chiron">
+<div class="cat-title">⚔ Chiron Runcandel — OC Puesto 90</div>
+<div class="cat-desc">Su ficha muestra la máxima expresión de cada camino. Aquí se gradúa para que un Jugador pueda crecer hacia ella</div>
+
+<div class="rulebox">
+<h3>◆ Regla de escala para este árbol</h3>
+<p><strong>Dados a mitad hasta Nivel 80 (redondeando hacia arriba), dados completos desde Nivel 80+.</strong> Los números que escribiste para Chiron son el techo — el mismo que usa él mismo. Un Jugador que siga el Camino Runcandel lanza la mitad del dado hasta acercarse al nivel de un Ranker de tramo alto; a partir de ahí, usa las cifras exactas de la ficha.</p>
+</div>
+
+<div class="legend">
+<div class="legend-item"><div class="legend-dot d-item"></div>Mitad de una fusión</div>
+<div class="legend-item"><div class="legend-dot d-root"></div>Raíz / pasiva base</div>
+<div class="legend-item"><div class="legend-dot d-branch"></div>Rama de técnica</div>
+<div class="legend-item"><div class="legend-dot d-lock"></div>Excepción — legado/evento, se otorga completa</div>
+</div>
+
+<!-- OJO DEL MAESTRO -->
+<div class="cat-title" style="font-size:15px;margin-top:1.4rem">👁 Ojo del Maestro</div>
+<div class="branches-row" style="margin-bottom:1rem">
+<div class="node item" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Mitad 1 · Raíz independiente</div><div class="node-name">Ojo de la Mente</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Nivel 15+. Pasiva: conoce la trayectoria del próximo ataque contra él y el punto débil del objetivo que observa. Ventaja en Percepción reactiva (no permanente todavía).</div></div></div>
+<div class="node item" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Mitad 2 · Raíz independiente</div><div class="node-name">Ojo del Corazón</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Nivel 15+. Pasiva: percibe la intención hostil presente en cualquier ser cercano y anticipa su próximo movimiento inmediato. No puede ser sorprendido por ese ser específico mientras lo observe.</div></div></div>
+</div>
+<div class="connector"></div>
+<div class="fork-label">fusión — ambas raíces + Dominio Alto + Nivel 60+ ▼</div>
+<div class="node cap" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Fusión — máxima expresión (ficha de Chiron)</div><div class="node-name">👁 Ojo del Maestro</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Pasiva permanente. Siempre conoce trayectoria de ataque, punto débil, intención hostil presente y movimiento inmediato futuro de cualquier enemigo. No puede ser sorprendido. Ventaja permanente en Percepción — ya no reactiva, constante.</div></div></div>
+
+<!-- CAMINO RUNCANDEL -->
+<div class="cat-title" style="font-size:15px;margin-top:1.8rem">⚔ Camino de la Espada Runcandel</div>
+<div class="cat-desc" style="margin-bottom:1rem">Trasfondo de Camino elegible en creación de personaje — "No existe una forma perfecta. Solo el golpe que mata."</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz — pasiva base</div><div class="node-name">Dominio Runcandel</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Cada técnica distinta usada en combate otorga 1 acumulación: +1 a golpear, +1 al daño, +1 CA por acumulación. El tope de acumulaciones crece con el Dominio del Jugador (ver niveles abajo) hasta el máximo de Chiron: 10.</div></div></div>
+</div>
+
+<div class="branches-row" style="margin-top:1rem">
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Dominio Medio · tope 3-6 acumulaciones</div><div class="node-name">🌪 Técnicas Secretas Runcandel</div></div><div style="display:flex;gap:.5rem"><span class="badge b-raro">Raro</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Storm Blade</div><div class="effect">Técnica olvidada de la familia Atilla. 7 cortes simultáneos, cada uno 4d10 cortante + 4d10 viento + 2d10 Divino (a nivel Chiron; a mitad de dados antes de Nv.80).</div></div>
+<div class="tier"><div class="tier-name">Light Heart</div><div class="effect">4 rondas: dos acciones por turno, +4 a golpear, +4 CA, +20 m movimiento, resistencia a todo daño.</div></div>
+<div class="tier"><div class="tier-name">Cascade</div><div class="effect">Cono 24 m, ondas de aura fracturada: 12d8 cortante + 6d10 Divino.</div></div>
+</div></div>
+
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Dominio Alto · 10 acumulaciones — elige UNA</div><div class="node-name">⚡ Técnicas Decisivas</div></div><div style="display:flex;gap:.5rem"><span class="badge b-epico">Épico</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Light Speed Thrust</div><div class="effect">+19 al impacto. 8d12 perforante + 6d10 Divino. Ignora cobertura y reacciones del objetivo.</div></div>
+<div class="tier"><div class="tier-name">Black Cross</div><div class="effect">Radio 9 m. 10d10 cortante + 8d10 Divino. Falla de salvación: Marcado.</div></div>
+<div class="tier"><div class="tier-name">Golden Ring Eclipse</div><div class="effect">Radio 18 m. 8d10 fuerza + 8d10 Divino. Destruye cualquier barrera no divina.</div></div>
+<div class="effect" style="margin-top:.4rem;color:var(--ink-soft)">Al llegar a 10 acumulaciones se desbloquea automáticamente <strong>una</strong> Técnica Decisiva — la que mejor encaje con el combate según el DM, no elección libre del Jugador.</div>
+</div></div>
+</div>
+
+<!-- CAMINO DIOS DE LA GUERRA -->
+<div class="cat-title" style="font-size:15px;margin-top:1.8rem">👑 Camino de la Espada del Dios de la Guerra</div>
+<div class="cat-desc" style="margin-bottom:1rem">Trasfondo de Camino disponible tras dominar Runcandel — se ramifica directamente en su legado de sombras</div>
+<div class="tree">
+<div class="fork-label">se ramifica en (herencia/pacto con Solderet) ▼</div>
+<div class="node locked" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Excepción — Legado, se otorga completo</div><div class="node-name">🌑 Poder de las Sombras — Legado de Solderet</div></div><div style="display:flex;gap:.5rem"><span class="badge b-excl">Épico→Mítico</span><div class="chevron">▶</div></div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Soul Slash</div><div class="effect">+20 al impacto. 10d10 oscuridad + 10d10 Divino. Fallo de VOL: daño al alma, no puede ser resucitado 24h.</div></div>
+<div class="tier"><div class="tier-name">Shear</div><div class="effect">Tras un ataque exitoso: segunda hoja invisible, ataque automático adicional 6d10 oscuridad + 4d10 Divino.</div></div>
+<div class="tier"><div class="tier-name">First Night → Second Night</div><div class="effect">Salvación VOL: pierde los 5 sentidos, Incapacitado, 6d10 psíquico/turno. Evolución (Second Night, radio 18 m): vórtice que arrastra objetivos, 8d10 oscuridad + 8d10 Divino por ronda.</div></div>
+<div class="tier"><div class="tier-name">Shadow Assault</div><div class="effect">Movimiento instantáneo entre sombras hasta 36 m, sin provocar ataques de oportunidad.</div></div>
+</div></div>
+</div>
+
+<!-- MAGIA -->
+<div class="cat-title" style="font-size:15px;margin-top:1.8rem">🌪 Magia Runcandel — Aura Elemental Divina</div>
+<div class="cat-desc" style="margin-bottom:1rem">Repertorio complementario de Chiron; mezcla aura, magia y sombra en vez de ser un árbol de Mago puro</div>
+<div class="tree">
+<div class="node root" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Raíz</div><div class="node-name">Aura Elemental — semilla</div></div><div style="display:flex;gap:.5rem"><span class="badge b-comun">Común</span><div class="chevron">▶</div></div></div>
+<div class="node-body"><div class="effect">Descarga elemental menor (viento, rayo o fuego, se elige al aprenderla). Con Dominio, se amplía al repertorio completo abajo.</div></div></div>
+</div>
+<div class="branches-row" style="margin-top:1rem">
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Dominio Medio+</div><div class="node-name">Ataques elementales</div></div><div class="chevron">▶</div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Wind Cut</div><div class="effect">Alcance 60 m. 8d8 viento + 4d10 Divino.</div></div>
+<div class="tier"><div class="tier-name">Summon Lightning</div><div class="effect">Invoca un rayo divino: 10d10 eléctrico + 6d10 Divino.</div></div>
+<div class="tier"><div class="tier-name">Flame Ball</div><div class="effect">Conjuro de 5 estrellas. 9d10 fuego + 4d10 Divino.</div></div>
+<div class="tier"><div class="tier-name">Exploding Flame</div><div class="effect">Radio 9 m — mezcla aura+magia+sombra. 8d10 fuego + 8d10 oscuridad + 4d10 Divino.</div></div>
+</div></div>
+<div class="node branch" onclick="toggle(this)">
+<div class="node-head"><div><div class="node-tag">Dominio Medio+</div><div class="node-name">Control y utilidad</div></div><div class="chevron">▶</div></div>
+<div class="node-body">
+<div class="tier"><div class="tier-name">Wind of Silence</div><div class="effect">Radio 12 m, 2 rondas: silencia el área, no puede lanzarse magia ni oírse sonido.</div></div>
+<div class="tier"><div class="tier-name">Terrain Detection</div><div class="effect">Pasiva/ritual, radio 2 km: detecta criaturas y estructuras. Sin escala de Dominio — se aprende directa a Dominio Bajo.</div></div>
+<div class="tier"><div class="tier-name">Wind Tracking</div><div class="effect">Pasiva: sigue rastros por el viento; no pierde un objetivo ya conocido. Sin escala de Dominio.</div></div>
+</div></div>
+</div>
+</div>
+
+<!-- ══════════ EXCEPCIONES ══════════ -->
+<div class="category" data-cat="excepciones">
+<div class="cat-title">🔒 Excepciones — fuera del árbol de Dominio</div>
+<div class="cat-desc">Se obtienen por linaje, pacto, evento o compra — sustituyen o fusionan, no crecen por uso</div>
+<div class="grid-simple">
+<div class="node locked" onclick="toggle(this)"><div class="node-head"><div><div class="node-name">🐒 Ruyi Jingu</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Solo por linaje o pacto con Son OhGong. Mítico, nivel 80+.</div></div></div>
+<div class="node locked" onclick="toggle(this)"><div class="node-head"><div><div class="node-name">☁️ Flying Nimbus</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Solo por linaje o pacto con el Reino Celestial. Mítico, nivel 70+.</div></div></div>
+<div class="node locked" onclick="toggle(this)"><div class="node-head"><div><div class="node-name">⏳ Clock Movement</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Solo por sacrificio de Cronos o pacto equivalente. Única en toda la Torre.</div></div></div>
+<div class="node locked" onclick="toggle(this)"><div class="node-head"><div><div class="node-name">🗿 Gigantification</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Solo de un Gigante Ranker. Épico, nivel 40+.</div></div></div>
+<div class="node locked" onclick="toggle(this)"><div class="node-head"><div><div class="node-name">💜 Uranus Heart</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Objeto/rasgo específico de YuWon; fusiona con Lightning Bolt para liberarlo como acción bonus.</div></div></div>
+<div class="node locked" onclick="toggle(this)"><div class="node-head"><div><div class="node-name">🐉 Ojo del Dragón</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Sustituye cualquier rama de Cinder Eyes. Exclusivo Dragones, Pisos 31–40.</div></div></div>
+<div class="node locked" onclick="toggle(this)"><div class="node-head"><div><div class="node-name">🔥 Caminos de Culto de Murim</div></div><div class="chevron">▶</div></div><div class="node-body"><div class="effect">Llama Divina, Ojos de Estrella, Arte Marcial de los Cinco Puntos — atadas a pertenecer a un Culto específico.</div></div></div>
+</div>
+</div>
+
+<div class="scanline"></div>
+<p class="footnote">LEVELING WITH THE GODS — MANUAL DEL DM · Árbol de Habilidades Comunes · Toca cualquier nodo para expandir</p>
+
+</div>
+
+<script>
+const cats = [
+  {id:'armas', label:'Armas Básicas'},
+  {id:'universales', label:'Universales'},
+  {id:'luchador', label:'Luchador / Cazador'},
+  {id:'mago', label:'Mago'},
+  {id:'invocador', label:'Invocador'},
+  {id:'guardian', label:'Guardián'},
+  {id:'portador', label:'Portador'},
+  {id:'murim', label:'Murim'},
+  {id:'chiron', label:'Chiron Runcandel'},
+  {id:'excepciones', label:'Excepciones'}
+];
+const tabsEl = document.getElementById('tabs');
+cats.forEach((c,i)=>{
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i===0?' active':'');
+  btn.textContent = c.label;
+  btn.onclick = ()=> showCat(c.id);
+  btn.dataset.cat = c.id;
+  tabsEl.appendChild(btn);
+});
+function showCat(id){
+  document.querySelectorAll('.category').forEach(el=> el.classList.toggle('active', el.dataset.cat===id));
+  document.querySelectorAll('.tab-btn').forEach(el=> el.classList.toggle('active', el.dataset.cat===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelector('.category[data-cat="armas"]').classList.add('active');
+
+function toggle(el){
+  const wasOpen = el.classList.contains('open');
+  el.classList.toggle('open', !wasOpen);
+  const chev = el.querySelector('.chevron');
+  if(chev) chev.textContent = !wasOpen ? '▼' : '▶';
+}
+</script>
+</body>
+</html>

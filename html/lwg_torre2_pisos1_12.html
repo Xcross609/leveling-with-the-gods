@@ -1,0 +1,567 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.2rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:11px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1rem}
+.orn{text-align:center;font-size:14px;color:#854F0B;margin:.6rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#854F0B;border-bottom:1px solid #FAEEDA;padding-bottom:3px;margin:1.8rem 0 .7rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-secondary);margin:1.2rem 0 .4rem}
+@media(prefers-color-scheme:dark){.h1{color:#FAC775;border-bottom-color:#412402}.orn{color:#FAC775}}
+
+/* narración */
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #854F0B;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.85rem 1.1rem;margin:1rem 0;font-style:italic;font-size:13.5px;color:var(--color-text-secondary);line-height:1.8}
+.read-aloud .label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.4rem;display:block;font-style:normal}
+@media(prefers-color-scheme:dark){.read-aloud .label{color:#FAC775}}
+
+/* caja reglas */
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#FAC775}}
+.rule-box p,.rule-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+
+/* caja DM */
+.dm-box{border:1px dashed #534AB7;border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-secondary)}
+.dm-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.dm-title{color:#AFA9EC}}
+.dm-box p,.dm-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.dm-box ul{padding-left:1.1rem}
+.dm-box p:last-child,.dm-box li:last-child{margin-bottom:0}
+.dm-box strong{color:var(--color-text-primary)}
+
+/* caja jefe */
+.boss-box{border:1.5px solid #993C1D;border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.boss-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#993C1D;margin-bottom:.5rem}
+.boss-box p,.boss-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.boss-box ul{padding-left:1.1rem}
+.boss-box strong{color:var(--color-text-primary)}
+
+/* condiciones ocultas */
+.oculta-box{border-left:3px solid #0F6E56;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.7rem 1rem;margin:.6rem 0}
+.oculta-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F6E56;margin-bottom:.3rem;display:block}
+.oculta-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.3rem}
+.oculta-box p:last-child{margin-bottom:0}
+.oculta-box strong{color:var(--color-text-primary)}
+
+/* stat block */
+.stat-block{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.sb-head{background:#FAEEDA;padding:.5rem .9rem}
+@media(prefers-color-scheme:dark){.sb-head{background:#412402}}
+.sb-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#854F0B}
+@media(prefers-color-scheme:dark){.sb-name{color:#FAC775}}
+.sb-type{font-size:11.5px;font-style:italic;color:var(--color-text-secondary)}
+.sb-body{padding:.7rem .9rem}
+.sb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:.4rem 0}
+.sb-stat{text-align:center;background:var(--color-background-secondary);border-radius:4px;padding:.3rem .2rem}
+.sb-stat-l{font-family:'Cinzel',serif;font-size:8.5px;color:var(--color-text-tertiary);text-transform:uppercase}
+.sb-stat-v{font-size:12.5px;font-weight:700}
+.sb-row{font-size:12.5px;padding:.15rem 0;border-bottom:.5px solid var(--color-border-tertiary);line-height:1.5;color:var(--color-text-secondary)}
+.sb-row:last-child{border-bottom:none}
+.sb-row strong{color:var(--color-text-primary)}
+.sb-trait{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.35rem}
+.sb-trait strong{color:var(--color-text-primary);font-style:italic}
+
+/* piso header */
+.piso-header{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem;background:#FAEEDA;border-radius:var(--border-radius-lg);margin:2rem 0 .8rem;border:.5px solid #F0CB8E}
+@media(prefers-color-scheme:dark){.piso-header{background:#412402;border-color:#5C3502}}
+.piso-num{font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:#854F0B;flex-shrink:0;min-width:40px}
+@media(prefers-color-scheme:dark){.piso-num{color:#FAC775}}
+.piso-meta{flex:1}
+.piso-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:.15rem}
+.piso-sub{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.piso-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.25rem}
+
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}.tk{background:#FBEAF0;color:#993556}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}}
+
+.fn{font-size:11.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.6rem;font-style:italic}
+.caos-seed{border:1px dashed #3C3489;border-radius:var(--border-radius-md);padding:.6rem .9rem;margin:.7rem 0;background:var(--color-background-secondary);font-size:12.5px;color:var(--color-text-secondary);line-height:1.6}
+.caos-seed-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3C3489;margin-bottom:.3rem;display:block}
+@media(prefers-color-scheme:dark){.caos-seed-label{color:#AFA9EC}.caos-seed{border-color:#534AB7}}
+</style>
+
+<div class="root">
+<p class="eyebrow">Torre II · Narración completa para el DM</p>
+<div class="ch-title">Pisos 1 al 12 — El Bloque del Olimpo</div>
+<div class="ch-sub">Territorio griego · El Gran Coliseo · La sombra de Zeus · La forja de Hefesto</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de entrada al bloque del Olimpo — leer al cruzar al Piso 1</span>
+La luz os golpea antes que nada. Luz de verdad — caliente, dorada, con el peso específico del sol de mediodía en una tarde sin nubes. Después llega el sonido: miles de voces mezcladas en un rugido continuo que no es exactamente aplausos y no es exactamente gritos, sino ambas cosas a la vez en proporciones imposibles de separar.<br><br>
+Estáis en un túnel. De piedra blanca, perfectamente lisa, con antorchas de PA dorado encajadas en la pared cada cuatro metros. El túnel se curva levemente hacia la derecha y sube. Y al final de la curva, donde la luz es más intensa, hay una reja de hierro negro que se abre sola al acercaros.<br><br>
+Al otro lado: el Coliseo.<br><br>
+No cualquier coliseo. Un Coliseo cuyas gradas suben hasta una altura que hace que el cielo parezca cerca. Sus muros son de una piedra diferente al túnel — más oscura, más densa, con venas de PA dorado recorriendo cada bloque como si los hubieran construido desde dentro. En las gradas, figuras de todos los tamaños y razas observan la arena. Muchos os miran a vosotros directamente. Algunos señalan.<br><br>
+En el centro de la arena, un hombre de aspecto desgarbado y ropa que parece llevar tres días sin cambiarse levanta la vista de un pergamino y os observa con la misma expresión que tendría alguien contando ovejas.<br><br>
+<em>"Número de registro..."</em> — consulta el pergamino — <em>"...siguiente grupo. Sois Jugadores. Esto es el Piso 1. La Prueba comienza cuando pisáis la arena. Avanzad."</em><br><br>
+Es el Administrador del Piso 1. Y ya ha dicho todo lo que tiene intención de decir.
+</div>
+
+<!-- ══════════ PISO 1 ══════════ -->
+<div class="piso-header">
+<div class="piso-num">1</div>
+<div class="piso-meta">
+<div class="piso-name">⚡ El Gran Coliseo de Hefesto</div>
+<div class="piso-sub">El umbral de la Torre · Construido por Hefesto, controlado por Zeus</div>
+<div class="piso-tags"><span class="tag ta">Olimpo</span><span class="tag tc">Combate</span><span class="tag td">Tramo Tutorial · Pisos 1-10</span></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El mundo del Piso 1</p>
+<p>El Piso 1 es un continente de clima mediterráneo — cielo azul, calor seco, vegetación de olivos y cipreses en los márgenes del territorio. El Gran Coliseo ocupa el centro geográfico del piso, visible desde cualquier punto del continente como el edificio más grande que existe. A su alrededor se ha formado orgánicamente una ciudad: tabernas, herrerías, mercados de objetos básicos, posadas para Jugadores que permanecen en el piso entre intentos de Prueba.</p>
+<p><strong>La ciudad alrededor del Coliseo</strong> tiene nombre oficial en los registros del Olimpo — Arenaport — pero todos la llaman "el Primer Pueblo". Es el primer lugar donde los Jugadores pueden comprar, vender, entrenar y hacer contactos. El Olimpo mantiene una oficina de reclutamiento discreta en el borde norte de la ciudad. Los agentes del Olimpo observan a los recién llegados con interés apenas disimulado.</p>
+<p><strong>Hefesto</strong> construyó el Coliseo y técnicamente es su propietario, pero Zeus lo usa como escaparate de poder del Olimpo. La tensión entre ambos es perceptible para cualquiera que pase tiempo en el Primer Pueblo: los artesanos que trabajan para Hefesto en las herrerías locales hablan de él con lealtad genuina y de Zeus con un silencio elocuente.</p>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Descripción del Primer Pueblo — cuando el grupo lo explora</span>
+El Primer Pueblo huele a pan recién hecho, a metal caliente y a algo animal que no sabéis identificar pero que la nariz reconoce como seguro. Las calles son anchas y de piedra irregular — no perfecta, no decorativa, sino práctica. Han sido pisadas por millones de botas durante más tiempo del que nadie puede recordar.<br><br>
+Los habitantes os miran con el ojo entrenado de quien ha visto mil grupos de recién llegados y sabe exactamente cuánto tiempo lleváis en la Torre con solo mirar cómo caminéis. Un par de segundos de evaluación. Luego vuelven a lo suyo.<br><br>
+Excepción: un hombre de unos cincuenta años con un delantal de cuero y las manos permanentemente negras de hollín que sale de una herrería al veros pasar. Os evalúa de forma diferente — no con curiosidad ni con indiferencia, sino con algo parecido a la esperanza contenida de quien lleva mucho tiempo esperando que alguien en concreto pase por su puerta.<br><br>
+<em>"Nuevos,"</em> dice. No como pregunta. <em>"¿Ya habéis hablado con el hombre del pergamino sobre la Prueba?"</em><br><br>
+Se llama Boros. Es el herrero del Primer Pueblo. Y trabaja para Hefesto.
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎭 PNJ clave — Boros, el herrero de Hefesto</p>
+<p><strong>Quién es:</strong> Un Jugador que llegó a la Torre hace cuarenta años, alcanzó el nivel 25 y decidió quedarse en el Piso 1 para aprender la técnica de forja de Hefesto. No tiene ambición de ascender más — tiene ambición de dominar un oficio. Es el intermediario no oficial entre Hefesto y los Jugadores nuevos.</p>
+<p><strong>Qué ofrece:</strong> Información sobre el Piso 1 y sobre la dinámica política del Olimpo. Si el grupo le cae bien (PER CD 12 para que Boros los evalúe favorablemente, o simplemente siendo respetuosos con su trabajo), puede reparar o mejorar un objeto Común a precio de coste.</p>
+<p><strong>Lo que sabe y puede revelar gradualmente:</strong></p>
+<ul>
+<li>La Prueba del Piso 1 tiene una recompensa especial que nadie menciona en las instrucciones oficiales — una llave. Casi nadie sabe para qué sirve porque casi nadie alcanza la calificación para obtenerla.</li>
+<li>Hefesto y Zeus no se hablan directamente. Todos los mensajes entre ellos pasan por intermediarios. Boros es uno de esos intermediarios.</li>
+<li>El Coliseo tiene una planta subterránea que no aparece en los planos oficiales. Boros nunca ha bajado. Sabe que existe porque Hefesto le pidió una vez que forjara una cerradura para una puerta que "no existe en los mapas".</li>
+</ul>
+<p><strong>Semilla para más adelante:</strong> Si el grupo lo trata bien, Boros puede aparecer como contacto en otros pisos del Olimpo. Tiene red — conoce a artesanos en los Pisos 3, 7 y 11.</p>
+</div>
+
+<div class="h2">La Prueba del Piso 1 — "La Primera Sangre"</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de inicio de la Prueba — cuando el grupo pisa la arena</span>
+La arena del Coliseo es de una arena fina y rojiza que amortigua los pasos de una forma extraña, como si el suelo mismo estuviera interesado en que no resbaléis. El olor es el de la piedra caliente y algo más antiguo que no sabéis nombrar.<br><br>
+Las gradas se llenan en los minutos previos al combate con una eficiencia silenciosa. No hay anunciador, no hay música, no hay preámbulo. El Administrador simplemente se desvanece de la arena, y desde la puerta opuesta a la que habéis entrado, emerge vuestro primer oponente.<br><br>
+No es un monstruo. Es un Jugador como vosotros — o casi. Lleva más tiempo aquí. Se le nota en cómo planta los pies en la arena antes de moverse, sin mirar el suelo, sabiendo exactamente qué textura tiene. En sus ojos hay algo que aún no está en los vuestros: la certeza de haber hecho esto antes.<br><br>
+En las gradas, nadie habla. El silencio del Coliseo antes de un combate es una cosa viva.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Estructura de la Prueba — Cinco Rondas de Combate</p>
+<p>El grupo debe superar cinco enfrentamientos consecutivos en la arena. No son necesariamente a muerte — el Coliseo tiene sus reglas: un combatiente está eliminado cuando cae a 0 PG o declara rendición. Matar a un oponente que se ha rendido activa una Penalización Menor automática del Sistema.</p>
+<p><strong>Entre rondas:</strong> El grupo tiene 10 minutos de tiempo del mundo del juego para recuperarse. Sin descanso corto completo — solo curación básica de PA (los Portadores pueden usar Pulso de Restauración, los personajes pueden usar pociones que hayan comprado en el Primer Pueblo).</p>
+<p><strong>Los cinco oponentes:</strong></p>
+<ol>
+<li><strong>Ronda 1 — El Veterano Amable:</strong> Un Luchador de nivel 8, espada y escudo. CA 14, PG 45, daño 1d8+4. Combate limpio, sin trucos. Su objetivo es evaluar al grupo, no herirlo gravemente. Si el grupo lo derrota rápido, en las gradas se nota un pequeño movimiento de aprobación.</li>
+<li><strong>Ronda 2 — La Arquera Silenciosa:</strong> Una Cazadora de nivel 9, arco de PA de Viento. CA 13, PG 40, daño 1d10+3 a distancia. Mantiene distancia constantemente. Su PA le permite mover obstáculos de la arena para crear cobertura propia.</li>
+<li><strong>Ronda 3 — El Dúo:</strong> Dos Luchadores de nivel 7 que combaten coordinados. CA 13 cada uno, PG 32 cada uno, daño 1d6+3. Uno presiona mientras el otro flanquea. Es el primer encuentro donde el grupo necesita estrategia de grupo real.</li>
+<li><strong>Ronda 4 — El Mago de Piedra:</strong> Un Mago de nivel 10, Atributo de Tierra. CA 12, PG 38, Habilidades: Lanzamiento de Roca (2d8+4, rango 18 m), Muro de Tierra (crea cobertura como acción bonus). Es el primer oponente que usa PA de forma ofensiva compleja.</li>
+<li><strong>Ronda 5 — El Gladiador del Olimpo:</strong> Un Luchador de nivel 12 con armadura de Adamantium menor. CA 17, PG 65, daño 2d6+5, Habilidad: Explosión de Poder activa. Este es el test real. Lleva la insignia del Olimpo en la armadura — derrotarlo tiene peso simbólico que el grupo notará en cómo reacciona el público.</li>
+</ol>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta I — Victoria sin caídas</span>
+<p>Si ningún miembro del grupo cae a 0 PG en ninguna de las cinco rondas, el Administrador reaparece en la arena al final con el mismo tono plano de siempre: <em>"Resultado registrado. Clasificación: Excelente."</em> El público del Coliseo, que ha permanecido en silencio durante todo el combate, responde con un rugido largo y sostenido que hace vibrar la piedra. <strong>Recompensa adicional: +300 PT y un objeto Plata de la armería del Coliseo.</strong></p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta II — La Llave de la Mazmorra de Susanoo</span>
+<p>Si el grupo derrota al Gladiador del Olimpo de la Ronda 5 sin usar ninguna Habilidad activa de PA en esa ronda específica (solo combate físico), el Administrador entrega un objeto que no está en la lista de recompensas estándar: una llave de hierro negro con una inscripción en un idioma que el Kit no puede traducir todavía. La llave abre el acceso a la Mazmorra de Susanoo en el Piso 26. El grupo no sabrá para qué sirve hasta que lleguen allí o encuentren a alguien que lo sepa — Boros, el herrero, reconocerá la inscripción si se la muestran. <strong>Calificación mínima para obtener la llave: Excelente en la Prueba global.</strong></p>
+</div>
+
+<div class="boss-box">
+<p class="boss-title">⚠️ Jefe oculto al fallar — El Campeón Encadenado</p>
+<p>Si el grupo pierde más de tres de las cinco rondas (victoria por puntos mínima) o si algún miembro del grupo usa tácticas que el público considera deshonrosas (ataques a oponentes rendidos, uso de venenos no declarados, etc.), el Administrador no cierra la Prueba. Una puerta diferente se abre en la arena — más grande, de hierro negro — y de ella emerge <strong>El Campeón Encadenado</strong>: un antiguo gladiador del Olimpo convertido en constructo de PA por Hefesto como castigo por una deuda sin pagar. No tiene elección al combatir — las cadenas que lleva son de obligación, no de contención física.</p>
+<p><strong>El Campeón Encadenado:</strong> CA 18 · PG 90 · Velocidad 6 m · Ataque de Cadena: +8 a golpear, alcance 4,5 m, 2d8+5 contundente + objetivo Agarrado (FUE CD 16 para escapar) · <em>Arrastre:</em> Acción bonus si tiene un objetivo Agarrado — lo arrastra 3 m hacia sí y recibe 1d6 adicional · <em>Resistencia a daño no mágico.</em></p>
+<p>Derrotarlo cierra la Prueba con calificación Suficiente. Pero el Campeón, justo antes de caer, suelta las cadenas de forma voluntaria — como si llevar la derrota a manos del grupo fuera una liberación. El Kit registra el evento sin comentario. Boros, si el grupo lo visita después, bajará la voz para decirles quién era ese hombre antes de que Hefesto lo convirtiera en lo que vieron.</p>
+</div>
+
+<div class="caos-seed">
+<span class="caos-seed-label">🔮 Solo para el DM — Semilla de Caos Insensato · Piso 1</span>
+En la planta subterránea del Coliseo que Boros menciona existe una sala que Hefesto cerró hace décadas. En esa sala hay marcas en las paredes — grabadas desde dentro, con una herramienta que no es de ningún metal conocido en la Torre. Si el grupo llega a explorarla (requiere la llave que solo Boros tiene y su confianza), verán símbolos que el Kit no puede traducir. Son los mismos símbolos que aparecerán en el libro sin título del Piso 40 (Dragones) y en las grietas de PA del Piso 53 (Reino Celestial). Hefesto los encontró y los selló porque no los entendió. Explicación alternativa plausible para los jugadores: grabados rituales de un convocado con rituales de su mundo de origen.
+</div>
+
+<!-- ══════════ PISO 2 ══════════ -->
+<div class="piso-header">
+<div class="piso-num">2</div>
+<div class="piso-meta">
+<div class="piso-name">🌊 El Mar de los Titanes</div>
+<div class="piso-sub">El océano olímpico · Las ruinas de la era anterior</div>
+<div class="piso-tags"><span class="tag ta">Olimpo</span><span class="tag td">Exploración · Combate naval</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 2</span>
+El aire cambia antes de que veáis el agua. Se vuelve salado, más pesado, con una humedad que se pega a la ropa. Luego el suelo termina abruptamente — no hay playa, no hay transición — y ante vosotros se extiende un océano de color índigo tan profundo que parece negro. El horizonte está demasiado lejos para que los ojos lo alcancen.<br><br>
+Flotando en el agua, a quince metros de la orilla donde habéis aparecido, hay una barca. No grande — lo suficiente para cuatro personas sentadas con cuidado. Y en ella, dormitando con la caña del timón bajo el brazo y un sombrero de paja cubriendo su cara, hay una figura.<br><br>
+La figura levanta el sombrero sin abrir los ojos. <em>"Otro grupo."</em> Suspira. <em>"Ya me levantaba yo."</em><br><br>
+Se llama Carpes. Es el barquero del Piso 2. Lleva cuatrocientos años haciéndolo y tiene la energía entusiasta de alguien que va a su cuarto siglo de rutina.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El mundo del Piso 2 — El Mar de los Titanes</p>
+<p>Un océano sin tierra visible salvo las ruinas que emergen del agua en distintos puntos — columnas de mármol negro a medio sumergir, arcos de piedra que fueron edificios hace milenios, plataformas de roca que los Titanes usaron como fortalezas antes de la Gigantomaquia. El piso no tiene continente — todo el territorio relevante está en las ruinas y en lo que hay bajo el agua.</p>
+<p><strong>Carpes el barquero:</strong> No es un Jugador ni un nativo del piso. Es una figura que existía antes de que la Torre tuviera Jugadores. No da información de forma gratuita pero tampoco la niega — simplemente cobra. Su moneda no es PT: cobra en <em>historias</em>. Una historia que él no conozca por cada pregunta que el grupo quiera hacerle. PER CD 14 para detectar si una historia ya la conoce o no.</p>
+<p><strong>Las ruinas:</strong> Hay seis grupos de ruinas accesibles en el piso. Tres están sobre la superficie. Tres están bajo el agua (requieren PA de Agua activo o equipo de buceo comprado en el Primer Pueblo). Las ruinas submarinas tienen criaturas: Serpientes de Mármol (CA 13, PG 28, mordisco de PA de Agua, 1d10+2), Cangrejos de Roca Viva (CA 16, PG 35, tenazas +5, 2d6+3), y en las ruinas más profundas, los Ecos de los Titanes — figuras de PA solidificado del tamaño de Gigantes que no atacan proactivamente pero que si son tocados transmiten una visión del combate de la Gigantomaquia.</p>
+</div>
+
+<div class="h2">La Prueba del Piso 2 — "Lo que duerme en el Mar"</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de inicio de Prueba</span>
+El Kit vibra en el momento en que Carpes lleva la barca hasta el punto exacto del centro del Mar. El agua aquí tiene una calidad diferente — más quieta que el resto del océano, como si algo bajo la superficie mantuviera la calma de forma artificial.<br><br>
+<em>"Prueba activa,"</em> notifica el Kit. <em>"Recuperad el Fragmento del Titán. Está en el fondo. Lo sabréis cuando lo veáis."</em><br><br>
+Carpes no dice nada. Saca un sombrero de repuesto de debajo del asiento y se lo pone encima del primero. Como preparándose para lo que viene.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica — "Lo que duerme en el Mar"</p>
+<p><strong>El Fragmento del Titán</strong> es un trozo de PA solidificado del tamaño de un puño que descansó en el fondo cuando el último Titán fue derrotado por Zeus. Está a 60 metros de profundidad bajo el punto central donde Carpes los ha llevado.</p>
+<p><strong>El descenso:</strong> Sin PA de Agua o equipo de respiración, los personajes pueden aguantar bajo el agua un número de minutos igual a su modificador de CON +1 (mínimo 1 minuto). Pasado ese tiempo, empiezan a sufrir Agotamiento progresivo. El descenso completo lleva 5 minutos de nado para un personaje sin PA de Agua, 2 minutos con él activo.</p>
+<p><strong>Lo que encuentran en el fondo:</strong> El Fragmento está en el centro de una sala hundida abierta, cubierta por una red de PA antiguo que vibra al tocarse. La red no es una trampa — es un sistema de alarma. Al tocarla, la sala se ilumina y tres guardianes del fondo emergen:</p>
+<ul>
+<li><strong>Guardián 1 — La Mano del Titán:</strong> Un brazo de roca del tamaño de un árbol que emerge del suelo de la sala. CA 14, PG 55, ataque de aplastamiento: +6 a golpear, 3d6+4 en área de 3 m. Solo puede atacar a personajes en el suelo de la sala — los que nadan por encima de cierta altura están a salvo.</li>
+<li><strong>Guardianes 2 y 3 — Serpientes Colosales de Mármol:</strong> CA 15, PG 38 cada una, mordisco +6, 2d8+4, pueden Atrapar (FUE CD 15).</li>
+</ul>
+<p><strong>Tomar el Fragmento:</strong> Requiere una acción completa con ambas manos libres. Al tomarlo, el grupo siente un calor inmediato que no corresponde al frío del agua — y el Kit registra algo brevemente: <em>"Objeto de era anterior detectado. Naturaleza: desconocida."</em> Ese mensaje desaparece en dos segundos y no vuelve a aparecer.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta I — Las ruinas submarinas</span>
+<p>Si el grupo explora al menos dos de las tres ruinas submarinas <strong>antes</strong> de intentar tomar el Fragmento, encuentran en la segunda ruina un relieve grabado que muestra la ubicación exacta de la Mano del Titán. Sabiéndolo de antemano, pueden posicionarse en el punto ciego de su ataque desde el inicio — los guardianes se activan igualmente, pero la Mano no puede atacar a nadie en esa ronda. <strong>Calificación mínima: Notable.</strong></p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta II — El Eco del Titán</span>
+<p>Si algún miembro del grupo toca uno de los Ecos de los Titanes (las figuras de PA solidificado de las ruinas) antes de descender al centro, recibe una visión del último momento del Titán cuyo Fragmento van a recuperar. En la visión: el Titán no fue derrotado en batalla. Fue traicionado desde dentro, por alguien de su propio bando, en el momento en que estaba desarmado. La identidad del traidor está borrosa — pero la silueta es claramente la de alguien con un rayo en la mano.</p>
+<p>El grupo puede decidir si comparte esta visión con Carpes. Si lo hace, el barquero los mira durante un largo silencio y luego dice: <em>"Eso ya lo sabía. Lo que no sabía es que alguien más pudiera verlo todavía."</em> Y no dice más. <strong>Esta condición oculta no mejora la calificación — pero siembra una duda sobre Zeus que el grupo llevará durante toda la campaña.</strong></p>
+</div>
+
+<!-- ══════════ PISO 3 ══════════ -->
+<div class="piso-header">
+<div class="piso-num">3</div>
+<div class="piso-meta">
+<div class="piso-name">🔥 Las Forjas de Hefesto — El Volcán Trabajador</div>
+<div class="piso-sub">El hogar del Forjador Divino · Tensión con el Olimpo desde el primer día</div>
+<div class="piso-tags"><span class="tag ta">Olimpo / Hefesto</span><span class="tag td">Artesanía · Diplomacia</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 3</span>
+El calor llega primero. No el calor húmedo del Mar de los Titanes — este es seco y constante, el calor de algo que lleva siglos ardiendo sin parar. El suelo es de roca volcánica, oscura y áspera bajo las botas. A vuestra izquierda, un volcán de tamaño moderado emite un penacho de humo blanco denso que sube recto hacia el cielo sin viento. A vuestra derecha, el sonido: golpes de martillo, docenas de ellos, sin ritmo unificado pero con una urgencia compartida que convierte el ruido en algo parecido a la música.<br><br>
+El Piso 3 es una forja. No contiene una forja — es una. Cada edificio, cada caverna, cada plataforma de roca existe en función de crear cosas. El olor es el de metal incandescente y aceite quemado y algo más difícil de identificar, como si el PA mismo tuviera un olor cuando se usa para fundir Adamantium.<br><br>
+Un hombre de constitución poderosa y brazos desproporcionadamente largos levanta la vista de un yunque al veros. No se limpia las manos. No os saluda. Solo os observa durante un segundo que dura más de lo que los segundos normalmente duran.<br><br>
+<em>"Jugadores nuevos."</em> Vuelve al yunque. <em>"Si queréis comprar, el mercado está al sur. Si queréis trabajar, quedaos. Si venís de parte de Zeus, daos la vuelta."</em><br><br>
+Hefesto no está de buen humor. Tampoco está de mal humor. Simplemente está trabajando, y todo lo demás es una distracción.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El mundo del Piso 3 — Las Forjas</p>
+<p>El Piso 3 es el único piso del bloque del Olimpo donde Hefesto tiene autoridad real y Zeus no interviene directamente. Hay una razón: Zeus necesita lo que Hefesto fabrica. La tensión entre ambos es el motor narrativo del piso — el grupo llegará al Piso 3 en un momento en que esa tensión está en uno de sus picos.</p>
+<p><strong>Situación actual:</strong> Zeus ha enviado un "embajador" al Piso 3 — un Ranker del Olimpo llamado Eudoros que oficialmente está aquí para "supervisar la producción" y extraoficialmente está aquí para presionar a Hefesto para que entregue un objeto específico que lleva fabricando en secreto. Hefesto no quiere entregarlo. Eudoros no puede obligarle directamente — las Leyes de la Torre protegen la autonomía de los Jugadores en sus propios pisos — pero puede hacer la vida del piso incómoda de formas sutiles.</p>
+<p><strong>Lo que el grupo puede hacer aquí:</strong>
+<ul>
+<li>Comprar materiales de calidad (el mejor mercado de objetos de rango Plata de los primeros 12 pisos).</li>
+<li>Ofrecer trabajo a Hefesto — si el grupo completa una tarea para él, Hefesto les regala un objeto forjado con sus propias manos (objeto Plata mejorado, propiedades únicas).</li>
+<li>Involucrarse en la situación con Eudoros — con consecuencias de Reputación en ambas direcciones.</li>
+</ul></p>
+</div>
+
+<div class="h2">La Prueba del Piso 3 — "El Encargo sin Nombre"</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica — "El Encargo sin Nombre"</p>
+<p>Hefesto le pide al grupo que recupere un material robado de sus almacenes la noche anterior. El ladrón fue Eudoros — o alguien que trabaja para él. El material es un lingote de Adamantium de calidad excepcional que Hefesto necesita para el objeto que está fabricando en secreto.</p>
+<p><strong>Fases de la Prueba:</strong></p>
+<ol>
+<li><strong>Investigación:</strong> El grupo debe encontrar evidencia de que fue Eudoros. Tirada de PER CD 13 en los almacenes (huellas de bota con suela de diseño olímpico), o INT CD 11 para conectar la cronología (el lingote desapareció la misma noche que Eudoros llegó al piso). No es difícil — el DM no debería hacer la investigación frustrante aquí.</li>
+<li><strong>Confrontación:</strong> El grupo tiene que decidir cómo recuperar el lingote. Tres opciones:<br>
+— <em>Diplomacia con Eudoros</em> (Persuasión o Intimidación CD 15): Eudoros niega haberlo tomado pero puede ser presionado. Si falla, llama a sus guardias (dos Luchadores de nivel 12).<br>
+— <em>Infiltración</em> (sigilo en la posada de Eudoros, AGI CD 14): Recuperar el lingote sin confrontación directa.<br>
+— <em>Combate directo</em> (simplemente atacar a Eudoros): Funciona, pero tiene consecuencias (−1 de Reputación con el Olimpo).</li>
+<li><strong>Entrega a Hefesto:</strong> Al devolver el lingote, Hefesto trabaja en silencio durante un momento. Luego: <em>"Buen trabajo. No preguntéis para qué es."</em> Si el grupo pregunta de todas formas, Hefesto responde: <em>"Para algo que debería haber construido hace siglos y no lo hice porque no quería problemas. Los problemas llegaron de todas formas."</em> No da más detalles.</li>
+</ol>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — Sin revelar a Zeus</span>
+<p>Si el grupo recupera el lingote sin que Eudoros pueda reportar el incidente a Zeus (mediante infiltración o intimidándolo para que guarde silencio), la Reputación con el Olimpo no cambia. Y Hefesto, al devolvérselo, añade algo al objeto que les regala — una inscripción en la base que reza: <em>"Forjado con deuda."</em> El objeto fabricado por Hefesto tiene una propiedad adicional única que el DM determina según la clase del personaje que lo use. <strong>Calificación mínima: Excelente.</strong></p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎭 El objeto secreto de Hefesto — nota narrativa de largo plazo</p>
+<p>El objeto que Hefesto está fabricando con el Adamantium recuperado es un <strong>sello</strong>. No un sello decorativo — un dispositivo de PA diseñado para cerrar algo que no debería estar abierto. Hefesto no sabe exactamente qué va a sellar con él. Solo sabe que algo en el Piso 1 (la sala subterránea del Coliseo con los símbolos que él mismo cerró) lleva décadas filtrando algo al piso, y que la cerradura que puso ya no aguanta.</p>
+<p>El grupo no sabrá esto hasta mucho más tarde — pero si en el Piso 1 exploraron la sala subterránea con Boros, y en el Piso 3 reciben el objeto forjado de Hefesto, el DM puede hacer que el Kit muestre un momento brevísimo de reconocimiento entre el objeto y la descripción que el grupo tenga de los símbolos de la sala. Un parpadeo en la pantalla. Nada más.</p>
+</div>
+
+<!-- ══════════ PISOS 4-12 COMPACTOS ══════════ -->
+<div class="h1">Pisos 4 al 12 — Continuación del Bloque del Olimpo</div>
+
+<div class="piso-header">
+<div class="piso-num">4</div>
+<div class="piso-meta">
+<div class="piso-name">🌸 Los Jardines de Afrodita — El Piso de las Alianzas</div>
+<div class="piso-sub">Belleza, influencia y el arte de hacer que otros hagan lo que quieres</div>
+<div class="piso-tags"><span class="tag ta">Olimpo</span><span class="tag td">Diplomacia · Social</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+No esperabais esto. Después del calor de las forjas y el agua salada del Mar de los Titanes, este piso tiene el aspecto de alguien que se ha tomado la molestia de ser deliberadamente hermoso. Jardines de flores que no crecen en ningún mundo natural, fuentes cuya agua emite una luz suave y rosada al caer, caminos de mármol blanco que conducen a pabellones abiertos donde grupos de personas beben vino de PA y hablan en voz baja con la intensidad de quienes están tomando decisiones que afectan a otros.<br><br>
+Una mujer se acerca desde el pabellón central con la seguridad de alguien que sabe exactamente el efecto que su presencia tiene en cualquier sala. No camina rápido ni despacio. Camina exactamente a la velocidad que hace que todos esperen.<br><br>
+<em>"Jugadores nuevos. Qué conveniente."</em> Sonríe. No es el tipo de sonrisa que tranquiliza. <em>"Tengo un problema que vosotros podéis resolver. Y vosotros, aunque aún no lo sabéis, tenéis un problema que yo puedo resolver. Sentaos. El vino es bueno."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El mundo del Piso 4 y su Prueba — "El Banquete de las Deudas"</p>
+<p>El Piso 4 es el piso político del bloque del Olimpo. Afrodita no controla el piso mediante la fuerza — lo controla mediante favores, deudas y alianzas. Todos los Jugadores importantes de los primeros pisos del Olimpo pasan eventualmente por aquí para negociar algo.</p>
+<p><strong>La situación:</strong> Afrodita está organizando un banquete para cuatro facciones de Jugadores que tienen entre sí deudas y disputas que llevan meses sin resolverse. Necesita que alguien ajeno a todas las facciones actúe como árbitro neutral — alguien que no deba nada a nadie todavía. El grupo, al ser nuevo, es ideal.</p>
+<p><strong>Las cuatro facciones:</strong></p>
+<ul>
+<li><strong>Los Escudos de Atenas:</strong> Guardianes especializados, quieren que se reconozca formalmente su gremio menor. Deben un favor a los Portadores Solares.</li>
+<li><strong>Los Portadores Solares:</strong> Portadores de Atributo de Luz. Quieren que los Escudos les devuelvan el favor con protección en un piso específico. Tienen una deuda económica con los Flecheros de Artemisa.</li>
+<li><strong>Los Flecheros de Artemisa:</strong> Cazadores. Quieren que los Portadores les cancelen la deuda a cambio de un servicio que aún no han especificado. Tienen un conflicto territorial con la Hermandad de Ares.</li>
+<li><strong>La Hermandad de Ares:</strong> Luchadores agresivos. Quieren el territorio que los Flecheros ocupan. No tienen deudas — tienen amenazas.</li>
+</ul>
+<p><strong>La mecánica:</strong> El grupo tiene el banquete — duración aproximada de una sesión de juego — para proponer una solución que satisfaga a al menos tres de las cuatro facciones. Las tiradas de Persuasión, Engaño e Intimidación tienen CD 14 base. Afrodita observa y no interviene, pero si el grupo la incluye activamente en la solución (comprende que ella también tiene algo que ganar en este acuerdo), baja la CD a 11 para cualquier tirada del resto de la sesión.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — Satisfacer a las cuatro facciones</span>
+<p>La Hermandad de Ares parece imposible de satisfacer porque solo quiere territorio. Pero si el grupo descubre (PER CD 15 durante el banquete) que el líder de la Hermandad tiene una motivación diferente a la territorial — está buscando a un miembro de su familia que se perdió en ese piso específico — puede resolverse sin territorio de por medio. <strong>Calificación: Mítico si las cuatro facciones firman. Afrodita, genuinamente impresionada por primera vez en décadas, les debe un favor.</strong> Ese favor puede reclamarse en cualquier piso del bloque del Olimpo.</p>
+</div>
+
+<!-- PISOS 5-9 COMPACTOS -->
+<div class="piso-header">
+<div class="piso-num">5</div>
+<div class="piso-meta">
+<div class="piso-name">🏺 El Laberinto de Dédalo — La Mente del Arquitecto</div>
+<div class="piso-sub">Un laberinto vivo construido por el más grande arquitecto que la Torre ha conocido</div>
+<div class="piso-tags"><span class="tag ta">Olimpo</span><span class="tag td">Enigma · Exploración</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+Un edificio que no tiene exterior visible. Simplemente estáis dentro — sin haber cruzado ninguna puerta, sin haber caminado hacia ninguna entrada. Los pasillos de piedra blanca se extienden en cuatro direcciones. No hay ventanas. No hay techo visible — la oscuridad hacia arriba es absoluta. El Kit notifica: <em>"Piso 5 activo. Encontrad la salida. La salida existe."</em><br><br>
+En la pared a vuestra derecha, alguien ha grabado con un objeto afilado: <em>"Yo también busqué la salida. La encontré. Si lees esto, el laberinto ya ha cambiado."</em> Y debajo, una flecha que señala izquierda. Que puede ser útil. O puede ser una trampa del propio laberinto.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 5 — Mecánica del Laberinto de Dédalo</p>
+<p>El Laberinto cambia una vez cada 10 minutos de tiempo del mundo del juego — las paredes no se mueven visiblemente, pero cuando el grupo dobla una esquina, el pasillo que recuerdan ya no está donde estaba. Sin embargo, el Laberinto tiene reglas: <strong>el PA activo permite detectar las líneas de cambio</strong> (PER CD 13 con PA activo para predecir qué sección cambiará en los próximos 2 minutos).</p>
+<p><strong>El Minotauro del Piso 5:</strong> Dédalo construyó el laberinto para contenerlo. El Minotauro no es un guardián —es un habitante permanente que lleva aquí más tiempo que cualquier Jugador. No ataca proactivamente si el grupo no lleva antorchas encendidas (su única fobia). CA 16, PG 70, Carga +8 (2d8+5 si carga al menos 6 m en línea recta).</p>
+<p><strong>La salida:</strong> Está en el centro geométrico del laberinto —exactamente donde el grupo menos quiere ir porque es también donde el Minotauro pasa la mayor parte de su tiempo. La salida es una puerta que solo se abre si el grupo ha encontrado los tres Fragmentos de la Llave de Dédalo escondidos en distintas secciones.</p>
+<p><strong>Prueba:</strong> Encontrar los tres Fragmentos y llegar a la salida sin despertar al Minotauro. <em>Condición oculta:</em> Si el grupo habla con el Minotauro en lugar de evitarlo (INT CD 14 para encontrar la forma de comunicarse — el Minotauro no habla, pero responde a gestos y a PA de empatía), el Minotauro los guía directamente a la salida. Calificación Excelente.</p>
+</div>
+
+<div class="piso-header">
+<div class="piso-num">6</div>
+<div class="piso-meta">
+<div class="piso-name">⚡ El Cielo de Zeus — Los Dominios del Rayo</div>
+<div class="piso-sub">El primer contacto real con Zeus · La política del Olimpo desde arriba</div>
+<div class="piso-tags"><span class="tag ta">Olimpo · Zeus</span><span class="tag tc">Combate · Diplomacia</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+El suelo es una nube. No metafóricamente — literalmente pisáis nubes densas y compactas que aguantan vuestro peso como si fueran piedra, pero tienen la textura del algodón bajo las botas. El cielo aquí es el suelo, y el suelo es el cielo, y la escala de todo lo que está por encima de vosotros sugiere que los edificios de nubes que se elevan a vuestra derecha son del tamaño de colinas.<br><br>
+Una figura desciende hacia vosotros desde lo alto con la velocidad controlada de alguien que sabe perfectamente el efecto visual que produce. Toga blanca. Cabello plateado. Ojos que tienen el color exacto de un cielo justo antes de una tormenta.<br><br>
+Zeus os observa durante exactamente el tiempo que considera necesario. Luego: <em>"He oído que sois prometedores. En la Torre, eso puede ser una ventaja o una desventaja, dependiendo de quién lo diga."</em> Una pausa. <em>"Yo lo digo. Así que decidid si eso es bueno o malo para vosotros."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 6 — "La Audiencia del Rayo"</p>
+<p>Zeus convoca al grupo para evaluarlos personalmente. No es la Prueba oficial del piso — la Prueba oficial es un combate de torneo estándar contra tres oponentes de nivel 13-15. La audiencia con Zeus es un evento adicional que ocurre antes de la Prueba y que define la relación del grupo con el Olimpo durante los próximos pisos.</p>
+<p><strong>La audiencia:</strong> Zeus hace tres preguntas. Cada respuesta es evaluada — no en términos de honestidad (Zeus sabe si mienten, PER 30) sino en términos de <em>interés</em>. A Zeus no le importa la moral. Le importa el potencial. El grupo que responda de forma que demuestre ambición, inteligencia o versatilidad táctica saldrá de la audiencia con +1 de Reputación con el Olimpo automático. El grupo que responda de forma que demuestre que es peligroso para los intereses del Olimpo saldrá con −1 y bajo vigilancia activa.</p>
+<p><strong>Las tres preguntas de Zeus</strong> (el DM las adapta al historial del grupo, pero la estructura base es):</p>
+<ol>
+<li>¿Por qué subís la Torre? (Evalúa motivación)</li>
+<li>¿Qué haríais si supierais que alguien más poderoso que vosotros os pone obstáculos deliberados? (Evalúa respuesta ante el poder)</li>
+<li>¿Qué vale más: la lealtad a una persona o la lealtad a un principio? (Evalúa si el grupo puede ser comprado)</li>
+</ol>
+<p><strong>La Prueba oficial:</strong> Tres combates contra gladiadores del Olimpo (niveles 13, 14, 15). El mismo formato que el Piso 1 pero escalado. La condición oculta: si el grupo usa Habilidades de PA que Zeus no ha visto antes en su carrera (Habilidades creativas o combinaciones inusuales), Zeus detiene el tercer combate y les pregunta cómo lo hicieron. Si explican su razonamiento con claridad, la calificación sube un grado.</p>
+</div>
+
+<div class="piso-header">
+<div class="piso-num">7</div>
+<div class="piso-meta">
+<div class="piso-name">🌊 Las Aguas de Poseidón — El Trono del Mar Interior</div>
+<div class="piso-sub">Corrientes de PA, criaturas abisales y el Dios del Mar que prefiere no tratar con nadie</div>
+<div class="piso-tags"><span class="tag ta">Olimpo · Poseidón</span><span class="tag td">Exploración submarina</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+El agua llega hasta las rodillas antes de que os deis cuenta de que estáis de pie en el fondo de un mar poco profundo. El cielo sobre vosotros es visible, distorsionado por el agua en movimiento, pero el suelo es de arena dorada con venas de PA azul que brillan con cada ola. A lo lejos, donde el agua se vuelve más oscura, algo se mueve con la lentitud específica de lo que sabe que no tiene prisa.<br><br>
+El Tridente aparece primero — emergiendo del agua a cinco metros de vosotros, su hoja de Adamantium capturando la luz submarina de una forma que hace daño mirar directamente. Poseidón emerge detrás, con el desinterés de alguien a quien todo el mundo viene a ver y que lleva siglos sin considerarlo un privilegio para nadie.<br><br>
+<em>"Otro grupo."</em> El tridente apunta hacia vosotros, no en actitud amenazadora sino en la forma en que señalaría un dedo. <em>"El problema está en el sector norte. Resolved el problema del sector norte y os dejo pasar. No me preguntéis qué problema es — si tenéis que preguntar, no tenéis el nivel para resolverlo."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Piso 7 — "El Problema del Sector Norte"</p>
+<p>El problema del sector norte es una criatura abisal que lleva semanas perturbando las corrientes de PA del piso — lo que a su vez está afectando a los asentamientos de pescadores de la zona sur del piso, que son los únicos habitantes permanentes. Poseidón sabe perfectamente qué es el problema pero quiere que el grupo lo descubra solo.</p>
+<p><strong>La criatura:</strong> Un Hidra de PA de Agua (tres cabezas, CA 15, PG 80, cada cabeza ataca por separado: +6 a golpear, 2d6+4 de Agua, cuando una cabeza llega a 0 PG regenera en 2 turnos a menos que sea cauterizada con PA de Fuego o Rayo). Su comportamiento errático se debe a que lleva una flecha de PA alojada en el cuello que la mantiene en constante dolor — la flecha no es de ninguna de las razas del piso.</p>
+<p><em>Condición oculta:</em> Si el grupo extrae la flecha en lugar de matar a la Hidra (requiere que la inmovilicen sin matarla — difícil pero posible), la Hidra se calma y desaparece en las profundidades. Poseidón, que observaba sin que el grupo lo supiera, aparece con una expresión que es lo más cercano a estar impresionado que su cara puede mostrar. La flecha que extraigan es un objeto de PA de Rayo — un Atributo que no corresponde a ninguna criatura de este piso. El grupo puede guardarla. El DM sabe que perteneció a un agente de Zeus que intentó eliminar a la Hidra hace meses para crear un problema en el piso de Poseidón.</p>
+</div>
+
+<div class="piso-header">
+<div class="piso-num">8</div>
+<div class="piso-meta">
+<div class="piso-name">🌑 Las Sombras de Hades — El Submundo del Olimpo</div>
+<div class="piso-sub">El piso de los muertos olímpicos · Hades y el Cristal Oscuro Divino</div>
+<div class="piso-tags"><span class="tag ta">Olimpo · Hades</span><span class="tag td">Exploración · Misterio</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+No hay transición suave. Estáis en la oscuridad — una oscuridad que no es ausencia de luz sino presencia de algo que ocupa el espacio que la luz tendría. No es amenazadora. Es simplemente... completa.<br><br>
+Gradualmente, a medida que vuestros ojos se adaptan o vuestro PA reacciona al entorno, comenzáis a distinguir el piso. Ríos de plata que emiten su propia luz tenue. Figuras que caminan a lo lejos con la expresión de quien va a ningún sitio en particular pero lleva mucho tiempo haciéndolo. Y al otro lado del río más ancho, en una orilla de piedra negra, una barca y su barquero — diferente a Carpes del Piso 2, este es más delgado, más silencioso y lleva una capucha que nadie ha visto levantada.<br><br>
+<em>"Para cruzar,"</em> dice la voz del barquero desde dentro de la capucha, <em>"se paga. Siempre se ha pagado. Las monedas no son necesarias en este piso. Aquí la moneda es una pregunta que no sabéis haceros todavía."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Piso 8 — "El Río de Plata" · Mecánica completa</p>
+<p>El Piso 8 tiene dos zonas: la Orilla de los Vivos (donde el grupo empieza) y la Orilla de los Muertos (donde está la Prueba). Para cruzar necesitan al barquero — Caronte en su forma del Olimpo. Para que Caronte los lleve, cada miembro debe responder a su pregunta personal: <em>"¿Qué lleváis que no os pertenece?"</em></p>
+<p>No hay respuesta incorrecta. Caronte evalúa la honestidad, no el contenido. Si alguien miente (PER 22 de Caronte detecta mentiras automáticamente), simplemente no sube a la barca — debe encontrar otra forma de cruzar el río (nadar, que en el río de plata aplica 1d6 de daño frio por turno y requiere CON CD 14 para no ser arrastrado).</p>
+<p><strong>La Prueba — "El Recuerdo de los Caídos":</strong> En la Orilla de los Muertos hay ecos de Jugadores que murieron en los primeros 8 pisos del Olimpo. El grupo debe encontrar el eco de un Jugador específico — el único que murió con información que afecta al presente del piso. Su nombre está en un registro que el grupo puede consultar en la Orilla de los Vivos si saben qué buscar (INT CD 12: hay un registro de muertes en una columna de mármol cerca del río).</p>
+<p>El eco del Jugador correcto revela que murió en el Piso 6 durante una audiencia con Zeus — no en combate, sino de una forma que el registro oficial denomina "accidente de PA". El eco no puede acusar directamente. Solo puede repetir lo último que recuerda. Lo que recuerda es una orden que no vino del Administrador del Piso 6.</p>
+<p><em>Condición oculta:</em> Si el grupo encuentra al eco sin usar el registro (PER CD 17 para identificar el eco correcto entre todos los que deambulan), Hades aparece brevemente y asiente. No dice nada. Pero asiente. Calificación: Excelente.</p>
+</div>
+
+<div class="piso-header">
+<div class="piso-num">9</div>
+<div class="piso-meta">
+<div class="piso-name">⚔️ El Campo de Ares — La Guerra que No Para</div>
+<div class="piso-sub">El piso de combate perpetuo · Ares y la naturaleza del conflicto sin fin</div>
+<div class="piso-tags"><span class="tag ta">Olimpo · Ares</span><span class="tag tc">Combate · Supervivencia</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+El sonido de metal contra metal. De gritos que no son de dolor sino de esfuerzo. De algo que se rompe y de alguien que, lejos, ríe.<br><br>
+El Piso 9 es una llanura de tierra roja donde dos ejércitos llevan combatiendo desde que la Torre existe. No son ejércitos de una nación — son ejércitos de Jugadores organizados en facciones que se han vuelto tan permanentes en este piso que ya nadie recuerda por qué empezaron a pelear. Cada bando tiene su campamento, sus proveedores, sus médicos de PA. Es, en todos los sentidos relevantes, una guerra con infraestructura propia.<br><br>
+Ares os observa desde una colina elevada con la expresión de alguien viendo algo que genuinamente disfruta. No el resultado — el proceso. <em>"Llegáis en buen momento,"</em> dice sin bajar la vista del campo. <em>"La tercera línea del bando este acaba de romperse. Hay espacio para vosotros si queréis uniros. O podéis intentar parar esto. Los últimos que lo intentaron están en el bando oeste ahora."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Piso 9 — "El Ciclo de la Lanza" · Mecánica completa</p>
+<p>El grupo puede afrontar el Piso 9 de tres formas:</p>
+<ol>
+<li><strong>Unirse a un bando:</strong> Combate directo durante tres encuentros escalados (CD Alta del Tramo Tutorial). Calificación Suficiente si ganan los tres encuentros con su bando. Sin condiciones ocultas disponibles desde esta opción.</li>
+<li><strong>Intentar mediar:</strong> Hablar con los líderes de ambos bandos para proponer un cese del fuego. Los líderes son Jugadores veteranos de nivel 18-20 que llevan tanto tiempo en esta guerra que han perdido el contexto original del conflicto. Tiradas de Persuasión CD 16, pero el grupo puede bajar la CD a 12 si primero descubren la causa original del conflicto (está registrada en el campamento del bando oeste, documento de 40 años de antigüedad, INT CD 11 para encontrarlo). <em>Condición oculta:</em> Si el grupo lee el documento original y lo presenta a ambos líderes simultáneamente, la causa del conflicto era tan insignificante que ambos líderes quedan en silencio. La guerra se detiene por primera vez en décadas. Ares, genuinamente sorprendido, desciende de la colina. No está enfadado — está confundido. Calificación Excelente.</li>
+<li><strong>Ignorar la guerra y buscar la salida:</strong> Posible pero complicado (los dos bandos los identificarán como neutrales y ambos intentarán reclutarlos o eliminarlos).</li>
+</ol>
+</div>
+
+<div class="piso-header">
+<div class="piso-num">10</div>
+<div class="piso-meta">
+<div class="piso-name">🏛️ El Monte Olimpo — La Prueba del Tramo Tutorial</div>
+<div class="piso-sub">El décimo piso · La Sede de los Doce · El juicio de la Torre</div>
+<div class="piso-tags"><span class="tag ta">Olimpo · Zeus</span><span class="tag tc">Triple Prueba</span><span class="tag td">PISO DÉCIMO</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 10</span>
+La escala lo cambia todo. Habéis visto el Coliseo del Piso 1 y pensasteis que era grande. Habéis visto el palacio de nubes del Piso 6 y pensasteis que era impresionante. El Monte Olimpo hace que ambos parezcan construcciones de escala doméstica.<br><br>
+No es una montaña que tiene un palacio en la cima. Es una montaña que es el palacio. Cada capa geológica es un salón, cada cueva es una cámara de estado, cada cima es una terraza de deliberación. Los doce tronos de los Olímpicos no están en un edificio — están dispersos por el monte en puntos que, vistos desde arriba, forman una constelación perfecta.<br><br>
+Zeus os espera en la base. Sin pergamino, sin intermediario. Solo él, y detrás de él la sombra del monte.<br><br>
+<em>"Habéis llegado al décimo piso."</em> No como felicitación. Como constatación. <em>"Aquí la Torre os mide. No yo. No el Olimpo. La Torre. Preparaos para lo que considere apropiado."</em><br><br>
+Y el Kit de Jugador notifica con una sola línea que nunca habíais visto antes en su pantalla:<br><br>
+<em>"Prueba de Tramo Tutorial iniciada. Esta Prueba no tiene un formato único. La Torre la diseña según quiénes sois."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 10 — La Prueba del Tramo · Mecánica</p>
+<p>La Prueba del Piso 10 en la Torre II no es una Prueba fija — se genera a partir de las decisiones más significativas del grupo en los Pisos 1-9. El DM escoge tres momentos clave del grupo y los convierte en los tres frentes de la Prueba:</p>
+<ol>
+<li><strong>Frente de Combate:</strong> Basado en el combate donde el grupo más sufrió o donde tomó la decisión táctica más interesante. El guardián de este frente usa las mismas mecánicas que ese combate pero escaladas al nivel actual del grupo.</li>
+<li><strong>Frente de Dilema:</strong> Basado en la decisión moral más difícil que tomaron (la situación con Eudoros en el Piso 3, la guerra del Piso 9, el eco del Piso 8). El frente se presenta como una versión nueva de ese mismo dilema pero con las apuestas mucho más altas.</li>
+<li><strong>Frente de Enigma:</strong> Basado en lo que el grupo investigó o ignoró. Si encontraron los símbolos del Piso 1, la flecha del Piso 7 o el documento del Piso 9, el enigma usa esos elementos como piezas. Si los ignoraron todos, el enigma es genérico.</li>
+</ol>
+<p><strong>Condición oculta única del Piso 10:</strong> Si el grupo ha acumulado al menos tres conexiones narrativas entre pisos (la flecha de Zeus del Piso 7 + el eco del Piso 8 + el documento del Piso 9, por ejemplo, forman una sola cadena de tres piezas), el Kit muestra al final de la Prueba algo que nunca ha mostrado antes: <em>"Patrón detectado. Origen: no registrado."</em> El mensaje dura tres segundos y desaparece. No hay más información. El Administrador del Piso 10 no puede explicarlo cuando el grupo le pregunta — y por primera vez en todo el bloque del Olimpo, un Administrador parece genuinamente ignorar algo.</p>
+<p><strong>Guardián del Piso 10:</strong> El Centauro Dorado, creación personal de Hefesto para el Olimpo. CA 18, PG 110, velocidad 15 m. Ataque de Casco: +8, 2d10+5. Habilidad especial — <em>Carga del Olimpo:</em> Si el Centauro carga al menos 9 m, el área de impacto es un cono de 4,5 m y todos en él tiran AGI CD 16 o reciben el daño completo + Derribados.</p>
+</div>
+
+<div class="piso-header">
+<div class="piso-num">11</div>
+<div class="piso-meta">
+<div class="piso-name">🎯 El Piso de Artemisa — La Caza y el Bosque Prohibido</div>
+<div class="piso-sub">El tramo entre el décimo y la frontera · Un bosque de caza que guarda un secreto</div>
+<div class="piso-tags"><span class="tag ta">Olimpo</span><span class="tag td">Exploración · Supervivencia</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada</span>
+El bosque existe desde antes de que cualquier Jugador llegara a este piso, y se nota. Los árboles tienen un grosor que sugiere siglos. La hojarasca en el suelo tiene capas. El silencio no es el silencio de un lugar vacío sino el silencio de un lugar muy habitado cuyos habitantes han decidido colectivamente no hacer ruido mientras estáis presentes.<br><br>
+Una figura de plata desciende de un árbol con la facilidad de quien ha hecho ese movimiento decenas de miles de veces. Arco al hombro. Ojos del color exacto de las hojas antes de que caigan. Artemisa os mira con el tipo de evaluación que se hace a algo que se está considerando como presa o como aliado, y que todavía no ha decidido en qué categoría poneros.<br><br>
+<em>"Hay algo en el bosque norte que no debería estar ahí."</em> No como introducción. Como si continuara una conversación que vosotros no sabíais que habíais empezado. <em>"Lo llevo tres semanas evitando porque no quiero saber qué es. Eso debería deciros algo sobre lo que probablemente es."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Piso 11 — "Lo que hay en el Bosque Norte"</p>
+<p>El bosque norte del Piso 11 tiene una zona donde los animales no entran. Artemisa lo notó hace semanas pero lo ha estado ignorando porque su instinto de cazadora le dice que lo que hay en esa zona no es caza — es otra cosa. El grupo debe entrar, investigar y reportar.</p>
+<p><strong>Lo que hay:</strong> Una grieta de PA en el suelo del bosque norte. Pequeña — apenas del tamaño de una mano. Emite una luz que no corresponde a ningún Atributo de PA registrado en el Kit de Jugador. Los animales la evitan instintivamente. Las plantas en un radio de 3 metros alrededor de la grieta tienen hojas con un patrón inusual — como si el PA de la grieta hubiera afectado su crecimiento.</p>
+<p>El grupo puede examinarla (INT CD 14 para concluir que es una anomalía de PA de origen desconocido, INT CD 18 para notar que el patrón de la grieta coincide vagamente con los símbolos del Piso 1 si los encontraron). Pueden intentar cerrarla (PA combinado de todo el grupo: tirada de PA colectiva CD 15 — si tienen más de 4 personas con PA desbloqueado, la CD baja a 12). O pueden dejarla.</p>
+<p>Artemisa, al reportarle lo que encontraron, reacciona de una forma que el grupo no espera: <em>"Llevaba evitándola porque sabía que si la miraba tendría que hacer algo al respecto. Gracias por hacer que sea vuestro problema también."</em></p>
+<p><em>Condición oculta:</em> Si el grupo cierra la grieta, Artemisa les regala una Habilidad: una flecha de PA de su propio carcaj. Funciona como un objeto de un solo uso de rango Raro — busca automáticamente a su objetivo sin necesidad de tirada de ataque. Solo hay una. Artemisa añade: <em>"No la uséis a menos que sea necesario. Tengo pocas."</em></p>
+</div>
+
+<div class="caos-seed">
+<span class="caos-seed-label">🔮 Solo para el DM — Semilla de Caos Insensato · Piso 11</span>
+La grieta del bosque norte del Piso 11 es la segunda semilla activa de Caos Insensato en la Torre II. No es un accidente geológico — es un punto de filtración deliberado, microscópico, que lleva semanas creciendo. Artemisa no sabe qué es. Los Administradores tienen registros de la grieta pero la clasifican como "anomalía de PA de categoría menor, vigilancia pasiva". Si el grupo la cierra, la semilla se interrumpe temporalmente — pero Caos Insensato abrirá otra en otro punto del Olimpo en los próximos pisos. Si la dejan, crecerá gradualmente. En ningún caso los jugadores pueden saberlo en este momento — la grieta parece solo una curiosidad inexplicable.
+</div>
+
+<div class="piso-header">
+<div class="piso-num">12</div>
+<div class="piso-meta">
+<div class="piso-name">🌿 Los Jardines del Ocaso — La Última Frontera del Olimpo</div>
+<div class="piso-sub">El piso de cierre del bloque · La promesa del Olimpo y lo que cuesta</div>
+<div class="piso-tags"><span class="tag ta">Olimpo</span><span class="tag td">Diplomacia · Elección narrativa</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 12</span>
+El Piso 12 tiene el aspecto de un final. No porque sea sombrío — es hermoso, de hecho, con jardines que tienen el color específico de la tarde antes del anochecer, cuando la luz se vuelve horizontal y todo proyecta sombras largas y cálidas. Sino porque huele a conclusión. A ese momento en que algo ha estado construyéndose durante tiempo y ahora está a punto de presentar su factura.<br><br>
+Un hombre os espera en el centro del jardín principal. No es Zeus, no es Hefesto, no es ninguno de los Olímpicos que habéis conocido. Es un hombre de mediana edad con ropa de funcionario y una tablilla con nombres en la mano. Trabaja para el Olimpo — no como Ranker, sino como administrador de personal. Su trabajo es hablar con grupos prometedores justo antes de que salgan del territorio olímpico.<br><br>
+<em>"El Olimpo os ha observado,"</em> dice con la eficiencia de alguien que ha tenido esta conversación muchas veces. <em>"Tenemos una propuesta formal. No es urgente. Podéis tomároslo con calma. Pero sería negligente de mi parte no presentárosla antes de que lleguéis al Piso 13."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Piso 12 — "La Propuesta del Olimpo" · Mecánica de cierre del bloque</p>
+<p>El Piso 12 no tiene Prueba de combate estándar. Su Prueba es la siguiente: el grupo debe decidir qué relación quiere tener con el Olimpo antes de abandonar su territorio. El funcionario presenta tres opciones formales:</p>
+<ol>
+<li><strong>Afiliación provisional:</strong> El Olimpo ofrece +1.000 PT de inicio, acceso a su armería en pisos futuros y protección pasiva en territorio olímpico. A cambio: el grupo acepta completar una misión no especificada en favor del Olimpo en algún momento de los próximos 30 pisos. La misión no se especifica ahora — se comunicará cuando el Olimpo la considere oportuno.</li>
+<li><strong>Neutralidad reconocida:</strong> El grupo no se afilia pero el Olimpo los registra como Jugadores independientes de interés. Sin beneficios económicos pero sin compromisos. La Reputación con el Olimpo queda fijada en su valor actual (+/− lo que hayan acumulado) sin penalización por rechazar.</li>
+<li><strong>Desvinculación voluntaria:</strong> El grupo declara explícitamente que no busca relación con el Olimpo. El funcionario anota esto con la misma eficiencia que todo lo demás. La Reputación baja −1 pero el grupo gana libertad de acción total en los pisos futuros del Olimpo.</li>
+</ol>
+<p><strong>La Prueba real:</strong> Mientras el grupo delibera, la Prueba del piso ocurre de fondo — el propio jardín es un enigma. Hay siete senderos en el jardín, todos llevan al mismo punto central, pero el tiempo que tarda cada uno en llegar es diferente. El sendero más rápido está marcado visualmente como el más largo. El grupo que lo descubre (PER CD 13 o INT CD 11) y lo usa para llegar al centro antes de que el funcionario termine su presentación recibe un objeto adicional: una carta firmada por Hefesto — no por Zeus — que dice simplemente: <em>"Si necesitáis un contacto que no sea del Olimpo oficial, usad esto."</em> Con un sello que el grupo reconocerá del Piso 3.</p>
+<p><em>Condición oculta del bloque completo:</em> Si el grupo sale del bloque del Olimpo habiendo recopilado los tres elementos de la cadena de Caos Insensato (los símbolos del Piso 1, la flecha del Piso 7, la grieta del Piso 11), el Kit muestra al cruzar al Piso 13 un último mensaje breve: <em>"Tres registros sin clasificar detectados en vuestro inventario. Origen: pendiente de verificación."</em> Y nada más. La verificación nunca llega. El grupo lleva tres piezas de un rompecabezas que no sabrán que es un rompecabezas hasta el Piso 100.</p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎲 Resumen del Bloque del Olimpo — Lo que el grupo lleva al Piso 13</p>
+<p><strong>Narrativo acumulado:</strong> Una imagen compleja del Olimpo — no como villano ni como aliado, sino como sistema político con fisuras internas reales. Zeus es pragmático y manipulador. Hefesto es leal a su oficio por encima de cualquier lealtad política. La duda sobre la muerte del Jugador del Piso 8 está sembrada. La tensión Zeus-Hefesto está activa.</p>
+<p><strong>Mecánico:</strong> Decisión de Reputación con el Olimpo tomada. Posibilidad de la Llave de Susanoo en el inventario. Posiblemente el Quinto Fragmento del Tutorial. La carta de Hefesto si encontraron el sendero del Piso 12. La flecha de PA del Piso 11 si cerraron la grieta con Artemisa.</p>
+<p><strong>Semillas de Caos Insensato sembradas:</strong> Los símbolos del Piso 1, la grieta del Piso 11. Las dos tienen explicación alternativa plausible. Ningún jugador debería sospechar todavía nada más allá de "este mundo tiene cosas raras que no se explican del todo".</p>
+</div>
+
+<p class="fn">Torre II · Pisos 1-12 completados con narración para mesa. Continuación: Piso 13 (Frontera Neutral) y el bloque Egipcio (Pisos 14-17).</p>
+</div>

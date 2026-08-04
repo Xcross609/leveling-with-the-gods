@@ -1,0 +1,439 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.2rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:11px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1rem}
+.orn{text-align:center;font-size:14px;color:#1D6B4A;margin:.6rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#1D6B4A;border-bottom:1px solid #E1F5EE;padding-bottom:3px;margin:1.8rem 0 .7rem;letter-spacing:.04em}
+@media(prefers-color-scheme:dark){.h1{color:#9FE1CB;border-bottom-color:#04342C}.orn{color:#9FE1CB}}
+
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #1D6B4A;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.85rem 1.1rem;margin:1rem 0;font-style:italic;font-size:13.5px;color:var(--color-text-secondary);line-height:1.8}
+.read-aloud .label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1D6B4A;margin-bottom:.4rem;display:block;font-style:normal}
+.read-aloud.oscuro{border-left-color:#534AB7}
+.read-aloud.oscuro .label{color:#534AB7}
+.read-aloud.genosha{border-left-color:#993C1D}
+.read-aloud.genosha .label{color:#993C1D}
+.read-aloud.dragon{border-left-color:#9A7B0A}
+.read-aloud.dragon .label{color:#9A7B0A}
+@media(prefers-color-scheme:dark){.read-aloud .label{color:#9FE1CB}}
+
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1D6B4A;margin-bottom:.5rem}
+.rule-box p,.rule-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.rule-box.genosha .rb-title{color:#993C1D}
+.rule-box.dragon .rb-title{color:#9A7B0A}
+
+.dm-box{border:1px dashed #534AB7;border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-secondary)}
+.dm-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.dm-title{color:#AFA9EC}}
+.dm-box p,.dm-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.dm-box ul{padding-left:1.1rem}
+.dm-box strong{color:var(--color-text-primary)}
+
+.boss-box{border:1.5px solid #993C1D;border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.boss-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#993C1D;margin-bottom:.5rem}
+.boss-box p,.boss-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.boss-box ul{padding-left:1.1rem}
+.boss-box strong{color:var(--color-text-primary)}
+
+.oculta-box{border-left:3px solid #0F6E56;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.7rem 1rem;margin:.6rem 0}
+.oculta-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F6E56;margin-bottom:.3rem;display:block}
+.oculta-box p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.3rem}
+.oculta-box p:last-child{margin-bottom:0}
+.oculta-box strong{color:var(--color-text-primary)}
+
+.stat-block{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0}
+.sb-head{padding:.5rem .9rem}
+.sb-head.elfo{background:#E1F5EE}
+.sb-head.genosha{background:#FAECE7}
+.sb-head.dragon{background:#FEF9ED}
+@media(prefers-color-scheme:dark){.sb-head.elfo{background:#04342C}.sb-head.genosha{background:#4A1B0C}.sb-head.dragon{background:#2A1E00}}
+.sb-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700}
+.sb-name.elfo{color:#1D6B4A}
+.sb-name.genosha{color:#993C1D}
+.sb-name.dragon{color:#9A7B0A}
+@media(prefers-color-scheme:dark){.sb-name.elfo{color:#9FE1CB}.sb-name.genosha{color:#F5C4B3}.sb-name.dragon{color:#FAC775}}
+.sb-type{font-size:11.5px;font-style:italic;color:var(--color-text-secondary)}
+.sb-body{padding:.7rem .9rem}
+.sb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:.4rem 0}
+.sb-stat{text-align:center;background:var(--color-background-secondary);border-radius:4px;padding:.3rem .2rem}
+.sb-stat-l{font-family:'Cinzel',serif;font-size:8.5px;color:var(--color-text-tertiary);text-transform:uppercase}
+.sb-stat-v{font-size:12.5px;font-weight:700}
+.sb-row{font-size:12.5px;padding:.15rem 0;border-bottom:.5px solid var(--color-border-tertiary);line-height:1.5;color:var(--color-text-secondary)}
+.sb-row:last-child{border-bottom:none}
+.sb-row strong{color:var(--color-text-primary)}
+.sb-trait{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.35rem}
+.sb-trait strong{color:var(--color-text-primary);font-style:italic}
+
+/* piso headers por faccion */
+.piso-header{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem;border-radius:var(--border-radius-lg);margin:2rem 0 .8rem;border:.5px solid}
+.ph-elfo{background:#E1F5EE;border-color:#9FE1CB}
+.ph-elfo-o{background:#EEEDFE;border-color:#AFA9EC}
+.ph-genosha{background:#FAECE7;border-color:#E8A090}
+.ph-dragon{background:#FEF9ED;border-color:#E8D48A}
+.ph-neutral{background:var(--color-background-secondary);border-color:var(--color-border-tertiary)}
+@media(prefers-color-scheme:dark){
+.ph-elfo{background:#04342C;border-color:#0F6E56}
+.ph-elfo-o{background:#26215C;border-color:#534AB7}
+.ph-genosha{background:#4A1B0C;border-color:#7A2010}
+.ph-dragon{background:#2A1E00;border-color:#5C4A00}
+}
+.piso-num{font-family:'Cinzel',serif;font-size:24px;font-weight:700;flex-shrink:0;min-width:40px}
+.pn-elfo{color:#1D6B4A}
+.pn-elfo-o{color:#534AB7}
+.pn-genosha{color:#993C1D}
+.pn-dragon{color:#9A7B0A}
+.pn-neutral{color:var(--color-text-tertiary)}
+@media(prefers-color-scheme:dark){.pn-elfo{color:#9FE1CB}.pn-elfo-o{color:#AFA9EC}.pn-genosha{color:#F5C4B3}.pn-dragon{color:#FAC775}}
+.piso-meta{flex:1}
+.piso-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:.15rem}
+.piso-sub{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.piso-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.25rem}
+
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}.tp{background:#EEEDFE;color:#3C3489}.tg{background:#FEF9ED;color:#9A7B0A}
+@media(prefers-color-scheme:dark){.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tp{background:#26215C;color:#CECBF6}.tg{background:#2A1E00;color:#FAC775}}
+
+.caos-seed{border:1px dashed #3C3489;border-radius:var(--border-radius-md);padding:.6rem .9rem;margin:.7rem 0;background:var(--color-background-secondary);font-size:12.5px;color:var(--color-text-secondary);line-height:1.6}
+.caos-seed-label{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#3C3489;margin-bottom:.3rem;display:block}
+@media(prefers-color-scheme:dark){.caos-seed-label{color:#AFA9EC}}
+.fn{font-size:11.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.6rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Torre II · Narración completa para el DM</p>
+<div class="ch-title">Pisos 33 al 40</div>
+<div class="ch-sub">Frontera Neutral · Los Tres Bosques Élficos · Genosha · La Biblioteca-Laberinto de los Dragones</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<!-- PISO 33 NEUTRAL -->
+<div class="piso-header ph-neutral">
+<div class="piso-num pn-neutral">33</div>
+<div class="piso-meta">
+<div class="piso-name">⬜ El Sendero entre Mundos — Cuarta Frontera Neutral</div>
+<div class="piso-sub">Entre Murim y los bosques eternos · El primer atisbo de algo muy diferente</div>
+<div class="piso-tags"><span class="tag td">Neutral</span><span class="tag td">Transición · Descanso</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 33</span>
+La diferencia empieza antes de que el piso del Murim termine del todo. En algún punto entre el último edificio del Piso 32 y la línea invisible que marca el Piso 33, el sonido cambia. Los golpes del entrenamiento, el ruido sordo de las técnicas de PA chocando contra el suelo, el bullicio de un mundo construido alrededor del combate — todo eso no desaparece de golpe. Se va diluyendo, como cuando el volumen de algo se baja despacio, hasta que en el Piso 33 solo hay silencio.<br><br>
+Un silencio que no está vacío. Está lleno de otro tipo de ruido: el de la vegetación, el del viento en hojas que no parecen del mismo mundo que los árboles del Piso 24, el de pájaros que el grupo no sabrá nombrar. El Piso 33 es una zona de transición forestal — el primer lugar donde los árboles empiezan a ser demasiado grandes, demasiado viejos, demasiado presentes para ser solo decoración.<br><br>
+Y en el primer cruce del sendero principal, sentado en una raíz que tiene el diámetro de un carro, hay un Elfo que os observa con la paciencia de alguien que sabía exactamente cuándo ibais a llegar.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 33 — La Frontera y el Primer Elfo</p>
+<p>El Piso 33 no tiene Prueba de combate. Es un piso de transición donde el grupo puede prepararse para los tres bosques élficos que siguen. El Elfo del cruce — que se presenta como <strong>Vaelindra</strong>, Archivista de los Tres Bosques — actúa como guía introductoria y puede responder preguntas sobre los tres pisos siguientes.</p>
+<p><strong>Lo que Vaelindra puede decir si el grupo pregunta:</strong></p>
+<ul>
+<li><em>"Hay tres bosques. Tres caras del mismo mundo. El del amanecer os esperará con luz. El del Umbral os pedirá que elijáis. El de la noche os pedirá que confiéis en algo que no podéis ver."</em></li>
+<li>Si el grupo pregunta sobre Genosha: Vaelindra frunce el ceño levemente. <em>"El Piso 35. Sí. El mundo que llegó al umbral hace no tanto tiempo. Sus habitantes no son Elfos — pero eligieron vivir en la línea entre el día y la noche. En cierto modo, los entendemos."</em></li>
+<li>Si el grupo pregunta sobre los árboles profundos del Piso 36 que tienen raíces imposiblemente profundas (la semilla del Piso 11): Vaelindra se detiene un momento. <em>"Los árboles más viejos de la Noche Sin Fin tienen raíces que llegan a donde ningún Elfo ha ido. Llevamos tiempo sin saber si eso es un problema o simplemente algo que es así."</em></li>
+</ul>
+<p><strong>La Prueba del Piso 33:</strong> Vaelindra hace al grupo una única pregunta antes de dejarlos pasar: <em>"¿Qué os enseñó Murim que ninguna Habilidad puede enseñaros?"</em> No hay respuesta correcta. El Kit registra la respuesta de cada miembro y la guarda — en el Piso 100, el grupo verá sus propias respuestas de este momento. Calificación: Suficiente si responden. Notable si la respuesta de al menos un miembro hace que Vaelindra guarde silencio durante más de tres segundos antes de asentir.</p>
+</div>
+
+<!-- PISO 34 -->
+<div class="piso-header ph-elfo">
+<div class="piso-num pn-elfo">34</div>
+<div class="piso-meta">
+<div class="piso-name">🌅 El Bosque del Amanecer Perpetuo — Reino Élfico I</div>
+<div class="piso-sub">Siempre la primera luz · Los árboles que recuerdan · Los Archivistas que cuidan lo que se olvida</div>
+<div class="piso-tags"><span class="tag tt">Elfos</span><span class="tag td">Exploración · Memoria</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 34</span>
+No hay un punto exacto donde el Piso 33 termina y el Piso 34 empieza. Lo que hay es un momento en que la luz cambia — y la luz aquí cambia de forma que el ojo tarda en procesar. No es luz de sol. Es algo más suave, más horizontal, con el color específico de los primeros minutos del día cuando el cielo todavía tiene morado en los bordes y el amarillo todavía no se ha decidido del todo.<br><br>
+Este es el amanecer perpetuo. Nunca se hace de día del todo. El sol nunca sube lo suficiente para que las sombras sean cortas. Aquí siempre es el primer momento del día, y eso le da al bosque una cualidad de promesa constante — la sensación de que algo está a punto de comenzar aunque lleváis aquí horas.<br><br>
+Los árboles son blancos. No pintados — la corteza es de un blanco natural, suave, con venas de luz dorada que el PA del bosque mantiene activas. Si ponen la mano sobre la corteza con PA activo, sienten algo. No dolor, no calor — memoria. La memoria de alguien que tocó este mismo árbol antes.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 34 — Los árboles que recuerdan</p>
+<p>El Bosque del Amanecer Perpetuo tiene dos propiedades únicas que el grupo puede explorar libremente antes de la Prueba formal:</p>
+<p><strong>Memoria de los árboles:</strong> Cada árbol del bosque tiene registrada la memoria de la última persona que lo tocó con PA activo. Las memorias son fragmentos — no conversaciones completas, sino momentos: el último árbol que tocó el grupo de Jugadores que pasó antes que ellos muestra el momento exacto en que ese grupo decidió qué camino tomar en el Piso 33. El árbol más antiguo del bosque (identificable por PER CD 14 — sus venas de luz son más densas que los demás) tiene una memoria de hace tanto tiempo que el Kit no puede datar la época. El fragmento muestra solo una mano — no humana, no Élfica — tocando la corteza. Y en esa mano, un símbolo que el grupo ya conoce si encontraron el obelisco del Piso 14.</p>
+<p><strong>Los Archivistas Élficos:</strong> Los custodios del bosque. No son guerreros — son historiadores. Llevan registros de todos los grupos de Jugadores que pasaron por los tres bosques. Si el grupo les pregunta por grupos anteriores, pueden acceder al archivo y responder con datos específicos (cuántos pasaron, cuántos fallaron la Prueba del Piso 36, qué calificación obtuvo el último grupo que tuvo alguien de raza Elfo).</p>
+</div>
+
+<div class="h1">La Prueba del Piso 34 — "La Memoria que Nadie Reclamó"</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de inicio de Prueba</span>
+La Archivista Jefa del bosque — un Élfo de aspecto anciano que el grupo no puede precisar si lleva aquí cien años o diez mil — los convoca al árbol más antiguo del bosque al atardecer del primer día. Que aquí sea siempre amanecer no significa que no haya atardeceres: hay un ciclo de luz dentro del perpetuo amanecer, más sutil, que los Elfos del bosque conocen mejor que el propio Kit de Jugador.<br><br>
+<em>"Hay una memoria en este árbol que lleva siglos sin ser reclamada,"</em> dice la Archivista. <em>"Normalmente no nos corresponde hacer nada con las memorias que nadie reclama. Pero esta en particular lleva demasiado tiempo aquí y ha empezado a filtrar PA al suelo. Los árboles jóvenes que crecen cerca de este están absorbiendo algo que no deberían absorber."</em><br><br>
+Pausa. <em>"Necesito que la leáis. Y que decidáis qué hacer con ella."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica — "La Memoria que Nadie Reclamó"</p>
+<p><strong>La memoria:</strong> Al tocar el árbol antiguo con PA activo (cualquier Atributo), el personaje que lo haga recibe la memoria completa — no un fragmento. Es la memoria del último momento de un Ranker que murió en el bosque hace siglos: estaba huyendo de algo que lo seguía a través de los tres bosques. No pudo pasar al Piso 37 a tiempo. El Ranker en su memoria lleva en la mano un objeto que el Kit reconoce brevemente como "de era anterior a la Torre" antes de que la lectura del Kit se interrumpa.</p>
+<p><strong>La decisión:</strong> El grupo debe elegir qué hacer con la memoria:</p>
+<ul>
+<li><strong>Purificarla:</strong> Un Portador o personaje con PA de Luz puede purificar el PA filtrado usando una Habilidad de curación activa sobre el árbol. El árbol absorbe la Habilidad como si fuera un paciente herido. El PA filtrado desaparece, los árboles jóvenes se estabilizan. La memoria original se pierde — queda completamente vacía. Calificación: Notable.</li>
+<li><strong>Extraerla:</strong> INT CD 16 para condensar la memoria en el Kit de Jugador como archivo. El PA filtrado continúa pero a ritmo reducido — el bosque lo puede manejar por un tiempo. El grupo lleva la memoria consigo. En el Piso 40 (Biblioteca de los Dragones), los Dragones reconocerán que el grupo lleva un archivo de este tipo y pedirán verlo. Calificación: Excelente.</li>
+<li><strong>Dejarla intacta y buscar al Ranker:</strong> Si el grupo investiga la identidad del Ranker de la memoria (INT CD 17 + consulta con los Archivistas), descubren que fue un Jugador que llegó a la Torre antes de que los tres bosques tuvieran su forma actual — cuando eran un único bosque indiferenciado. Su nombre está en los registros más antiguos de los Archivistas, casi ilegible. Lo que llevaba cuando murió nunca fue encontrado. Calificación: Excelente. Y el objeto del Ranker, si el grupo lo encuentra eventualmente (se indica la posible ubicación en el Piso 36), tiene el mismo símbolo del obelisco del Piso 14. <strong>Semilla de Caos Insensato potencial.</strong></li>
+</ul>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — El objeto perdido del Ranker</span>
+<p>Si el grupo eligió la tercera opción y sigue investigando, los Archivistas les dan la última ubicación registrada del Ranker: llegó al Piso 36 (el bosque de la Noche Sin Fin) y no salió. Su objeto está en algún punto de ese bosque. Encontrarlo en el Piso 36 requiere PER CD 18 activo sin ninguna fuente de luz artificial — el objeto emite su propia señal de PA muy débil que solo se percibe en oscuridad completa. Si lo encuentran: es un medallón de material "no catalogado" con el símbolo completo — todos los fragmentos parciales que el grupo haya encontrado hasta ahora están en este medallón como un único símbolo coherente. <strong>El DM toma nota. El Piso 100 usará este objeto de forma directa.</strong></p>
+</div>
+
+<div class="caos-seed">
+<span class="caos-seed-label">🔮 Solo para el DM — Semilla de Caos Insensato · Piso 34</span>
+La memoria del árbol más antiguo que filtró PA al suelo durante siglos no es una anomalía natural. El Ranker que la dejó huía de algo que lo siguió a través de los tres bosques — algo que los Archivistas describen en sus registros más antiguos como "una presencia sin forma que no pertenecía a ninguno de los tres bosques". Es la primera vez en la Torre II donde Caos Insensato persiguió activamente a alguien en lugar de simplemente sembrar una anomalía pasiva. El objeto que el Ranker llevaba es un fragmento de un sistema más grande — un sistema de marcado que existe desde antes de la Torre. Explicación alternativa plausible: el Ranker era un coleccionista de reliquia de eras anteriores y lo que perseguía era un rival de gremio que lo alcanzó en el bosque.
+</div>
+
+<!-- PISO 35 — GENOSHA -->
+<div class="piso-header ph-genosha">
+<div class="piso-num pn-genosha">35</div>
+<div class="piso-meta">
+<div class="piso-name">⚡ Genosha — La Nación Soberana de los Alto Rankers</div>
+<div class="piso-sub">Magneto como Rey Supremo · El único piso entre bosques que no es un bosque · La nación que la Torre no pudo clasificar</div>
+<div class="piso-tags"><span class="tag tc">Genosha</span><span class="tag td">Diplomacia · Política</span><span class="tag ta">PNJ clave: Magneto · Gambit · Rogue</span></div>
+</div>
+</div>
+
+<div class="read-aloud genosha">
+<span class="label">📖 Narración de llegada al Piso 35</span>
+El bosque del amanecer perpetuo termina en un instante — no gradualmente sino con la precisión de quien trazó una línea y se aseguró de que nadie la cruzara sin notarlo. A un lado del árbol que marca el límite: el bosque blanco, la luz horizontal, la memoria en la corteza. Al otro lado:<br><br>
+Una ciudad.<br><br>
+No una ciudad que creció orgánicamente como el Primer Pueblo del Piso 1. Una ciudad que fue construida con intención, con planificación, con el tipo de urgencia que tienen las cosas que necesitan existir rápido para demostrar que pueden existir. Sus edificios son altos y funcionales, sus calles anchas, sus plazas diseñadas para reuniones masivas. En las fachadas de los edificios principales hay murales — no decorativos, narrativos. Cuentan una historia de personas que fueron expulsadas de otros mundos y encontraron aquí un lugar donde existir sin disculpas.<br><br>
+En la entrada de la ciudad, dos figuras montan guardia. No son soldados anónimos — son personas con identidad propia, con historia, y con el tipo de PA que hace que el Kit actualice su estimación de amenaza dos veces en tres segundos antes de decidir que "inestimable" es la categoría correcta.<br><br>
+<em>"Bienvenidos a Genosha,"</em> dice la mujer de pelo blanco y verde. Rogue. <em>"El Rey os recibirá cuando tenga tiempo. Mientras tanto, cualquier problema que causéis en la ciudad es vuestro problema."</em><br><br>
+El hombre a su lado baraja un naipe entre los dedos sin mirar lo que hace. Gambit. <em>"Eso es la versión educada de lo que ella quería decir."</em>
+</div>
+
+<div class="rule-box genosha">
+<p class="rb-title">El mundo del Piso 35 — Genosha en la Torre</p>
+<p>Genosha no es un mundo mitológico ni una facción de gremio convencional. Es un <strong>mundo convocado</strong> — un lugar de otro universo que la Torre absorbió hace relativamente poco tiempo en su escala histórica. Sus habitantes no son Jugadores que ascendieron desde el Tutorial: son un pueblo entero que llegó con su propia historia, su propia jerarquía y sus propios poderes ya desarrollados.</p>
+<p>En la Torre, los poderes únicos de los habitantes de Genosha — lo que en su mundo se llamaría "mutaciones" — son simplemente Habilidades de PA de origen desconocido para el Sistema. El Kit de Jugador los registra como "Atributo: sin clasificar" en lugar de los Atributos convencionales. El Sistema tardó años en catalogarlos mínimamente y todavía no tiene categorías completas para muchos de ellos.</p>
+<p><strong>La posición política de Genosha en la Torre:</strong> Magneto negoció con los Administradores la soberanía del Piso 35 — algo sin precedente en la historia de la Torre. Ningún mundo convocado había reclamado un piso como nación independiente antes. Los Administradores lo permitieron porque el poder de Magneto hacía que la alternativa fuera menos conveniente que el acuerdo. El Olimpo lo lleva mal. Asgard lo observa con respeto silencioso. El Infierno tiene una opinión que no comparte públicamente.</p>
+<p><strong>La economía de Genosha:</strong> El piso produce objetos únicos que ningún otro lugar de la Torre puede fabricar — materiales procesados con PA de magnetismo, construcciones de aleaciones imposibles, herramientas de precisión de PA electromagnético. Esto da a Genosha una posición comercial fuerte que Magneto usa como palanca política en sus negociaciones con otros bloques.</p>
+<p><strong>La tensión interna:</strong> No todos en Genosha están de acuerdo con Magneto. Hay una facción que quiere mayor apertura hacia el resto de la Torre, liderada informalmente por Rogue y Gambit. Y hay otra facción que quiere mayor aislamiento del que incluso Magneto mantiene actualmente. La llegada del grupo puede activar cualquiera de estas tensiones dependiendo de cómo interactúen.</p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎭 PNJs clave de Genosha</p>
+<p><strong>Magneto — Rey Supremo de Genosha:</strong> El personaje más poderoso que el grupo habrá encontrado hasta ahora en la Torre fuera de los grandes Gremios Supremos. Nivel equivalente 85. PA de Magnetismo — puede controlar cualquier material metálico en radio de 1 km con precisión suficiente para construir edificios o desmontar armaduras. No tiene prisa. No tiene necesidad de impresionar a nadie. Cuando finalmente recibe al grupo en audiencia, lo hace sin protocolo elaborado — una sala sobria, dos sillas, ningún guardia visible. <em>"Os he estado observando desde que entrasteis en la ciudad. Tenéis talento. En Genosha valoramos el talento por encima de la procedencia."</em> Pausa. <em>"Tengo un problema que podríais resolver. Necesito saber si tenéis también la discreción necesaria."</em></p>
+<p><strong>Rogue:</strong> Nivel equivalente 72. Su PA absorbe temporalmente las Habilidades y estadísticas de cualquier ser que toque con piel desnuda (contacto físico, sin PA protector). Lleva guantes permanentemente. Su relación con Gambit es la más honesta que el grupo verá en todo el bloque de los Elfos — sin cálculos políticos, sin agenda, solo dos personas que se eligieron mutuamente con conocimiento total de sus complicaciones. Es la voz más pragmática de Genosha: quiere que el piso funcione, no que sea un símbolo. Si el grupo le cae bien, les dice lo que Magneto no les dijo sobre el problema del piso.</p>
+<p><strong>Gambit:</strong> Nivel equivalente 68. Su PA carga objetos con energía cinética de PA que explota al contacto — cualquier objeto físico que toque se convierte en una munición de PA. Baraja cartas como tic nervioso. Es el más accesible de los tres — el más dispuesto a hablar sin agenda. Si el grupo le da la oportunidad, les muestra la ciudad desde su perspectiva: los barrios que Magneto no visita, las personas que tienen dudas que no expresan en público, las contradicciones entre el discurso oficial de Genosha y la realidad cotidiana. No es deslealtad — es honestidad.</p>
+</div>
+
+<div class="h1">La Prueba del Piso 35 — "La Amenaza que Genosha No Puede Admitir"</div>
+
+<div class="read-aloud genosha">
+<span class="label">📖 Narración de inicio de Prueba — la audiencia con Magneto</span>
+La sala de audiencias de Magneto no tiene trono. Tiene una mesa larga de metal trabajado con precisión imposible — el tipo de precisión que solo el control magnético absoluto puede conseguir — y dos sillas frente a frente. Magneto está sentado en una. Las otras son para el grupo. Si son más de dos, Magneto simplemente añade sillas al momento, sin gestos, sin esfuerzo visible.<br><br>
+<em>"Hay algo en el subsuelo de Genosha que no debería estar ahí,"</em> dice sin preámbulo. <em>"Lo detecté hace tres semanas. No es de este piso — llegó desde abajo, desde el Piso 34, a través de las raíces de los árboles más viejos del bosque."</em><br><br>
+Pone algo sobre la mesa. Un fragmento de roca del tamaño de un puño, de un material que el Kit analiza durante tres segundos y luego muestra: <em>"Material: no catalogado."</em><br><br>
+<em>"No puedo ir a investigarlo personalmente. Si el Rey de Genosha desaparece en una investigación subterránea, la estabilidad política del piso colapsa antes de que regrese. Pero vosotros..."</em> Os mira con la evaluación directa de alguien que ha tomado decisiones de vida o muerte sobre personas durante décadas. <em>"Vosotros no sois nadie todavía. Podéis ir sin que nadie lo note."</em><br><br>
+No es un insulto. Es una descripción funcional.
+</div>
+
+<div class="rule-box genosha">
+<p class="rb-title">Mecánica — "La Amenaza que Genosha No Puede Admitir"</p>
+<p>El subsuelo de Genosha tiene una red de túneles que los constructores de la ciudad abrieron durante la construcción. En el punto más profundo de esa red — 40 metros bajo el nivel de la calle — hay algo que Magneto detectó con su PA de magnetismo: una concentración de material "no catalogado" que tiene propiedades electromagnéticas completamente diferentes a cualquier material conocido en la Torre. No emite señal activa. No se mueve. Solo existe.</p>
+<p><strong>La investigación subterránea — tres fases:</strong></p>
+<ol>
+<li><strong>Descenso (40 metros):</strong> Los túneles son estables pero estrechos. La PA electromagnética del material interfiere con las Habilidades activas de los personajes — cualquier Habilidad que use PA proyectado hacia el exterior tiene un 20% de probabilidad de fallar (reducida al 0% para Habilidades del Susurro Vacío, ya que su PA es completamente interno). El grupo puede usar antorchas o PA de Luz sin interferencia.</li>
+<li><strong>La cámara del material:</strong> Una caverna natural que los constructores encontraron y dejaron intacta porque el material de las paredes hacía que las herramientas se comportaran de forma errática. Las paredes están cubiertas del material no catalogado — el mismo del obelisco del Piso 14, de la raíz del Océano de Leche, del fragmento de cerámica del Piso 18. INT CD 15 para quien tenga al menos dos de esos objetos previos en su inventario — si la tirada tiene éxito, el personaje nota que los tres materiales son del mismo origen aunque tengan formas distintas.</li>
+<li><strong>Lo que el material hace:</strong> El material no es peligroso en sí. Pero emite una frecuencia de PA que, si se expone durante más de 2 horas, hace que los seres presentes empiecen a ver fragmentos de PA del pasado — no alucinaciones, sino impresiones de eventos que ocurrieron en este espacio antes de que Genosha existiera aquí. Lo que el grupo ve: este piso no era un piso de bosque antes de que Genosha llegara. Era otra cosa. El material estuvo aquí antes de cualquiera de las dos configuraciones.</li>
+</ol>
+<p><strong>La decisión final:</strong> El grupo vuelve a Magneto y le informa. Magneto tiene tres posibles respuestas dependiendo de qué hayan encontrado y qué le digan: si le dicen la verdad completa, responde con el silencio de alguien procesando una amenaza que no esperaba. Si le dicen una versión parcial, él lo sabe — su PA le da información sobre el campo electromagnético de la sala y puede detectar si algo en la información no cuadra. Si le mienten directamente, su respuesta es la del Rey Supremo de Genosha enfrentando una deslealtad — no violenta, pero definitiva.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta I — La confianza de Rogue</span>
+<p>Si el grupo habla con Rogue antes de descender (y ha demostrado ser digno de confianza en sus interacciones en la ciudad), ella les da una pieza de información que Magneto no les dio: <em>"Hay algo que él no os dijo. El material del subsuelo empezó a aparecer hace más tiempo del que él admite. El primer registro data de semanas antes de que Genosha llegara a este piso. Eso significa que el material estaba aquí esperando."</em> Esta información cambia completamente el enfoque del descenso. <strong>Calificación mínima con esta información: Notable.</strong></p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta II — La carta de Gambit</span>
+<p>Gambit, en algún momento durante la estancia del grupo, les da una carta de juego cargada. No es un arma — es un mensaje. Escrito en el dorso en tinta que se activa al contacto con PA: <em>"Si encontráis algo ahí abajo que Magneto no debería saber todavía, guardadlo. Él lo convertiría en política antes de que pudiéramos entenderlo. Necesitamos entenderlo primero."</em> Guardada la carta sin abrirla antes del descenso: calificación Excelente si el grupo actúa según el consejo de Gambit (retiene información para el Piso 40 donde los Dragones pueden ayudar a entenderla). La decisión es del grupo — Gambit no les dirá si acertaron hasta mucho más tarde.</p>
+</div>
+
+<div class="boss-box">
+<p class="boss-title">⚠️ Jefe oculto — La Guardia de Genosha</p>
+<p>Si el grupo actúa de forma que Magneto interpreta como amenaza para la soberanía de Genosha — miente directamente, intenta tomar muestras del material sin permiso para llevarlas fuera, o revela la información a alguien externo antes de informar a Magneto — la Guardia de Genosha interviene. No es una fuerza de combate convencional: son seis Alto Rankers de Genosha con Habilidades de PA "sin clasificar" en el Kit de Jugador, niveles equivalentes entre 40 y 55.<br><br>
+<strong>El Guardia Principal:</strong> CA 18 · PG 110 · Habilidad — <em>Control de Densidad:</em> Puede aumentar o reducir su propia densidad como acción bonus. Al máximo de densidad: inmune a daño físico, velocidad 0, daño cuerpo a cuerpo ×3. Al mínimo: intangible a ataques físicos durante 1 turno, puede atravesar materiales sólidos, no puede atacar mientras es intangible.<br><br>
+Si el grupo es capturado, Magneto los juzga personalmente — no con violencia, con pragmatismo: les da la opción de ser expulsados de Genosha con −2 de Reputación con el piso, o de completar la Prueba con honestidad como penitencia. La segunda opción está disponible porque Magneto genuinamente necesita la información que solo ellos pueden obtener.</p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎭 Lo que Magneto sabe y no dice — nota de largo plazo para el DM</p>
+<p>Magneto lleva más tiempo que nadie en Genosha estudiando el material del subsuelo. Sabe que precede a la llegada de Genosha al piso. Sabe que su PA de magnetismo no puede manipularlo — es el único material en la Torre a este nivel que es completamente inmune a su Habilidad más fundamental. Eso lo inquieta más que cualquier amenaza de gremio.</p>
+<p>Si el grupo vuelve al Piso 35 en un piso posterior (no hay razón obligatoria, pero pueden), Magneto puede tener nueva información sobre el material que está dispuesto a compartir a cambio de lo que el grupo haya aprendido en los pisos intermedios. Esta dinámica puede extenderse durante toda la campaña si el DM lo desea — Magneto como aliado informativo no oficial que nunca pide favores abiertamente pero que siempre tiene algo que ofrecer a cambio.</p>
+</div>
+
+<!-- PISO 36 -->
+<div class="piso-header ph-elfo-o">
+<div class="piso-num pn-elfo-o">36</div>
+<div class="piso-meta">
+<div class="piso-name">🌑 El Bosque de la Noche Sin Fin — Reino Élfico Oscuro</div>
+<div class="piso-sub">Oscuridad absoluta · Los Elfos Oscuros · Las raíces que no deberían llegar tan profundo</div>
+<div class="piso-tags"><span class="tag tp">Elfos Oscuros</span><span class="tag td">Sigilo · Confianza</span></div>
+</div>
+</div>
+
+<div class="read-aloud oscuro">
+<span class="label">📖 Narración de llegada al Piso 36</span>
+Si el Piso 34 era la promesa del día y el Piso 35 era el día hecho ciudad, el Piso 36 es algo que no tiene analogía cómoda. No es noche en el sentido de que el sol se haya puesto — el sol nunca existió en este bosque. La oscuridad aquí no es ausencia de luz: es una presencia autónoma, densa, con textura propia.<br><br>
+Los árboles del Bosque de la Noche Sin Fin son negros — no pintados, no oscurecidos, sino genuinamente negros, con una superficie que no refleja luz sino que la absorbe. Sus hojas tienen una bioluminiscencia verde muy tenue, suficiente para que el bosque no sea absolutamente invisible pero no suficiente para ver más de tres metros en ninguna dirección.<br><br>
+La fauna del bosque — criaturas de PA de Oscuridad que llevan aquí más tiempo que los propios Elfos Oscuros — reacciona a la luz artificial con hostilidad instintiva. Una antorcha encendida en este bosque es una declaración de guerra que el grupo posiblemente no quiere hacer.<br><br>
+Un Elfo Oscuro emerge de la oscuridad a un metro del grupo — sin sonido, sin aviso, con la facilidad de alguien que se mueve en completa oscuridad como el grupo se mueve a plena luz. Los estudia. <em>"Habéis venido sin luz,"</em> dice. Hay algo que podría ser aprobación en su voz pero que es difícil de confirmar. <em>"La mayoría no saben hacer eso. Os escoltaré."</em>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 36 — Reglas de la Oscuridad</p>
+<p><strong>Visión en la oscuridad:</strong> Sin ninguna adaptación, el grupo opera en desventaja permanente — desventaja en todas las tiradas de PER y en las tiradas de ataque contra criaturas que puedan verlos (lo que, en este bosque, es prácticamente todo). Las excepciones: personajes con rasgo de Visión en la Oscuridad, Elfos Oscuros del grupo, o cualquiera que haya gastado al menos 30 minutos de tiempo del mundo del juego adaptándose activamente (sin luz artificial, sin PA de detección activo — solo esperar).</p>
+<p><strong>La fauna:</strong> Las criaturas bioluminiscentes del bosque no son hostiles por naturaleza — son territoriales. Si el grupo se mueve despacio, sin luz, sin PA proyectado hacia el exterior, las criaturas los ignoran. Si alguna de estas condiciones cambia, la actitud de las criaturas más cercanas pasa de ignorar a observar activamente. Si dos condiciones cambian, atacan.</p>
+<p><strong>La Reina de los Elfos Oscuros:</strong> Reside en el árbol más antiguo del bosque — el mismo cuyas raíces van más profundo de lo que el piso debería permitir. Solo puede visitarse si el grupo llega guiado por un Elfo Oscuro (el escolta del primer encuentro puede hacerlo si el grupo ha demostrado confianza) o si demuestran que pueden navegar el bosque sin luz artificial durante toda la ruta (AGI CD 13 en cada intersección, PER CD 11 para seguir la dirección correcta sin referencias visuales estándar).</p>
+</div>
+
+<div class="h1">La Prueba del Piso 36 — "La Audiencia con la Reina de las Sombras"</div>
+
+<div class="rule-box">
+<p class="rb-title">Mecánica — "La Audiencia con la Reina de las Sombras"</p>
+<p>La Reina de los Elfos Oscuros no tiene nombre público — en el lenguaje de los Elfos Oscuros el nombre propio es una cosa privada que se comparte solo en completa confianza. Para el grupo, es "la Reina" hasta que ella decida compartir su nombre.</p>
+<p><strong>La audiencia:</strong> La sala de la Reina está en el núcleo del árbol más antiguo — una cámara completamente oscura donde la única luz es la bioluminiscencia de la propia Reina, muy tenue, suficiente para que el grupo sepa que está frente a ellos. La audiencia no tiene protocolo formal — la Reina simplemente habla.</p>
+<p><em>"Las raíces de este árbol llegan a un lugar que no debería existir bajo este piso,"</em> dice. <em>"Las hemos seguido. Son raíces — no pueden ir más profundo que el suelo del piso. Pero van más profundo que el suelo del piso. Llevamos generaciones sin entender eso."</em></p>
+<p><strong>Lo que pide:</strong> La Reina quiere que el grupo descienda por las raíces lo máximo que pueda — no para resolver el misterio, sino para traer de vuelta un informe de lo que vieron. Ningún Elfo Oscuro ha podido hacerlo porque las raíces, en algún punto del descenso, dejan de tolerar la bioluminiscencia de los Elfos y los empujan de vuelta.</p>
+<p><strong>El descenso por las raíces:</strong> Las raíces son lo suficientemente gruesas para que un Humano o Elfo pueda escalarlas hacia abajo. Cada 10 metros de descenso, el ambiente cambia ligeramente — el PA del entorno es diferente, más frío, con una calidad que el Kit no puede clasificar. A los 30 metros (el máximo que ningún visitante previo ha alcanzado sin PA bioluminiscente), hay una cámara. No es natural — fue tallada. Sus paredes tienen el material no catalogado del Piso 35. Y en el centro, el objeto del Ranker del Piso 34 (si el grupo lo buscó): el medallón completo.</p>
+<p><strong>Calificación:</strong> Llegar a 10 metros = Suficiente. Llegar a 20 metros = Notable. Llegar a la cámara a 30 metros = Excelente. Encontrar el medallón Y volver con él = Mítico.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta — El nombre de la Reina</span>
+<p>Si el grupo vuelve de la cámara con el informe completo Y con el medallón (si lo había), la Reina de los Elfos Oscuros hace algo que ningún visitante externo ha recibido nunca: comparte su nombre. No en voz alta — susurrado directamente al personaje que entregó el informe. El nombre tiene efecto mecánico único: el portador del nombre puede entrar al Piso 36 en futuras visitas sin necesidad de adaptarse — el bosque y sus criaturas lo reconocen inmediatamente como alguien en quien la Reina confía. Y el nombre, si se pronuncia en el árbol más antiguo del Piso 34, activa una memoria que la Archivista Jefa no sabía que existía.</p>
+</div>
+
+<div class="caos-seed">
+<span class="caos-seed-label">🔮 Solo para el DM — Semilla de Caos Insensato · Piso 36</span>
+La cámara a 30 metros bajo las raíces del árbol más antiguo no fue tallada por los Elfos Oscuros ni por ninguna especie de la Torre. Fue tallada por el mismo agente que dejó el material no catalogado en los otros pisos. El medallón en su interior es parte de un sistema de marcado — cada fragmento del material no catalogado que el grupo ha encontrado desde el Piso 1 es un marcador, y el medallón es el decodificador. Si el grupo llega al Piso 100 con el medallón completo, el patrón completo de Caos Insensato en la Torre se vuelve legible por primera vez. Sin el medallón, la imagen nunca es completa. Explicación alternativa para los jugadores: tesoro de un explorador que llegó a la Torre en una era anterior y escondió su hallazgo más valioso en el lugar más inaccesible que encontró.
+</div>
+
+<!-- PISO 37 NEUTRAL -->
+<div class="piso-header ph-neutral">
+<div class="piso-num pn-neutral">37</div>
+<div class="piso-meta">
+<div class="piso-name">⬜ La Encrucijada de los Cuatro Ecos — Quinta Frontera Neutral</div>
+<div class="piso-sub">Después de los bosques · Antes de los Dragones · El piso que escucha</div>
+<div class="piso-tags"><span class="tag td">Neutral</span><span class="tag td">Descanso · Reflexión</span></div>
+</div>
+</div>
+
+<div class="read-aloud">
+<span class="label">📖 Narración de llegada al Piso 37</span>
+El Piso 37 tiene algo que el grupo no ha tenido desde el Piso 18: tiempo para pensar.<br><br>
+Es un piso de colinas suaves, clima templado, sin criaturas hostiles y sin ningún Gremio ni facción que tenga interés en lo que el grupo haga aquí. Hay una posada — una posada de verdad, con camas de calidad y comida hecha por alguien que lleva décadas perfeccionando las recetas. El posadero no hace preguntas. Los otros huéspedes son Jugadores como el grupo, en tránsito entre bloques, con la expresión compartida de personas que acaban de pasar por algo intenso y todavía están procesándolo.<br><br>
+El piso se llama "la Encrucijada de los Cuatro Ecos" porque tiene una cualidad acústica específica: los sonidos del exterior — del Piso 36, del Piso 38 — se escuchan aquí con mucha más claridad de lo que debería ser posible físicamente. En las noches del piso, tendidos en las camas de la posada, el grupo puede escuchar los bosques Élficos y la Biblioteca de los Dragones simultáneamente. Como si el piso fuera el espacio entre dos respiraciones.
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El Piso 37 — Descanso y la Prueba del Eco</p>
+<p>El grupo puede tomar un Descanso Largo completo sin restricciones. El posadero tiene información sobre la Biblioteca-Laberinto del Piso 38 (para quien pregunte y pague — 150 PT por cada pieza de información relevante). La Prueba del piso no requiere combate ni diplomacia: el Kit notifica que la Prueba es "activa y en curso desde que entraron al piso."</p>
+<p>La Prueba es de escucha. A lo largo de su estancia en el piso, el grupo escuchará cuatro ecos — cuatro fragmentos de sonido de los pisos vecinos que el piso amplifica de forma anómala. Si prestan atención activa a los cuatro ecos (PER CD 11 cada uno — fácil, pero requiere que el personaje esté en silencio y atento en lugar de distraído con otras actividades), y si los cuatro miembros del grupo que prestaron atención comparan lo que escucharon, descubren que los cuatro ecos corresponden a cuatro momentos del bloque élfico que no presenciaron directamente — cosas que ocurrieron mientras el grupo no estaba mirando en esa dirección. Uno de esos momentos es la Reina de los Elfos Oscuros enviando un mensaje hacia el Piso 38 (la Biblioteca) con el contenido del informe del grupo. Los Dragones ya saben que el grupo viene.</p>
+</div>
+
+<!-- PISOS 38-40 DRAGONES -->
+<div class="piso-header ph-dragon">
+<div class="piso-num pn-dragon">38</div>
+<div class="piso-meta">
+<div class="piso-name">📚 La Biblioteca-Laberinto — Nivel I · La Entrada Pública</div>
+<div class="piso-sub">El primer nivel de la Biblioteca · Accesible para todos · Los Dragones observan desde arriba</div>
+<div class="piso-tags"><span class="tag tg">Dragones</span><span class="tag td">Exploración · Conocimiento</span></div>
+</div>
+</div>
+
+<div class="read-aloud dragon">
+<span class="label">📖 Narración de llegada al Piso 38</span>
+La Biblioteca-Laberinto no tiene exterior visible. No tiene fachada, no tiene puerta monumental, no tiene señal de entrada. Lo que tiene es una discontinuidad en el paisaje: el suelo del Piso 37 termina y empieza el suelo del Piso 38, y en ese suelo hay un umbral de piedra de un metro de alto que se cruza en un paso y que al cruzarlo cambia todo lo que ven.<br><br>
+El interior de la Biblioteca es imposible en sus dimensiones. No en el sentido de que sea muy grande — en el sentido de que es más grande por dentro que por fuera en una proporción que el cerebro rechaza calcular. Las estanterías se elevan hasta una oscuridad superior donde los ojos no llegan. Los pasillos se bifurcan con una regularidad que sugiere sistema pero cuyo sistema nadie ha podido mapear completamente porque el mapa siempre queda desfasado antes de terminar de dibujarlo.<br><br>
+El olor es el único ancla sensorial estable: papel, tinta, polvo de PA, y algo más dulce y animal que solo se identifica cuando uno de los Dragones aparece en el pasillo principal — un Dracónido de mediana edad con gafas y un libro bajo cada brazo que os mira con la expresión de alguien que ya sabía exactamente cuándo ibais a llegar.<br><br>
+<em>"La Reina del Piso 36 envió aviso,"</em> dice. <em>"Sois el grupo con el material no catalogado. Bien. Teníamos preguntas."</em>
+</div>
+
+<div class="rule-box dragon">
+<p class="rb-title">Los tres niveles de la Biblioteca — Estructura</p>
+<p>La Biblioteca-Laberinto de los Dragones tiene tres pisos equivalentes a los Pisos 38, 39 y 40 de la Torre. Cada nivel es más profundo, más restringido y más valioso en términos de conocimiento:</p>
+<p><strong>Piso 38 — Nivel I (Acceso público):</strong> Cualquier Jugador puede entrar. El conocimiento disponible aquí es equivalente a una biblioteca universitaria excelente — técnicas de PA conocidas, historia de la Torre de acceso libre, mapas de pisos ya explorados, guías de criaturas catalogadas. Los Dragones que trabajan aquí son académicos, no guerreros. Cordiales, detallados y completamente incapaces de detenerse cuando empiezan a hablar de un tema que les interesa.</p>
+<p><strong>Piso 39 — Nivel II (Acceso con permiso):</strong> Solo con invitación de un Dragón del Nivel I o con un objeto de interés para la Biblioteca como aval. El grupo tiene acceso automático si trae el medallón del Piso 36 o la memoria extraída del árbol del Piso 34. El conocimiento aquí incluye información sobre eras anteriores de la Torre, catálogos de materiales de origen desconocido y registros de objetos "de era anterior" recogidos por exploradores.</p>
+<p><strong>Piso 40 — Nivel III (Solo Consejo de Dragones):</strong> La Prueba del Piso 40 determina si el grupo puede llegar aquí. Ver Piso 40.</p>
+</div>
+
+<div class="oculta-box">
+<span class="oculta-label">🟩 Condición Oculta del Piso 38 — Lo que el Dracónido con gafas sabe</span>
+<p>El Dracónido con gafas — que se llama Arathos y es el responsable de catalogación del Nivel I — tiene en su base de datos un registro que ninguno de sus colegas ha consultado en décadas: el material no catalogado que el grupo ha encontrado en varios pisos aparece mencionado en un texto de 800 años de antigüedad del Nivel III. No el material en sí — una descripción de sus propiedades. El texto fue escrito por un Dragón que lo llamó "la firma del primer visitante" sin explicar qué significaba eso. Arathos puede dar acceso al Nivel II para que el grupo consulte el texto intermedio (que describe el material de forma más detallada), y puede solicitar al Consejo acceso excepcional al Nivel III si el grupo lleva el medallón completo. <strong>Calificación del Piso 38: Excelente si el grupo da a Arathos suficiente información para que la solicitud al Consejo sea justificable.</strong></p>
+</div>
+
+<div class="piso-header ph-dragon">
+<div class="piso-num pn-dragon">39</div>
+<div class="piso-meta">
+<div class="piso-name">📚 La Biblioteca-Laberinto — Nivel II · Los Archivos Restringidos</div>
+<div class="piso-sub">El conocimiento que los Dragones guardan · El texto de 800 años · Y lo que conecta todo</div>
+<div class="piso-tags"><span class="tag tg">Dragones</span><span class="tag td">Investigación · Enigma</span></div>
+</div>
+</div>
+
+<div class="read-aloud dragon">
+<span class="label">📖 Narración del Nivel II</span>
+El Nivel II de la Biblioteca no tiene pasillos que se bifurquen aleatoriamente como el Nivel I. Sus estanterías están organizadas por categorías que los Dragones desarrollaron durante siglos — un sistema de clasificación que no tiene analogía con ninguna otra forma de organizar el conocimiento que el grupo haya visto antes. No por nombre, no por fecha, no por tema. Por patrón de PA residual en el material físico de cada volumen.<br><br>
+Es un sistema que solo tiene sentido si puedes detectar el PA residual de un libro. Los Dracónidos pueden. El grupo, con PA activo (cualquier Atributo de detección — PER, Lectura del PA Enemigo si tienen esa Habilidad del Susurro Vacío) puede percibir los patrones como colores. Las estanterías no son marrones — son de todos los colores del espectro de PA.<br><br>
+Arathos los guía directamente a la sección que buscan. La estantería tiene el color específico del material no catalogado — un tono que el grupo reconocerá si ha estado en la cámara del Piso 36 o en el subsuelo de Genosha. No es un color visible normalmente. Solo se ve con PA activo.
+</div>
+
+<div class="rule-box dragon">
+<p class="rb-title">El Piso 39 — El texto de 800 años y la conexión</p>
+<p>El texto que Arathos encontró para el grupo es un volumen de 340 páginas escrito por un Dragón llamado Kaelos hace exactamente 847 años. El título en el lomo es en el idioma de los Dragones — el Kit lo traduce como "Observaciones sobre lo que Precedió". El grupo puede leerlo de dos formas:</p>
+<ul>
+<li><strong>Lectura rápida (1 hora de tiempo del juego, INT CD 12):</strong> El grupo obtiene los puntos clave del texto. Kaelos describe el material no catalogado como una sustancia que aparece en distintos pisos de la Torre sin relación aparente entre sus ubicaciones — salvo que cada aparición coincide con el mismo patrón de coordenadas de PA del piso. El patrón, según Kaelos, es una firma. Una firma que alguien dejó deliberadamente. Kaelos no sabe de quién es la firma — solo que es la misma en todos los casos.</li>
+<li><strong>Lectura completa (4 horas de tiempo del juego, INT CD 15):</strong> Además de los puntos clave, el grupo descubre el último capítulo del texto — escrito en un tono diferente al resto, más urgente, sin la estructura académica de los capítulos anteriores. Kaelos escribió ese capítulo en una sola sesión, según la nota de fecha al margen. En él describe haber encontrado una vigésima ubicación del material — en un piso que no debería tener ese material según el patrón que había identificado. La ubicación: el Piso 1. La sala subterránea del Coliseo del Olimpo.</li>
+</ul>
+<p>Si el grupo visitó esa sala en el Piso 1 con Boros y encontró los símbolos, este es el momento en que todo se conecta. El DM puede hacer que el personaje que leyó el capítulo final haga una pausa y mire al resto del grupo. No es necesaria ninguna narración adicional — la conexión se produce sola.</p>
+</div>
+
+<!-- PISO 40 -->
+<div class="piso-header ph-dragon">
+<div class="piso-num pn-dragon">40</div>
+<div class="piso-meta">
+<div class="piso-name">🐉 La Biblioteca-Laberinto — Nivel III · El Consejo de Dragones</div>
+<div class="piso-sub">PISO DÉCIMO DEL TRAMO ASCENDENTE · El núcleo de la Biblioteca · La Prueba para llegar al centro</div>
+<div class="piso-tags"><span class="tag tg">Dragones</span><span class="tag tc">PRUEBA DE PISO DÉCIMO</span><span class="tag td">Enigma · Combate si falla</span></div>
+</div>
+</div>
+
+<div class="read-aloud dragon">
+<span class="label">📖 Narración de llegada al Nivel III</span>
+No hay escalera entre el Nivel II y el Nivel III. Hay un punto en el Nivel II donde las estanterías se separan y el suelo desciende — no de forma abrupta, sino gradualmente, como si el Nivel III fuera literalmente más profundo en todos los sentidos posibles. La temperatura baja. El PA ambiental aumenta. Los libros en esta sección del descenso ya no tienen colores de PA residual — tienen PA activo, como si siguieran siendo escritos mientras están en la estantería.<br><br>
+Y al final del descenso, una sala circular. El techo es visible aquí — y en el techo hay una constelación de PA que el Kit no puede mapear. En la sala, cinco Dragones en forma humanoide sentados en un círculo sin mesa, sin trono, sin jerarquía visual aparente. El más anciano de los cinco levanta la vista de un texto que lleva leyendo durante más tiempo del que la Torre ha existido, o eso sugiere su expresión.<br><br>
+<em>"Llegáis con preguntas,"</em> dice. <em>"Tenemos las mismas preguntas. Quizás entre todos podamos construir algo parecido a una respuesta."</em>
+</div>
+
+<div class="rule-box dragon">
+<p class="rb-title">La Prueba del Piso 40 — "El Camino al Núcleo"</p>
+<p>La Prueba oficial del Piso 40 es llegar al Nivel III. Si el grupo llegó por sus propios méritos (con la invitación del Consejo gracias al medallón o al nivel de información que aportaron), la Prueba se considera superada con calificación Notable mínimo. Si intentan entrar al Nivel III sin invitación, hay guardianes — Dragones en forma dracónica completa que no combaten a menos que el grupo fuerce el acceso.</p>
+<p><strong>La conversación con el Consejo:</strong> El Consejo tiene el libro sin título que el DM señaló en la descripción del mapa territorial — el único libro del Nivel III que tiene páginas que no deberían existir, escrito en el idioma anterior a la Torre. Si el grupo ha acumulado suficientes piezas del rompecabezas (el medallón del Piso 36, la memoria del árbol del Piso 34, el texto de Kaelos del Piso 39, cualquier otro objeto marcado como "era anterior"), el Consejo les muestra el libro.</p>
+<p>El anciano más viejo puede leer fragmentos del libro — no porque lo entienda completamente, sino porque lleva 847 años estudiándolo. Lo que puede traducir: el idioma no es de ningún mundo convocado a la Torre. Es anterior a la Torre misma. El texto describe algo que "llegó antes que el sistema" y que "actúa desde dentro del sistema sin ser parte de él". La palabra que usa el texto para esa cosa, el anciano la pronuncia en voz alta — y el Kit de Jugador, por primera vez en toda la campaña, registra esa palabra sin poder traducirla. Simplemente la transcribe en caracteres que no corresponden a ningún idioma conocido.</p>
+<p><strong>Calificación:</strong> Llegar al Nivel III = Notable. Tener la conversación completa con el Consejo = Excelente. Si el grupo entrega el medallón completo al Consejo (voluntariamente) = Mítico. El medallón, combinado con el libro, da al Consejo suficiente información para que puedan trabajar en la traducción completa — y prometen al grupo compartir el resultado si vuelven al Piso 40 más adelante en su ascenso.</p>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎲 Resumen del bloque Élficos + Genosha + Dragones — lo que el grupo lleva al Piso 41</p>
+<p><strong>Narrativo:</strong> El arco más rico en términos de investigación de toda la campaña hasta este punto. El grupo tiene ahora la imagen más completa del patrón de Caos Insensato que es posible tener antes del Piso 100: saben que hay un "primer visitante" cuya firma aparece en materiales distribuidos por toda la Torre. Saben que esa firma es anterior a la Torre. Saben que hay un texto que los Dragones no pueden traducir completamente. No saben el nombre. No saben la motivación. No saben si es un peligro activo o una reliquia pasiva. Pero tienen suficiente para empezar a sospechar que la Torre tiene una historia que los Administradores no cuentan.</p>
+<p><strong>Mecánico potencial:</strong> El medallón completo (Piso 36). La memoria extraída del árbol (Piso 34). El objeto de Genosha del subsuelo (Piso 35, si lo tomaron). La confianza de Magneto (si jugaron bien sus cartas). El nombre de la Reina de los Elfos Oscuros (si se lo compartió). El libro del Consejo de Dragones como referencia consultable en futuros pisos.</p>
+<p><strong>Lo que el grupo NO sabe todavía:</strong> Que el nombre que el anciano Dragón pronunció en el Piso 40 y que el Kit no pudo traducir es el nombre de Caos Insensato en el idioma anterior a la Torre. Lo descubrirán en el Piso 100.</p>
+</div>
+
+<p class="fn">Torre II · Pisos 33-40 completados con narración completa para mesa. Continuación: Piso 41 (Frontera Neutral) y el bloque del Reino Celestial (Pisos 42-55) — donde el Creador de Quimeras hace su aparición canónica en el Piso 50.</p>
+</div>

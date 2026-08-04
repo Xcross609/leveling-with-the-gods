@@ -1,0 +1,192 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#854F0B;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#854F0B;border-bottom:1px solid #FAEEDA;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#FAC775;border-bottom-color:#412402}.ch-num,.orn{color:#FAC775}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#854F0B}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#FAC775}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #854F0B;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#FAC775}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* track de reputacion */
+.track-section{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem;margin:1rem 0;border:.5px solid var(--color-border-tertiary)}
+.track-bar{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:.6rem 0}
+.track-seg{flex:1;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#fff}
+.track-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-tertiary);padding:0 2px}
+
+/* niveles de espionaje */
+.spy-grid{display:flex;flex-direction:column;gap:7px;margin:.8rem 0}
+.spy-card{display:flex;gap:.8rem;padding:.65rem .9rem;border-radius:var(--border-radius-lg);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);align-items:flex-start}
+.spy-icon{font-size:18px;flex-shrink:0;margin-top:.1rem}
+.spy-title{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.2rem}
+.spy-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.55}
+
+/* torneo bracket visual */
+.torneo-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.torneo-fase{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.torneo-fase:last-child{border-bottom:none}
+.torneo-num{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:#854F0B;min-width:60px}
+@media(prefers-color-scheme:dark){.torneo-num{color:#FAC775}}
+.torneo-desc{font-size:12.5px;color:var(--color-text-secondary)}
+
+/* evento aleatorio */
+.evento-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:.8rem 0}
+.evento-card{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.6rem .8rem;background:var(--color-background-primary)}
+.evento-num{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#854F0B;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.evento-num{color:#FAC775}}
+.evento-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#FAEEDA;color:#854F0B;padding:5px 8px;text-align:left;border-bottom:1px solid #F0CB8E}
+@media(prefers-color-scheme:dark){.tbl th{background:#412402;color:#FAC775;border-bottom-color:#5C3502}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Guía del Dungeon Master · Libro II</p>
+<p class="ch-num">Capítulo III</p>
+<div class="ch-title">Política de Gremios</div>
+<p class="ch-sub">Mecánicas avanzadas: guerras frías, espionaje, torneos y consecuencias de largo plazo</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"Los Gremios eran, en cierto modo, el gobierno de la Torre. Pero su margen de acción estaba limitado por las reglas que imponían los Administradores. Muchos Gremios no estaban contentos con eso."<br><br>— Archivo de los Grandes Gremios</p>
+
+<!-- I. INTRO -->
+<div class="h1">I. Por qué la Política de Gremios necesita sus propias reglas</div>
+<div class="prose">
+<p>El Capítulo VI del Manual del Jugador estableció qué es un Gremio, su jerarquía y la mecánica básica de Reputación. Pero la política real de la Torre —la que mueve guerras frías, rompe alianzas de siglos y decide qué piso pertenece a quién— necesita más profundidad que un simple marcador numérico. Este capítulo da al DM las herramientas para que esa política se sienta viva: que las decisiones del grupo en el Piso 15 tengan eco real en el Piso 70, y que ningún Gremio Supremo actúe como un bloque monolítico sin matices internos.</p>
+<p>Los Jugadores de los pisos bajos son, literalmente, el futuro de un Gremio. Ascienden, se convierten en Rankers, y eventualmente en la fuerza de combate central de la facción a la que sirvieron. Esto significa que cada decisión que el grupo toma respecto a un Gremio —incluso en niveles bajos— está siendo observada como una inversión a largo plazo por parte de esa facción.</p>
+</div>
+
+<!-- II. REPUTACION AVANZADA -->
+<div class="h1">II. El Sistema de Reputación en Profundidad</div>
+<div class="prose"><p>El Manual del Jugador estableció la escala de Reputación de −5 a +5. Este apartado desglosa qué desbloquea o restringe cada nivel concreto, para que el DM tenga una referencia clara al narrar las consecuencias.</p></div>
+
+<div class="track-section">
+<div class="track-bar">
+<div class="track-seg" style="background:#993C1D">−5/−4</div>
+<div class="track-seg" style="background:#B0562F">−3/−2</div>
+<div class="track-seg" style="background:#854F0B">−1/0</div>
+<div class="track-seg" style="background:#5A8A6B">+1/+2</div>
+<div class="track-seg" style="background:#0F6E56">+3/+4</div>
+<div class="track-seg" style="background:#3C3489">+5</div>
+</div>
+<div class="track-labels"><span>Guerra abierta</span><span>Hostilidad</span><span>Neutral</span><span>Cooperación</span><span>Alianza</span><span>Hermandad</span></div>
+</div>
+
+<table class="tbl"><thead><tr><th>Rango</th><th>Estado</th><th>Acceso y consecuencias</th></tr></thead><tbody>
+<tr><td><strong>−5 / −4</strong></td><td>Guerra abierta</td><td>El Gremio envía agentes activos a eliminar o capturar al grupo. Acceso a sus pisos imposible sin disfraz o infiltración. Recompensa por captura puede llegar a otros Gremios rivales.</td></tr>
+<tr><td><strong>−3 / −2</strong></td><td>Hostilidad activa</td><td>Vigilancia constante. Precios prohibitivos si se permite comerciar. Cualquier Jugador del Gremio que reconozca al grupo intentará obstaculizarlo activamente.</td></tr>
+<tr><td><strong>−1 / 0</strong></td><td>Neutral / Tensión leve</td><td>Trato estándar, sin favores ni penalizaciones especiales. La mayoría de interacciones comienzan en este rango.</td></tr>
+<tr><td><strong>+1 / +2</strong></td><td>Cooperación puntual</td><td>Acceso a misiones del Gremio, descuentos menores (10-15%) en sus servicios, información básica disponible si se solicita.</td></tr>
+<tr><td><strong>+3 / +4</strong></td><td>Alianza</td><td>Acceso a entrenadores de Habilidades del Gremio, descuentos significativos (25-40%), apoyo táctico en Pruebas relacionadas con el Gremio.</td></tr>
+<tr><td><strong>+5</strong></td><td>Hermandad de pacto</td><td>El máximo nivel. Acceso a objetos exclusivos del Gremio, posible adopción honoraria en su jerarquía interna, apoyo militar en conflictos mayores de campaña.</td></tr>
+</tbody></table>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Cambios de Reputación graduales vs. abruptos</p>
+<p><strong>Cambios graduales (±1):</strong> Resultado de interacciones cotidianas — completar una misión menor, ayudar a un miembro del Gremio, rechazar cortésmente una oferta. Son la forma más común de movimiento en el track.</p>
+<p><strong>Cambios abruptos (±2 a ±5):</strong> Reservados para decisiones de gran peso — traicionar una misión importante, salvar la vida de un Alto Rango del Gremio, revelar un secreto que beneficia o perjudica gravemente a la facción. El DM debería anunciar claramente cuándo una decisión tiene este nivel de peso, para que el grupo entienda las apuestas antes de actuar, no después.</p>
+<p><strong>Reputación cruzada:</strong> Un cambio de Reputación con un Gremio puede afectar automáticamente a sus aliados (+0,5, redondeado a favor del jugador) o a sus enemigos declarados (−0,5) según el mapa de relaciones del Capítulo VI del Manual del Jugador.</p>
+</div>
+
+<!-- III. ESPIONAJE -->
+<div class="h1">III. Espionaje e Información entre Gremios</div>
+<div class="prose"><p>Ningún Gremio Supremo sobrevive sin una red de información. Cada uno de ellos mantiene informadores, infiltrados y observadores en pisos ajenos. Esta sección da al DM una estructura para gestionar cuánto sabe cada Gremio sobre el grupo, y cómo usar esa información de forma narrativamente satisfactoria.</p></div>
+
+<div class="spy-grid">
+<div class="spy-card">
+<div class="spy-icon">👁️</div>
+<div><div class="spy-title">Nivel de Vigilancia 1 — Desconocido</div><div class="spy-desc">El Gremio no tiene constancia del grupo. Aplica por defecto a cualquier grupo de Tramo Tutorial sin afiliación ni hechos destacados.</div></div>
+</div>
+<div class="spy-card">
+<div class="spy-icon">📋</div>
+<div><div class="spy-title">Nivel de Vigilancia 2 — Registrado</div><div class="spy-desc">El Gremio tiene un archivo básico: nombres, raza, nivel aproximado. Resultado de haber superado una Prueba con calificación Notable o superior, o de cualquier interacción directa con miembros del Gremio.</div></div>
+</div>
+<div class="spy-card">
+<div class="spy-icon">🔍</div>
+<div><div class="spy-title">Nivel de Vigilancia 3 — Observado</div><div class="spy-desc">El Gremio destina un informador específico a seguir las actividades del grupo. Ocurre cuando el grupo alcanza Reputación ±3 o supera una Prueba con calificación Mítico en un piso de interés del Gremio.</div></div>
+</div>
+<div class="spy-card">
+<div class="spy-icon">🎯</div>
+<div><div class="spy-title">Nivel de Vigilancia 4 — Prioritario</div><div class="spy-desc">El Gremio asigna un Ranker o agente de alto nivel exclusivamente al grupo. Reservado para grupos con Reputación ±5 con un Gremio Supremo, o que hayan afectado directamente a sus intereses estratégicos.</div></div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Norma — Usar el espionaje en mesa</p>
+<p>El espionaje no debería sentirse como una penalización oculta, sino como una textura narrativa. Un Gremio en Nivel 3 puede anticipar movimientos del grupo y aparecer "convenientemente" antes de una Prueba importante. Un Gremio en Nivel 4 puede ofrecer tratos sorprendentemente específicos que demuestran cuánto saben realmente del grupo — esto genera tensión sin necesidad de combate directo.</p>
+<p><strong>Contraespionaje:</strong> Un grupo puede intentar reducir el Nivel de Vigilancia de un Gremio sobre ellos mediante una tirada grupal de INT o PER (CD = 12 + Nivel de Vigilancia actual × 3). El éxito reduce el nivel en 1 durante 1d4 semanas del mundo del juego.</p>
+</div>
+
+<!-- IV. TORNEOS OFICIALES -->
+<div class="h1">IV. Torneos Oficiales de Gremio</div>
+<div class="prose"><p>Los torneos son la forma más visible en que los Gremios compiten sin entrar en guerra directa. Sirven como reclutamiento, como demostración de poder, y como válvula de escape para tensiones que de otro modo escalarían a conflicto. El DM puede usar un torneo como evento central de una sesión o como telón de fondo de varias.</p></div>
+
+<div class="torneo-box">
+<div class="torneo-fase"><div class="torneo-num">Fase 1</div><div class="torneo-desc">Anuncio e inscripción. El grupo decide si participa, observa, o intenta sabotear desde la sombra.</div></div>
+<div class="torneo-fase"><div class="torneo-num">Fase 2</div><div class="torneo-desc">Rondas eliminatorias. El DM puede resolver combates secundarios de forma narrativa (sin tirar dados) para no ralentizar la sesión, reservando las tiradas completas para los combates del grupo.</div></div>
+<div class="torneo-fase"><div class="torneo-num">Fase 3</div><div class="torneo-desc">Intriga paralela. Mientras el torneo ocurre, suceden tramas secundarias: sabotajes, ofertas de reclutamiento, intentos de soborno. El DM debería tener al menos un evento de intriga preparado por cada ronda eliminatoria.</div></div>
+<div class="torneo-fase"><div class="torneo-num">Fase 4</div><div class="torneo-desc">Final y consecuencias. El ganador recibe reconocimiento público y Reputación con el Gremio organizador. Los participantes destacados (no solo el ganador) pueden recibir ofertas de reclutamiento de Gremios observadores.</div></div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Eventos de Intriga durante un Torneo — Tabla aleatoria 1d8</p>
+<ol>
+<li>Un competidor rival intenta sabotear el equipo del grupo antes de su combate.</li>
+<li>Un Gremio observador ofrece reclutamiento a un miembro del grupo a mitad del torneo.</li>
+<li>Se descubre que un combate anterior fue manipulado — el grupo puede denunciarlo o aprovecharlo.</li>
+<li>Un Alto Ranker asiste de incógnito. Reconocerlo otorga ventaja narrativa si se le contacta correctamente.</li>
+<li>Apuestas ilegales sobre el resultado del torneo — el grupo puede involucrarse para ganar Puntos Torre extra.</li>
+<li>Un competidor pide ayuda al grupo para abandonar el torneo sin deshonra (motivos personales).</li>
+<li>El Gremio organizador anuncia un cambio de reglas a mitad del evento — reacción del grupo pone a prueba su Reputación.</li>
+<li>Un asesinato o intento de sabotaje grave ocurre entre bambalinas — el grupo puede investigarlo como gancho de campaña.</li>
+</ol>
+</div>
+
+<!-- V. ALIANZAS Y RUPTURAS -->
+<div class="h1">V. Alianzas Rotas y Realineamientos</div>
+<div class="prose"><p>Las relaciones entre Gremios establecidas en el Capítulo VI del Manual del Jugador no son estáticas durante una campaña larga. Este apartado da al DM herramientas para hacer evolucionar esas relaciones de forma orgánica, especialmente cuando las acciones del grupo son el catalizador.</p></div>
+
+<div class="rule-box">
+<p class="rb-title">Disparadores de Realineamiento</p>
+<p><strong>Traición interna:</strong> Un Alto Ranker de un Gremio decide actuar contra los intereses de su propia facción (como el ejemplo de Hefesto en el Capítulo I de esta Guía). Si el grupo lo descubre o lo provoca, puede fracturar al Gremio en dos facciones internas.</p>
+<p><strong>Intervención de un Gremio externo:</strong> Un tercer Gremio aprovecha un conflicto entre otros dos para ganar territorio o influencia, alterando el equilibrio de poder de toda una región de pisos.</p>
+<p><strong>Acción directa del grupo:</strong> Si el grupo alcanza Reputación +5 con un Gremio y −5 con su rival declarado, puede convertirse en el catalizador de un conflicto abierto entre ambos — efectivamente, la campaña puede llegar a girar en torno a una guerra de Gremios que el propio grupo desencadenó.</p>
+<p><strong>Muerte o ascenso de una figura clave:</strong> Si un Alto Ranker líder de un Gremio muere, asciende al Piso 100, o desaparece, la estructura de poder de ese Gremio queda abierta. El DM puede usar esto como oportunidad para que el grupo influya en quién hereda el liderazgo.</p>
+</div>
+
+<!-- VI. EJEMPLO DE ARCO POLITICO -->
+<div class="h1">VI. Ejemplo de Arco Político — La Fractura de Asgard</div>
+<div class="prose"><p>Un ejemplo de cómo encadenar estas mecánicas en un arco de campaña de 5-8 sesiones, usable directamente o como modelo.</p></div>
+
+<div class="evento-grid">
+<div class="evento-card"><div class="evento-num">Sesión 1-2</div><div class="evento-desc">El grupo completa una Prueba en territorio de Asgard con calificación Mítico. Nivel de Vigilancia sube a 3 — un informador de Asgard empieza a seguirlos.</div></div>
+<div class="evento-card"><div class="evento-num">Sesión 3</div><div class="evento-desc">El informador revela (a cambio de un favor) que dos facciones internas de Asgard están en desacuerdo sobre cómo tratar al Olimpo tras un incidente reciente.</div></div>
+<div class="evento-card"><div class="evento-num">Sesión 4-5</div><div class="evento-desc">El grupo debe elegir apoyar a una de las dos facciones internas. Cada elección cambia su Reputación con sub-grupos distintos dentro del mismo Gremio Supremo.</div></div>
+<div class="evento-card"><div class="evento-num">Sesión 6-7</div><div class="evento-desc">La facción no apoyada por el grupo intenta sabotear sus intereses. Combate o intriga directa, dependiendo de cómo el grupo haya jugado sus cartas.</div></div>
+<div class="evento-card"><div class="evento-num">Sesión 8</div><div class="evento-desc">Resolución: Asgard se realinea según el resultado. El grupo ha cambiado, de forma duradera, el equilibrio de poder de un Gremio Supremo — un logro de campaña con peso real en el mundo.</div></div>
+</div>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Guía del Dungeon Master, Libro II · Capítulo III: Política de Gremios. El Capítulo IV desarrolla el diseño de encuentros y guardianes de piso equilibrados para los 100 niveles del sistema.</p>
+</div>

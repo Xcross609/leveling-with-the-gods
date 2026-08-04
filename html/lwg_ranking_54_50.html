@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 54 al 50</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 54 → 50 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Olimpo · Egipto · Murim · Genosha</span>
+    <span class="badge">Mitad del registro</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo alcanza el ecuador simbólico del registro con Ra, señor del sol egipcio. Antes de llegar a él: Hermes, el mensajero de Olimpo; Isis, esposa de Osiris y maestra de la magia de resurrección; El Susurro, cuarto y último Gran Maestro de Murim en este registro, de la Escuela del Susurro Vacío; y Wolverine, primer X-Man puramente ofensivo de Genosha en aparecer aquí. A partir del Puesto 50, cada nombre nuevo empieza a acercarse al núcleo de poder real de la Torre. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 54 — HERMES -->
+  <div class="rank-row" id="row54" onclick="toggleSheet('sheet54','row54')">
+    <div class="rn">54<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hermes</div>
+      <div class="row-title">«El Mensajero» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Velocidad / Viaje</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 760</span>
+      <span class="row-pg">PG 1.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet54" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #54 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Hermes</h2>
+    <div class="char-epithet">«El Mensajero» · Olimpo</div>
+    <div class="char-quote">"Puedo cruzar toda la Torre antes de que termines de decidir si de verdad quieres que lo haga."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Mensajero oficial de los Doce</span><span class="ctag">PA: Velocidad / Viaje</span>
+      <span class="ctag">Conoce todos los pisos personalmente</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hermes es, literalmente, el único Olímpico que ha estado en cada piso de la Torre en persona —su función de mensajero lo obliga a cruzar territorios que la mayoría de los Doce jamás pisan directamente. Esa familiaridad práctica con toda la Torre lo convierte en una fuente de información que Zeus consulta con más frecuencia de la que Olimpo admite en público.</p>
+      <p>Su combate rara vez es directo: prefiere la velocidad y la evasión sobre el enfrentamiento sostenido, y su reputación de neutralidad práctica —lleva mensajes de Olimpo a Asgard, a Veda, incluso ocasionalmente al Infierno sin que eso se interprete como traición— le da un acceso diplomático que casi ningún otro nombre de este registro comparte.</p>
+      <p class="hl">Su puesto refleja velocidad, alcance e información de primer nivel, contenidos por un rol que, por diseño, prioriza el movimiento sobre la confrontación directa.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.600</span><span><b>PA</b> 760</span>
+      <span><b>Mov.</b> 36 m / vuelo 36 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👟 Sandalias Aladas</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Velocidad de movimiento y vuelo de 36 m. Nunca provoca ataques de oportunidad al moverse.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Paso entre Pisos</div>
+      <div class="ab-meta">PA: 45 · 1/día</div>
+      <div class="ab-desc">Se teletransporta instantáneamente a cualquier piso de la Torre que haya visitado antes, junto con hasta 5 acompañantes.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Caduceo</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc"><b>6d10+DES contundente</b>. SAL CON CD 25 o el objetivo queda Paralizado 1 ronda por el entrelazado de serpientes del bastón.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗺️ Conocimiento de la Torre</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en cualquier prueba relacionada con geografía, rutas o ubicaciones de la Torre.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sandalias Aladas (Legendario)</b> — vinculadas; jamás pueden ser robadas mientras Hermes esté consciente</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Caduceo (Legendario)</b> — bastón de mensajero forjado por Hefesto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 54:</b> Velocidad, alcance e información sin igual dentro de Olimpo, contenidos por un rol que prioriza el movimiento y la diplomacia sobre la confrontación directa.</div>
+  </div>
+  </div>
+
+  <!-- 53 — ISIS -->
+  <div class="rank-row" id="row53" onclick="toggleSheet('sheet53','row53')">
+    <div class="rn">53<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Isis</div>
+      <div class="row-title">«La Maestra de la Magia» · Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Resurrección / Magia Verdadera</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 840</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet53" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #53 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Isis</h2>
+    <div class="char-epithet">«La Maestra de la Magia» · Egipto</div>
+    <div class="char-quote">"Osiris murió catorce veces antes de que yo aprendiera a devolverlo entero. Créeme cuando te digo que sé exactamente lo que hace falta para deshacer una muerte."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Esposa de Osiris</span><span class="ctag">PA: Resurrección / Magia Verdadera</span>
+      <span class="ctag">Maestra de la magia más antigua de Egipto</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Isis reunió el cuerpo desmembrado de Osiris pieza por pieza en el mito fundacional de Egipto, y ese acto —más que cualquier batalla— es la base de su reputación como la maestra de magia más completa del bloque egipcio. Donde Osiris gobierna el renacimiento como principio, Isis lo ejecuta como técnica: es ella quien realmente sabe cómo devolver algo perdido a su forma original.</p>
+      <p>Su poder mágico rivaliza con el de cualquier hechicero de la Torre, aunque prefiere aplicarlo en protección y restauración antes que en ofensiva directa. Mantiene, junto a Osiris y Anubis, la estructura de poder egipcia estable desde hace siglos, aunque su rol específico —más íntimo, menos institucional— la mantiene ligeramente por debajo de ambos en reconocimiento formal del Buró.</p>
+      <p class="hl">Su puesto refleja dominio mágico de primer nivel, aplicado casi siempre en formas que no se traducen fácilmente en las métricas de combate que el Buró suele priorizar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.700</span><span><b>PA</b> 840</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m (forma de milano)</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">✨ Restauración Absoluta</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Restaura completamente a una criatura destruida hace menos de 24 horas, siempre que al menos una parte de su cuerpo esté presente. No funciona sobre quienes hayan sido ejecutados por Sentencia Final o efecto equivalente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐦 Forma de Milano</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en ave rapaz; vuelo a 24 m. Puede lanzar hechizos de PA 30 o inferior en esta forma.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Palabra de Poder Verdadero</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Un objetivo en 15 m realiza SAL SAB CD 28. Si falla, sufre <b>9d10 psíquico</b> y queda Silenciado 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Alas de Protección</div>
+      <div class="ab-meta">Reacción · PA: 30</div>
+      <div class="ab-desc">Cubre a un aliado en 6 m con sus alas, reduciendo el daño recibido en un 50% durante 1 ronda.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Trono de Isis (Legendario)</b> — su tocado ceremonial; potencia todos sus hechizos de restauración</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 53:</b> Dominio mágico de primer nivel, especialmente en restauración y protección, aplicado en formas que las métricas de combate del Buró rara vez capturan del todo.</div>
+  </div>
+  </div>
+
+  <!-- 52 — EL SUSURRO -->
+  <div class="rank-row" id="row52" onclick="toggleSheet('sheet52','row52')">
+    <div class="rn">52<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Susurro</div>
+      <div class="row-title">«Maestro del Culto del Susurro Vacío» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Culto del Susurro Vacío</span>
+        <span class="rtag rtag-pa">PA: Miedo / Semilla del Demonio</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.650</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet52" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #52 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">El Susurro</h2>
+    <div class="char-epithet">«Maestro del Culto del Susurro Vacío» · Murim</div>
+    <div class="char-quote">"La Montaña resiste el golpe. El Viento lo evita. El Delta fluye alrededor. Yo simplemente hago que dejes de estar seguro de que ese golpe iba dirigido a ti."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Culto del Susurro Vacío</span><span class="ctag">Único Maestro del Culto</span>
+      <span class="ctag">PA: Miedo / Semilla del Demonio</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>De las cuatro escuelas de Murim reconocidas por el Buró, el Culto del Susurro Vacío es la que menos discípulos revela abiertamente y la que más rumores genera. Su camino de progresión —Observador, Explorador, Conocedor, Sabio, y finalmente Maestro del Culto— culmina en una habilidad que ni la Roca, ni el Viento, ni los Dos Ríos poseen: la Semilla del Demonio, una técnica que planta duda y miedo directamente en la mente de un enemigo hasta que ese miedo empieza a actuar por cuenta propia.</p>
+      <p>El Buró ha investigado en más de una ocasión si el Culto mantiene algún vínculo con el Gremio de los Demonios, dado el nombre de su técnica más avanzada. El propio Maestro del Culto se ha limitado, cada vez, a sonreír y no responder —una respuesta que, para quienes lo conocen, es en sí misma la confirmación más cercana que jamás obtendrán.</p>
+      <p class="hl">Su puesto refleja un dominio del miedo y la manipulación psicológica que ninguna otra escuela de Murim ha logrado replicar, unido a un secretismo que limita cuánto puede el Buró confirmar realmente sobre su poder.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.650</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👁️ Lectura del Miedo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce instintivamente el miedo más profundo de cualquier criatura con la que combate durante más de 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📢 Amplificar el Miedo</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Un objetivo en 12 m que ya esté Atemorizado sufre <b>6d10 psíquico</b> adicional y desventaja en su próxima tirada de ataque.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌑 Semilla del Demonio</div>
+      <div class="ab-meta">PA: 50 · técnica máxima del Culto</div>
+      <div class="ab-desc">Un objetivo en 9 m realiza SAL SAB CD 29. Si falla, planta una duda persistente: durante los próximos 3 turnos, el objetivo debe tirar 1d4 al inicio de su turno — con un 1, ataca a la criatura más cercana, amiga o enemiga, creyendo genuinamente que es una amenaza.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕳️ Paso entre Susurros</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Se vuelve indetectable por sonido y vista durante 1 ronda mientras no ataque. Ideal para reposicionarse sin ser percibido.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Máscara del Susurro Vacío (Legendario)</b> — insignia del Maestro del Culto; oculta su verdadera expresión incluso al examinarlo de cerca</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (sistema de clanes de Murim).</b> Dominio del miedo y la manipulación psicológica sin equivalente en las otras tres escuelas, limitado en reconocimiento por el secretismo que el propio Culto cultiva.</div>
+  </div>
+  </div>
+
+  <!-- 51 — WOLVERINE -->
+  <div class="rank-row" id="row51" onclick="toggleSheet('sheet51','row51')">
+    <div class="rn">51<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Wolverine</div>
+      <div class="row-title">«Logan» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · veterano independiente</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Regeneración / Garras</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 650</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet51" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #51 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Wolverine</h2>
+    <div class="char-epithet">«Logan» · Genosha</div>
+    <div class="char-quote">"Puedes hacerme todo el daño que quieras. Solo asegúrate de que valga la pena, porque en cinco minutos ya no va a importarte."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Veterano independiente, sin cargo formal</span><span class="ctag">PA: sin clasificar — Regeneración / Garras</span>
+      <span class="ctag">El más antiguo de Genosha con vida</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Wolverine no tiene cargo dentro de Genosha, no forma parte del consejo de Magneto como Emma Frost, ni opera con la independencia relativa de Rogue o Gambit —simplemente está ahí cuando algo lo requiere, y desaparece del resto de la vida cotidiana del Piso 35 sin que nadie le pregunte por qué. Es, con diferencia, el más antiguo de los mutantes de Genosha con vida, algo que su propio factor de curación explica mejor que cualquier otra cosa.</p>
+      <p>Su cuerpo se regenera de heridas que matarían a cualquier otro nombre de este registro, y sus garras retráctiles —una extensión ósea de su propio esqueleto, no un arma externa— hacen que desarmarlo sea, en la práctica, imposible. No busca reconocimiento del Buró ni de nadie más; combate porque alguien tiene que hacerlo, y ha decidido, hace mucho tiempo, que ese alguien puede ser él.</p>
+      <p class="hl">Su puesto refleja durabilidad y letalidad de combate directo de primer nivel, sin ningún peso político que lo empuje más arriba —algo que a él, a diferencia de casi cualquier otro nombre de esta tabla, parece darle exactamente igual.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 2.100</span><span><b>PA</b> 650</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">20</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🩸 Factor de Curación</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Regenera 40 PG al inicio de cada uno de sus turnos. Inmune a venenos y enfermedades. Puede regenerar miembros amputados en 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔪 Garras Óseas</div>
+      <div class="ab-meta">Acción bonus · sin coste de PA</div>
+      <div class="ab-desc">Extiende garras óseas de sus antebrazos. <b>3 ataques por turno, 3d10+FUE cortante cada uno</b>. No pueden ser desarmadas: son parte de su propio esqueleto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👃 Sentidos Aumentados</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de Percepción basadas en olfato. No puede ser sorprendido por criaturas cuyo olor haya percibido con anterioridad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">😤 Furia Berserker</div>
+      <div class="ab-meta">Cuando cae por debajo del 25% de sus PG</div>
+      <div class="ab-desc">+4 a golpear, +4 al daño, pero -4 CA durante el resto del combate. No puede activarse ni desactivarse voluntariamente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Wolverine no porta objetos mágicos ni equipo especial; su cuerpo es, en sí mismo, su única arma verdadera</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Durabilidad y letalidad de combate directo de primer nivel, sin peso político dentro de Genosha que lo empuje más arriba en la clasificación.</div>
+  </div>
+  </div>
+
+  <!-- 50 — RA -->
+  <div class="rank-row" id="row50" onclick="toggleSheet('sheet50','row50')">
+    <div class="rn">50<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Ra</div>
+      <div class="row-title">«El Sol que Nunca se Apaga» · Señor Supremo de Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Sol / Creación</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet50" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #50 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Ra</h2>
+    <div class="char-epithet">«El Sol que Nunca se Apaga» · Señor Supremo de Egipto</div>
+    <div class="char-quote">"Osiris gobierna la tierra. Isis gobierna la magia. Anubis gobierna la muerte. Yo simplemente me aseguro de que, cada día, haya un mañana para que todos ellos sigan gobernando."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Señor Supremo del bloque egipcio</span><span class="ctag">PA: Sol / Creación</span>
+      <span class="ctag">Superior directo de Osiris</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Por encima incluso de Osiris está Ra, cuyo viaje diario por el cielo y el inframundo es, según el mito egipcio, lo que mantiene el ciclo del sol funcionando en absoluto. Dentro del bloque egipcio de la Torre, esa función mítica se traduce en autoridad real: Osiris gobierna la tierra y el renacimiento en su nombre, pero es Ra quien, en última instancia, garantiza que exista un "mañana" sobre el que gobernar.</p>
+      <p>Rara vez interviene directamente en asuntos cotidianos —su viaje diario, literal dentro del bloque egipcio, no admite demasiadas interrupciones—, pero cuando lo hace, ningún otro nombre del bloque, ni siquiera Osiris, cuestiona su autoridad. Su combate, cuando ocurre, tiende a ser breve y decisivo: no tiene tiempo para prolongar lo que puede resolver en un solo golpe de luz solar.</p>
+      <p class="hl">Su puesto marca el ecuador simbólico de este registro: por debajo de él, la Torre entera; por encima, cuarenta y nueve nombres cuyo poder empieza a acercarse a algo verdaderamente excepcional.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.000</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m / vuelo (barca solar) 36 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Ojo del Sol de Mediodía</div>
+      <div class="ab-meta">Línea 30 m · PA: 55</div>
+      <div class="ab-desc"><b>13d10 radiante</b>. SAL CON CD 32 para mitad. Ciega permanentemente a criaturas de oscuridad pura que fallen por 10 o más.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🚣 Barca Solar</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Vuela a 36 m sobre su barca; deja una estela de luz que otorga ventaja en ataques a los aliados que la crucen.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐍 Contra Apofis</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en ataques y salvaciones contra cualquier criatura de naturaleza caótica primordial u oscuridad absoluta.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌅 El Ciclo No se Detiene</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser afectado por efectos que impidan el paso del tiempo o alteren día/noche en su presencia. Regenera 20 PG al amanecer de cada día, independientemente de otros efectos.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Disco Solar (Mítico)</b> — no puede ser retirado ni robado; fuente directa de su poder</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 50:</b> Autoridad suprema sobre todo el bloque egipcio, con intervención directa poco frecuente por diseño mítico. Marca el ecuador simbólico de este registro.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 54 al 50 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Ecuador del registro alcanzado. Cuarenta y nueve nombres restantes hasta el Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

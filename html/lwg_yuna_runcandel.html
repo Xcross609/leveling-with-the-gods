@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Yuna Runcandel — Ficha de Personaje Original</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050C12;--bg2:#081018;--card:#0A1520;--card2:#0D1B28;
+  --border:#0E2A3A;--border2:#163A50;
+  --cyan:#00D4FF;--cyan-dim:#006B80;--cyan-soft:#00A8CC;--cyan-pale:#B8F0FF;
+  --gold:#E8B84B;--gold-dim:#7A5C1A;
+  --red:#FF3E3E;--green:#39E07A;--green-dim:#0E3A20;
+  --purple:#A855F7;--purple-dim:#2E1065;
+  --poison:#7CFF6B;--poison-dim:#1E4A18;
+  --ink:#D6EEF5;--ink-soft:#7DAABB;--ink-faint:#3D6070;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse 700px 400px at 50% -5%, rgba(124,255,107,.05), transparent 65%),radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),var(--bg);font-family:'EB Garamond',Georgia,serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:0 1.2rem 5rem}
+.scanline{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--poison-dim),var(--poison),var(--poison-dim),transparent);margin:.5rem 0;opacity:.6}
+.masthead{padding:2.6rem 0 1rem;text-align:center}
+.eyebrow{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--poison);margin-bottom:.7rem}
+.eyebrow::before{content:'[ ';color:var(--poison-dim)}
+.eyebrow::after{content:' ]';color:var(--poison-dim)}
+
+.card{border:1px solid var(--border2);border-top:3px solid var(--poison);border-radius:6px;background:linear-gradient(180deg,var(--card2),var(--bg2));margin:1.2rem 0;overflow:hidden}
+.card-head{padding:1.3rem 1.5rem 0}
+.rank-badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;color:var(--bg);background:var(--poison);padding:2px 9px;border-radius:2px;margin-bottom:.6rem}
+h2.char-name{font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:var(--ink);text-shadow:0 0 20px rgba(124,255,107,.25);line-height:1.2}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:14px;color:var(--gold);margin-top:.2rem}
+.char-quote{font-family:'EB Garamond',serif;font-style:italic;font-size:13px;color:var(--ink-soft);border-left:2px solid var(--poison-dim);padding-left:.8rem;margin-top:.7rem;line-height:1.65}
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.9rem 0 1.1rem}
+.ctag{font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);border:1px solid var(--border2)}
+.ctag.veneno{color:var(--poison);border-color:var(--poison-dim)}
+.card-body{padding:0 1.5rem 1.5rem}
+.lore{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--poison-dim);border-radius:3px;padding:1.1rem 1.3rem;margin:1rem 0 1.4rem}
+.lore p{font-size:14px;line-height:1.85;color:var(--ink-soft);margin-bottom:.6rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+.stats-core{display:flex;flex-wrap:wrap;gap:1rem;margin:.4rem 0 1rem;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--ink-soft)}
+.stats-core b{color:var(--poison);font-size:13px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px;margin:.6rem 0 1.3rem}
+.stc{background:var(--card2);border:1px solid var(--border2);border-radius:3px;padding:8px 5px;text-align:center}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:var(--poison);margin-top:3px}
+.stv.dim{color:var(--ink-faint);font-size:15px}
+.sec{font-family:'Share Tech Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--poison);margin:1.5rem 0 .7rem;padding-bottom:5px;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:.5rem}
+.sec::before{content:'▸';font-size:10px}
+.ability{margin-bottom:1rem;padding-left:1rem;border-left:2px solid var(--border2)}
+.ab-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--poison-dim);margin-top:2px}
+.ab-desc{font-size:13px;line-height:1.75;color:var(--ink-soft);margin-top:4px}
+.ab-desc b{color:var(--ink)}
+.ab-orig{font-size:11.5px;color:var(--ink-faint);font-style:italic;margin-top:4px}
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.5rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--poison-dim);margin-top:6px}
+.item-text{font-size:13px;color:var(--ink-soft);line-height:1.65}
+.item-text b{color:var(--gold)}
+.nota-orig{background:rgba(124,255,107,.05);border:1px solid var(--poison-dim);border-radius:3px;padding:.7rem 1rem;margin-top:1rem;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--ink-faint);line-height:1.65}
+.nota-orig b{color:var(--poison)}
+.footnote{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--ink-faint);text-align:center;margin-top:2rem;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+<div class="eyebrow">Personaje Original · Familia Runcandel</div>
+<h1 style="font-family:'Cinzel',serif;font-weight:900;font-size:clamp(24px,5vw,38px);color:var(--ink);text-shadow:0 0 40px rgba(124,255,107,.25)">Yuna <span style="color:var(--poison)">Runcandel</span></h1>
+</div>
+<div class="scanline"></div>
+
+<div class="card">
+<div class="card-head">
+<span class="rank-badge">ASESINA · SIN PUESTO OFICIAL EN EL BURÓ</span>
+<h2 class="char-name">Yuna Runcandel</h2>
+<div class="char-epithet">«La que no deja segunda herida» — no necesita una</div>
+<div class="char-quote">"Chiron cree que la fuerza se demuestra. Yo creo que ni siquiera debería notarse hasta que ya es tarde."</div>
+<div class="char-tags">
+<span class="ctag">Familia Runcandel</span><span class="ctag veneno">PA: Veneno — único en la Torre</span>
+<span class="ctag">Inmunidad total a venenos</span><span class="ctag">Sin Divinidad despertada</span><span class="ctag">✦ Personaje original</span>
+</div>
+</div>
+<div class="card-body">
+
+<div class="lore">
+<p>Hermana menor de Chiron Runcandel. Entrenó junto a él en el Camino de la Espada Runcandel desde niña — el mismo lema, el mismo linaje, la misma exigencia de la familia. Pero donde Chiron persiguió el golpe decisivo frente a frente, Yuna descubrió que la familia nunca dijo que el golpe tuviera que anunciarse.</p>
+<p>Se marchó de la casa Runcandel a los 22 años, tras negarse a competir por el título de heredero. No por falta de talento — por desprecio a un sistema que mide el poder por cuánto ruido hace. Desde entonces trabaja fuera del radar del Buró de Clasificación, tomando encargos que ni Chiron conoce del todo.</p>
+<p>Su Atributo de Veneno no tiene precedente ni sucesor conocido en toda la Torre: no deriva de ningún Dios, guardián o linaje registrado. El Sistema simplemente se lo concedió, sin explicación — motivo por el que algunos archivistas de Mimir sospechan que no es un Atributo en absoluto, sino algo que ella misma <em>creó</em>.</p>
+<p class="hl">No tiene la Divinidad despertada. A diferencia de Chiron, no ha atravesado el punto de quiebre que abre el Camino de la Espada del Dios de la Guerra — y no está interesada en buscarlo. Su versión del Camino Runcandel se ramificó hacia el silencio mucho antes de llegar ahí.</p>
+</div>
+
+<div class="stats-core">
+<span><b>CA</b> 29 (34 en sigilo activo)</span><span><b>PG</b> 480</span><span><b>PA</b> 310</span>
+<span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +16 / +21 (desde sigilo)</span>
+</div>
+<div class="stat-grid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">50</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">48</span></div>
+<div class="stc"><span class="stl">VOL</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">DIV</span><span class="stv dim">4 (dormida)</span></div>
+</div>
+<div class="ab-orig" style="margin-bottom:.8rem">Sistema de siete estadísticas heredado de la familia Runcandel (FUE/AGI/CON/INT/PER/VOL/DIV), igual que Chiron. Su FUE nunca se acercó al techo de 4.800 de su hermano — la familia reserva esa escala solo para quien elige el camino de fuerza bruta, y Yuna no lo hizo.</div>
+
+<div class="sec">👁 Percepción — adaptación de Ojo del Maestro</div>
+<div class="ability">
+<div class="ab-name">🗡 Ojo del Verdugo</div>
+<div class="ab-meta">Pasiva — fusión de dos raíces, igual que Chiron</div>
+<div class="ab-desc">No busca conocer todo el combate como el de su hermano — busca <b>una cosa</b>: el instante exacto en que un objetivo baja la guardia. Conoce siempre el punto débil y la intención hostil inmediata de cualquier ser que observe en silencio durante al menos 1 ronda. Ventaja permanente en Sigilo y Percepción. No puede ser sorprendida.</div>
+<div class="ab-orig">// Adaptado de Ojo del Maestro: mismo mecanismo de fusión (dos raíces perceptivas), reorientado de "no ser sorprendido en combate abierto" a "encontrar la apertura para no tener que combatir".</div>
+</div>
+
+<div class="sec">⚔ Camino Runcandel — rama silenciosa</div>
+<div class="ability">
+<div class="ab-name">🌑 Dominio del Silencio</div>
+<div class="ab-meta">Pasiva base — adaptación de Dominio Runcandel</div>
+<div class="ab-desc">En vez de acumular por técnica distinta usada, gana 1 acumulación cada vez que impacta sin ser detectada. Cada acumulación: +1 a golpear, +1 al daño, +1 a las tiradas de Sigilo (máximo 10). Al llegar a 10, su próximo ataque contra un objetivo que no la haya detectado es <b>automáticamente crítico</b>.</div>
+<div class="ab-orig">// Adaptado de Dominio Runcandel: mismo sistema de stacks familiares, la condición de carga cambia de "variedad de técnica" a "sigilo mantenido", y el pago final cambia de Técnica Decisiva a crítico garantizado — más propio de una ejecutora que de una duelista.</div>
+</div>
+
+<div class="sec">🐍 Técnicas — adaptación de las Secretas Runcandel</div>
+<div class="ability"><div class="ab-name">🌪 Siete Agujas</div><div class="ab-meta">Adaptación de Storm Blade</div><div class="ab-desc">Lanza 7 agujas envenenadas simultáneas contra hasta 7 objetivos distintos (o repetir en el mismo). Cada una: 3d8 perforante + 3d8 <b>Veneno</b>. Fallo de salvación CON: Envenenado (1d6 veneno/turno, 3 turnos, acumulable).</div></div>
+<div class="ability"><div class="ab-name">🌫 Corazón Frío</div><div class="ab-meta">4 rondas · adaptación de Light Heart</div><div class="ab-desc">Durante 4 rondas: dos acciones por turno, +3 a golpear, +3 a Sigilo, inmune a ser detectada por Habilidades de rango Épico o inferior mientras no ataque directamente.</div></div>
+<div class="ability"><div class="ab-name">☠️ Lluvia Ácida</div><div class="ab-meta">Cono 15 m · adaptación de Cascade</div><div class="ab-desc">Libera una nube de veneno concentrado: 8d8 Veneno. Fallo de salvación CON: Veneno Grave (además del daño, desventaja en la próxima tirada de ataque o salvación).</div></div>
+
+<div class="sec">⚡ Técnicas Decisivas — versión asesina, sin Divino</div>
+<div class="ability"><div class="ab-name">💉 Golpe de Instante Letal</div><div class="ab-meta">+18 al impacto · adaptación de Light Speed Thrust</div><div class="ab-desc">Se mueve a velocidad imposible de seguir para el golpe: ignora cobertura y reacciones del objetivo. <b>7d10 perforante + 5d10 Veneno.</b> Sin componente Divino — sustituido enteramente por Veneno, el único daño que no puede resistir ni ella misma sufrir jamás.</div></div>
+<div class="ability"><div class="ab-name">🩸 Marca Silenciosa</div><div class="ab-meta">Radio 6 m · adaptación de Black Cross</div><div class="ab-desc">Traza una marca invisible en el aire alrededor del objetivo. <b>8d10 cortante + 6d10 Veneno.</b> Fallo de salvación: queda Marcada — el próximo ataque de Yuna contra ella es automáticamente crítico, sin importar cuánto tiempo pase.</div></div>
+<div class="ability"><div class="ab-name">🟢 Última Gota</div><div class="ab-meta">Radio 12 m · adaptación de Golden Ring Eclipse</div><div class="ab-desc">Libera toda la toxina acumulada en su cuerpo de una vez: <b>6d10 fuerza + 8d10 Veneno.</b> Disuelve cualquier barrera de origen alquímico o venenoso, y neutraliza cualquier antídoto activo en los objetivos.</div></div>
+
+<div class="sec">🐍 Atributo único — Veneno</div>
+<div class="ability">
+<div class="ab-name">Toxina Runcandel</div>
+<div class="ab-meta">Pasiva — Atributo exclusivo, sin precedente conocido en la Torre</div>
+<div class="ab-desc"><b>Inmunidad total</b> a cualquier veneno, tóxico o efecto de la palabra clave Veneno, sin importar su origen o rango (incluidos venenos de rango Divino). Todo su daño elemental es de tipo Veneno — no existen resistencias registradas en el Sistema contra su forma específica, aunque criaturas con inmunidad genérica a Veneno sí la bloquean con normalidad.</div>
+</div>
+
+<div class="sec">Objetos Relevantes</div>
+<div class="item-list">
+<div class="item"><div class="item-dot"></div><div class="item-text"><b>Dagas Gemelas del Silencio (Legendario)</b> — no producen sonido al cortar; +14 a golpear, 4d8+AGI perforante c/u</div></div>
+<div class="item"><div class="item-dot"></div><div class="item-text"><b>Capa de Ceniza Muerta (Épico)</b> — ventaja en Sigilo en penumbra o oscuridad; se vuelve invisible al PA de detección estándar</div></div>
+</div>
+
+<div class="nota-orig"><b>// Personaje original.</b> Hermana de Chiron Runcandel. Su kit es una adaptación deliberada del de su hermano: mismas raíces familiares (fusión de ojos, Dominio Runcandel, tríada de Técnicas Secretas y Decisivas), pero cada una reorientada de combate frontal a ejecución silenciosa, y con el componente Divino sustituido por su Veneno exclusivo. No tiene el Camino de la Espada del Dios de la Guerra ni el Legado de Solderet — su historia todavía no ha cruzado ese punto de quiebre.</div>
+
+</div>
+</div>
+
+<div class="scanline"></div>
+<p class="footnote">LEVELING WITH THE GODS — Personaje original · Yuna Runcandel</p>
+
+</div>
+</body>
+</html>

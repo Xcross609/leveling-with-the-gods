@@ -1,0 +1,412 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#1C3D5A;margin:.4rem 0;letter-spacing:.4em}
+.nav-main{display:flex;gap:3px;margin:.6rem 0 .4rem;border-bottom:2px solid var(--color-border-secondary);padding-bottom:.4rem;flex-wrap:wrap}
+.nav-main button{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;border:.5px solid var(--color-border-secondary);border-bottom:none;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav-main button.active{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-main button.btn-n.active{border-color:#1C3D5A;color:#1C3D5A}
+.nav-main button.btn-v.active{border-color:#7B3F00;color:#7B3F00}
+@media(prefers-color-scheme:dark){.nav-main button.btn-n.active{color:#93C5FD}.nav-main button.btn-v.active{color:#FDE68A}}
+.block{display:none}.block.active{display:block}
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:.5px solid var(--color-border-secondary)}
+.nav button{font-family:'Cinzel',serif;font-size:7.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.panel{display:none}.panel.active{display:block}
+.shop-banner{border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0 .9rem}
+.sb-n{background:var(--color-background-secondary);border-left:4px solid #1C3D5A}
+.sb-v{background:var(--color-background-secondary);border-left:4px solid #7B3F00}
+.sb-title-n{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#1C3D5A;margin-bottom:.2rem}
+.sb-title-v{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#7B3F00;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.sb-title-n{color:#93C5FD}.sb-title-v{color:#FDE68A}}
+.sb-body{font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+.t{width:100%;border-collapse:collapse;font-size:11px;margin:.4rem 0 .9rem}
+.t th{font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:.09em;text-transform:uppercase;padding:4px 6px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:5px 6px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{opacity:.88}
+.n{font-weight:700;color:var(--color-text-primary);font-size:11.5px}
+.d{color:var(--color-text-secondary);font-size:10px;margin-top:2px;line-height:1.4}
+.pr-n{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#1C3D5A}
+.pr-v{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#7B3F00}
+@media(prefers-color-scheme:dark){.pr-n{color:#93C5FD}.pr-v{color:#FDE68A}}
+.cp{font-size:9px;font-style:italic;color:var(--color-text-tertiary)}
+.tag{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.to{background:#FAEEDA;color:#854F0B}
+.tr2{background:#E8F0FE;color:#1A56BD}
+.trr{background:#F3E8FF;color:#7C3AED}
+.tep{background:#FDF2F8;color:#9D174D}
+.tdiv{background:#FFF7ED;color:#78350F;border:.5px solid #D97706}
+@media(prefers-color-scheme:dark){.to{background:#412402;color:#FAC775}.tr2{background:#0D2451;color:#93B8F5}.trr{background:#2E1065;color:#D8B4FE}.tep{background:#500724;color:#F9A8D4}.tdiv{background:#1C0A00;color:#FDE68A;border-color:#92400E}}
+.canon{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl-n{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#EFF6FF;color:#1C3D5A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl-v{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FFFBEB;color:#7B3F00;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}.excl-n{background:#0C2340;color:#93C5FD}.excl-v{background:#1C0A00;color:#FDE68A}}
+.sec{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .3rem;padding-bottom:2px;border-bottom:.5px solid}
+.sec-n{color:#1C3D5A;border-color:#93C5FD}
+.sec-v{color:#7B3F00;border-color:#FDE68A}
+@media(prefers-color-scheme:dark){.sec-n{color:#93C5FD;border-color:#0C2340}.sec-v{color:#FDE68A;border-color:#1C0A00}}
+.nota{font-size:10px;color:var(--color-text-tertiary);font-style:italic;margin:.2rem 0 .5rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.4rem .7rem;font-size:10.5px;color:var(--color-text-secondary);margin:.3rem 0 .6rem;line-height:1.5}
+.alerta strong{color:var(--color-text-primary)}
+.alerta ul{padding-left:1.1rem;margin-top:.2rem}
+.alerta li{font-size:10px;margin-bottom:.15rem}
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;margin:.5rem 0}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.25rem 0;font-size:11px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary);flex:1;font-size:10.5px}
+.aud-val-n{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#1C3D5A;white-space:nowrap}
+.aud-val-v{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#7B3F00;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val-n{color:#93C5FD}.aud-val-v{color:#FDE68A}}
+.fn{font-size:9.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tiendas de los Pisos 61 al 70</div>
+<div class="ch-sub">Dos bloques · Las Puertas del Norte (61-64) · Valhalla y el Corazón de Asgard (65-70)</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav-main">
+<button class="btn-n active" onclick="showBlock('bl_n')">🌊 Puertas del Norte — Pisos 61-64</button>
+<button class="btn-v" onclick="showBlock('bl_v')">🏰 Valhalla — Pisos 65-70</button>
+</div>
+
+<!-- ═══════════ BLOQUE N: 61-64 ═══════════ -->
+<div id="bl_n" class="block active">
+<div class="nav">
+<button class="active" onclick="showPanel('n_info','bl_n')">📋 Info</button>
+<button onclick="showPanel('n_consumibles','bl_n')">🧪 Consumibles</button>
+<button onclick="showPanel('n_armas','bl_n')">🗡️ Armas</button>
+<button onclick="showPanel('n_armaduras','bl_n')">🛡️ Armaduras</button>
+<button onclick="showPanel('n_accesorios','bl_n')">💍 Accesorios</button>
+<button onclick="showPanel('n_habilidades','bl_n')">⚡ Habilidades</button>
+<button onclick="showPanel('n_huevos','bl_n')">🥚 Huevos</button>
+<button onclick="showPanel('n_materiales','bl_n')">⚒️ Materiales</button>
+<button onclick="showPanel('n_audiencia','bl_n')">📞 Audiencia</button>
+</div>
+
+<!-- N INFO -->
+<div id="n_info" class="panel active">
+<div class="shop-banner sb-n">
+<div class="sb-title-n">🌊 Las Puertas del Norte — Asgard, Pisos 61 al 64</div>
+<div class="sb-body">
+<p><strong>El gremio más grande de la Torre junto al Olimpo:</strong> Asgard tiene más Rankers que cualquier otra facción y más territorio en pisos que ninguna otra. La diferencia con el Olimpo es filosófica: el Olimpo usa la política y la jerarquía del poder para controlar. Asgard usa el mérito y la guerra. Si demuestras que eres fuerte, eres bienvenido. Si no, eres una Prueba.</p>
+<p><strong>Los Pisos 61-64 — La Frontera Norte:</strong> La entrada a Asgard no es un portal grandioso — es un campo de batallas antiguas. El primer piso de Asgard huele a hierro y runa quemada. Las cicatrices del Ragnarok (orquestado por Caos Insensato) están presentes en los primeros pisos del bloque como huellas de PA de Tormenta y de Fuego de Surt mezcladas en el suelo. Los Lackeys de este bloque son veteranos — todos sirvieron en alguna batalla de Asgard y tienen cicatrices visibles.</p>
+<p><strong>El Piso 63 canónico:</strong> En el futuro de la novela, el Piso 63 es el escenario de la batalla final contra los Outer Gods — el lugar donde Odin lucha en el suelo con Gungnir y donde todas las facciones convergen. En el contexto del sourcebook, ese evento aún no ocurrió. Pero el suelo del Piso 63 ya tiene algo que el Sistema no puede explicar: marcas de PA de un tipo que el Kit identifica como "exterior a la Torre". Las primeras. El Administrador del bloque las monitoriza en silencio.</p>
+<p><strong>PT esperados:</strong> 1.000.000 – 2.500.000 PT. El tramo de mayor precio absoluto hasta este punto. El multiplicador Alto Ranker ×4 combinado con el estatus político de Asgard encarece todo. Los objetos son extraordinariamente poderosos — Asgard no vende objetos de bajo rango.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones de Asgard:</strong> Gungnir no se vende — es el arma de Odin y el Sistema la clasifica como "objeto vinculado a un único portador registrado". Mjolnir tampoco — está vinculado a Thor y bloqueado por el Sistema. Las recompensas de las batallas del Ragnarok son eventos especiales inaccessibles en tienda. Lo que sí se vende son réplicas funcionales de objetos menores y material de nivel Asgardiano. Nota política: el grupo que llegue con el Anillo de Jerarquía Demoníaca (Piso 57-60) recibe un recargo del 10% — Asgard y el Reino Demoniaco tienen una tensión de siglos. El grupo que trajo el Registro del Piso 50 recibe un descuento del 15% — Odin lleva tiempo investigando al Jade Emperador.</div>
+</div>
+
+<!-- N CONSUMIBLES -->
+<div id="n_consumibles" class="panel">
+<div class="sec sec-n">🧪 Consumibles — Puertas del Norte</div>
+<p class="nota">Los consumibles de Asgard son los más directos de la Torre: sin elixires de PA elegantes ni pociones de curación suaves. Los nórdicos usan meadas de oso, hierbas rúnicas y sangre de Fenrir. Los resultados son brutales en la mejor de las formas.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Hidromiel de los Caídos — Valhalla Menor</div><div class="d">La hidromiel que los guerreros de Valhalla beben entre batallas. No el hidromiel de los dioses — el de los héroes. La diferencia es significativa pero ambas son extraordinarias.</div></td><td><span class="tag tep">Épico</span></td><td>Recupera todos los PG y 150 PA. Durante 5 rondas: FUE y CON del portador +15, los ataques físicos infligen +5d10 de PA de Tormenta adicional, y el portador no puede ser reducido por debajo de 1 PG (el instinto de guerrero de Valhalla sostiene el cuerpo). Al expirar: el portador queda en 1 PG independientemente del daño recibido durante las 5 rondas — el cuerpo colapsa brevemente. 1 minuto de recuperación fuera de combate lo restaura</td><td class="pr-n">200.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Runa de Cura — Tallada por los Einherjars</div><div class="d">Una runa de PA tallada en piedra de Asgard por los guerreros inmortales de Valhalla. Al activarla, el PA rúnico fluye al portador.</div></td><td><span class="tag tep">Épico</span></td><td>Uso único (la runa se destruye al activarse). Recupera todos los PG y todos los PA al instante. Elimina todos los estados alterados de cualquier nivel sin excepción. Puede usarse en acción de reacción — incluso cuando el portador está incapacitado. Una vez activada, deja una marca rúnica temporal en la piel del portador (24 horas): los guerreros de Asgard la reconocen y no atacarán al portador sin justificación</td><td class="pr-n">300.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Sangre de Fenrir — Frasco Sellado <span class="excl-n">EXCL. ASGARD</span></div><div class="d">Canónico: Fenrir es el lobo que mató a Odin en el Ragnarok futuro. Su sangre en Asgard está clasificada como material de guerra de primera clase. El Lackey tiene un frasco — de una sangría menor hecha décadas atrás. "No preguntó quién le hizo la sangría a Fenrir", dice el Lackey. "Solo la compró."</div></td><td><span class="tag tep">Épico</span></td><td>Consumible de transformación parcial: durante 4 rondas, el portador tiene la ferocidad de Fenrir — FUE +20, velocidad +12 m, los ataques físicos ignoran armaduras de PA de nivel Épico o inferior (la fuerza bruta supera el PA defensivo). El portador no puede ser Atrapado, Inmovilizado ni Reducido a velocidad 0 durante esas rondas. Al expirar: Agotamiento 3 durante 1 hora. El aroma persiste 24 horas — los lobos del bloque y las criaturas de Fenrir reaccionan con deferencia o con miedo</td><td class="pr-n">500.000 PT</td><td class="cp">Notable o superior · 1 por grupo</td></tr>
+<tr><td><div class="n">Hidromiel Rúnico de Mimir <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Mimir sacrificó sus ojos para que los Rankers pudieran regresar en el tiempo y cambiar el futuro. Este hidromiel lleva su nombre porque fue él quien desarrolló la fórmula rúnica. Amplifica la percepción hasta el límite.</div></td><td><span class="tag tep">Épico</span></td><td>Durante 8 horas: el portador tiene la "Percepción de Mimir" — puede ver los flujos de PA de todos los seres en radio de 90 m con claridad total, detecta trampas de PA a 60 m automáticamente, y puede leer las "intenciones de PA" de los seres (sabe si un ser está a punto de atacar o activar una habilidad con 1 turno de antelación). El Kit muestra "estado: percepción amplificada por runa de sacrificio". Los Rankers de Asgard que reconocen el hidromiel tratan al portador con respeto inusual</td><td class="pr-n">400.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N ARMAS -->
+<div id="n_armas" class="panel">
+<div class="sec sec-n">🗡️ Armas — Puertas del Norte</div>
+<p class="nota">Las armas de los primeros pisos de Asgard mezclan el PA de Tormenta (el tipo dominante en Asgard, ligado a Thor y Odin) con el PA de Runa (el más antiguo y peculiar del bloque — no tiene tipo de daño convencional: el Sistema lo clasifica según la runa grabada). Primer bloque con armas de rango Divino en el catálogo activo.</p>
+<div class="sec sec-n">Épico — Arsenal de la Frontera Norte</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Hacha de Tormenta — Forja de Asgard</div><div class="d">El arma estándar de los guerreros de élite de Asgard. No de los Einherjars (esos no tienen precio) — de los Rankers que sirven en el ejército de Odin.</div></td><td><span class="tag tep">Épico</span></td><td>+11 a golpear. 7d10+20 córtante + 5d10 de PA de Tormenta. Propiedades: (1) Retorno: el hacha regresa a la mano del portador al inicio de su siguiente turno si la lanza o suelta. (2) Trueno al Impactar: si el ataque supera la CA del objetivo en 5 o más, un trueno de PA explota en radio 3 m del impacto — 3d10 de Tormenta adicional en el área (SAL CON CD 24, falla = Aturdido 1 turno)</td><td class="pr-n">800.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Lanza Rúnica — Inscripción de Batalla</div><div class="d">Una lanza con runas de batalla grabadas por los herreros de Asgard. Cada runa añade una propiedad específica — el portador elige cuál activar en cada ataque.</div></td><td><span class="tag tep">Épico</span></td><td>+11 a golpear. 6d10+18 perforante. Runas activas (el portador activa 1 por ataque como acción bonus): Runa Isa (el objetivo es Ralentizado CD 24 SAL AGI, falla = velocidad 0 por 1 turno), Runa Sowilo (el ataque inflige +4d12 de PA de Luz Solar), Runa Hagalaz (el ataque crea granizo de PA en radio 3 m del impacto, 2d10 de Tormenta a todos en el área), Runa Tiwaz (+3d10 de daño adicional contra objetivos que estén Aterrorizados o hayan fallado una salvación en este combate)</td><td class="pr-n">1.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Espada de las Valquirias — Réplica de Campo <span class="excl-n">EXCL. ASGARD</span></div><div class="d">Las Valquirias llevan espadas únicas forjadas para ellas. Esta es la versión de campo — la que se fabrica para las Einherjar más nuevas. Brunhilde tiene su propia, inasequible. Pero las de campo son extraordinarias en su propio derecho.</div></td><td><span class="tag tep">Épico</span></td><td>+11 a golpear. 6d8+18 córtante + 4d10 de PA de Tormenta. Propiedades Valquiria: (1) Juicio del Campo de Batalla: el portador puede declarar a un objetivo como "elegido para Valhalla" — ese objetivo tiene desventaja en todas sus salvaciones contra el portador durante 3 rondas. (2) Alma Libre: si el portador mata a un objetivo mientras la Espada está activa, puede recuperar 20 PA instantáneamente (máximo 1 vez por turno)</td><td class="pr-n">900.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+<div class="sec sec-n">Divino — Catálogo Activo (stock limitado)</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Lanza de las Runas Antiguas — Réplica de Gungnir <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Gungnir es la lanza de Odin, la más poderosa de la Torre hasta que YuWon obtuvo Nir. Esta réplica captura el 10% del original — pero ese 10% de Gungnir ya supera a casi cualquier arma de la Torre. El Lackey la tiene bajo llave. Solo la muestra a quien pregunta.</div></td><td><span class="tag tdiv">Divino</span></td><td>+13 a golpear. 8d10+25 perforante + 6d12 de PA de Runa Divina. Propiedades: (1) Lanzamiento sin Errar: cuando se lanza, el portador puede declarar que la lanza impacta — sin tirada de ataque, el objetivo recibe el daño completo. SAL AGI CD 28 para mitad. (2) El PA de Runa Divina no tiene tipo clasificado — ignora todas las resistencias y armaduras de nivel Épico o inferior. (3) Los Rankers de Asgard que ven la réplica la reconocen como derivada de Gungnir — el impacto político de portarla es comparable al de la Tablilla de Jade del Canciller en el bloque celestial. 1 disponible por campaña</td><td class="pr-n">2.500.000 PT</td><td class="cp">Solo Mítico en el Piso 63 o 64 · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N ARMADURAS -->
+<div id="n_armaduras" class="panel">
+<div class="sec sec-n">🛡️ Armaduras — Puertas del Norte</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura de los Einherjars — Grado Visitante</div><div class="d">Los Einherjars son los guerreros inmortales de Valhalla. Esta es la versión que Asgard fabrica para Jugadores aliados — la "grado visitante" que reconoce que el portador no es un Einherjar pero merece su equipamiento.</div></td><td><span class="tag tep">Épico</span></td><td>+15 CA. Resistencia a daño físico (reduce 16), PA de Tormenta (reduce 12 — los Einherjars entrenan contra el PA de Thor), PA de Fuego (reduce 12 — el Ragnarok quemó el mundo y los Einherjars sobrevivieron). Pasiva de Inmortal: el portador no puede quedar por debajo de 1 PG más de 1 vez por combate (la segunda vez que caería a 0, cae a 0 normalmente)</td><td class="pr-n">1.200.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Yelmo Rúnico de Batalla — Inscripción de Mimir</div><div class="d">Un yelmo con la runa de Mimir grabada: la runa del sacrificio y la percepción. Mimir sacrificó sus ojos para que los Rankers vieran más lejos. Este yelmo hace que el portador vea lo que Mimir pagó por ver.</div></td><td><span class="tag tep">Épico</span></td><td>+6 CA. Pasiva de Percepción Rúnica: el portador detecta automáticamente emboscadas en radio de 60 m, no puede ser Sorprendido, y ve las habilidades de PA activas de todos los seres en radio de 30 m. Activo (PA: 30, 1/combate): el yelmo activa la "Visión del Sacrificio de Mimir" — durante 3 rondas, el portador puede ver el futuro inmediato del combate con 1 ronda de antelación (sabe exactamente qué harán todos los seres antes de que actúen)</td><td class="pr-n">800.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Capa de Brunhilde — Réplica de Campo <span class="excl-n">EXCL. ASGARD</span></div><div class="d">Canónico: Brunhilde es la líder de las Valquirias en nuestro sourcebook — la más poderosa. Esta es la réplica de su capa de batalla que Asgard fabrica para las Valquirias de rango menor. La de Brunhilde no tiene precio.</div></td><td><span class="tag tep">Épico</span></td><td>+6 CA. Pasiva Valquiria: el portador vuela a velocidad 45 m. En vuelo: el portador tiene ventaja en todos los ataques sobre objetivos en el suelo. Activo (PA: 40): el portador invoca una Ráfaga Valquiria — vuela en línea recta hasta 30 m atacando a todos los enemigos en su camino (+11 a golpear, 5d10+15 de Tormenta a cada objetivo en la línea). En el bloque de Asgard: Brunhilde puede identificar al portador de su capa réplica y puede elegir no atacarlo si lo ve en combate</td><td class="pr-n">1.100.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N ACCESORIOS -->
+<div id="n_accesorios" class="panel">
+<div class="sec sec-n">💍 Accesorios — Puertas del Norte</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Brazalete Rúnico de Asgard</div><div class="d">El accesorio de PA más común entre los guerreros de Asgard. Simple, funcional, devastador.</div></td><td><span class="tag tep">Épico</span></td><td>+12 PA máximo permanente. Pasiva: el portador puede grabar una runa en cualquier objeto que toque (acción bonus, PA: 10) — la runa añade 2d10 del PA dominante del portador al objeto durante 24 horas. Las runas del brazalete se recargan con PA del entorno en Asgard (recupera 5 PA por ronda pasivamente en el bloque). Los herreros rúnicos del bloque reconocen el brazalete y colaboran</td><td class="pr-n">500.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Ojo de Cuervo — Par de Huginn y Muninn <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Odin tiene dos cuervos — Huginn (pensamiento) y Muninn (memoria). Este accesorio son dos cristales formados del PA de los cuervos: uno almacena y el otro proyecta. El Lackey los tiene como par — no se venden separados.</div></td><td><span class="tag tep">Épico</span></td><td>Par de cristales. Huginn: el portador puede "proyectar" su visión hasta 500 m — ve lo que hay en ese punto como si estuviera allí (acción bonus, PA: 15). Muninn: el portador puede registrar un recuerdo de PA completo — lo que vio, lo que oyó, los flujos de PA presentes — y reproducirlo exacto después. Los cuervos de Odin (si el grupo los encuentra) reconocen estos cristales y pueden transmitir mensajes de Odin a través de ellos</td><td class="pr-n">700.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Anillo de las Marcas Rúnicas — Sello de Asgard</div><div class="d">El equivalente en Asgard de la Tablilla de Jade del Canciller. Un anillo con el sello de Asgard — el que los enviados de Odin llevan cuando negocian con otras facciones.</div></td><td><span class="tag tep">Épico</span></td><td>+6 PA máximo. El portador es reconocido como "enviado o aliado certificado de Asgard" — los Rankers de Asgard en cualquier piso de la Torre lo tratan con respeto de igual. En negociaciones con Odin: el anillo garantiza una audiencia sin cola (el tiempo de espera habitual de semanas se reduce a días). En los pisos de Asgard: el portador tiene acceso a áreas restringidas de niveles medios. En el Olimpo: los Rankers de Olimpo reconocen el sello y la relación diplomática es más formal</td><td class="pr-n">600.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Pergamino de las Runas — Colección Completa <span class="excl-n">EXCL. ASGARD</span></div><div class="d">Las 24 runas élders de Asgard, más las 9 runas de Odin, más las 3 runas del sacrificio de Mimir. 36 runas en total. El Lackey las vende como conjunto completo — no por separado.</div></td><td><span class="tag tep">Épico</span></td><td>Al estudiarlo (requiere 1 mes de tiempo narrativo en campaña): el portador puede usar cualquier runa del conjunto como habilidad activa (PA variable según la runa, entre 10 y 50). Las runas más poderosas (las 9 de Odin) requieren una segunda condición: haber demostrado mérito en Asgard con calificación Notable o superior en alguna Prueba. Las 3 runas del sacrificio de Mimir solo se activan si el portador ha sacrificado algo real en la campaña (a criterio del DM)</td><td class="pr-n">900.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N HABILIDADES -->
+<div id="n_habilidades" class="panel">
+<div class="sec sec-n">⚡ Habilidades — Puertas del Norte</div>
+<p class="nota">Las habilidades de los primeros pisos de Asgard son las más poderosas del tramo en términos de daño bruto. El PA de Tormenta de Asgard es diferente al PA de Tormenta de Susanoo o al PA de Rayo de Zeus — más antiguo, más primario, con propiedades rúnicas que los otros dos no tienen.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Tormenta de Asgard — Primera Invocación</div><div class="d">La habilidad de PA de Tormenta de Asgard en su versión inicial. No de Thor — de los guerreros que aprendieron a invocar la tormenta del norte antes de que Thor naciera.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 75): invoca una tormenta de PA de Tormenta en radio de 30 m durante 5 rondas. Cada ronda: 3d6 rayos de PA de Tormenta caen en puntos del área (+12 a golpear, 5d12+INT de Tormenta cada uno). Los aliados son inmunes. El viento de la tormenta impone desventaja a todos los ataques de proyectiles enemigos. El portador tiene ventaja en todos sus ataques mientras la tormenta esté activa. 1 uso por combate</td><td class="pr-n">900.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Arte de las Runas — Inscripción de Combate <span class="excl-n">EXCL. ASGARD</span></div><div class="d">La habilidad más versátil de Asgard: la capacidad de grabar runas de PA en objetos, superficies y seres durante el combate.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva permanente: el portador puede grabar runas en cualquier superficie que toque (acción bonus, sin PA adicional si el portador tiene el Brazalete Rúnico). Las runas disponibles se amplían con el Pergamino de las Runas. Sin el Pergamino: el portador conoce 6 runas básicas de combate (daño de Tormenta, ralentización, explosión, vinculación, refuerzo de PA, escudo rúnico). Las runas grabadas en armaduras aliadas añaden +3 CA y resistencia a un tipo de PA elegido durante 3 rondas</td><td class="pr-n">700.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Berserker — Furia de los Guerreros del Norte</div><div class="d">La habilidad que los berserkers de Asgard llevan en la sangre. Acceder a ella requiere haber combatido contra enemigos de mayor rango en Asgard — el fuego de la batalla despierta la furia.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 0 — se activa con daño recibido): cuando el portador recibe un crítico o cae por debajo del 40% de PG, puede activar el Berserker sin coste. Durante 5 rondas: FUE +18, CON +15, el portador no puede ser Aterrorizado, Aturdido, Paralizado ni Controlado. Cada ataque que recibe el portador durante el Berserker añade +1d10 de daño a sus propios ataques (la furia crece con el dolor). Al expirar: Agotamiento 2 durante 30 minutos</td><td class="pr-n">800.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Sacrificio Rúnico — Camino de Mimir <span class="excl-n">EXCL. ASGARD</span></div><div class="d">Canónico: Mimir sacrificó sus ojos para ganar sabiduría y permitir la regresión de los Rankers. Esta habilidad sigue ese principio: el portador sacrifica algo real para obtener poder real.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 0, 1 por campaña — el coste no es PA sino un sacrificio narrativo real): el portador puede sacrificar permanentemente una de sus estadísticas menores (−4 permanente a una estadística elegida) para obtener +8 permanente en otra estadística y una Runa de Poder que añade +4d12 de PA de Runa Divina a sus ataques durante 1 hora por día. El Kit registra el sacrificio. Odin puede ver la marca del sacrificio en el portador y reacciona con reconocimiento genuino</td><td class="pr-n">1.200.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N HUEVOS -->
+<div id="n_huevos" class="panel">
+<div class="sec sec-n">🥚 Huevos — Puertas del Norte</div>
+<p class="nota">Las criaturas de los primeros pisos de Asgard son las más feroces disponibles en tienda hasta este punto. Todas tienen PA de Tormenta o PA de Runa integrado. Incuban en entornos de frío extremo o de PA de Tormenta activo.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo de Lobo de las Nieves de Asgard <span class="excl-n">EXCL. ASGARD</span></div><div class="d">Los lobos del bloque norte de Asgard. Más grandes que cualquier lobo de los bloques anteriores. Incubación: 14 días en entorno de temperatura bajo 0 con PA de Tormenta activo constante.</div></td><td><span class="tag tep">Épico</span></td><td>Lobo de las Nieves: CA 25, PG 550. Mordisco de Tormenta +18 (6d10+16 + 4d10 de PA de Tormenta). Velocidad 33 m, puede correr sobre nieve y hielo a velocidad doble. Aullido del Norte (1/combate): todos los enemigos en radio 18 m realizan SAL SAB CD 27 o quedan Aterrorizados 3 rondas. Los guerreros de Fenrir reaccionan a este lobo con cautela. Escala al 80% hasta nivel equiv. 120</td><td class="pr-n">800.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Huevo de Corvo de Odin — Par <span class="canon">CANÓNICO</span></div><div class="d">Canónico: los cuervos de Odin son Huginn y Muninn. Este huevo es de la misma estirpe — no los cuervos de Odin en sí, sino cuervos del mismo linaje rúnico. Se venden en par. Incubación: 21 días. El portador debe hablar con ellos durante la incubación.</div></td><td><span class="tag tep">Épico</span></td><td>Par de Corvos Rúnicos: CA 22 cada uno, PG 300 cada uno. Garra de Runa +15 (3d8+12 + 3d8 de PA de Runa). Vuelo 60 m. Percepción compartida: el portador puede ver y oír a través de cualquiera de los dos corvos en tiempo real. Memoria perfecta: los corvos almacenan todo lo que presencian y pueden reproducirlo. Odin reconoce a los corvos del mismo linaje y puede comunicarse con el portador a través de ellos. Escala al 80% hasta nivel equiv. 110</td><td class="pr-n">600.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Huevo del Dragón de Tormenta — Linaje Asgardiano <span class="excl-n">EXCL. ASGARD</span></div><div class="d">Los dragones de Asgard no son como los del Consejo de Dragones — son más salvajes, más del norte. Su PA es de Tormenta pura, sin la elegancia del PA de Agua del Consejo. Incubación: 28 días en tormenta de PA activa. El portador debe estar presente en la tormenta durante al menos la mitad de la incubación.</div></td><td><span class="tag tep">Épico</span></td><td>Dragón de Tormenta: CA 26, PG 700. Zarpazo de Tormenta +20 (7d12+18). Aliento de Tormenta (cono 18 m, 10d12 de Tormenta + 5d10 de Viento rúnico, SAL CON CD 27 para mitad — los que fallen quedan Aturdidos 1 turno). Vuelo 48 m. Inmunidad a PA de Tormenta. Los guerreros de Asgard que ven al Dragón de Tormenta lo reconocen como criatura sagrada. El Consejo de Dragones (pisos 38-40) reaccionará con interés si el grupo lo trae al bloque — los dragones de Asgard son considerados "linaje separado" por el Consejo. Escala al 80% hasta nivel equiv. 130</td><td class="pr-n">1.500.000 PT</td><td class="cp">Excelente o superior · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N MATERIALES -->
+<div id="n_materiales" class="panel">
+<div class="sec sec-n">⚒️ Materiales — Puertas del Norte</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Acero Rúnico de Asgard — Lingote (1 kg)</div><div class="d">El metal de los herreros de Asgard. Más pesado que cualquier acero de Murim pero más ligero que el Adamantium. Su característica es que conduce el PA de Runa sin pérdida — las runas grabadas en objetos de este acero duran el doble.</div></td><td><span class="tag tep">Épico</span></td><td>Material para armas y armaduras de rango Divino. Las runas grabadas en objetos de Acero Rúnico duran el doble del tiempo normal y tienen el doble de efecto. Los objetos fabricados tienen PA de Tormenta residual integrado: +2d10 de Tormenta por ataque (armas) o resistencia pasiva a PA de Tormenta (reduce 10, armaduras). En Hefesto: el mejor acero que ha visto, superando al Acero Celestial del bloque anterior en conducción de PA de Runa</td><td class="pr-n">500.000 PT por lingote</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Piedra Rúnica del Piso 63 <span class="excl-n">EXCL. ASGARD</span></div><div class="d">Una piedra del Piso 63 con marcas que el Kit no puede clasificar del todo. El PA es mayoritariamente de Runa de Asgard — pero hay algo más. El Lackey la vende como "piedra de campo de batalla" sin más información.</div></td><td><span class="tag tdiv">Divino</span></td><td>Material de crafting singular: el objeto fabricado con esta piedra tiene una propiedad que el Sistema no puede registrar completamente. El Lackey la describe como "el PA de una batalla que todavía no ocurrió, grabado en la piedra antes de tiempo". En Hefesto: el resultado es impredecible — Hefesto puede usar la piedra pero no puede garantizar el resultado. Puede ser el objeto más poderoso que ha fabricado o simplemente un objeto extraordinariamente raro. Hefesto lo intentará si el grupo lo convence. 3 piezas disponibles, no se reponen</td><td class="pr-n">2.000.000 PT por pieza</td><td class="cp">Solo Mítico Piso 63 o 64 · 3 disponibles en toda la campaña</td></tr>
+<tr><td><div class="n">Colmillo de Fenrir — Fragmento</div><div class="d">Un fragmento de colmillo de Fenrir. El lobo que mató a Odin en el futuro. El fragmento tiene PA de la fuerza más bruta de la Torre.</div></td><td><span class="tag tep">Épico</span></td><td>Incrustado en cualquier arma de rango Épico o superior: el arma obtiene la propiedad "Mordida de Fenrir" — los ataques del arma ignoran completamente armaduras de PA de nivel Épico o inferior (la fuerza de Fenrir supera el PA defensivo convencional). +6d10 de daño bruto adicional por ataque. Los lobo-criaturas del bloque reaccionan al colmillo con deferencia. Fenrir, si el grupo lo encontrara, reconoce el fragmento inmediatamente</td><td class="pr-n">1.200.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N AUDIENCIA -->
+<div id="n_audiencia" class="panel">
+<div class="sec sec-n">📞 Audiencia — Administrador Pisos 61-64</div>
+<div class="aud-card">
+<div class="aud-title" style="color:#1C3D5A">📋 Coste de Audiencia — Administrador Pisos 61-64</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-n">2.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-n">1.200.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente</span><span class="aud-val-n">700.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-n">250.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con el Anillo de las Marcas Rúnicas (Sello de Asgard)</span><span class="aud-val-n">−400.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene el Registro del Piso 50</span><span class="aud-val-n">−300.000 PT (Odin investigó ese asunto años)</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene el Anillo de Jerarquía Demoníaca</span><span class="aud-val-n">+200.000 PT (tensión Asgard-Demonios)</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-n">5-14 días · Con el Anillo de las Marcas: 1-3 días</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador de los Pisos 61-64:</strong>
+<ul>
+<li>Confirmación sobre las marcas del Piso 63: son PA de origen exterior a la Torre — el Administrador las detectó antes de que ningún Ranker lo hiciera. No sabe cuándo ocurrió. Sabe que son recientes. Y que el tipo de PA coincide con lo que el árbol anciano del Piso 40 pronunció como nombre.</li>
+<li>Información sobre Odin: el rey de Asgard lleva tiempo investigando la conexión entre el Jade Emperador y Caos Insensato. El Registro del Piso 50 fue la primera pieza que confirmó sus sospechas. Si el grupo lo tiene, el Administrador puede conectar al grupo directamente con Odin en lugar de con el proceso estándar de audiencia en Valhalla.</li>
+<li>Estado actual de la prisión bajo Valhalla: Zeus estuvo encarcelado ahí. El Administrador puede confirmar si sigue ahí o si fue liberado — y bajo qué condiciones.</li>
+<li><strong>Solo Mítico:</strong> El Administrador revela que Mimir no murió cuando sacrificó sus ojos. Sobrevivió — sin ojos, pero sobrevivió. Mimir sigue en Asgard. Solo Odin sabe dónde. El Administrador lo sabe porque fue el Administrador del piso donde ocurrió el sacrificio. Nunca lo ha dicho a nadie. Lo dice ahora porque "alguien que llegó hasta el Piso 63 con Mítico merece saber que Mimir todavía respira".</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ═══════════ BLOQUE V: 65-70 ═══════════ -->
+<div id="bl_v" class="block">
+<div class="nav">
+<button class="active" onclick="showPanel('v_info','bl_v')">📋 Info</button>
+<button onclick="showPanel('v_consumibles','bl_v')">🧪 Consumibles</button>
+<button onclick="showPanel('v_armas','bl_v')">🗡️ Armas</button>
+<button onclick="showPanel('v_armaduras','bl_v')">🛡️ Armaduras</button>
+<button onclick="showPanel('v_accesorios','bl_v')">💍 Accesorios</button>
+<button onclick="showPanel('v_habilidades','bl_v')">⚡ Habilidades</button>
+<button onclick="showPanel('v_huevos','bl_v')">🥚 Huevos</button>
+<button onclick="showPanel('v_materiales','bl_v')">⚒️ Materiales</button>
+<button onclick="showPanel('v_audiencia','bl_v')">📞 Audiencia</button>
+</div>
+
+<!-- V INFO -->
+<div id="v_info" class="panel active">
+<div class="shop-banner sb-v">
+<div class="sb-title-v">🏰 Valhalla y el Corazón de Asgard — Pisos 65 al 70</div>
+<div class="sb-body">
+<p><strong>Valhalla — Piso 65:</strong> El Castillo Dorado donde reside Odin. Solo accesible a Rankers de forma libre — los Jugadores que no son Rankers necesitan una invitación o superar la Prueba de acceso. Bajo el castillo: una prisión donde estuvieron encarcelados múltiples figuras de la Torre, incluyendo Zeus durante un tiempo. También hay un Coliseo del mismo tamaño que el del Piso 1, donde los Einherjars combaten eternamente.</p>
+<p><strong>La tienda del Piso 65:</strong> El Lackey del Piso 65 no trabaja en una tienda convencional — trabaja dentro del Castillo Dorado, en una sala lateral que los Einherjars llaman "el lugar donde Odin guarda lo que no usa pero tampoco tira". El catálogo es el más selecto de Asgard: objetos que Odin comisionó y que sobraron, piezas de equipamiento de guerreros que nunca regresaron de batallas legendarias, y una o dos cosas que el propio Odin puso ahí "para quien pudiera necesitarlas".</p>
+<p><strong>La Llama de Surt — Piso 67:</strong> Surt es el señor del fuego y uno de los actores del Ragnarok. Su Llama es la que Kim YuWon obtuvo en la novela como núcleo del Ragnarok. En el contexto del sourcebook, la Llama de Surt es un material más que los herreros de Asgard conocen y pueden trabajar — aunque con precaución. El Lackey del Piso 67 tiene un fragmento menor. Solo un fragmento.</p>
+<p><strong>PT esperados:</strong> 1.500.000 – 4.000.000 PT. El tramo más caro de toda la Torre hasta el bloque del Segundo Olimpo. Los objetos de este bloque son definitivamente de nivel Divino en su mayoría. El multiplicador Alto Ranker ×4 aquí se siente en su máximo esplendor.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones canónicas de Valhalla:</strong> Mjolnir está vinculado exclusivamente a Thor — el Sistema lo bloquea. El Yelmo de Invisibilidad de Odin tampoco está en tienda (es objeto personal). Las recompensas del Ragnarok (incluyendo la Llama de Surt completa) son eventos especiales inasequibles. El fragmento de la Llama de Surt disponible en tienda es legítimamente el del Lackey del Piso 67 — no es un objeto de recompensa de evento, sino un fragmento que Asgard obtuvo independientemente. Diferencia canónica importante.</div>
+</div>
+
+<!-- V CONSUMIBLES -->
+<div id="v_consumibles" class="panel">
+<div class="sec sec-v">🧪 Consumibles — Valhalla</div>
+<p class="nota">Los consumibles de Valhalla son, sin excepción, los más poderosos disponibles en tienda en toda la Torre hasta los bloques finales. Los Einherjars llevan milenios perfeccionando su alquimia rúnica. Los resultados hablan por sí solos.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Hidromiel de los Dioses — Valhalla Supremo <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">El hidromiel que los dioses de Asgard beben. No los guerreros — los dioses. La diferencia entre el Hidromiel de los Caídos (bloque 61-64) y este es la misma que entre un Jugador y un Alto Ranker.</div></td><td><span class="tag tdiv">Divino</span></td><td>Recupera todos los PG, todos los PA, y elimina todos los estados alterados de cualquier nivel sin excepción, incluyendo efectos de Outer de nivel avanzado y semillas de Caos Insensato de nivel básico-medio. Durante 8 rondas: todas las estadísticas del portador +15, los ataques infligen +6d12 de PA de Tormenta Divina, y el portador no puede caer a 0 PG. Al expirar: el portador queda con todos los PG actuales conservados (no colapsa como la versión menor). 1 por persona por bloque</td><td class="pr-v">800.000 PT</td><td class="cp">Excelente o superior · 1 por persona</td></tr>
+<tr><td><div class="n">Elixir de Odin — "Para Quien Sea Digno" <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">Odin puso este elixir en el catálogo del Lackey con una sola instrucción: "para quien sea digno". El Lackey no sabe exactamente qué determina "digno" — lo siente. Hasta ahora, nadie que no lo mereciera lo ha podido comprar.</div></td><td><span class="tag tdiv">Divino</span></td><td>Consumible permanente. Efectos al consumir: +15 PA máximo permanente, +5 a todas las estadísticas permanentemente, y el portador obtiene la "Marca de Odin" en el Kit — Odin puede ver la marca desde cualquier piso de la Torre y sabe que el portador la tiene. La Marca de Odin abre la Audiencia de Odin sin coste de PT (el tiempo de espera sigue existiendo). El Kit muestra "Reconocido por el Trono de Valhalla". No puede comprarse sin al menos calificación Excelente en el bloque. 1 disponible por campaña</td><td class="pr-v">1.500.000 PT</td><td class="cp">Excelente o superior · 1 por campaña</td></tr>
+<tr><td><div class="n">Fruto de Idunn — Manzana de la Juventud <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Idunn guarda las manzanas de la juventud que mantienen jóvenes a los dioses de Asgard. El Lackey tiene una — Idunn le dio una voluntariamente "para quien la necesite más que yo". No tiene más.</div></td><td><span class="tag tdiv">Divino</span></td><td>Consumible permanente único. Efecto: el portador no envejece durante los próximos 50 años de campaña y todas las lesiones permanentes del portador (miembros perdidos, órganos dañados, maldiciones de envejecimiento) se revierten. Además: +10 PG máximo permanentes. El portador emite un leve aroma a manzana durante una semana. Los dioses de Asgard que huelen el aroma saben que el portador consumió el fruto de Idunn y reaccionan con sorpresa genuina. 1 disponible en toda la campaña</td><td class="pr-v">2.000.000 PT</td><td class="cp">Solo Mítico en Valhalla · 1 en toda la campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- V ARMAS -->
+<div id="v_armas" class="panel">
+<div class="sec sec-v">🗡️ Armas — Valhalla</div>
+<p class="nota">Las armas de Valhalla son las más poderosas disponibles en tienda en toda la Torre hasta el Segundo Olimpo. Todas de rango Divino. Ninguna está disponible sin condiciones de calificación extremas. El Lackey del Piso 65 las presenta sin precio visible — hay que preguntar.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Lanza del Einherjar Mayor — Obra de Asgard</div><div class="d">La lanza de un Einherjar que combatió en todas las guerras de Asgard durante milenios. Cuando murió su último cuerpo en el Ragnarok, dejó la lanza al Lackey. "No la necesitaré en el siguiente ciclo", dijo.</div></td><td><span class="tag tdiv">Divino</span></td><td>+13 a golpear. 9d10+25 perforante + 6d12 de PA de Runa Divina. La lanza porta la memoria de todas las batallas del Einherjar — el portador tiene +4 a golpear contra cualquier tipo de enemigo que el Einherjar derrotó (el Kit registra los tipos automáticamente al impactar por primera vez). Activo (PA: 60, 1/combate): la lanza invoca el espectro del Einherjar como refuerzo — un constructo CA 28, PG 300, que combate junto al portador durante 4 rondas con todas las habilidades del Einherjar</td><td class="pr-v">2.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Hacha de Tormenta Divina — Legado del Norte <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">Un hacha forjada por los herreros más antiguos de Asgard — antes de que el Ragnarok cambiara el bloque. Lleva PA de la tormenta primordial del norte: no la tormenta de Thor, sino la que existía antes de Thor.</div></td><td><span class="tag tdiv">Divino</span></td><td>+13 a golpear. 8d12+22 córtante + 7d10 de PA de Tormenta Primordial (tipo más antiguo que el PA de Tormenta de Thor — el Sistema lo clasifica como "Tormenta Pre-Asgardiana"). El PA de Tormenta Primordial no tiene debilidades registradas porque el Sistema no lo clasifica completamente. Trueno al Impactar: cada ataque exitoso genera una onda de trueno de 6 m de radio — 4d10 de Tormenta a todos en el área (SAL CON CD 28 para mitad, falla = Aturdido 1 turno). 2 ataques por acción de ataque</td><td class="pr-v">2.500.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Espada de la Llama de Surt — Fragmento Forjado <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la Llama de Surt es el núcleo del Ragnarok. Kim YuWon la obtuvo como recompensa de evento. El Lackey del Piso 67 tiene un fragmento menor que Asgard obtuvo independientemente — no es la Llama completa, no es una recompensa de evento, es un fragmento que el herrero de Asgard procesó como arma.</div></td><td><span class="tag tdiv">Divino</span></td><td>+13 a golpear. 8d10+20 córtante + 8d10 de Llama de Surt (tipo: PA de Fuego Primordial — diferente al Fuego demoníaco y al PA de Fuego del Dragón. El Sistema lo clasifica como "Fuego anterior al Ragnarok"). La Llama de Surt infligida no puede ser apagada por ningún medio de nivel Épico o inferior — solo PA de Agua de nivel Divino puede extinguirla. Los seres de PA de Oscuridad y de PA de Hielo tienen resistencia reducida un nivel adicional. 1 disponible en toda la campaña</td><td class="pr-v">3.000.000 PT</td><td class="cp">Excelente o superior · 1 en toda la campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- V ARMADURAS -->
+<div id="v_armaduras" class="panel">
+<div class="sec sec-v">🛡️ Armaduras — Valhalla</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura del Coliseo de Valhalla <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">La armadura que los Einherjars usan en el Coliseo bajo el Castillo Dorado. No la de los combates externos — la del Coliseo donde combaten eternamente. Lleva el PA de milenios de combate encima.</div></td><td><span class="tag tdiv">Divino</span></td><td>+18 CA. Resistencia a daño físico (reduce 20), PA de Tormenta (inmunidad), PA de Fuego (reduce 16), PA de Oscuridad (reduce 14). Pasiva del Coliseo: el portador gana experiencia de combate activa — por cada combate donde el portador derrote a un enemigo de rango Épico o superior, +1 CA permanente (máximo +5 adicionales acumulables). La armadura no puede ser destruida por medios de nivel Épico o inferior</td><td class="pr-v">2.500.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Armadura de Brunhilde — Réplica Completa <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">Canónico: Brunhilde es la líder de las Valquirias en nuestro sourcebook. La tienda del Piso 65 tiene la réplica completa de su armadura de batalla — no su armadura personal, sino la que se fabrica como honor para Jugadores aliados de Asgard que han demostrado mérito ante las Valquirias.</div></td><td><span class="tag tdiv">Divino</span></td><td>+17 CA. Sin penalización de movimiento ni Sigilo. Vuelo 54 m (la armadura genera alas de PA de Tormenta). Resistencia a daño físico (reduce 18), PA de Tormenta (reduce 15), PA de Fuego (reduce 14). Pasiva Valquiria: el portador puede designar a 1 aliado por combate como "Elegido de Valhalla" — ese aliado recupera 10 PG y 8 PA por ronda mientras el portador esté activo. Brunhilde, al ver al portador con su réplica, lo trata como a un igual — y eso en Asgard vale más que cualquier moneda</td><td class="pr-v">3.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- V ACCESORIOS -->
+<div id="v_accesorios" class="panel">
+<div class="sec sec-v">💍 Accesorios — Valhalla</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Hueso de Mimir — Fragmento del Sabio <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Mimir sacrificó sus ojos para que los Rankers pudieran regresar. Sobrevivió — sin ojos. Un fragmento de hueso de su mano, dejado antes del sacrificio. El Lackey lo tiene en una caja de madera sin inscripción. "No sabía qué hacer con él", admite. "Pero no lo tiré."</div></td><td><span class="tag tdiv">Divino</span></td><td>+15 PA máximo permanente. El portador tiene acceso a la "Sabiduría de Mimir" — 1 vez por día, puede hacer una pregunta al DM sobre el pasado canónico de la Torre y el DM debe responder con la verdad (limitado a lo que Mimir presenció o conoce — que es casi todo hasta la era del Ragnarok). El hueso vibra cuando Mimir está en el mismo piso que el portador. Si el grupo encuentra a Mimir: el hueso sirve como introducción — Mimir lo reconoce y reacciona con una emoción compleja que el Lackey no supo describir cuando lo vendió</td><td class="pr-v">2.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Anillo del Trono de Valhalla <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">El equivalente en Valhalla de la Moneda del Pago Celestial. Un anillo de PA de Odin — no fabricado por Odin, sino impregnado con su PA por haber estado en Valhalla décadas. El Lackey lo describe como "el anillo que Odin olvidó aquí hace cincuenta años y nunca reclamó".</div></td><td><span class="tag tdiv">Divino</span></td><td>+10 PA máximo. El portador es reconocido como "aliado de nivel máximo de Asgard" — el trato de todos los Rankers de Asgard cambia a respeto genuino. El anillo contiene un fragmento de la autoridad de Odin: puede ser usado para redirigir una orden de Odin (no cancelarla — redirigirla) si el portador puede argumentar por qué la redirección sirve a los intereses de Asgard. Odin, al ver el anillo, reconoce que estuvo en Valhalla durante décadas y su reacción es narrativamente compleja</td><td class="pr-v">3.500.000 PT</td><td class="cp">Solo Mítico en Valhalla · 1 por campaña</td></tr>
+<tr><td><div class="n">Ojo Rúnico de Odin — Réplica de Sacrificio <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">No es el ojo real de Odin — ese se perdió con el sacrificio. Es una réplica de PA rúnico que los herreros de Asgard fabricaron cuando Mimir sacrificó sus propios ojos: para recordar el precio del conocimiento.</div></td><td><span class="tag tdiv">Divino</span></td><td>+10 PA máximo. Pasiva permanente: el portador ve todo el PA activo en un radio de 120 m con claridad perfecta — tipos de PA, intensidad, origen y destino. Las habilidades de Ilusión de cualquier nivel no pueden afectar la percepción del portador mientras el Ojo esté equipado. Activo (PA: 50, 1/combate): el portador puede ver 3 turnos al futuro para un objetivo elegido — sabe exactamente qué hará ese objetivo durante las próximas 3 rondas</td><td class="pr-v">2.500.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- V HABILIDADES -->
+<div id="v_habilidades" class="panel">
+<div class="sec sec-v">⚡ Habilidades — Valhalla</div>
+<p class="nota">Las habilidades de Valhalla son las más poderosas disponibles en tienda en toda la Torre hasta el Segundo Olimpo. El PA de Tormenta Divina, el PA de Runa Divina y la Llama de Surt son los tres tipos disponibles. Las habilidades de Odin en persona no están en tienda — el Ojo Rúnico y el Gungnir son lo más cercano a su poder directo que el catálogo ofrece.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Gran Tormenta — Legado de los Dioses del Norte <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">La versión completa de la Tormenta de Asgard. No la de los guerreros del bloque 61-64 — la de los dioses. Anterior al Ragnarok. Más poderosa que la Tormenta de Susanoo o el Rayo de Zeus.</div></td><td><span class="tag tdiv">Divino</span></td><td>Activo (PA: 120, 1 por combate): invoca la Gran Tormenta del Norte — un evento de PA en radio de 60 m durante 8 rondas. Cada ronda: 5d6 rayos divinos caen (+14 a golpear, 7d12+INT de Tormenta Divina cada uno). Las estructuras físicas en el área de nivel Épico o inferior son destruidas por la tormenta. Los aliados son inmunes. El portador puede dirigir los rayos específicamente (elegir objetivos) con acción bonus. Surt, si el grupo lo encontrara, reconoce la Tormenta como "anterior a su Llama" — reacciona con respeto contenido</td><td class="pr-v">2.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Runas de Odin — Las Nueve <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Odin se colgó nueve días del Árbol del Mundo para obtener las runas. Las Nueve Runas de Odin son las más poderosas del sistema rúnico. Esta habilidad enseña las nueve — no su dominio, sino su acceso.</div></td><td><span class="tag tdiv">Divino</span></td><td>Pasiva permanente que se desarrolla con el tiempo: el portador aprende las Nueve Runas de Odin una por una (1 por mes de campaña narrativa). Cada runa es una habilidad activa de nivel Divino independiente (PA variable, entre 40 y 100). La novena runa — la del sacrificio — solo se activa si el portador ha completado un sacrificio real en campaña (a criterio del DM). Al completar las nueve: el Kit muestra "Portador de las Runas de Odin". Odin puede detectar al portador desde cualquier piso de la Torre</td><td class="pr-v">3.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Llamada de Valhalla — Convocatoria de los Caídos <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">La habilidad que los Einherjars usan para convocar a los espíritus de los guerreros caídos de Valhalla. No es necromancia — los espíritus acuden voluntariamente. La diferencia es que ellos eligen si vienen.</div></td><td><span class="tag tdiv">Divino</span></td><td>Activo (PA: 90, 1 por combate): el portador invoca a 1d4+3 Einherjars Espirituales (CA 26, PG 400 cada uno, Hacha de Tormenta +16, 6d10+14 + 4d10 Tormenta). Actúan en el turno del portador como acción bonus. Duran 6 rondas. Los Einherjars solo obedecen órdenes que consideran dignas de un guerrero — no harán nada que deshonre a Valhalla. Si el portador tiene el Elixir de Odin y la Marca: los Einherjars invocados tienen los mejores estadísticos disponibles sin excepción</td><td class="pr-v">2.500.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- V HUEVOS -->
+<div id="v_huevos" class="panel">
+<div class="sec sec-v">🥚 Huevos — Valhalla</div>
+<p class="nota">El Lackey del Piso 65 tiene exactamente tres huevos. Solo tres. Los tiene bajo una campana de cristal rúnico en el centro de la sala. No los ha movido desde que llegaron. "Esperan al propietario correcto", explica sin más.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo de Valquiria Menor <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">Una Valquiria menor — de las que aún no alcanzaron el nivel de Brunhilde pero están en el camino. El huevo fue puesto voluntariamente por una Valquiria que eligió nacer de nuevo. Incubación: 30 días. El portador debe combatir al menos 1 batalla real por día durante la incubación.</div></td><td><span class="tag tdiv">Divino</span></td><td>Valquiria Menor: CA 27, PG 800. Espada Valquiria +20 (7d10+18 + 6d10 de Tormenta). Vuelo 60 m. Juicio del Campo: puede designar 1 objetivo por combate como "Caído para Valhalla" — ese objetivo tiene desventaja en todo y no puede activar habilidades de escape. Pasiva: el portador tiene +5 CA mientras la Valquiria esté activa en combate. Odin puede ver a la Valquiria desde cualquier piso y monitorea su desarrollo. Escala al 80% hasta nivel equiv. 150</td><td class="pr-v">2.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Huevo del Fénix de la Tormenta — Valhalla <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">Los fénix de Valhalla no renacen en fuego — renacen en tormenta. El proceso es igual de definitivo pero diferente en apariencia: la muerte del fénix genera un rayo, y del rayo emerge el nuevo cuerpo. Incubación: 35 días bajo tormenta continua.</div></td><td><span class="tag tdiv">Divino</span></td><td>Fénix de la Tormenta: CA 26, PG 700. Garra de Tormenta +19 (6d12+18 + 5d12 de PA de Tormenta Divina). Vuelo 60 m. Resurrección en Tormenta: al morir, explota en un rayo de PA de Tormenta en radio 9 m (todos en el área, SAL AGI CD 28 para mitad, 8d12 de Tormenta) y renace instantáneamente con todos los PG (sin límite de veces por combate, solo 1 vez por turno). No puede ser destruido por efectos de silencio o supresión de PA. Escala al 80% hasta nivel equiv. 140</td><td class="pr-v">2.500.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- V MATERIALES -->
+<div id="v_materiales" class="panel">
+<div class="sec sec-v">⚒️ Materiales — Valhalla</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Acero Divino de Valhalla — Lingote (1 kg) <span class="excl-v">EXCL. VALHALLA</span></div><div class="d">El mejor acero disponible en tienda en la Torre. Forjado con PA de Tormenta Divina y Runas de Odin integradas. El material que Hefesto llevaría décadas buscando.</div></td><td><span class="tag tdiv">Divino</span></td><td>Material de crafting Divino. Los objetos fabricados con Acero Divino de Valhalla tienen PA de Tormenta Divina y PA de Runa integrados permanentemente (sin coste adicional de habilidad). Auto-amplifica PA ×3.5 (en Hefesto: ×8 — el multiplicador más alto de cualquier material disponible en tienda). En Hefesto con el Fragmento de Llama de Surt: resultado garantizado de rango Divino con tres tipos de PA simultáneos. Hefesto tardaría entre 2 y 6 meses de campaña en completar el objeto</td><td class="pr-v">1.000.000 PT por lingote</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Fragmento de la Llama de Surt <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la Llama de Surt completa es el núcleo del Ragnarok — inaccesible como objeto de tienda. Este fragmento es el que Asgard obtuvo independientemente durante la guerra: una fracción de la fuente. No es una recompensa de evento. Es un material de herrería de nivel Divino.</div></td><td><span class="tag tdiv">Divino</span></td><td>Material de crafting único. Incrustado en cualquier arma de rango Épico o superior: el arma obtiene la Llama de Surt como tipo de PA adicional permanente — Fuego Primordial que no puede ser apagado por medios de nivel Épico o inferior. En Hefesto con Acero Divino de Valhalla: el resultado tiene los tres tipos de PA más poderosos de la Torre en un solo objeto. El Ragnarok (si ocurre en la campaña) reconecta con el fragmento — el portador puede sentir la Llama completa a distancia. 1 fragmento disponible en toda la campaña</td><td class="pr-v">3.500.000 PT</td><td class="cp">Solo Mítico en Valhalla · 1 en toda la campaña</td></tr>
+<tr><td><div class="n">Hilo de las Nornas — Madeja</div><div class="d">Las Nornas (Urd, Verdandi, Skuld) tejen el destino de todos los seres de la Torre. Este hilo es un fragmento que cayó del telar. El Lackey no lo toca directamente — lo tiene en una caja de cristal rúnico.</div></td><td><span class="tag tdiv">Divino</span></td><td>Material singular: cuando se incorpora a cualquier objeto, el objeto adquiere la propiedad "Vinculado al Destino" — el portador del objeto siente cuando el objeto está siendo usado para su propósito canónico (el Kit vibra cuando la situación del portador coincide con un "momento del destino"). En Hefesto: puede usarse para crear un objeto que tiene una propiedad única predestinada — ni Hefesto ni el grupo eligen cuál es. Las Nornas la eligieron cuando tejieron el hilo. 1 madeja disponible, sin reposición</td><td class="pr-v">4.000.000 PT</td><td class="cp">Solo Mítico en Valhalla · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- V AUDIENCIA -->
+<div id="v_audiencia" class="panel">
+<div class="sec sec-v">📞 Audiencia — Odin, Rey de Asgard</div>
+<p class="nota">La audiencia con el Administrador de los Pisos 65-70 es técnicamente una audiencia con los representantes de Odin. Pero si el grupo llega con la Marca de Odin o con las condiciones adecuadas, la audiencia es con Odin directamente — y eso cambia todo.</p>
+<div class="aud-card">
+<div class="aud-title" style="color:#7B3F00">📋 Coste de Audiencia — Pisos 65-70 (Odin / Representantes)</div>
+<div class="aud-row"><span class="aud-label">Coste base (con representantes, no Odin)</span><span class="aud-val-v">3.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en 2+ Pruebas del bloque</span><span class="aud-val-v">1.500.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-v">500.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con el Anillo del Trono de Valhalla</span><span class="aud-val-v">0 PT — Odin los recibe directamente</span></div>
+<div class="aud-row"><span class="aud-label">Con la Marca de Odin (Elixir de Odin consumido)</span><span class="aud-val-v">0 PT — Odin los convoca</span></div>
+<div class="aud-row"><span class="aud-label">Con el Registro del Piso 50 + Adminis. del bloque 61-64 como intermediario</span><span class="aud-val-v">0 PT — audiencia directa garantizada</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera (representantes)</span><span class="aud-val-v">14-30 días</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera (Odin directo)</span><span class="aud-val-v">3-7 días · Con la Marca: inmediato</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer Odin (o sus representantes):</strong>
+<ul>
+<li>Confirmación total de lo que el Administrador del bloque 61-64 insinuó: las marcas del Piso 63 son señales de la llegada futura de los Outer Gods. Odin no puede decir cuándo — las Nornas no se lo dijeron. Pero lo prepara. El grupo que llegó hasta Valhalla es, en su opinión, parte de esa preparación.</li>
+<li>Acceso al Archivo de Mimir: registros de todo lo que Mimir presenció durante milenios, incluyendo el PA de Caos Insensato antes de que tuviera nombre. El Archivo de Mimir es la fuente de conocimiento más completa de la Torre disponible sin acceder al Piso 100.</li>
+<li>Información sobre la prisión bajo Valhalla: el estado actual de Zeus. Si fue liberado, cuándo, y qué condición impuso Odin para liberarlo. Si sigue preso, cuándo podría ser liberado y qué implicaría.</li>
+<li>Mediación con Brunhilde: si el grupo quiere a Brunhilde como aliada, Odin puede facilitar el encuentro — pero advierte que Brunhilde toma sus propias decisiones y que él no la controla. "Nadie controla a Brunhilde. Ni yo. Eso la hace tan valiosa."</li>
+<li><strong>Solo con Odin directo + Mítico:</strong> Odin confirma que Mimir está vivo. Le entrega al grupo la ubicación exacta. Y dice algo que ningún Administrador dijo antes: "Lo que viene no puede detenerse. Pero puede enfocarse. Si cambiáis el curso de lo que ocurrirá en el Piso 63, la batalla futura cambia de campo. Eso es lo máximo que puede hacerse." Odin no explica más. Si el grupo tiene el Hueso de Mimir: Odin lo ve, se queda en silencio un momento, y dice: "Cuídadlo."</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tiendas Pisos 61-70. Dos bloques: Las Puertas del Norte (61-64) con el arsenal de Asgard y el secreto de Mimir, y Valhalla (65-70) con los objetos de rango Divino más poderosos de toda la Torre y la audiencia con Odin. Próxima tienda: Pisos 71-89 — el Segundo Olimpo.</p>
+</div>
+
+<script>
+function showBlock(id){
+  document.querySelectorAll('.block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-main button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelectorAll('#'+id+' .panel').forEach(p=>p.classList.remove('active'));
+  const first=document.querySelector('#'+id+' .panel');
+  if(first)first.classList.add('active');
+  document.querySelectorAll('#'+id+' .nav button').forEach(b=>b.classList.remove('active'));
+  const firstBtn=document.querySelector('#'+id+' .nav button');
+  if(firstBtn)firstBtn.classList.add('active');
+}
+function showPanel(id,block){
+  document.querySelectorAll('#'+block+' .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+block+' .nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

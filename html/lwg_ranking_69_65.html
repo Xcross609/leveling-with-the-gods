@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 69 al 65</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 69 → 65 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Olimpo · Veda · Murim · Elfos · Asgard</span>
+    <span class="badge">Cierre de la serie 79–65</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Tercer y último bloque de la serie 79–65. Cierra con Ares de Olimpo, Agni de Veda, La Montaña —Gran Maestro de la Escuela de la Roca Inamovible de Murim—, un nombre nuevo del bloque élfico que hace pareja narrativa con la Reina de los Elfos Oscuros, y Heimdall, guardián del Bifrost de Asgard. A partir del Puesto 64 el registro entra en territorio de Alto Ranker consolidado; la Torre aún tiene sesenta y cuatro nombres más que revelar antes de llegar al número uno. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 69 — ARES -->
+  <div class="rank-row" id="row69" onclick="toggleSheet('sheet69','row69')">
+    <div class="rn">69<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Ares</div>
+      <div class="row-title">«El Dios de la Guerra» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Guerra / Sangre</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.750</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet69" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #69 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Ares</h2>
+    <div class="char-epithet">«El Dios de la Guerra» · Olimpo</div>
+    <div class="char-quote">"A Atenea le importa por qué se lucha. A mí me importa que se siga luchando."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Dios de la Guerra</span><span class="ctag">PA: Guerra / Sangre</span>
+      <span class="ctag">Impopular incluso entre los Doce</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Ares es, de los Doce Olímpicos, el que menos amigos tiene y el que más veces ha sido convocado de todos modos. Su poder en el campo de batalla es innegable —se alimenta literalmente de la violencia que lo rodea, más fuerte cuanto más sangrienta se vuelve la contienda—, pero su reputación de sembrar conflicto por el simple placer de verlo arder le ha costado buena parte de la influencia política que su poder debería garantizarle dentro de Olimpo.</p>
+      <p>A diferencia de Atenea, a quien Olimpo prefiere para decisiones estratégicas, a Ares se lo convoca cuando la estrategia ya ha fallado y solo queda la fuerza bruta. Eso lo mantiene relevante, pero rara vez al mando de nada.</p>
+      <p class="hl">Su puesto refleja poder de combate excepcional, deliberadamente contenido por una reputación que ni siquiera Olimpo se ha molestado en defender ante el resto de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.750</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🩸 Sed de Batalla</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cada vez que él o una criatura en radio 18 m sufre o inflige daño, gana 1 acumulación (máximo 8). Cada acumulación: +1 FUE, +1 CON, +1 a golpear.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Lanza de la Guerra Eterna</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE perforante</b>. Si el objetivo ya está herido (menos del 75% de sus PG), el daño aumenta a <b>12d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">😱 Grito de Pánico y Terror</div>
+      <div class="ab-meta">Radio 15 m · PA: 40</div>
+      <div class="ab-desc">SAL VOL/SAB CD 27. Quienes fallen quedan Atemorizados 2 rondas y sufren -3 a golpear.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Inmunidad al Miedo Propio</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a sus propios efectos de miedo y a los de cualquier otra fuente. Nunca puede huir de un combate mientras esté consciente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lanza de la Guerra Eterna (Legendario)</b> — jamás pierde el filo, sin importar cuánto se use</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Yelmo del Terror (Raro)</b> — potencia el Grito de Pánico y Terror en +2 CD</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 69:</b> Poder de combate de primer nivel dentro de Olimpo, contenido casi por completo por una reputación que ni el propio gremio defiende con demasiado entusiasmo.</div>
+  </div>
+  </div>
+
+  <!-- 68 — AGNI -->
+  <div class="rank-row" id="row68" onclick="toggleSheet('sheet68','row68')">
+    <div class="rn">68<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Agni</div>
+      <div class="row-title">«El Fuego que Todo lo Consagra» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Fuego Sagrado</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet68" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #68 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Agni</h2>
+    <div class="char-epithet">«El Fuego que Todo lo Consagra» · Veda</div>
+    <div class="char-quote">"Indra defiende la frontera. Yo me aseguro de que lo que arde dentro de ella arda con un propósito."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Mensajero entre mortales y dioses</span><span class="ctag">PA: Fuego Sagrado</span>
+      <span class="ctag">Guardián de los rituales</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Agni ocupa en Veda un rol casi sacerdotal: es el fuego a través del cual las ofrendas y los juramentos se consagran, el intermediario tradicional entre los mortales del gremio y sus dioses superiores. Su poder de combate es real y considerable, pero su función principal —igual que la de Indra— es de servicio a la estructura de Veda, no de ambición personal.</p>
+      <p>Rara vez inicia un conflicto por cuenta propia; su fuego se despliega casi siempre en defensa de un ritual, un juramento o un templo que alguien más ha decidido proteger. Esa naturaleza reactiva, sumada a su lealtad absoluta a Vishnu, mantiene su puesto en un nivel notable pero no dominante.</p>
+      <p class="hl">Su relación con Indra es de camaradería silenciosa: dos guardianes de Veda que rara vez compiten por reconocimiento porque ninguno de los dos lo busca activamente.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.500</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Fuego que Consagra</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>8d10 fuego</b>. Contra profanadores de templos o juramentos rotos, el daño aumenta a <b>11d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕯️ Llama Eterna del Ritual</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Crea una llama que protege un área de 9 m durante 1 hora; cualquier intento de profanar el ritual dentro sufre <b>6d10 fuego</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐎 Siete Lenguas de Fuego</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Siete llamaradas simultáneas contra hasta 7 objetivos distintos en 24 m. Cada una: <b>4d10 fuego</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo de Brasa</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a daño de fuego. Cualquiera que lo toque en combate cuerpo a cuerpo sufre <b>2d10 fuego</b> automáticamente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Brasero Portátil de Veda (Raro)</b> — permite invocar Llama Eterna del Ritual sin gasto de PA una vez por día</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 68:</b> Poder ritual y ofensivo considerable, subordinado por completo a un rol de servicio dentro de Veda. Como Indra, nunca ha pedido subir más alto.</div>
+  </div>
+  </div>
+
+  <!-- 67 — LA MONTAÑA -->
+  <div class="rank-row" id="row67" onclick="toggleSheet('sheet67','row67')">
+    <div class="rn">67<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">La Montaña</div>
+      <div class="row-title">«Gran Maestro de la Roca Inamovible» · Murim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Escuela de la Roca Inamovible</span>
+        <span class="rtag rtag-pa">PA: Piedra / Qi</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico del sourcebook</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 620</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet67" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #67 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">La Montaña</h2>
+    <div class="char-epithet">«Gran Maestro de la Roca Inamovible» · Murim</div>
+    <div class="char-quote">"El viento pasa. El agua fluye. La montaña sigue estando ahí cuando ambos se han ido."</div>
+    <div class="char-tags">
+      <span class="ctag">Murim</span><span class="ctag">Escuela de la Roca Inamovible</span><span class="ctag">Único Gran Maestro de su clan</span>
+      <span class="ctag">PA: Piedra / Qi</span><span class="ctag">Canónico del sourcebook</span>
+    </div>
+    <div class="lore">
+      <p>Solo puede haber un Gran Maestro de la Escuela de la Roca Inamovible a la vez, y quien ostenta ese título hoy ha derrotado a todos los que lo han desafiado desde que lo alcanzó derrotando a su propio predecesor. Su filosofía de combate es la más simple de las cuatro escuelas de Murim y, precisamente por eso, la más difícil de superar: no esquiva, no cede terreno, no negocia con el impacto. Absorbe, resiste, y responde.</p>
+      <p>Los discípulos que llegan a su clan rara vez lo ven moverse más de un par de metros en un combate completo. No hace falta. Cualquier corriente, cualquier viento, cualquier río de Murim eventualmente se encuentra con una montaña, y una montaña no tiene ninguna prisa.</p>
+      <p class="hl">Su puesto en el ranking refleja durabilidad y control territorial absolutos dentro de su clan, con un perfil de combate ofensivo modesto que rara vez necesita mostrar toda su fuerza para ganar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 1.900</span><span><b>PA</b> 620</span>
+      <span><b>Mov.</b> 9 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">20</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🪨 Inmovible</div>
+      <div class="ab-meta">Pasiva definitiva de la escuela</div>
+      <div class="ab-desc">No puede ser empujado, derribado, teletransportado contra su voluntad ni desplazado por ningún efecto de PA. Cuando un enemigo intenta moverlo por medios físicos, este recibe <b>2d10 contundente</b> de rebote automático.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⛰️ Golpe de Montaña</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>10d10+FUE contundente</b>. SAL FUE CD 28 o el objetivo es derribado y desplazado 6 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧱 Piel de Piedra</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia permanente a daño contundente. Al llegar a 0 PG por primera vez en un combate, SAL CON CD 20 para quedar en 1 PG en su lugar (1/descanso largo).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏔️ Raíz del Clan</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras permanezca dentro del territorio de su Escuela, gana +4 CA y ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Guanteletes de la Roca Original (Legendario)</b> — insignia del Gran Maestro; se transmite al sucesor tras el combate de sucesión</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje canónico del sourcebook (sistema de clanes de Murim).</b> Su puesto refleja durabilidad absoluta con un perfil ofensivo modesto — rara vez necesita mostrar más fuerza de la estrictamente necesaria para ganar.</div>
+  </div>
+  </div>
+
+  <!-- 66 — EL REY DEL AMANECER ETERNO -->
+  <div class="rank-row" id="row66" onclick="toggleSheet('sheet66','row66')">
+    <div class="rn">66<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">El Rey del Amanecer Eterno</div>
+      <div class="row-title">«El Rey sin Nombre Público» · Bosque del Amanecer Perpetuo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos (Piso 34 — Bosque del Amanecer)</span>
+        <span class="rtag rtag-pa">PA: Luz / Memoria Viva</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 720</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet66" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #66 · ALTO RANKER · ELFOS</span>
+    <h2 class="char-name">El Rey del Amanecer Eterno</h2>
+    <div class="char-epithet">«El Rey sin Nombre Público» · Bosque del Amanecer Perpetuo</div>
+    <div class="char-quote">"La Reina de la Noche guarda su nombre en la oscuridad. Yo guardo el mío en una luz que nunca termina de amanecer. El resultado es el mismo: no lo tienes."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos</span><span class="ctag">Soberano del Piso 34</span><span class="ctag">PA: Luz / Memoria Viva</span>
+      <span class="ctag">Nombre no público — costumbre compartida con la Reina de la Noche</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Así como la Reina de los Elfos Oscuros no comparte su nombre con quien no ha ganado su confianza absoluta, el soberano del Bosque del Amanecer Perpetuo sigue exactamente la misma costumbre —una de las pocas tradiciones que ambas cortes élficas, separadas por generaciones de distancia cultural, nunca han dejado de compartir. Para el Buró, y para casi cualquier visitante, es simplemente «el Rey».</p>
+      <p>Gobierna un bosque donde siempre es la primera luz del día, y su presencia se nota en cada árbol que recuerda algo que él mismo vivió siglos atrás. Vaelindra, la Archivista del Cruce, responde ante él en asuntos formales, aunque en la práctica ambos operan con una independencia mutua que ninguno de los dos ha sentido nunca la necesidad de cuestionar.</p>
+      <p class="hl">Su puesto refleja soberanía absoluta sobre su propio bosque y una influencia que rara vez se ejerce fuera de él —el amanecer, después de todo, no necesita conquistar nada para seguir llegando cada día.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.500</span><span><b>PA</b> 720</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌅 Primera Luz</div>
+      <div class="ab-meta">Radio 18 m · PA: 40</div>
+      <div class="ab-desc"><b>8d10 radiante</b>. Los no-muertos y criaturas de oscuridad pura fallan automáticamente su salvación.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌳 Voz del Árbol que Recuerda</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede consultar la memoria de cualquier árbol de su bosque para conocer eventos pasados ocurridos cerca de él, sin límite de antigüedad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏹 Flecha del Alba</div>
+      <div class="ab-meta">Alcance 60 m · PA: 25</div>
+      <div class="ab-desc"><b>6d10 perforante + 4d10 radiante</b>. Nunca falla contra un objetivo que ya haya sido marcado por Primera Luz este combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad del Amanecer</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ningún Elfo del Bosque del Amanecer puede actuar contra su voluntad expresa dentro de su propio territorio.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de Luz Perpetua (innata)</b> — no puede ser retirada por nadie salvo por el propio Rey; lo conecta con cada árbol de su bosque</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook, en paralelo directo a la Reina de los Elfos Oscuros (Puesto 81).</b> Soberanía absoluta de su propio territorio, sin ambición de expandirse más allá de él.</div>
+  </div>
+  </div>
+
+  <!-- 65 — HEIMDALL -->
+  <div class="rank-row" id="row65" onclick="toggleSheet('sheet65','row65')">
+    <div class="rn">65<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Heimdall</div>
+      <div class="row-title">«El Guardián del Bifrost» · Asgard</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Percepción Absoluta / Luz</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 760</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet65" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #65 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Heimdall</h2>
+    <div class="char-epithet">«El Guardián del Bifrost» · Asgard</div>
+    <div class="char-quote">"Puedo oír la hierba crecer al otro lado de la Torre. Puedo ver a quien intenta esconderse en el Piso 1. Y aun así, tú crees que puedes sorprenderme."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Guardián del Bifrost</span><span class="ctag">PA: Percepción Absoluta / Luz</span>
+      <span class="ctag">Nunca abandona su puesto</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Heimdall custodia el Bifrost, el puente que conecta Asgard con el resto de los Nueve Reinos, y no lo abandona jamás por voluntad propia —ni siquiera para participar en los grandes conflictos de Asgard, salvo que la amenaza llegue directamente a su puente. Su percepción es tan absoluta que puede detectar movimiento hostil en pisos enteros de distancia, mucho antes de que ese movimiento se convierta en un problema real.</p>
+      <p>Loki lo considera, en privado, el único habitante de Asgard al que nunca ha logrado engañar de forma sostenida —un dato que ninguno de los dos comparte abiertamente, pero que ambos saben. Su lealtad a Odín y a la seguridad de Asgard es absoluta y nunca ha sido puesta en duda por nadie dentro del reino.</p>
+      <p class="hl">Su puesto refleja poder e influencia notables, limitados casi por completo por una función que, por diseño, lo mantiene fijo en un único lugar de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.700</span><span><b>PA</b> 760</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👁️ Percepción Absoluta</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca puede ser sorprendido. Puede detectar cualquier movimiento significativo dentro de un radio de 50 km del Bifrost, incluyendo criaturas invisibles o etéreas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌈 Gjallarhorn</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Hace sonar su cuerno: todos los aliados de Asgard en la Torre reciben una advertencia instantánea, sin importar la distancia. En combate, aturde a criaturas en 12 m (SAL CON CD 26).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Espada de Filo Ardiente</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>8d10+FUE cortante + 3d10 radiante</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌉 Custodio del Bifrost</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede sellar o abrir el acceso al Bifrost a voluntad. Ninguna criatura puede cruzarlo sin su permiso mientras él esté consciente y presente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Gjallarhorn (Legendario)</b> — no puede ser robado; solo suena para su portador legítimo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espada de Filo Ardiente (Raro)</b> — insignia del Guardián del Bifrost</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 65:</b> Percepción y poder defensivo de primer nivel, limitados casi por completo por una función que lo mantiene atado, por elección y por deber, a un único punto de la Torre.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 69 al 65 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Fin de la serie 79–65. Continuación: Puestos 64 en adelante, hacia el Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

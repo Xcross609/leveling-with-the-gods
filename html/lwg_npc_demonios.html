@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Gremio de los Demonios</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Gremio de los Demonios <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISOS 57-62 · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">8 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles del Gremio de los Demonios: los que ya tienen ficha en el Buró de Clasificación y los que aparecen en la trama sin estar rankeados. Las fichas de los Rankers se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. Los NPC no rankeados están marcados en gris y documentados a partir del propio lore del proyecto (Torre II, Pisos 56-100). Haz clic en cualquier entrada para desplegar la ficha completa.
+  <br><br><i>⚠️ Aviso de continuidad: el capítulo del DM para los Pisos 56-100 describe a Diablo como «rankeado 14 en la Torre», lo que no coincide con su puesto real en el registro del Buró (73, «Rey Demonio Supremo»). Puede ser un desliz de una sesión anterior — XCross puede confirmar cuál de los dos números es el canónico.</i>
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> El Gremio de los Demonios ocupa los Pisos 57 al 62, con Dis —la capital sin palacio central, «mil edificios de importancia equivalente»— como su corazón político. El Reino Demoniaco no responde a un único rey: Diablo es el líder nominal, pero el gremio funciona por la suma de sus Reyes Demonios, no por la autoridad de uno solo. Todos los miembros del gremio usan Energía Demoníaca (ED) en lugar de Poder Arcano — descrita como volátil por diseño, y penalizada deliberadamente por el sistema de puntuación del Buró frente al Poder Arcano estándar. El Gremio de los Demonios, además, coopera con las evaluaciones del Buró lo mínimo que el protocolo exige, lo que explica por qué tantos de sus miembros —empezando por el propio Kaynus, el segundo Rey Demonio más fuerte— aparecen muy por debajo de su poder de combate real.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row inf-row" id="row73" onclick="toggleSheet('sheet73','row73')">
+    <div class="rn" style="color:var(--inf)">73<small style="color:var(--inf)">Rey Demonio Supremo</small></div>
+    <div class="row-center">
+      <div class="row-name">Diablo</div>
+      <div class="row-title">«El Primer Rey Demonio» · Líder Supremo del Gremio de los Demonios</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno (Pisos 57–62)</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Oscuridad total</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 950</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet73" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #73 · ALTO RANKER · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Diablo</h2>
+    <div class="char-epithet">«El Primer Rey Demonio» · Líder Supremo del Gremio de los Demonios</div>
+    <div class="char-quote">"Kaynus juega con sus presas porque puede permitírselo. Yo no juego. Yo termino las cosas."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Líder Supremo — primer Rey Demonio</span>
+      <span class="ctag iv">Energía Demoníaca: Oscuridad total</span><span class="ctag iv">Superior directo de Kaynus</span><span class="ctag iv">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Diablo es, sin discusión posible dentro del gremio, el Rey Demonio más fuerte de los doce que sostienen ese título — el único al que Kaynus reconoce abiertamente como superior, sin resentimiento ni ambición de reemplazarlo. Donde Kaynus estudia a sus enemigos pieza por pieza antes de decidir cuándo termina la diversión, Diablo no tiene ese lujo ni ese interés: su filosofía de combate es simple y absoluta, terminar cualquier conflicto en el menor tiempo posible, sin espectáculo.</p>
+      <p>Gobierna el Infierno con una autoridad que nadie dentro del gremio ha cuestionado con éxito en generaciones, y su rango de Buró —notablemente bajo para alguien de su poder real— es, según el propio Buró admite, resultado directo de la política de no cooperación que el Gremio de los Demonios mantiene con la institución. Diablo no lo considera un problema. Para él, ser subestimado por instituciones ajenas al Infierno es, simplemente, una ventaja más.</p>
+      <p class="hl">Su relación con Kaynus es de respeto mutuo poco común entre demonios de alto rango: Diablo confía en él lo suficiente como para dejarle el control cotidiano del gremio, y Kaynus no ha mostrado jamás intención de disputarle el trono.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 29</span><span><b class="iv">PG</b> 2.100</span><span><b class="iv">Energía Demoníaca</b> 950</span>
+      <span><b class="iv">Mov.</b> 15 m</span><span><b class="iv">Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">48</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec iv">Título: Primer Rey Demonio</div>
+    <div class="ability iv">
+      <div class="ab-name">👑 Autoridad Absoluta del Infierno</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Todo Demonio del gremio, incluidos los otros once Reyes Demonio, está obligado a obedecer sus órdenes directas sin necesidad de invocar el mecanismo de desafío cada diez años. Es el único título que no puede perderse por desafío de un solo oponente — requiere el desafío simultáneo de al menos tres Reyes Demonio para ser cuestionado.</div>
+    </div>
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🖤 Oscuridad Absoluta</div>
+      <div class="ab-meta">Energía Demoníaca: 50</div>
+      <div class="ab-desc">Radio 15 m. <b>10d10 oscuridad + 6d10 verdadero</b>. SAL CON CD 30 para mitad. Ignora resistencia a oscuridad de nivel Épico o inferior.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">⚔️ Golpe que Termina las Cosas</div>
+      <div class="ab-meta">Energía Demoníaca: 40 · +22 al impacto</div>
+      <div class="ab-desc"><b>12d10 daño verdadero</b>. Ignora armadura, magia y resistencias. Si el objetivo cae por debajo del 20% de sus PG, muere sin salvación posible.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🩸 Sangre del Primer Rey</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Regenera 30 PG al inicio de cada uno de sus turnos. Inmune a miedo y control mental. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Corona del Primer Rey (Mítico)</b> — no puede ser retirada por la fuerza; símbolo de la Autoridad Absoluta del Infierno</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Razón del puesto 73:</b> El poder real de Diablo supera con holgura el de casi cualquier otro nombre de este registro hasta ahora. Su rango bajo es deliberado: el Gremio de los Demonios, empezando por su propio líder, prefiere que el resto de la Torre lo subestime.</div>
+  </div>
+  </div>
+  <div class="rank-row inf-row" id="row85" onclick="toggleSheet('sheet85','row85')">
+    <div class="rn" style="color:var(--inf)">85<small style="color:var(--inf)">12º Rey Demonio</small></div>
+    <div class="row-center">
+      <div class="row-name">Kaynus</div>
+      <div class="row-title">«El Duodécimo Rey Demonio» · Segundo al mando del Gremio de los Demonios</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno (Pisos 57–62)</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Oscuridad / Fuego</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 850</span>
+      <span class="row-pg">PG 1.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet85" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #85 · ALTO RANKER · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Kaynus</h2>
+    <div class="char-epithet">«El Duodécimo Rey Demonio» · Segundo al mando del Gremio de los Demonios</div>
+    <div class="char-quote">"No mato rápido porque no sepa hacerlo. Mato despacio porque tú todavía tienes algo interesante que mostrarme."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Título: Duodécimo Rey Demonio (A+)</span>
+      <span class="ctag iv">Energía Demoníaca: Oscuridad / Fuego</span><span class="ctag iv">Segundo al mando — inferior en fuerza al líder</span>
+      <span class="ctag iv">Guadaña forjada por Hefesto</span><span class="ctag iv">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Kaynus ostenta el título de <b>Duodécimo Rey Demonio</b> — una categoría oficial A+ dentro del Gremio de los Demonios que marca, únicamente, el orden en que fue concedida: Kaynus fue el duodécimo demonio en la historia del gremio en alcanzar el rango de Rey Demonio, no el duodécimo en fuerza ni en antigüedad de mando. Confundir ambas cosas es un error que solo cometen los novatos —y solo una vez.</p>
+      <p>En poder real, Kaynus es el <b>segundo Rey Demonio más fuerte</b> de los doce que sostienen hoy el título, superado únicamente por el líder del gremio. Es esa fuerza, no el número que acompaña a su título, la que lo convierte en segundo al mando. El título le concede además autoridad de mando sobre otros Demonios de rango inferior, y sobre Reyes Demonio de igual o menor título una vez cada diez años, siempre que esa autoridad no sea desafiada con éxito por otro portador del mismo rango. Perder ese desafío significa perder el título por completo, y con él, buena parte de la deferencia que hoy se le concede sin necesidad de pedirla.</p>
+      <p>Es el segundo al mando de todo el gremio, justo por debajo de su líder — a quien Kaynus reconoce abiertamente como superior en fuerza bruta, sin el menor rastro de resentimiento. No le interesa el trono; nunca lo ha buscado, y quienes esperan encontrar en él una ambición oculta suelen llevarse una decepción incómoda. Lo que de verdad le interesa es el juego. Cada combate es, para él, un tablero: estudia a su oponente golpe a golpe, descarta hipótesis, ajusta el ritmo, y solo decide "cuándo deja de ser divertido" una vez ha entendido por completo a quién tiene delante. Es frío incluso cuando sonríe, y ese control es precisamente lo que lo vuelve más aterrador que un demonio que simplemente pierde la cabeza en combate.</p>
+      <p>Pelinegro, de ojos color ámbar y piel pálida casi translúcida, lleva siempre el mismo atuendo sin importar la ocasión: un abrigo de tres cuartos completamente negro, con el interior revelando un traje de gala azul noche que jamás parece arrugarse ni mancharse, ni siquiera después de la batalla. Su cabello, largo, va siempre recogido en una fina coleta baja que apenas se mueve mientras lucha — un detalle que sus rivales suelen notar demasiado tarde, cuando ya han entendido que ese control aparente se extiende a todo en él, incluida la violencia. Sus dos cuernos, discretos en reposo, comienzan a crecer visiblemente en cuanto el combate empieza a entusiasmarlo de verdad, funcionando como el único indicador honesto de cuánta paciencia le queda antes de dejar de jugar con su presa.</p>
+      <p class="hl">Dentro del Gremio de los Demonios se le respeta casi tanto como se le teme: es sabido que Kaynus jamás ataca por sorpresa a nadie que le parezca mínimamente interesante — prefiere dejar que el combate se desarrolle, para poder disfrutarlo con calma.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 27</span><span><b class="iv">PG</b> 1.800</span><span><b class="iv">Energía Demoníaca</b> 850</span>
+      <span><b class="iv">Mov.</b> 15 m</span><span><b class="iv">Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">42</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">26</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-block-h">🩸 Título: Duodécimo Rey Demonio</div>
+      <div class="title-block-sub">CATEGORÍA: TÍTULO · RANGO A+ · CONCEDIDO POR EL GREMIO DE LOS DEMONIOS</div>
+      <div class="ability iv">
+        <div class="ab-name">Autoridad de Rey Demonio</div>
+        <div class="ab-desc">Puede dar órdenes a cualquier Demonio de rango inferior al suyo, que estará obligado a obedecer. Una vez cada diez años, puede ejercer autoridad de mando sobre otro Rey Demonio de igual o menor título. <b>+4 CAR y +2 a golpear</b> mientras actúe dentro del Gremio de los Demonios. Si su autoridad es desafiada abiertamente por otro Rey Demonio y Kaynus pierde ese desafío, el título —y sus bonificaciones— quedan revocados de inmediato.</div>
+      </div>
+    </div>
+
+    <div class="sec iv">Energía Demoníaca — Rasgo Racial</div>
+    <div class="ability iv">
+      <div class="ab-name">🔥 Energía Demoníaca Volátil</div>
+      <div class="ab-meta">Sustituye al Poder Arcano</div>
+      <div class="ab-desc">Como demonio, Kaynus no canaliza Poder Arcano — usa <b>Energía Demoníaca</b>, más salvaje e inestable. Cada vez que gasta 30 o más puntos de Energía Demoníaca en una sola habilidad, tira 1d6: con un 1, la habilidad inflige <b>+2d10 de daño adicional</b> pero Kaynus sufre 1d10 de daño verdadero por la sobrecarga; con un 6, la habilidad se potencia sin coste extra alguno.</div>
+    </div>
+
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🔪 Tajo de Medianoche</div>
+      <div class="ab-meta">Energía Demoníaca: 20 · con la Guadaña de Hefesto</div>
+      <div class="ab-desc">Corte cargado de Energía Demoníaca ejecutado con su guadaña. <b>7d10+FUE cortante + 4d10 oscuridad</b>. Si el objetivo está por debajo del 50% de sus PG, el filo carmesí del arma añade <b>+2d10 de fuego infernal</b>.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🖤 Danza de la Guadaña</div>
+      <div class="ab-meta">Energía Demoníaca: 35 · 3 impactos</div>
+      <div class="ab-desc">Encadena tres cortes fluidos pensados para desgastar, no para matar de inmediato. Cada corte: <b>5d10 cortante + 3d10 oscuridad</b>. El tercer corte obliga a una SAL SAB CD 26 — si falla, el objetivo queda Atemorizado 1 ronda, saboreando la sensación de estar siendo jugado.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🔥 Llamarada del Duodécimo Rey</div>
+      <div class="ab-meta">Radio 12 m · Energía Demoníaca: 45</div>
+      <div class="ab-desc"><b>8d10 fuego + 6d10 oscuridad</b>. SAL DES CD 27 para mitad. El área queda en llamas infernales durante 2 rondas (2d10 fuego adicional a quien entre).</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🧠 Estratega Frío</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de INT relacionadas con leer patrones de combate. Tras el primer turno de un combate, conoce una debilidad táctica del objetivo principal (a discreción del DJ).</div>
+    </div>
+
+    <div class="sec iv">Forma de Bestia — Transformación por Entusiasmo</div>
+    <div class="ability iv">
+      <div class="ab-name">🐺 Acumulación de Entusiasmo</div>
+      <div class="ab-meta">Pasiva de combate</div>
+      <div class="ab-desc">Cada vez que Kaynus inflige daño crítico, ejecuta a un enemigo, o pasan 3 rondas de combate continuo, gana 1 acumulación de Entusiasmo (máximo 5). Sus cuernos crecen visiblemente con cada acumulación.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🌑 Transformación: El Lobo de Llamas Infernales</div>
+      <div class="ab-meta">Al alcanzar 5 acumulaciones · dura hasta el fin del combate</div>
+      <div class="ab-desc">El cielo sobre el combate se tiñe de rojo — igual que ocurre cuando su líder libera su propia energía demoníaca. Kaynus abandona su guadaña, que desaparece en sombra, y su cuerpo se transforma en un lobo negro del tamaño de un gigante adolescente, envuelto en llamas azules infernales. Gana <b>+8 FUE, +6 CON, +10 m de movimiento</b>, sus garras infunden Energía Demoníaca directamente (<b>9d10 cortante + 6d10 fuego infernal</b> por zarpazo, dos zarpazos por turno) y su naturaleza sádica se intensifica: obtiene ventaja en todas las pruebas de Intimidación y no puede ser persuadido a detener el combate mientras un enemigo siga en pie y consciente.</div>
+    </div>
+
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Guadaña de Medianoche (Mítico)</b> — forjada por el propio Hefesto. Se cuenta que Kaynus la encargó en una subasta anónima de una Frontera Neutral, donde ni comprador ni forjador conocen la identidad del otro hasta que la pieza está terminada; Hefesto, fiel a su fama de no preguntar por quién forja mientras el material lo merezca, aceptó a cambio un fragmento de mineral infernal jamás visto en la superficie de la Torre. Cuando descubrió para quién había trabajado, se dice que se limitó a encogerse de hombros. Negra como la noche, con el filo teñido de carmesí; se disuelve en sombra durante la Transformación en Bestia y regresa a su mano al volver a forma humanoide.</div></div>
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Abrigo del Duodécimo Rey (Raro)</b> — abrigo 3/4 negro con interior de gala azul noche; resistencia a daño psíquico, símbolo reconocible de su título dentro del Gremio de los Demonios</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Nota del Buró — Puesto 85, la pregunta que todos hacen:</b> Cada cierto tiempo, algún Ranker novato pregunta por qué el segundo Rey Demonio más fuerte de todo un gremio mayor no figura muchísimo más arriba en esta tabla. El Buró tiene dos respuestas, y da ambas sin disculparse. La primera: el Gremio de los Demonios coopera con las evaluaciones del Buró lo mínimo que el protocolo exige, y buena parte del historial de combate real de Kaynus simplemente nunca ha sido reportado —en parte por la desconfianza estructural del Infierno hacia la institución, y en parte porque al propio Kaynus, estratega hasta el último detalle, le conviene que sus rivales lo sigan subestimando. La segunda, más incómoda para el gremio: el sistema de puntuación del Buró penaliza deliberadamente cualquier fuente de poder clasificada como "volátil" frente al Poder Arcano estándar, y la Energía Demoníaca lo es por definición. El resultado neto es un Ranker cuyo poder real en combate rivaliza con cifras muy superiores a su número de puesto, pero cuyo expediente oficial nunca lo reflejará mientras el Buró siga siendo, en la práctica, una institución que confía más en los Cielos y en Olimpo que en el Infierno.</div>
+  </div>
+  </div>
+  <div class="rank-row inf-row" id="row40" onclick="toggleSheet('sheet40','row40')">
+    <div class="rn" style="color:var(--inf)">40<small style="color:var(--inf)">Sin título de Rey</small></div>
+    <div class="row-center">
+      <div class="row-name">Lilith</div>
+      <div class="row-title">«La Primera» · Anterior a los Doce Reyes Demonio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno — anterior al sistema de Reyes Demonio</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Primigenia</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 900</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet40" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #40 · ALTO RANKER · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Lilith</h2>
+    <div class="char-epithet">«La Primera» · Anterior a los Doce Reyes Demonio</div>
+    <div class="char-quote">"Diablo gobierna doce tronos que yo vi construirse. No necesito uno propio para que eso siga siendo cierto."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Anterior al sistema de los Doce Reyes</span>
+      <span class="ctag iv">Energía Demoníaca: Primigenia</span><span class="ctag iv">Sin título formal</span><span class="ctag iv">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Lilith no ostenta el título de Rey Demonio porque, según los propios registros más antiguos del Infierno, esa jerarquía se construyó después de que ella ya existiera. No es la duodécima, ni la primera, ni ningún número de esa lista —está, en el sentido más literal, fuera de ella. Diablo, el actual Líder Supremo, la trata con un respeto que no dedica a ningún otro nombre del gremio, incluido Kaynus.</p>
+      <p>Rara vez participa en la política interna del Infierno, y jamás ha mostrado interés en disputar el trono de Diablo ni ningún otro título formal. Su relación con el sistema de los Doce Reyes es, en el mejor de los casos, de observadora distante —algo que existe porque ella lo permitió, no porque la incluya.</p>
+      <p class="hl">Su puesto refleja poder primigenio dentro del Infierno, sin ningún título formal que el Buró pueda usar como referencia estándar de comparación con el resto de la jerarquía demoníaca.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 28</span><span><b class="iv">PG</b> 2.000</span><span><b class="iv">Energía Demoníaca</b> 900</span>
+      <span><b class="iv">Mov.</b> 15 m / vuelo 24 m</span><span><b class="iv">Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🖤 Toque Primigenio</div>
+      <div class="ab-meta">Energía Demoníaca: 40</div>
+      <div class="ab-desc"><b>9d10 oscuridad + 4d10 verdadero</b>. Ignora resistencia a oscuridad de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🦇 Alas de la Primera Noche</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Vuelo a 24 m. No provoca ataques de oportunidad mientras vuela.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">👑 Respeto sin Título</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ningún Demonio, incluidos los Doce Reyes, puede actuar con hostilidad directa contra ella sin razón grave, sin que eso implique una orden formal de Diablo.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🌑 Energía Demoníaca Estable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">A diferencia de la mayoría de los Demonios, su Energía Demoníaca no sufre el riesgo de sobrecarga volátil descrito para otros Rankers del Infierno.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Lilith no porta objetos identificables por el Buró</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Razón del puesto 40:</b> Poder primigenio dentro del Infierno sin ningún título formal comparable al de Diablo o Kaynus, lo que dificulta al Buró situarla dentro de su propia escala de referencia interna.</div>
+  </div>
+  </div>
+  <div class="rank-row inf-row" id="row23" onclick="toggleSheet('sheet23','row23')">
+    <div class="rn" style="color:var(--inf)">23<small style="color:var(--inf)">Sin título de Rey</small></div>
+    <div class="row-center">
+      <div class="row-name">Astaroth</div>
+      <div class="row-title">«El Segundo Primigenio» · Anterior a los Doce Reyes Demonio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno — anterior al sistema de Reyes Demonio</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Primigenia</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 920</span>
+      <span class="row-pg">PG 2.150</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet23" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #23 · ALTO RANKER · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Astaroth</h2>
+    <div class="char-epithet">«El Segundo Primigenio» · Anterior a los Doce Reyes Demonio</div>
+    <div class="char-quote">"Lilith y yo vimos nacer este sistema de tronos que Diablo administra hoy con tanto orgullo. No necesitamos disputárselo. Solo necesitamos recordarle, de vez en cuando, que nosotros estábamos aquí primero."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Anterior al sistema de los Doce Reyes</span>
+      <span class="ctag iv">Energía Demoníaca: Primigenia</span><span class="ctag iv">Vínculo con Lilith</span><span class="ctag iv">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Astaroth comparte con Lilith el estatus de entidad primigenia dentro del Infierno, anterior a la fundación del sistema de los Doce Reyes Demonio que hoy encabeza Diablo. A diferencia de ella, mantiene una presencia algo más activa en los asuntos del gremio, sin llegar jamás a disputar formalmente ningún título ni a intervenir directamente en la política de Kaynus o del resto de los Reyes.</p>
+      <p>Su relación con Lilith es de vínculo antiguo, casi fraternal —ambos recuerdan una era del Infierno que ningún Rey Demonio actual, ni siquiera Diablo, llegó a presenciar. Esa memoria compartida les da, dentro del gremio, un peso simbólico que ningún título formal podría otorgarles con más autoridad.</p>
+      <p class="hl">Su puesto refleja poder primigenio comparable al de Lilith, sin ningún título formal que el Buró pueda usar como referencia estándar dentro de la jerarquía demoníaca actual.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 29</span><span><b class="iv">PG</b> 2.150</span><span><b class="iv">Energía Demoníaca</b> 920</span>
+      <span><b class="iv">Mov.</b> 15 m / vuelo 27 m</span><span><b class="iv">Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🖤 Golpe Primigenio</div>
+      <div class="ab-meta">Energía Demoníaca: 45</div>
+      <div class="ab-desc"><b>10d10 oscuridad + 4d10 verdadero</b>. Ignora resistencia a oscuridad de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🦂 Aguijón del Vacío Primero</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Un objetivo en 9 m realiza SAL CON CD 29 o queda Envenenado, sufriendo <b>3d10 verdadero</b> por turno durante 3 turnos.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🔥 Energía Demoníaca Estable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al igual que Lilith, no sufre el riesgo de sobrecarga volátil que afecta a la mayoría de los Demonios del gremio.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🌑 Memoria del Primer Infierno</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en pruebas de SAB e INT sobre la historia del Infierno anterior a la fundación del sistema de los Doce Reyes.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — el Buró no ha podido confirmar objetos vinculados a Astaroth</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Razón del puesto 23:</b> Poder primigenio comparable al de Lilith (Puesto 40), sin título formal alguno dentro del sistema actual de los Doce Reyes Demonio.</div>
+  </div>
+  </div>
+  <div class="rank-row inf-row" id="row6" onclick="toggleSheet('sheet6','row6')">
+    <div class="rn" style="color:var(--inf)">6<small style="color:var(--inf)">Rey Demonio dormido</small></div>
+    <div class="row-center">
+      <div class="row-name">Belial</div>
+      <div class="row-title">«El Monarca de las Mentiras» · Gremio de los Demonios</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno — Rey Demonio dormido, ausente de la política activa</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Onírica / Ilusoria</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 1.000</span>
+      <span class="row-pg">PG 2.300</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet6" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #6 · CÚSPIDE · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Belial</h2>
+    <div class="char-epithet">«El Monarca de las Mentiras» · Padre de Mamos</div>
+    <div class="char-quote">"Diablo gobierna el Infierno despierto. Yo lo gobernaría dormido, si alguna vez decido que vale la pena volver a abrir los ojos del todo."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Rey Demonio — título formal superior al de Diablo</span>
+      <span class="ctag iv">Padre de Mamos</span><span class="ctag iv">Ausente de la política activa desde hace generaciones</span><span class="ctag iv">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Belial ostenta, formalmente, un título de Rey Demonio superior al de Diablo —un dato que el propio Gremio de los Demonios no discute ni oculta, pero que resulta casi irrelevante en la práctica: Belial lleva generaciones dormido, completamente ausente de la política activa del Infierno. Diablo gobierna hoy no porque haya superado a Belial en un desafío formal, sino porque Belial, simplemente, dejó de participar.</p>
+      <p>Su único vínculo activo conocido con el mundo despierto es Mamos, su hijo, un príncipe demonio que ha llegado a formar parte del círculo de aliados de Kim YuWon. A través de él llegan los escasos rumores sobre el estado de Belial —ninguno confirmado del todo, todos coincidiendo en que "el Monarca de las Mentiras" sigue siendo, incluso dormido, una de las presencias más poderosas de todo el Infierno.</p>
+      <p class="hl">Su puesto refleja un poder formal y potencial de cúspide absoluta, contenido casi por completo por su propia ausencia voluntaria de la política activa del gremio — el Buró lo mantiene alto precisamente porque nadie descarta qué ocurriría si despertara del todo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 30</span><span><b class="iv">PG</b> 2.300</span><span><b class="iv">Energía Demoníaca</b> 1.000</span>
+      <span><b class="iv">Mov.</b> 9 m (mientras permanece semiconsciente)</span><span><b class="iv">Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">42</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">42</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">46</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">44</span></div>
+    </div>
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🌙 Sueño del Monarca</div>
+      <div class="ab-meta">Rasgo permanente</div>
+      <div class="ab-desc">Belial permanece en un estado de semiconsciencia constante. Todas sus habilidades activas sufren desventaja al usarse, pero su Energía Demoníaca máxima y su daño base no se ven reducidos.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🎭 Mentira Hecha Realidad</div>
+      <div class="ab-meta">Energía Demoníaca: 50</div>
+      <div class="ab-desc">Un objetivo en 15 m realiza SAL SAB CD 32. Si falla, percibe una mentira como verdad absoluta durante 1 minuto, sufriendo <b>9d10 psíquico</b> al descubrir el engaño.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">👑 Título Superior</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier Rey Demonio, incluido Diablo, que intente ejercer autoridad formal directamente sobre Belial requiere el consenso unánime de los otros diez Reyes Demonio para que sea válido.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🌑 Golpe del Monarca Dormido</div>
+      <div class="ab-meta">Energía Demoníaca: 45</div>
+      <div class="ab-desc"><b>11d10 oscuridad + 5d10 psíquico</b>, incluso realizado a medias, dormido.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — nadie ha logrado catalogar objetos vinculados a Belial mientras permanece dormido</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Razón del puesto 6:</b> Poder formal y potencial de cúspide absoluta, contenido casi por completo por su propia ausencia voluntaria de la política activa del Infierno desde hace generaciones.</div>
+  </div>
+  </div>
+  <!-- NR1 — BAAL -->
+  <div class="rank-row" id="demrownr1" onclick="toggleSheet('demsheetnr1','demrownr1')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeado</small></div>
+    <div class="row-center">
+      <div class="row-name">Baal</div>
+      <div class="row-title">«El Gran General del Infierno» · Comandante en Jefe del Reino Demoniaco</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Infierno · Piso 57</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+        <span class="rtag rtag-void">Futuro traidor — spoiler de campaña</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">2º en jerarquía</span>
+      <span class="row-pg">Dis</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="demsheetnr1" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DEL REGISTRO DEL BURÓ</span>
+    <h2 class="char-name">Baal</h2>
+    <div class="char-epithet">«El Gran General del Infierno»</div>
+    <div class="char-quote">"Una alianza táctica con el Reino Celestial no es debilidad. Es la única jugada que ninguno de los dos bandos espera del otro."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Infierno · Piso 57 · Dis</span><span class="ctag vd">Segundo en poder bruto tras Diablo</span><span class="ctag vd">Aspecto pálido, ojos claros — apariencia casi vampírica</span>
+    </div>
+    <div class="lore vd">
+      <p>Baal no figura en el registro del Buró por la misma razón que casi nada del Infierno lo hace: el Gremio de los Demonios coopera con las evaluaciones externas lo mínimo que el protocolo exige. Como Comandante en Jefe del Reino Demoniaco, es el segundo en poder bruto tras Diablo — y, en el momento en que el grupo lo conoce, está acumulando influencia de una forma que el propio Diablo considera «desordenada», sin llegar a ser traición abierta.</p>
+      <p class="hl">Está contactando discretamente con un intermediario del Reino Celestial, convencido de que una alianza táctica fortalecería al Infierno. Diablo cree que cualquier alianza con el Jade Emperador es una trampa. Ninguno de los dos sabe que el Jade Emperador está conectado a Caos Insensato.</p>
+      <p><b>⚠️ Nota de continuidad para el DM:</b> canónicamente, Baal termina siendo ejecutado por Diablo durante la Gran Guerra Celestial, tras descubrirse que manipuló el conflicto a través de Metatrón. Eso ocurre en el futuro de la campaña — en el momento actual, Baal todavía está construyendo su posición y su traición aún no se ha revelado.</p>
+    </div>
+    <div class="nota-orig vd"><b>// Nota del Buró:</b> La jerarquía del Infierno se rige exclusivamente por fuerza, no por lealtad convencional — si el grupo demuestra suficiente poder en el bloque, puede ganar influencia real sobre esta disputa interna, e influencia que Diablo usará a su favor.</div>
+  </div>
+  </div>
+
+  <!-- NR2 — BEHEMOTH -->
+  <div class="rank-row" id="demrownr2" onclick="toggleSheet('demsheetnr2','demrownr2')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeado</small></div>
+    <div class="row-center">
+      <div class="row-name">Behemoth</div>
+      <div class="row-title">«El Rey Demonio de Categoría Principal» · Guardián involuntario del Piso 58</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Infierno · Piso 58</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+        <span class="rtag rtag-void">Escala fuera de medición estándar</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">Sin escala</span>
+      <span class="row-pg">Isla</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="demsheetnr2" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DE ESCALA</span>
+    <h2 class="char-name">Behemoth</h2>
+    <div class="char-epithet">«El Rey Demonio de Categoría Principal»</div>
+    <div class="char-quote">(No habla. Entrena. El campo entero tiembla con cada movimiento.)</div>
+    <div class="char-tags">
+      <span class="ctag vd">Infierno · Piso 58 · Campo de entrenamiento</span><span class="ctag vd">Cuerpo del tamaño de una isla</span><span class="ctag vd">Bruto sin capacidad estratégica</span>
+    </div>
+    <div class="lore vd">
+      <p>Behemoth es el Rey Demonio de mayor tamaño físico del Infierno — su nivel equivalente supera la escala de medición estándar para Jugadores en cualquier tramo de la Torre. No tiene la capacidad estratégica de Diablo o Baal, pero ningún otro Rey Demonio iguala su fuerza física bruta. No ataca al grupo directamente: entrena, solo, en un campo del tamaño de una llanura, bajo las lunas rojas del Infierno.</p>
+      <p class="hl">El grupo no puede combatirlo directamente — sería como pelear contra un continente. Lo que sí pueden hacer es participar en la Prueba activa permanente del campo de entrenamiento.</p>
+    </div>
+    <div class="sec vd">Prueba del Piso 58 — Los Cinco Combates</div>
+    <div class="ability vd">
+      <div class="ab-name">⚔️ Los Cinco Combates del Campo</div>
+      <div class="ab-meta">Prueba de combate escalonada</div>
+      <div class="ab-desc">Tres demonios de linaje noble (NE +5, +8, +12 respecto al grupo), luego un Señor Demonio (NE +18). El quinto combate solo ocurre si el grupo llegó al cuarto con calificación Excelente o superior: Behemoth «se interesa» y envía un sustituto de su linaje directo (NE +25).</div>
+    </div>
+    <div class="ability vd">
+      <div class="ab-name">🤝 Reconocimiento de Igual</div>
+      <div class="ab-meta">Condición oculta — solo si se derrota al sustituto sin caer a 0 PG</div>
+      <div class="ab-desc">Behemoth detiene su entrenamiento por primera vez en el combate, dibuja en el suelo el símbolo de «reconocimiento de igual» en el idioma antiguo de los Demonios, y no dice nada más. Desde ese momento, los demonios de linaje noble del bloque tratan al grupo de forma diferente.</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- NR3 — ASMODEO -->
+  <div class="rank-row" id="demrownr3" onclick="toggleSheet('demsheetnr3','demrownr3')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeado</small></div>
+    <div class="row-center">
+      <div class="row-name">Asmodeo</div>
+      <div class="row-title">«El Rey de la Colección» · Gobernante del submundo demoníaco del Piso 59</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Infierno · Piso 59</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">Coleccionista</span>
+      <span class="row-pg">Submundo</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="demsheetnr3" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DEL REGISTRO DEL BURÓ</span>
+    <h2 class="char-name">Asmodeo</h2>
+    <div class="char-epithet">«El Rey de la Colección»</div>
+    <div class="char-quote">(Espera al grupo con la sonrisa de quien sabe exactamente lo que llevan en los bolsillos.)</div>
+    <div class="char-tags">
+      <span class="ctag vd">Infierno · Piso 59 · Submundo de los muertos del Infierno</span><span class="ctag vd">Rey del Infierno especializado en acumulación y conocimiento</span>
+    </div>
+    <div class="lore vd">
+      <p>Asmodeo gobierna el submundo de los muertos del Infierno —no como rey del caos, sino como rey de la colección: lleva siglos acumulando almas, objetos, conocimientos y secretos que otros no saben que tienen valor. En su colección guarda el Plato del Castillo Dorado, la invitación a Valhalla que Odín solo entrega a guerreros excepcionales — lo consiguió hace décadas de un guerrero muerto en deuda, y no lo usa: sabe que algún día alguien lo necesitará y pagará bien por él.</p>
+      <p class="hl">No figura en el registro del Buró porque su poder no se mide en combate — se mide en lo que sabe y lo que guarda, y prefiere que siga siendo así.</p>
+    </div>
+    <div class="sec vd">Prueba del Piso 59 — El Intercambio</div>
+    <div class="ability vd">
+      <div class="ab-name">🤝 Lo que Asmodeo quiere a cambio</div>
+      <div class="ab-meta">Negociación — el DM elige según el historial del grupo</div>
+      <div class="ab-desc">El fragmento del Archivo de Thoth (si el grupo lo tiene), una promesa futura diseñada a medida, o —si no tienen nada que valore— un duelo que Asmodeo plantea no para ganar, sino para evaluarlos.</div>
+    </div>
+    <div class="nota-orig vd"><b>// Calificación de la prueba:</b> Suficiente si consiguen el Plato; Notable si lo consiguen sin comprometerse en nada; Excelente si Asmodeo comparte además información voluntaria sobre Asgard; Mítico si el grupo descubre una propiedad oculta del Plato que Asmodeo sabía y decidió no mencionar, solo para ver qué hacían.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Gremio de los Demonios · 8 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

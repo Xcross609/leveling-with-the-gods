@@ -1,0 +1,246 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#854F0B;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#854F0B;border-bottom:1px solid #FAEEDA;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#FAC775;border-bottom-color:#412402}.ch-num,.orn{color:#FAC775}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#854F0B}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#FAC775}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #854F0B;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#FAC775}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* guia de pnj */
+.pnj-card{border-radius:var(--border-radius-lg);overflow:hidden;border:1px solid var(--color-border-secondary);margin:1rem 0}
+.pnj-header{display:flex;align-items:center;gap:.9rem;padding:.75rem 1rem;background:var(--color-background-secondary)}
+.pnj-icon{font-size:24px;flex-shrink:0}
+.pnj-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;margin-bottom:.1rem}
+.pnj-title{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.pnj-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.3rem}
+.pnj-body{padding:.8rem 1rem}
+.pnj-section{margin-bottom:.9rem}
+.pnj-section-label{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#854F0B;margin-bottom:.3rem}
+@media(prefers-color-scheme:dark){.pnj-section-label{color:#FAC775}}
+.pnj-section p{font-size:13.5px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:.35rem}
+.pnj-section p strong{color:var(--color-text-primary)}
+.pnj-dialogo{background:var(--color-background-primary);border-left:2.5px solid var(--color-border-tertiary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.55rem .9rem;margin:.4rem 0;font-style:italic;font-size:13px;color:var(--color-text-secondary)}
+
+/* arco de campaña */
+.arco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:.8rem 0}
+.arco-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem .9rem;background:var(--color-background-primary)}
+.arco-tramo{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:.2rem}
+.arco-title{font-family:'Cinzel',serif;font-size:12.5px;font-weight:700;margin-bottom:.3rem}
+.arco-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.55}
+
+/* tiempo entre pisos */
+.tiempo-list{display:flex;flex-direction:column;gap:7px;margin:.8rem 0}
+.tiempo-item{display:flex;gap:.7rem;padding:.6rem .85rem;border-radius:var(--border-radius-lg);border:.5px solid var(--color-border-tertiary);background:var(--color-background-primary);align-items:flex-start}
+.tiempo-icon{font-size:16px;flex-shrink:0;margin-top:.15rem}
+.tiempo-title{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.15rem}
+.tiempo-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.55}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#FAEEDA;color:#854F0B;padding:5px 8px;text-align:left;border-bottom:1px solid #F0CB8E}
+@media(prefers-color-scheme:dark){.tbl th{background:#412402;color:#FAC775;border-bottom-color:#5C3502}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Guía del Dungeon Master · Libro II</p>
+<p class="ch-num">Capítulo VIII</p>
+<div class="ch-title">Narración y Tono</div>
+<p class="ch-sub">El espíritu de la Torre · Guías de PNJs canónicos · Tiempo entre pisos · El arco de 100 niveles</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"La Torre no es un videojuego. Es un mundo con sus propias leyes, sus propias tragedias y su propia historia. El DM que la narra como si fuera un dungeon crawler pierde el 90% de lo que la hace interesante."<br><br>— Nota de diseño</p>
+
+<!-- I. EL TONO -->
+<div class="h1">I. El Tono de la Torre — Qué hace especial a esta historia</div>
+<div class="prose">
+<p>Leveling with the Gods no es una historia de héroes contra villanos. Es una historia sobre alguien que ya vivió el apocalipsis, que sabe lo que viene, y que trabaja contra el tiempo para cambiar el resultado. Kim YuWon no sube la Torre para convertirse en el más poderoso — sube porque si no lo hace, todos mueren de nuevo. Ese peso narrativo es lo que separa este sistema de cualquier ambientación de D&D estándar.</p>
+<p>El tono correcto para una campaña de LwtG combina tres elementos en tensión constante: <strong>la épica de la escala</strong> (dioses, guerras cósmicas, poderes que doblan la realidad), <strong>la intimidad de las relaciones personales</strong> (los aliados que el grupo construye a lo largo de décadas de ascenso), y <strong>la urgencia silenciosa</strong> (la amenaza del Vacío Exterior que no hace anuncios, no da avisos, simplemente se acerca). El DM que mantiene estas tres tensiones activas simultáneamente narra LwtG de la forma correcta.</p>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Los tres errores de tono más comunes</p>
+<p><strong>Error 1 — Tratar la Torre como un videojuego de lista de misiones.</strong> La Torre tiene misiones, pero también tiene historia, política y consecuencias. Los personajes no son avatares — son seres que envejecen, que tienen lealtades, que cometen errores de los que se arrepienten décadas después.</p>
+<p><strong>Error 2 — Hacer a los Altos Rankers invencibles e inaccesibles.</strong> Zeus, Odin, Son OhGong son personajes con defectos reales y claros. Zeus es arrogante de una forma que puede ser explotada. Odin cayó en el Ragnarok por esa misma arrogancia. Son OhGong puede ser manipulado simplemente desafiando su ego. Los poderosos no son monolitos — son las personas más interesantes de la Torre precisamente porque su poder coexiste con sus fracturas.</p>
+<p><strong>Error 3 — Revelar el Vacío Exterior demasiado pronto.</strong> La amenaza cósmica pierde todo su peso si aparece en el Piso 8. El miedo al Vacío debe construirse durante sesiones o incluso tramos enteros antes de que el grupo tenga su primer contacto real. La distancia hace el horror.</p>
+</div>
+
+<!-- II. GUIAS DE PNJ CANONICO -->
+<div class="h1">II. Guías de Interpretación — PNJs Canónicos</div>
+
+<!-- ZEUS -->
+<div class="pnj-card">
+<div class="pnj-header">
+<div class="pnj-icon">⚡</div>
+<div>
+<div class="pnj-name">Zeus</div>
+<div class="pnj-title">Rey del Olimpo · 9.º en el ranking · El tablero viviente</div>
+<div class="pnj-tags"><span class="tag tc">Antagonista inicial</span><span class="tag td">Lógico · Frío · Calculador</span></div>
+</div>
+</div>
+<div class="pnj-body">
+<div class="pnj-section">
+<div class="pnj-section-label">Personalidad canónica</div>
+<p>Zeus es lógico y racional ante todo. Es exactamente el tipo de persona que usa a sus propios hijos como peones para alcanzar sus objetivos. Tiró a Hefesto del cielo en su infancia para eliminarlo como debilidad. Sacrificó a muchos de sus descendientes sin potencial de Alto Ranker para "purificar" el Olimpo. Un rey mueve las piezas y pinta el tablero — esa es la máxima que rige su vida.</p>
+<p>Su <strong>arrogancia es su defecto fatal</strong>: sabe reconocer una trampa y la acepta igualmente, porque su ego no le permite retroceder. Esta soberbia es la palanca narrativa más poderosa que tiene el DM con este personaje.</p>
+</div>
+<div class="pnj-section">
+<div class="pnj-section-label">Cómo interpretarlo en mesa</div>
+<p><strong>Tono:</strong> Siempre en control, nunca en pánico. Habla como alguien que ya calculó todos los resultados posibles de la conversación y eligió el que más le conviene. No alza la voz. No amenaza directamente — insinúa consecuencias.</p>
+<p><strong>Lo que nunca hace:</strong> Mostrar duda en público. Admitir un error como error — siempre los reencuadra como decisiones deliberadas. Impresionarse visiblemente por el poder del grupo, por más alto que sea.</p>
+<p><strong>Lo que sí hace:</strong> Ofrecer tratos que parecen generosos pero que benefician exclusivamente al Olimpo a largo plazo. Usar a los PJs como piezas sin decirles que los está usando. Mostrar un destello de genuina admiración cuando alguien demuestra talento excepcional — lo que inmediatamente lo convierte en un objetivo de su "proyecto".</p>
+</div>
+<div class="pnj-section">
+<div class="pnj-section-label">Líneas de diálogo de referencia</div>
+<div class="pnj-dialogo">"Interesante. No esperaba que llegarais tan lejos sin apoyo de ningún Gremio. Eso, o vuestra definición de apoyo es más flexible de lo que parece."</div>
+<div class="pnj-dialogo">"No os he convocado para castigaros. Os he convocado porque tengo un problema que vosotros podéis resolver. Y porque vosotros tenéis un problema que yo puedo resolver. Seamos prácticos."</div>
+<div class="pnj-dialogo">"El resultado justifica el medio. Siempre. Si aún no habéis entendido eso, no habéis entendido la Torre."</div>
+</div>
+</div>
+</div>
+
+<!-- ODIN -->
+<div class="pnj-card">
+<div class="pnj-header">
+<div class="pnj-icon">🌩️</div>
+<div>
+<div class="pnj-name">Odin</div>
+<div class="pnj-title">Rey de Asgard · 2.º en el ranking · El que escucha más de lo que habla</div>
+<div class="pnj-tags"><span class="tag tg">Aliado potencial</span><span class="tag td">Calculador · Sabio · Orgulloso</span></div>
+</div>
+</div>
+<div class="pnj-body">
+<div class="pnj-section">
+<div class="pnj-section-label">Personalidad canónica</div>
+<p>Odin alcanzó el pináculo tanto de la magia como del manejo de la lanza — Gungnir no es más que un símbolo de su poder, no la fuente de él. Es considerado un rey mayor que Zeus por quienes lo conocen de cerca. Estableció el Reino de Asgard en un territorio caótico y lo convirtió en una nación rica y ordenada.</p>
+<p>Sin embargo, fue esa misma riqueza y paz lo que arruinó a Asgard — la complacencia hizo posible el Ragnarok. <strong>El defecto de Odin no es la crueldad, sino el exceso de confianza en su propio juicio.</strong> Creyó que el orden que había construido era suficientemente fuerte. No lo era.</p>
+</div>
+<div class="pnj-section">
+<div class="pnj-section-label">Cómo interpretarlo en mesa</div>
+<p><strong>Tono:</strong> Pausado, profundo, casi siempre en el rol de escucha. Cuando habla, lo que dice tiene peso porque habla poco. Con Kim YuWon solía ser él quien escuchaba, y eso era inusual para un Alto Ranker de su nivel.</p>
+<p><strong>Lo que nunca hace:</strong> Actuar precipitadamente. Mostrar su poder de forma gratuita. Despreciar a nadie abiertamente — incluso sus adversarios los analiza antes de descartarlos.</p>
+<p><strong>Lo que sí hace:</strong> Hacer preguntas que parecen filosóficas pero son evaluaciones directas de la persona que tiene delante. Ofrecer su confianza de forma muy gradual — pero cuando la da, es total. Reconocer en voz alta cuándo ha cometido un error (lo que lo hace radicalmente diferente de Zeus).</p>
+</div>
+<div class="pnj-section">
+<div class="pnj-section-label">Líneas de diálogo de referencia</div>
+<div class="pnj-dialogo">"He construido un reino. He visto cómo colapsaba. He aprendido más de ese colapso que de los siglos anteriores juntos."</div>
+<div class="pnj-dialogo">"No os pregunto si podéis hacerlo. Os pregunto si entendéis lo que significa que no lo hagáis."</div>
+<div class="pnj-dialogo">"Gungnir es una masa masiva de Poder Árcano en forma de lanza. El poder no está en el arma. Nunca lo estuvo."</div>
+</div>
+</div>
+</div>
+
+<!-- SON OHGONG -->
+<div class="pnj-card">
+<div class="pnj-header">
+<div class="pnj-icon">🌀</div>
+<div>
+<div class="pnj-name">Son OhGong</div>
+<div class="pnj-title">El Gran Sabio, Igual al Cielo · El más fuerte en instinto de combate de la Torre</div>
+<div class="pnj-tags"><span class="tag tt">Aliado variable</span><span class="tag td">Impulsivo · Leal · Impredecible</span></div>
+</div>
+</div>
+<div class="pnj-body">
+<div class="pnj-section">
+<div class="pnj-section-label">Personalidad canónica</div>
+<p>Son OhGong siempre lleva sus emociones a flor de piel. Tiene una personalidad que puede recurrir a la fuerza en cualquier momento si lo considera necesario, y tiene la capacidad de convertir sus palabras en acciones. Disfruta del combate casi tanto como de comer. No lucha para ganar — simplemente gana cuando lucha. La derrota y la muerte no son obstáculos para él.</p>
+<p>Es el único personaje del canon que Kim YuWon llama sin reservas su amigo. Y es inusualmente peculiar incluso entre los Rankers — a veces incluso considerado un poco excéntrico. <strong>Su agudeza mental supera a casi todos, pero lo oculta bajo una apariencia despreocupada.</strong></p>
+</div>
+<div class="pnj-section">
+<div class="pnj-section-label">Cómo interpretarlo en mesa</div>
+<p><strong>Tono:</strong> Impredecible, energético, directísimo. Lo que piensa lo dice. Puede saltar de la risa al combate en la misma frase. No tiene paciencia para el protocolo ni para la diplomacia — pero entiende perfectamente las situaciones que los demás manejan con diplomacia, solo que prefiere no participar en ellas.</p>
+<p><strong>Lo que nunca hace:</strong> Seguir órdenes que no tiene razón para seguir. Actuar con humildad genuina — su ego es enorme y completamente honesto. Mentir sobre lo que quiere.</p>
+<p><strong>Lo que sí hace:</strong> Desafiar a miembros del grupo a combate sin previo aviso si algo en ellos le parece interesante. Mostrarse sorprendentemente reflexivo en conversaciones privadas con la persona en la que más confía. Proteger con absoluta ferocidad a quien considera un compañero — aunque nunca lo admita con esas palabras.</p>
+</div>
+<div class="pnj-section">
+<div class="pnj-section-label">Líneas de diálogo de referencia</div>
+<div class="pnj-dialogo">"¿Fuertes? Puede. ¿Lo suficientemente fuertes para hacerme pasar un buen rato? Eso ya es otra historia. Demostradlo."</div>
+<div class="pnj-dialogo">"No peleo para ganar. Solo pasa que cuando peleo, gano. ¿Hay diferencia? Para mí, no. Para vosotros, probablemente sí."</div>
+<div class="pnj-dialogo">"Os dije que volvería si la situación se ponía interesante. Pues bien. Aquí estoy."</div>
+</div>
+</div>
+</div>
+
+<!-- III. TIEMPO ENTRE PISOS -->
+<div class="h1">III. Gestionar el Tiempo entre Pisos</div>
+<div class="prose"><p>Un ascenso de 100 pisos no puede narrarse en tiempo real. Entre la Prueba del Piso 30 y la del Piso 31, pueden pasar días, semanas o meses en el mundo del juego. Este apartado da herramientas concretas para gestionar el tiempo de forma narrativamente satisfactoria.</p></div>
+
+<div class="tiempo-list">
+<div class="tiempo-item">
+<div class="tiempo-icon">🏃</div>
+<div><div class="tiempo-title">Transición rápida — "Elipsis"</div><div class="tiempo-desc">Para pisos de tránsito sin contenido especial, el DM puede hacer una elipsis directa: "Pasáis las siguientes semanas en el Piso 33. El Kit de Jugador registra dos misiones menores completadas. ¿Hay algo que queráis desarrollar de ese tiempo antes de seguir?" Esta pregunta al grupo es clave: a veces los Jugadores tienen escenas de relación o desarrollo de personaje que quieren jugar incluso en pisos "sin importancia".</div></div>
+</div>
+<div class="tiempo-item">
+<div class="tiempo-icon">📅</div>
+<div><div class="tiempo-title">Gestión de tiempo real en el mundo del juego</div><div class="tiempo-desc">El DM debería llevar un contador de tiempo del mundo del juego (meses, años) junto al nivel del grupo. Este contador tiene consecuencias narrativas: los PNJs envejecen, los Gremios cambian de liderazgo, los aliados progresan o retroceden. Una campaña que lleva al grupo del nivel 1 al 100 debería abarcar varias décadas de tiempo en el mundo del juego.</div></div>
+</div>
+<div class="tiempo-item">
+<div class="tiempo-icon">🎯</div>
+<div><div class="tiempo-title">Sesiones de "tiempo libre" entre Tramos</div><div class="tiempo-desc">Al final de cada Tramo (al superar el Piso 10, 39, 59, etc.), el DM puede ofrecer al grupo una sesión de tiempo libre: sin Prueba, sin amenaza inmediata. El grupo decide cómo usa ese tiempo — entrenar Habilidades, construir relaciones con PNJs, explorar el mundo político del Tramo que acaban de completar. Estas sesiones son donde el grupo recuerda por qué asciende, no solo cómo.</div></div>
+</div>
+<div class="tiempo-item">
+<div class="tiempo-icon">⏭️</div>
+<div><div class="tiempo-title">Saltos narrativos de larga duración</div><div class="tiempo-desc">Para grupos que quieran cubrir los 100 pisos en una campaña de duración manejable, el DM puede hacer saltos narrativos de varios pisos a la vez, eligiendo solo 3-5 pisos por Tramo para desarrollar completamente y resumiendo el resto como elipsis. El grupo negocia con el DM qué pisos quieren jugar en detalle y cuáles prefieren pasar por encima.</div></div>
+</div>
+</div>
+
+<!-- IV. ARCO DE 100 NIVELES -->
+<div class="h1">IV. Construyendo el Arco de Campaña de 100 Niveles</div>
+<div class="prose"><p>Una campaña completa de Leveling with the Gods tiene una estructura dramática natural que el DM puede usar como esqueleto, independientemente de los pisos específicos que elija desarrollar.</p></div>
+
+<div class="arco-grid">
+<div class="arco-card">
+<div class="arco-tramo">Tramo Tutorial (1–10)</div>
+<div class="arco-title">El Nacimiento</div>
+<div class="arco-desc">El grupo descubre las leyes de la Torre, desbloquea el PA, y elige quiénes son. La amenaza principal es la supervivencia — aún no hay política, ni Gremios, ni Vacío. Todo es aprendizaje y primer contacto con el mundo.</div>
+</div>
+<div class="arco-card">
+<div class="arco-tramo">Tramo Ascendente (11–39)</div>
+<div class="arco-title">La Identidad</div>
+<div class="arco-desc">El grupo descubre a qué quiere pertenecer. Las facciones empiezan a notar su existencia. Alianzas tempranas, primeras traiciones, el primer Gremio que les ofrece algo demasiado bueno para rechazarlo. El mundo se vuelve complejo.</div>
+</div>
+<div class="arco-card">
+<div class="arco-tramo">Tramo Alto (40–59)</div>
+<div class="arco-title">El Precio</div>
+<div class="arco-desc">El grupo ya es conocido. Las decisiones del pasado tienen consecuencias reales. Alguien que ayudaron en el Piso 15 reaparece. Alguien a quien traicionaron también. El primer contacto con el Vacío Exterior se produce aquí.</div>
+</div>
+<div class="arco-card">
+<div class="arco-tramo">Tramo Ranker (60–99)</div>
+<div class="arco-title">La Guerra</div>
+<div class="arco-desc">El grupo es ya una fuerza política real. Sus enemigos son Gremios Supremos y presencias del Vacío. Las decisiones no afectan a un piso — afectan a diez pisos. La historia que empezó en el Tutorial llega a su punto de inflexión.</div>
+</div>
+<div class="arco-card">
+<div class="arco-tramo">Tramo Cumbre (100)</div>
+<div class="arco-title">El Legado</div>
+<div class="arco-desc">El grupo enfrenta quiénes han llegado a ser. La Prueba del Piso 100 no mide el poder — mide la historia. Y lo que ocurre después del Techo es la pregunta que la campaña ha estado construyendo desde el Piso 1.</div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">El hilo conductor — Una pregunta que dura 100 pisos</p>
+<p>Las mejores campañas de LwtG tienen una pregunta central que no se responde hasta el Piso 100. No tiene que ser explícita — de hecho, es más poderosa si el grupo no la reconoce como tal hasta el final. Algunos ejemplos: "¿Es posible cambiar el resultado de algo que ya ocurrió?", "¿Qué se pierde cuando se convierte en un dios todo lo que era humano?", "¿Puede el poder acumulado para salvar a otros coexistir con la persona que lo acumula?" Elige una. Constrúyela. Y déjala resonar en cada piso que diseñes.</p>
+</div>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Guía del Dungeon Master, Libro II · Capítulo VIII: Narración y Tono. El Capítulo IX cierra el Libro II con la referencia completa de los 100 pisos canónicos de la Torre — el mapa del mundo que el DM puede usar como base o como punto de partida para su propia versión.</p>
+</div>

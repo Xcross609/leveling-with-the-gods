@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 89 al 85</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --inf:      #FF3B3B;
+  --inf-dim:  #5A1414;
+  --inf-glow: rgba(255,59,59,.18);
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-inf{color:var(--inf);border-color:var(--inf-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+.disclaimer b.iv{color:var(--inf)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rank-row.inf-row{border-color:var(--inf-dim)}
+.rank-row.inf-row::before{background:var(--inf)}
+.rank-row.inf-row:hover, .rank-row.inf-row.active-row{border-color:var(--inf);background:var(--card2)}
+.rank-row.inf-row:hover::before, .rank-row.inf-row.active-row::before{background:var(--inf)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-inf{background:rgba(255,59,59,.1);color:var(--inf);border-color:var(--inf-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.inf-wrap{border-top:3px solid var(--inf)}
+.sheet-wrap.inf-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(255,59,59,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.iv{background:var(--inf)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.inf-wrap .char-quote{border-left-color:var(--inf-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.iv{color:var(--inf);border-color:var(--inf-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.iv{border-left-color:var(--inf-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+.stats-core b.iv{color:var(--inf)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stc.iv::before{background:var(--inf);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+.stc.iv .stv{color:var(--inf)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+.sec.iv{color:var(--inf)}
+.sec.iv::before{content:'🜏';color:var(--inf)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ability.iv{border-left-color:var(--inf-dim)}
+.ability.iv::before{background:var(--inf-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ability.iv .ab-meta{color:var(--inf-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item.iv .item-dot{background:var(--inf-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.title-block{
+  background:linear-gradient(180deg,rgba(255,59,59,.05),transparent);
+  border:1px solid var(--inf-dim);border-radius:4px;padding:1rem 1.2rem;margin:1rem 0;
+}
+.title-block-h{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--inf);margin-bottom:.3rem}
+.title-block-sub{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);margin-bottom:.6rem;letter-spacing:.05em}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.iv{border-color:var(--inf-dim);background:rgba(255,59,59,.05)}
+.nota-orig.iv b{color:var(--inf)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 89 → 85 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Representantes de gremio</span>
+    <span class="badge badge-inf">Gremio de los Demonios</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo del ranking reúne representantes directos de los grandes gremios de la Torre: Asgard, Murim, Egipto, Genosha y, por primera vez en este registro, el <b class="iv">Gremio de los Demonios</b> del Infierno (Pisos 57–62). El puesto 85 corresponde a Kaynus, Duodécimo Rey Demonio — un título oficial de categoría A+ que marca el <b class="iv">orden histórico</b> en que ascendió a esa categoría (fue el duodécimo demonio en conseguirla, no el duodécimo en fuerza). En poder real es, hoy, el segundo Rey Demonio más fuerte de los doce que ostentan el título, justo por debajo de su líder — y por eso, no por el número "doce", ocupa el cargo de segundo al mando del gremio. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 89 — THOR -->
+  <div class="rank-row" id="row89" onclick="toggleSheet('sheet89','row89')">
+    <div class="rn">89<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Thor</div>
+      <div class="row-title">«El Príncipe de Asgard» · Heredero al trono</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Rayo / Mjolnir</span>
+        <span class="rtag rtag-tipo">Familia Real · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 750</span>
+      <span class="row-pg">PG 1.650</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet89" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #89 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Thor</h2>
+    <div class="char-epithet">«El Príncipe de Asgard» · Hijo de Odín</div>
+    <div class="char-quote">"Un rey que no puede mirar a su pueblo a los ojos no merece el trono. Yo pienso mirarlos siempre."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Familia Real</span><span class="ctag">Hijo de Odín</span>
+      <span class="ctag">PA: Rayo</span><span class="ctag">El más beligerante de Asgard</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El príncipe de Asgard, destinado a heredar el trono de Odín. Rubio, de mandíbula marcada y cuerpo forjado por siglos de guerra, Thor es el más beligerante de los Rankers de Asgard — un guerrero de la era actual que rechaza las formalidades y se mezcla con su pueblo sin ceremonia, algo que le ha ganado un fervor genuino entre los habitantes del reino.</p>
+      <p>El Buró lo mantiene al mismo nivel que Poseidón, uno de los Tres Grandes de Olimpo, dentro del top 100. Kim YuWon ha compartido campo de batalla con él en más de una ocasión y lo describe como un aliado fiable, aunque con un defecto que todos en Asgard conocen: su necesidad de atención y reconocimiento, incluso a costa de mostrarse más cerca del pueblo que de la corte.</p>
+      <p class="hl">Su ambición no es discreta. Espera, algún día, hacer sentir a su padre verdaderamente orgulloso — una meta que lo empuja constantemente al frente de cada conflicto de Asgard, para bien o para mal.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.650</span><span><b>PA</b> 750</span>
+      <span><b>Mov.</b> 15 m / vuelo 30 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚡ Mjolnir, Martillo del Trueno</div>
+      <div class="ab-meta">PA: 30 · arma vinculada</div>
+      <div class="ab-desc">Solo puede ser empuñado por quien Mjolnir considere digno. <b>9d10+FUE contundente + 6d10 eléctrico</b>. Regresa a su mano tras ser lanzado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌩 Convocar la Tormenta</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Radio 18 m. <b>8d10 eléctrico</b>. SAL DES CD 26 para mitad. Los objetivos que fallen quedan Aturdidos 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Coraje del Príncipe</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Los aliados de Asgard en radio 12 m obtienen ventaja en salvaciones contra miedo. +2 a golpear cuando lucha frente a sus propias tropas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✈️ Vuelo del Trueno</div>
+      <div class="ab-meta">PA: 15</div>
+      <div class="ab-desc">Vuela hasta 30 m arrastrando una estela eléctrica que inflige <b>3d10 eléctrico</b> a quien atraviese.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Mjolnir (Mítico)</b> — no puede ser robado ni empuñado por indignos; regresa siempre a Thor</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de Megingjord (Legendario)</b> — duplica el bonus de FUE mientras esté equipado</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 89:</b> Poder de combate equiparable a un Gran Dios de Olimpo, respaldado por el peso de la familia real de Asgard. No sube más porque, mientras Odín viva, su rol sigue siendo el de heredero, no el de gobernante.</div>
+  </div>
+  </div>
+
+  <!-- 88 — SHIN MUGEUK -->
+  <div class="rank-row" id="row88" onclick="toggleSheet('sheet88','row88')">
+    <div class="rn">88<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Shin Mugeuk</div>
+      <div class="row-title">«El Señor Celestial de la Espada» · Primero de los Cuatro Señores</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Murim — Culto Divino del Demonio Celestial</span>
+        <span class="rtag rtag-pa">PA: Espada / Qi</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.550</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet88" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #88 · ALTO RANKER · MURIM</span>
+    <h2 class="char-name">Shin Mugeuk</h2>
+    <div class="char-epithet">«El Señor Celestial de la Espada» (Geom Cheonju)</div>
+    <div class="char-quote">"En Murim, todo el mundo tiene un maestro. Yo dejé de tenerlo hace mucho tiempo."</div>
+    <div class="char-tags">
+      <span class="ctag">Culto Divino del Demonio Celestial</span><span class="ctag">Primero de los Cuatro Señores Celestiales</span>
+      <span class="ctag">PA: Espada / Qi</span><span class="ctag">Candidato a Señor de Guerra de la Alianza Marcial</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El más fuerte y el más antiguo de los Cuatro Señores Celestiales del Culto Divino del Demonio Celestial — el «Heaven's First Gate» que durante siglos se mantuvo cerrado al resto de Murim. Aunque los cuatro Señores son técnicamente iguales en rango, Shin Mugeuk es la excepción no oficial: su rango real ya roza el nivel de Alto Ranker, y se le menciona abiertamente como el próximo candidato a Señor de Guerra de toda la Alianza Marcial.</p>
+      <p>Tras la reunificación del Culto con el mundo de Murim, el estatus general de los discípulos del Culto ascendió — y Shin Mugeuk, como su espada más afilada, fue quien más se benefició de ese reconocimiento. Su técnica de espada es considerada, incluso fuera del Culto, una de las más peligrosas de toda la Torre.</p>
+      <p class="hl">No busca el trono de la Alianza por ambición personal, sino porque considera que es la única manera de que Murim hable con una sola voz frente a los grandes gremios de arriba. Su relación con Namgoong Jinwoon (puesto 100) es de respeto tenso — ambos representan visiones distintas de cómo debería gobernarse el mundo marcial.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.550</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Espada del Primer Portal Celestial</div>
+      <div class="ab-meta">PA: 35 · 5 impactos en 1 turno</div>
+      <div class="ab-desc">Técnica exclusiva del Culto. <b>8d10+DES cortante</b> por impacto. El quinto impacto consecutivo contra el mismo objetivo ignora resistencia física de nivel Épico o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Qi del Señor Celestial</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">+10 PA por ronda. Los discípulos del Culto en radio 15 m ganan +3 a golpear mientras Shin Mugeuk permanezca activo en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Corte del Portal Ardiente</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Cono 18 m. <b>9d10 cortante + 5d10 Qi</b>. SAL CON CD 28 para mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧘 Vacío de la Espada</div>
+      <div class="ab-meta">Reacción</div>
+      <div class="ab-desc">Cuando es atacado, puede convertirse en un instante en un "vacío" que ignora el golpe por completo, siempre que el atacante sea de nivel Raro o inferior en su técnica.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espada del Primer Portal (Legendario)</b> — forjada por el propio Culto; +15 a golpear, 10d10+DES de Qi</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Túnica de Dragón del Señor Celestial (Raro)</b> — insignia de los Cuatro Señores; +3 CON, +3 SAB permanentes</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 88:</b> Poder de combate en la frontera del Alto Rango y liderazgo indiscutido entre los Cuatro Señores Celestiales. No asciende más porque su influencia, aunque enorme dentro de Murim, aún no se proyecta fuera del bloque marcial.</div>
+  </div>
+  </div>
+
+  <!-- 87 — SEJEM-KA (EGIPTO, ORIGINAL) -->
+  <div class="rank-row" id="row87" onclick="toggleSheet('sheet87','row87')">
+    <div class="rn">87<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Sejem-Ka</div>
+      <div class="row-title">«La Balanza que Camina» · Guardiana del Juicio de Ma'at</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Arena / Muerte / Sol</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 680</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet87" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #87 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Sejem-Ka</h2>
+    <div class="char-epithet">«La Balanza que Camina» · Guardiana del Juicio de Ma'at</div>
+    <div class="char-quote">"Pesaré tu corazón contra una pluma. No hace falta que mientas — la balanza ya sabe la respuesta."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Guardiana del Juicio</span><span class="ctag">PA: Arena / Muerte / Sol</span>
+      <span class="ctag">Administradora ritual de los Pisos 14–17</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Sejem-Ka gobierna el ritual que da forma a las pruebas del bloque egipcio: toda alma que cruza los Pisos 14 al 17 es, en algún punto, pesada frente a su balanza. No es una divinidad mayor como Anubis u Osiris — es su instrumento viviente, la mano que ejecuta el juicio cuando ellos no están presentes.</p>
+      <p>Su cuerpo es en parte humano y en parte estatua de basalto animada; camina con el paso medido de quien nunca tiene prisa, porque para ella el tiempo de un juicio ya está decidido desde el instante en que empieza. Los Rankers que buscan cruzar el bloque egipcio sin pasar por sus pruebas rituales terminan, tarde o temprano, frente a su balanza de todos modos.</p>
+      <p class="hl">Su puesto en el ranking no refleja poder ofensivo bruto, sino el hecho de que ningún Ranker desafía abiertamente su autoridad ritual — hacerlo equivale a declarar sin juicio contra el propio concepto de Ma'at, algo que ni los más poderosos Rankers de Egipto están dispuestos a arriesgar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.500</span><span><b>PA</b> 680</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +14</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Balanza de Ma'at</div>
+      <div class="ab-meta">Acción · PA: 30</div>
+      <div class="ab-desc">Un objetivo en 9 m realiza SAL SAB CD 28. Si su corazón "pesa más que la pluma" (a discreción del DJ según sus acciones), sufre <b>8d10 necrótico</b> y queda Debilitado 1 minuto. Si pesa menos, no ocurre nada.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏜️ Tormenta de Arena del Juicio</div>
+      <div class="ab-meta">Radio 15 m · PA: 35</div>
+      <div class="ab-desc"><b>7d10 contundente + 4d10 radiante</b>. Reduce visibilidad al mínimo durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐺 Invocar Guardianes de Basalto</div>
+      <div class="ab-meta">PA: 40 · hasta 2/combate</div>
+      <div class="ab-desc">Invoca un Guardián de Basalto (CA 22, PG 220, ataque +12, 4d10+8 contundente) que actúa en su turno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Sol de Mediodía</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a efectos de sueño y muerte instantánea. Los no-muertos en radio 18 m sufren desventaja en salvaciones contra sus habilidades.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Balanza de Ma'at (innata)</b> — no puede ser robada; deja de funcionar fuera de manos de un Guardián del Juicio legítimo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ánkh de Basalto (Raro)</b> — otorga resistencia a necrótico mientras esté sujeto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Representa la administración ritual del bloque egipcio. No sube más alto porque su autoridad, aunque absoluta dentro del ritual, no se traduce en poder político fuera de los Pisos 14–17.</div>
+  </div>
+  </div>
+
+  <!-- 86 — COLOSO (X-MEN, CANÓNICO DE GENOSHA) -->
+  <div class="rank-row" id="row86" onclick="toggleSheet('sheet86','row86')">
+    <div class="rn">86<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Piotr Rasputin</div>
+      <div class="row-title">«Coloso» · Guardián Errante de Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · leal a Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Forma de Acero Orgánico</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 600</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet86" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #86 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Piotr Rasputin</h2>
+    <div class="char-epithet">«Coloso» · Guardián Errante de Genosha</div>
+    <div class="char-quote">"Puedes golpear el acero todo lo que quieras. El acero no se cansa antes que tú."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">X-Men</span><span class="ctag">Leal a Magneto sin ser parte de su corte</span>
+      <span class="ctag">PA: sin clasificar — Acero Orgánico</span><span class="ctag">Pintor en su tiempo libre</span>
+    </div>
+    <div class="lore">
+      <p>Como el resto del pueblo que llegó con Genosha, el Kit de Jugador registra el don de Piotr Rasputin como «Atributo: sin clasificar» — en su mundo de origen lo habrían llamado mutación. Puede transformar su cuerpo entero en un metal orgánico similar al acero, sin perder movilidad ni sensibilidad, multiplicando su fuerza y volviéndose casi inmune al daño físico convencional. Es, junto a Rogue, de los pocos habitantes de Genosha que se mueve libremente fuera del Piso 35 sin que eso se interprete como una maniobra política de Magneto.</p>
+      <p>No ocupa ningún cargo de gobierno. No lo quiere. Coloso pasa buena parte de su tiempo protegiendo convoyes de Genosha que cruzan la Frontera Neutral, escoltando comerciantes del piso o, simplemente, entrenando en silencio — una disciplina que arrastra desde mucho antes de llegar a la Torre. Cuando no está en forma de acero, dibuja: los pocos que han visto sus cuadernos aseguran que sus bocetos son lo único en él que parece frágil.</p>
+      <p class="hl">El Buró es claro respecto a su puesto: por encima de Coloso, además de Magneto —que ocupará un lugar en el top 5 de este mismo registro—, hay otros Rankers de Genosha cuyos puestos todavía no se han revelado en esta tabla. Genosha, pese a ser un único piso, cuenta con más de un nombre por encima del 86.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.900</span><span><b>PA</b> 600</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">22</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🔩 Forma de Acero Orgánico</div>
+      <div class="ab-meta">Acción bonus · sin coste de PA</div>
+      <div class="ab-desc">Transforma todo su cuerpo en un metal orgánico similar al acero. Mientras dura: resistencia a daño cortante, perforante y contundente de origen no mágico, +8 FUE, +8 CON, y ventaja en salvaciones de FUE y CON. Puede mantener la forma indefinidamente sin fatiga.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👊 Puño de Acero</div>
+      <div class="ab-meta">PA: 15 · en Forma de Acero</div>
+      <div class="ab-desc"><b>8d10+FUE contundente</b>. Si el objetivo falla una SAL FUE CD 24, queda Derribado y retrocede 6 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Muro de Genosha</div>
+      <div class="ab-meta">Reacción · PA: 20</div>
+      <div class="ab-desc">Se interpone entre un aliado y un ataque entrante, reduciendo el daño recibido por el aliado en un 75% mientras esté en Forma de Acero.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎨 Disciplina Silenciosa</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en pruebas de VOL para resistir provocación o manipulación emocional. No puede ser Asustado mientras un aliado directo esté en peligro inminente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Insignia de Genosha (Raro)</b> — identifica a su portador como ciudadano protegido del Piso 35 en cualquier punto de la Torre</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cuaderno de bocetos (objeto personal, sin valor de venta)</b> — Coloso se niega rotundamente a comerciar con él bajo ninguna circunstancia</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Guardián errante, no gobernante. Magneto ocupará un puesto en el top 5 de este ranking; otros Rankers de Genosha por encima de Coloso aparecerán en tramos posteriores de este registro.</div>
+  </div>
+  </div>
+
+  <!-- 85 — KAYNUS -->
+  <div class="rank-row inf-row" id="row85" onclick="toggleSheet('sheet85','row85')">
+    <div class="rn" style="color:var(--inf)">85<small style="color:var(--inf)">12º Rey Demonio</small></div>
+    <div class="row-center">
+      <div class="row-name">Kaynus</div>
+      <div class="row-title">«El Duodécimo Rey Demonio» · Segundo al mando del Gremio de los Demonios</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno (Pisos 57–62)</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Oscuridad / Fuego</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 850</span>
+      <span class="row-pg">PG 1.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet85" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #85 · ALTO RANKER · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Kaynus</h2>
+    <div class="char-epithet">«El Duodécimo Rey Demonio» · Segundo al mando del Gremio de los Demonios</div>
+    <div class="char-quote">"No mato rápido porque no sepa hacerlo. Mato despacio porque tú todavía tienes algo interesante que mostrarme."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Título: Duodécimo Rey Demonio (A+)</span>
+      <span class="ctag iv">Energía Demoníaca: Oscuridad / Fuego</span><span class="ctag iv">Segundo al mando — inferior en fuerza al líder</span>
+      <span class="ctag iv">Guadaña forjada por Hefesto</span><span class="ctag iv">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Kaynus ostenta el título de <b>Duodécimo Rey Demonio</b> — una categoría oficial A+ dentro del Gremio de los Demonios que marca, únicamente, el orden en que fue concedida: Kaynus fue el duodécimo demonio en la historia del gremio en alcanzar el rango de Rey Demonio, no el duodécimo en fuerza ni en antigüedad de mando. Confundir ambas cosas es un error que solo cometen los novatos —y solo una vez.</p>
+      <p>En poder real, Kaynus es el <b>segundo Rey Demonio más fuerte</b> de los doce que sostienen hoy el título, superado únicamente por el líder del gremio. Es esa fuerza, no el número que acompaña a su título, la que lo convierte en segundo al mando. El título le concede además autoridad de mando sobre otros Demonios de rango inferior, y sobre Reyes Demonio de igual o menor título una vez cada diez años, siempre que esa autoridad no sea desafiada con éxito por otro portador del mismo rango. Perder ese desafío significa perder el título por completo, y con él, buena parte de la deferencia que hoy se le concede sin necesidad de pedirla.</p>
+      <p>Es el segundo al mando de todo el gremio, justo por debajo de su líder — a quien Kaynus reconoce abiertamente como superior en fuerza bruta, sin el menor rastro de resentimiento. No le interesa el trono; nunca lo ha buscado, y quienes esperan encontrar en él una ambición oculta suelen llevarse una decepción incómoda. Lo que de verdad le interesa es el juego. Cada combate es, para él, un tablero: estudia a su oponente golpe a golpe, descarta hipótesis, ajusta el ritmo, y solo decide "cuándo deja de ser divertido" una vez ha entendido por completo a quién tiene delante. Es frío incluso cuando sonríe, y ese control es precisamente lo que lo vuelve más aterrador que un demonio que simplemente pierde la cabeza en combate.</p>
+      <p>Pelinegro, de ojos color ámbar y piel pálida casi translúcida, lleva siempre el mismo atuendo sin importar la ocasión: un abrigo de tres cuartos completamente negro, con el interior revelando un traje de gala azul noche que jamás parece arrugarse ni mancharse, ni siquiera después de la batalla. Su cabello, largo, va siempre recogido en una fina coleta baja que apenas se mueve mientras lucha — un detalle que sus rivales suelen notar demasiado tarde, cuando ya han entendido que ese control aparente se extiende a todo en él, incluida la violencia. Sus dos cuernos, discretos en reposo, comienzan a crecer visiblemente en cuanto el combate empieza a entusiasmarlo de verdad, funcionando como el único indicador honesto de cuánta paciencia le queda antes de dejar de jugar con su presa.</p>
+      <p class="hl">Dentro del Gremio de los Demonios se le respeta casi tanto como se le teme: es sabido que Kaynus jamás ataca por sorpresa a nadie que le parezca mínimamente interesante — prefiere dejar que el combate se desarrolle, para poder disfrutarlo con calma.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 27</span><span><b class="iv">PG</b> 1.800</span><span><b class="iv">Energía Demoníaca</b> 850</span>
+      <span><b class="iv">Mov.</b> 15 m</span><span><b class="iv">Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">42</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">26</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+
+    <div class="title-block">
+      <div class="title-block-h">🩸 Título: Duodécimo Rey Demonio</div>
+      <div class="title-block-sub">CATEGORÍA: TÍTULO · RANGO A+ · CONCEDIDO POR EL GREMIO DE LOS DEMONIOS</div>
+      <div class="ability iv">
+        <div class="ab-name">Autoridad de Rey Demonio</div>
+        <div class="ab-desc">Puede dar órdenes a cualquier Demonio de rango inferior al suyo, que estará obligado a obedecer. Una vez cada diez años, puede ejercer autoridad de mando sobre otro Rey Demonio de igual o menor título. <b>+4 CAR y +2 a golpear</b> mientras actúe dentro del Gremio de los Demonios. Si su autoridad es desafiada abiertamente por otro Rey Demonio y Kaynus pierde ese desafío, el título —y sus bonificaciones— quedan revocados de inmediato.</div>
+      </div>
+    </div>
+
+    <div class="sec iv">Energía Demoníaca — Rasgo Racial</div>
+    <div class="ability iv">
+      <div class="ab-name">🔥 Energía Demoníaca Volátil</div>
+      <div class="ab-meta">Sustituye al Poder Arcano</div>
+      <div class="ab-desc">Como demonio, Kaynus no canaliza Poder Arcano — usa <b>Energía Demoníaca</b>, más salvaje e inestable. Cada vez que gasta 30 o más puntos de Energía Demoníaca en una sola habilidad, tira 1d6: con un 1, la habilidad inflige <b>+2d10 de daño adicional</b> pero Kaynus sufre 1d10 de daño verdadero por la sobrecarga; con un 6, la habilidad se potencia sin coste extra alguno.</div>
+    </div>
+
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🔪 Tajo de Medianoche</div>
+      <div class="ab-meta">Energía Demoníaca: 20 · con la Guadaña de Hefesto</div>
+      <div class="ab-desc">Corte cargado de Energía Demoníaca ejecutado con su guadaña. <b>7d10+FUE cortante + 4d10 oscuridad</b>. Si el objetivo está por debajo del 50% de sus PG, el filo carmesí del arma añade <b>+2d10 de fuego infernal</b>.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🖤 Danza de la Guadaña</div>
+      <div class="ab-meta">Energía Demoníaca: 35 · 3 impactos</div>
+      <div class="ab-desc">Encadena tres cortes fluidos pensados para desgastar, no para matar de inmediato. Cada corte: <b>5d10 cortante + 3d10 oscuridad</b>. El tercer corte obliga a una SAL SAB CD 26 — si falla, el objetivo queda Atemorizado 1 ronda, saboreando la sensación de estar siendo jugado.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🔥 Llamarada del Duodécimo Rey</div>
+      <div class="ab-meta">Radio 12 m · Energía Demoníaca: 45</div>
+      <div class="ab-desc"><b>8d10 fuego + 6d10 oscuridad</b>. SAL DES CD 27 para mitad. El área queda en llamas infernales durante 2 rondas (2d10 fuego adicional a quien entre).</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🧠 Estratega Frío</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de INT relacionadas con leer patrones de combate. Tras el primer turno de un combate, conoce una debilidad táctica del objetivo principal (a discreción del DJ).</div>
+    </div>
+
+    <div class="sec iv">Forma de Bestia — Transformación por Entusiasmo</div>
+    <div class="ability iv">
+      <div class="ab-name">🐺 Acumulación de Entusiasmo</div>
+      <div class="ab-meta">Pasiva de combate</div>
+      <div class="ab-desc">Cada vez que Kaynus inflige daño crítico, ejecuta a un enemigo, o pasan 3 rondas de combate continuo, gana 1 acumulación de Entusiasmo (máximo 5). Sus cuernos crecen visiblemente con cada acumulación.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🌑 Transformación: El Lobo de Llamas Infernales</div>
+      <div class="ab-meta">Al alcanzar 5 acumulaciones · dura hasta el fin del combate</div>
+      <div class="ab-desc">El cielo sobre el combate se tiñe de rojo — igual que ocurre cuando su líder libera su propia energía demoníaca. Kaynus abandona su guadaña, que desaparece en sombra, y su cuerpo se transforma en un lobo negro del tamaño de un gigante adolescente, envuelto en llamas azules infernales. Gana <b>+8 FUE, +6 CON, +10 m de movimiento</b>, sus garras infunden Energía Demoníaca directamente (<b>9d10 cortante + 6d10 fuego infernal</b> por zarpazo, dos zarpazos por turno) y su naturaleza sádica se intensifica: obtiene ventaja en todas las pruebas de Intimidación y no puede ser persuadido a detener el combate mientras un enemigo siga en pie y consciente.</div>
+    </div>
+
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Guadaña de Medianoche (Mítico)</b> — forjada por el propio Hefesto. Se cuenta que Kaynus la encargó en una subasta anónima de una Frontera Neutral, donde ni comprador ni forjador conocen la identidad del otro hasta que la pieza está terminada; Hefesto, fiel a su fama de no preguntar por quién forja mientras el material lo merezca, aceptó a cambio un fragmento de mineral infernal jamás visto en la superficie de la Torre. Cuando descubrió para quién había trabajado, se dice que se limitó a encogerse de hombros. Negra como la noche, con el filo teñido de carmesí; se disuelve en sombra durante la Transformación en Bestia y regresa a su mano al volver a forma humanoide.</div></div>
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Abrigo del Duodécimo Rey (Raro)</b> — abrigo 3/4 negro con interior de gala azul noche; resistencia a daño psíquico, símbolo reconocible de su título dentro del Gremio de los Demonios</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Nota del Buró — Puesto 85, la pregunta que todos hacen:</b> Cada cierto tiempo, algún Ranker novato pregunta por qué el segundo Rey Demonio más fuerte de todo un gremio mayor no figura muchísimo más arriba en esta tabla. El Buró tiene dos respuestas, y da ambas sin disculparse. La primera: el Gremio de los Demonios coopera con las evaluaciones del Buró lo mínimo que el protocolo exige, y buena parte del historial de combate real de Kaynus simplemente nunca ha sido reportado —en parte por la desconfianza estructural del Infierno hacia la institución, y en parte porque al propio Kaynus, estratega hasta el último detalle, le conviene que sus rivales lo sigan subestimando. La segunda, más incómoda para el gremio: el sistema de puntuación del Buró penaliza deliberadamente cualquier fuente de poder clasificada como "volátil" frente al Poder Arcano estándar, y la Energía Demoníaca lo es por definición. El resultado neto es un Ranker cuyo poder real en combate rivaliza con cifras muy superiores a su número de puesto, pero cuyo expediente oficial nunca lo reflejará mientras el Buró siga siendo, en la práctica, una institución que confía más en los Cielos y en Olimpo que en el Infierno.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 89 al 85 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Primer registro con representación directa del Gremio de los Demonios en este bloque de puestos.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

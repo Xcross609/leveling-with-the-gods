@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Egipto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Egipto <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISOS 14-17 · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">7 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles de Egipto: los que ya tienen ficha en el Buró de Clasificación y los que aparecen en la trama sin estar rankeados. Las fichas de los Rankers se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. Haz clic en cualquier entrada para desplegar la ficha completa.
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> Egipto ocupa los Pisos 14 al 17. Ra gobierna con autoridad suprema sobre todo el bloque, con intervención directa poco frecuente por diseño mítico — su puesto marca, de hecho, el ecuador simbólico de todo el registro del Buró. Osiris e Isis completan el núcleo familiar del panteón; Anubis vigila el juicio de los muertos junto con Sejem-Ka, «la Balanza que Camina»; Thoth conserva el conocimiento; y Set mantiene una tensión mitológica no resuelta con el resto del panteón que limita su participación en los asuntos conjuntos del bloque.
+  <br><br><i>Nota: a diferencia de otros territorios, aún no existe un capítulo de narración específico del DM para los Pisos 14-17 en el material actual del proyecto — por eso, de momento, este compendio solo incluye a los siete Rankers oficiales. Se ampliará en cuanto aparezcan NPCs no rankeados anclados en lore propio de Egipto.</i>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row" id="row50" onclick="toggleSheet('sheet50','row50')">
+    <div class="rn">50<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Ra</div>
+      <div class="row-title">«El Sol que Nunca se Apaga» · Señor Supremo de Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Sol / Creación</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet50" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #50 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Ra</h2>
+    <div class="char-epithet">«El Sol que Nunca se Apaga» · Señor Supremo de Egipto</div>
+    <div class="char-quote">"Osiris gobierna la tierra. Isis gobierna la magia. Anubis gobierna la muerte. Yo simplemente me aseguro de que, cada día, haya un mañana para que todos ellos sigan gobernando."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Señor Supremo del bloque egipcio</span><span class="ctag">PA: Sol / Creación</span>
+      <span class="ctag">Superior directo de Osiris</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Por encima incluso de Osiris está Ra, cuyo viaje diario por el cielo y el inframundo es, según el mito egipcio, lo que mantiene el ciclo del sol funcionando en absoluto. Dentro del bloque egipcio de la Torre, esa función mítica se traduce en autoridad real: Osiris gobierna la tierra y el renacimiento en su nombre, pero es Ra quien, en última instancia, garantiza que exista un "mañana" sobre el que gobernar.</p>
+      <p>Rara vez interviene directamente en asuntos cotidianos —su viaje diario, literal dentro del bloque egipcio, no admite demasiadas interrupciones—, pero cuando lo hace, ningún otro nombre del bloque, ni siquiera Osiris, cuestiona su autoridad. Su combate, cuando ocurre, tiende a ser breve y decisivo: no tiene tiempo para prolongar lo que puede resolver en un solo golpe de luz solar.</p>
+      <p class="hl">Su puesto marca el ecuador simbólico de este registro: por debajo de él, la Torre entera; por encima, cuarenta y nueve nombres cuyo poder empieza a acercarse a algo verdaderamente excepcional.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.000</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m / vuelo (barca solar) 36 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">☀️ Ojo del Sol de Mediodía</div>
+      <div class="ab-meta">Línea 30 m · PA: 55</div>
+      <div class="ab-desc"><b>13d10 radiante</b>. SAL CON CD 32 para mitad. Ciega permanentemente a criaturas de oscuridad pura que fallen por 10 o más.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🚣 Barca Solar</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Vuela a 36 m sobre su barca; deja una estela de luz que otorga ventaja en ataques a los aliados que la crucen.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐍 Contra Apofis</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en ataques y salvaciones contra cualquier criatura de naturaleza caótica primordial u oscuridad absoluta.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌅 El Ciclo No se Detiene</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser afectado por efectos que impidan el paso del tiempo o alteren día/noche en su presencia. Regenera 20 PG al amanecer de cada día, independientemente de otros efectos.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Disco Solar (Mítico)</b> — no puede ser retirado ni robado; fuente directa de su poder</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 50:</b> Autoridad suprema sobre todo el bloque egipcio, con intervención directa poco frecuente por diseño mítico. Marca el ecuador simbólico de este registro.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row64" onclick="toggleSheet('sheet64','row64')">
+    <div class="rn">64<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Osiris</div>
+      <div class="row-title">«El Señor de Egipto» · Soberano del bloque egipcio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Resurrección / Tierra Fértil</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 800</span>
+      <span class="row-pg">PG 1.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet64" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #64 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Osiris</h2>
+    <div class="char-epithet">«El Señor de Egipto» · Soberano del bloque egipcio</div>
+    <div class="char-quote">"Anubis juzga a los muertos. Yo me encargo de que, incluso muertos, sigan siendo míos."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Soberano del bloque egipcio</span><span class="ctag">PA: Resurrección / Tierra Fértil</span>
+      <span class="ctag">Patrón directo de Anubis</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Osiris gobierna Egipto con una autoridad que ni siquiera Anubis, su propio hijo en el mito y su Juez de las Almas en la práctica administrativa, cuestiona jamás. Su poder está ligado a la muerte y al renacimiento en igual medida: se dice que ha "muerto" y regresado más veces de las que cualquier registro de la Torre puede confirmar, cada vez un poco distinto, cada vez igual de al mando.</p>
+      <p>A diferencia de Anubis, que rara vez abandona su rol de juicio, Osiris interviene directamente cuando la estabilidad de todo el bloque egipcio está en juego —algo que ocurre con más frecuencia de la que Egipto admite ante el resto de la Torre, dada su posición fronteriza constante entre Murim, Veda y el resto de gremios mayores.</p>
+      <p class="hl">Su puesto refleja soberanía absoluta y un poder de resurrección sin parangón, atado a un territorio que rara vez necesita defender con la fuerza porque nadie se atreve a probarlo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.800</span><span><b>PA</b> 800</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌾 Tierra Fértil del Renacimiento</div>
+      <div class="ab-meta">Radio 18 m · PA: 45</div>
+      <div class="ab-desc">Cura a los aliados <b>6d10 PG</b> y elimina una condición negativa cada uno. Los no-muertos hostiles en el área sufren <b>8d10 radiante</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚱️ Muerte que No Termina</div>
+      <div class="ab-meta">Reacción · 1/día</div>
+      <div class="ab-desc">Cuando cae a 0 PG, en lugar de morir queda en estasis durante 1d4 rondas y luego regresa con la mitad de sus PG máximos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Cetro del Juicio de la Tierra</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10 radiante</b>. Contra usurpadores de tumbas o profanadores declarados, el daño aumenta a <b>12d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad sobre el Bloque</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cualquier decisión de Anubis o Sejem-Ka puede ser revisada y, si Osiris lo considera necesario, revertida.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cetro y Mayal del Señor de Egipto (Mítico)</b> — símbolo de soberanía absoluta; no puede ser robado ni falsificado</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 64:</b> Soberanía absoluta del bloque egipcio y poder de resurrección sin igual, con una intervención directa poco frecuente que limita su actividad medible ante el Buró.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row53" onclick="toggleSheet('sheet53','row53')">
+    <div class="rn">53<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Isis</div>
+      <div class="row-title">«La Maestra de la Magia» · Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Resurrección / Magia Verdadera</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 840</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet53" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #53 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Isis</h2>
+    <div class="char-epithet">«La Maestra de la Magia» · Egipto</div>
+    <div class="char-quote">"Osiris murió catorce veces antes de que yo aprendiera a devolverlo entero. Créeme cuando te digo que sé exactamente lo que hace falta para deshacer una muerte."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Esposa de Osiris</span><span class="ctag">PA: Resurrección / Magia Verdadera</span>
+      <span class="ctag">Maestra de la magia más antigua de Egipto</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Isis reunió el cuerpo desmembrado de Osiris pieza por pieza en el mito fundacional de Egipto, y ese acto —más que cualquier batalla— es la base de su reputación como la maestra de magia más completa del bloque egipcio. Donde Osiris gobierna el renacimiento como principio, Isis lo ejecuta como técnica: es ella quien realmente sabe cómo devolver algo perdido a su forma original.</p>
+      <p>Su poder mágico rivaliza con el de cualquier hechicero de la Torre, aunque prefiere aplicarlo en protección y restauración antes que en ofensiva directa. Mantiene, junto a Osiris y Anubis, la estructura de poder egipcia estable desde hace siglos, aunque su rol específico —más íntimo, menos institucional— la mantiene ligeramente por debajo de ambos en reconocimiento formal del Buró.</p>
+      <p class="hl">Su puesto refleja dominio mágico de primer nivel, aplicado casi siempre en formas que no se traducen fácilmente en las métricas de combate que el Buró suele priorizar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.700</span><span><b>PA</b> 840</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m (forma de milano)</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">✨ Restauración Absoluta</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Restaura completamente a una criatura destruida hace menos de 24 horas, siempre que al menos una parte de su cuerpo esté presente. No funciona sobre quienes hayan sido ejecutados por Sentencia Final o efecto equivalente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐦 Forma de Milano</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en ave rapaz; vuelo a 24 m. Puede lanzar hechizos de PA 30 o inferior en esta forma.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Palabra de Poder Verdadero</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Un objetivo en 15 m realiza SAL SAB CD 28. Si falla, sufre <b>9d10 psíquico</b> y queda Silenciado 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Alas de Protección</div>
+      <div class="ab-meta">Reacción · PA: 30</div>
+      <div class="ab-desc">Cubre a un aliado en 6 m con sus alas, reduciendo el daño recibido en un 50% durante 1 ronda.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Trono de Isis (Legendario)</b> — su tocado ceremonial; potencia todos sus hechizos de restauración</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 53:</b> Dominio mágico de primer nivel, especialmente en restauración y protección, aplicado en formas que las métricas de combate del Buró rara vez capturan del todo.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row72" onclick="toggleSheet('sheet72','row72')">
+    <div class="rn">72<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Anubis</div>
+      <div class="row-title">«El Juez de las Almas» · Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Muerte / Juicio</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 740</span>
+      <span class="row-pg">PG 1.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet72" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #72 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Anubis</h2>
+    <div class="char-epithet">«El Juez de las Almas» · Egipto</div>
+    <div class="char-quote">"Sejem-Ka pesa los corazones en mi nombre porque yo no puedo estar en cada balanza a la vez. Pero la sentencia siempre es mía."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Juez de las Almas</span><span class="ctag">PA: Muerte / Juicio</span>
+      <span class="ctag">Patrón de Sejem-Ka</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Anubis es la autoridad última tras cada juicio que se ejecuta en los Pisos 14 al 17 — Sejem-Ka es su balanza andante, su instrumento en el mundo de los vivos, pero la sentencia final, cuando un caso realmente importa, siempre pasa por él. No interviene en cada juicio individual porque no necesita hacerlo: ha diseñado el sistema para que casi nunca haga falta.</p>
+      <p>Rara vez abandona el reino que administra para intervenir directamente en asuntos de la Torre, lo que mantiene su presencia activa en el ranking en un nivel modesto para su poder real. Cuando lo hace, es porque algo ha roto el equilibrio del Juicio de Ma'at de una forma que ni Sejem-Ka ni el resto de su jerarquía pueden corregir por sí solos.</p>
+      <p class="hl">Su puesto refleja exactamente eso: autoridad absoluta sobre un sistema que rara vez necesita su intervención directa, y por tanto rara vez se traduce en actividad medible por el Buró.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.600</span><span><b>PA</b> 740</span>
+      <span><b>Mov.</b> 12 m / vuelo 18 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Sentencia Final</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 30. Si falla, sufre <b>10d10 necrótico</b> y, si está por debajo del 30% de sus PG, muere sin posibilidad de resucitar durante 7 días.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐺 Manada de Chacales del Más Allá</div>
+      <div class="ab-meta">PA: 35 · hasta 3/combate</div>
+      <div class="ab-desc">Invoca un Chacal del Más Allá (CA 21, PG 150, ataque +13, 4d10+7 necrótico) por cada uso.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕯️ Autoridad sobre el Juicio</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede anular o confirmar cualquier sentencia dictada por Sejem-Ka u otro Guardián del Juicio en el bloque egipcio, incluso a distancia.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌘 Paso entre los Mundos</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Se desplaza instantáneamente hasta 36 m a través del plano de los muertos. No provoca ataques de oportunidad.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ankh del Juicio Absoluto (Mítico)</b> — símbolo de su autoridad; no puede ser robado ni falsificado</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 72:</b> Autoridad absoluta sobre el sistema de juicio egipcio, con intervención directa tan infrecuente que el Buró apenas tiene actividad reciente que evaluar. Su rango sube o baja poco de una revisión a otra por esa misma razón.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row87" onclick="toggleSheet('sheet87','row87')">
+    <div class="rn">87<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Sejem-Ka</div>
+      <div class="row-title">«La Balanza que Camina» · Guardiana del Juicio de Ma'at</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Arena / Muerte / Sol</span>
+        <span class="rtag rtag-tipo">Alto Ranker · ✦ Personaje original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 680</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet87" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #87 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Sejem-Ka</h2>
+    <div class="char-epithet">«La Balanza que Camina» · Guardiana del Juicio de Ma'at</div>
+    <div class="char-quote">"Pesaré tu corazón contra una pluma. No hace falta que mientas — la balanza ya sabe la respuesta."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Guardiana del Juicio</span><span class="ctag">PA: Arena / Muerte / Sol</span>
+      <span class="ctag">Administradora ritual de los Pisos 14–17</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>Sejem-Ka gobierna el ritual que da forma a las pruebas del bloque egipcio: toda alma que cruza los Pisos 14 al 17 es, en algún punto, pesada frente a su balanza. No es una divinidad mayor como Anubis u Osiris — es su instrumento viviente, la mano que ejecuta el juicio cuando ellos no están presentes.</p>
+      <p>Su cuerpo es en parte humano y en parte estatua de basalto animada; camina con el paso medido de quien nunca tiene prisa, porque para ella el tiempo de un juicio ya está decidido desde el instante en que empieza. Los Rankers que buscan cruzar el bloque egipcio sin pasar por sus pruebas rituales terminan, tarde o temprano, frente a su balanza de todos modos.</p>
+      <p class="hl">Su puesto en el ranking no refleja poder ofensivo bruto, sino el hecho de que ningún Ranker desafía abiertamente su autoridad ritual — hacerlo equivale a declarar sin juicio contra el propio concepto de Ma'at, algo que ni los más poderosos Rankers de Egipto están dispuestos a arriesgar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.500</span><span><b>PA</b> 680</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +14</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Balanza de Ma'at</div>
+      <div class="ab-meta">Acción · PA: 30</div>
+      <div class="ab-desc">Un objetivo en 9 m realiza SAL SAB CD 28. Si su corazón "pesa más que la pluma" (a discreción del DJ según sus acciones), sufre <b>8d10 necrótico</b> y queda Debilitado 1 minuto. Si pesa menos, no ocurre nada.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏜️ Tormenta de Arena del Juicio</div>
+      <div class="ab-meta">Radio 15 m · PA: 35</div>
+      <div class="ab-desc"><b>7d10 contundente + 4d10 radiante</b>. Reduce visibilidad al mínimo durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐺 Invocar Guardianes de Basalto</div>
+      <div class="ab-meta">PA: 40 · hasta 2/combate</div>
+      <div class="ab-desc">Invoca un Guardián de Basalto (CA 22, PG 220, ataque +12, 4d10+8 contundente) que actúa en su turno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Sol de Mediodía</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a efectos de sueño y muerte instantánea. Los no-muertos en radio 18 m sufren desventaja en salvaciones contra sus habilidades.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Balanza de Ma'at (innata)</b> — no puede ser robada; deja de funcionar fuera de manos de un Guardián del Juicio legítimo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ánkh de Basalto (Raro)</b> — otorga resistencia a necrótico mientras esté sujeto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Representa la administración ritual del bloque egipcio. No sube más alto porque su autoridad, aunque absoluta dentro del ritual, no se traduce en poder político fuera de los Pisos 14–17.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row13" onclick="toggleSheet('sheet13','row13')">
+    <div class="rn">13<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Thoth</div>
+      <div class="row-title">«El Señor de la Sabiduría Escrita» · Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Escritura / Verdad Absoluta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 1.950</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet13" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #13 · CÚSPIDE · EGIPTO</span>
+    <h2 class="char-name">Thoth</h2>
+    <div class="char-epithet">«El Señor de la Sabiduría Escrita» · Egipto</div>
+    <div class="char-quote">"Ra cruza el cielo. Osiris gobierna la tierra. Yo escribo lo que ambos hacen, y en Egipto lo escrito pesa más que casi cualquier otra cosa."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Escriba de los dioses</span><span class="ctag">PA: Escritura / Verdad Absoluta</span>
+      <span class="ctag">Registra cada juicio de Anubis y Sejem-Ka</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Thoth registra, con precisión perfecta, cada juicio dictado en el bloque egipcio —el peso exacto de cada corazón pesado en la balanza de Sejem-Ka, cada sentencia ejecutada por Anubis, cada decreto emitido por Osiris o por Ra. Su papel no es dictar la ley, sino asegurarse de que quede registrada sin distorsión alguna, una función que le otorga un poder distinto pero comparable al de los propios gobernantes del bloque.</p>
+      <p>Su relación con Set es de tensión particular: Thoth documenta también los momentos en que el caos rompe el orden que Egipto intenta mantener, y Set sabe que ese registro nunca se altera a su favor. Con Isis mantiene una colaboración cercana, ambos maestros de un conocimiento que Egipto valora casi tanto como la fuerza bruta.</p>
+      <p class="hl">Su puesto refleja un poder de conocimiento y verdad absoluta de cúspide, aplicado en formas administrativas y rituales que rara vez se traducen en combate directo medible.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.950</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 12 m / vuelo (ibis) 24 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">52</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">📜 Palabra Escrita, Ley Cumplida</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 31. Si falla, cualquier promesa o juramento formal que haya roto recientemente se manifiesta como <b>10d10 psíquico</b> contra él.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🖊️ Cálamo de la Verdad</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>7d10 fuerza</b>. No puede ser esquivado por criaturas que hayan mentido activamente durante el combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📖 Archivo Absoluto</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Recuerda con precisión perfecta cualquier juicio, decreto o registro oficial jamás emitido dentro del bloque egipcio.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐦 Forma de Ibis</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en ibis; vuelo a 24 m.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cálamo de la Verdad (Mítico)</b> — pluma con la que escribe cada decreto oficial de Egipto; no puede ser robada</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 13:</b> Poder de conocimiento y verdad absoluta de cúspide, aplicado en formas administrativas que rara vez se traducen en combate directo medible por el Buró.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row25" onclick="toggleSheet('sheet25','row25')">
+    <div class="rn">25<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Set</div>
+      <div class="row-title">«El Señor del Caos y la Tormenta» · Egipto</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Egipto (Pisos 14–17)</span>
+        <span class="rtag rtag-pa">PA: Caos / Tormenta del Desierto</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.050</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet25" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #25 · ALTO RANKER · EGIPTO</span>
+    <h2 class="char-name">Set</h2>
+    <div class="char-epithet">«El Señor del Caos y la Tormenta» · Egipto</div>
+    <div class="char-quote">"Osiris ordena. Yo recuerdo que el orden es más frágil de lo que Egipto quiere admitir. No soy el villano de esta historia. Solo soy el que no deja que se olvide."</div>
+    <div class="char-tags">
+      <span class="ctag">Egipto</span><span class="ctag">Rival directo de Osiris dentro del panteón</span><span class="ctag">PA: Caos / Tormenta del Desierto</span>
+      <span class="ctag">No hostil abiertamente, pero tampoco aliado</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Set no es, dentro del bloque egipcio, un enemigo declarado de Osiris o de Ra —pero tampoco un aliado cómodo. Su relación con ambos está definida por una tensión mitológica antigua que Egipto ha aprendido a gestionar sin resolver del todo: Set representa el caos y la tormenta del desierto, fuerzas que Egipto necesita reconocer sin dejar que dominen su territorio.</p>
+      <p>Su poder de combate es considerable, potenciado precisamente por entornos caóticos o tormentosos donde otros Rankers de Egipto pierden efectividad. El Buró lo mantiene bajo observación constante, no por hostilidad confirmada, sino porque su historia mitológica hace que nadie en el bloque egipcio esté dispuesto a descartar del todo la posibilidad de un conflicto futuro.</p>
+      <p class="hl">Su puesto refleja poder considerable dentro de Egipto, moderado por una relación de tensión no resuelta con el resto del panteón que limita su participación en asuntos conjuntos del bloque.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 2.050</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌪️ Tormenta del Desierto</div>
+      <div class="ab-meta">Radio 18 m · PA: 50</div>
+      <div class="ab-desc"><b>10d10 contundente/perforante</b> (arena a alta velocidad). SAL CON CD 29 para mitad. Reduce visibilidad al mínimo durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Poder del Caos</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">En entornos de tormenta o caos activo, gana +3 a golpear y +3 CA.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Lanza del Fuera de Orden</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE perforante</b>. Ignora resistencias otorgadas por efectos de "orden" o estructura mágica formal.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐫 Bestia del Desierto</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Se transforma en una criatura del desierto de fuerza descomunal durante 5 rondas: +8 FUE, +6 CON, mordisco 4d10+FUE perforante.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cetro Was (Legendario)</b> — símbolo de su dominio sobre el caos y la tormenta</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 25:</b> Poder considerable dentro de Egipto, moderado por una relación de tensión mitológica no resuelta con el resto del panteón, que limita su participación en asuntos conjuntos del bloque.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Egipto · 7 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

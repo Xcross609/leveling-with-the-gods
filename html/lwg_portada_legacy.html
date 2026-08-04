@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El Bosque Negro — Culto de Shub-Niggurath</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+<div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de Facción</div>
+<h1 class="title">El Bosque <span class="accent">Negro</span></h1>
+<div class="subtitle">El Culto de Shub-Niggurath — Piso 89 · "No os traigo la salvación. Os traigo un hogar."</div>
+<div class="tags-top"><span>Exterior activo</span><span>Facción no catalogada</span><span>Piso 89</span><span>Amenaza latente</span></div>
+</div>
+
+<div class="rootline"><svg viewBox="0 0 520 26" preserveAspectRatio="none"><path d="M0 13 Q40 2 80 13 T160 13 Q180 22 210 13 T280 13 Q300 4 330 13 T400 13 Q430 20 460 13 T520 13" fill="none" stroke="#5C8A5E" stroke-width="1"/><circle cx="260" cy="13" r="2.5" fill="#9A2338"/></svg></div>
+
+<div class="foreword">
+<h2>🌱 Orígenes — Una infección tan antigua como la Torre</h2>
+<p>Ningún Administrador registra la fecha exacta. Ningún archivo de la Torre menciona un "año cero" para el Bosque Negro, y esa ausencia no es un descuido — es la primera prueba de lo que el culto realmente es.</p>
+<p>El Bosque de Shub-Niggurath no apareció de golpe, no conquistó un piso en una sola noche, ni izó ningún estandarte que obligara a los Administradores a tomar nota. <strong>Nació al mismo tiempo que la propia Torre</strong>, en el mismo instante en que los primeros Administradores empezaban a repartirse el control de los pisos inferiores — cuando el Sistema aún era joven, cuando nadie vigilaba los márgenes, cuando un rincón del Piso 89 todavía no pertenecía a nadie.</p>
+<p>Desde entonces ha crecido <em>despacio</em>. Deliberadamente despacio. Una raíz por década. Un refugiado por generación. El Bosque nunca ha necesitado conquistar territorio a la fuerza porque nunca ha dado motivo para que alguien mire dos veces en su dirección: no reclama pisos, no desafía a Administradores, no figura en ningún ranking de facciones. Para el resto de la Torre, el Piso 89 es simplemente "denso" y "poco transitado" — una anotación administrativa sin importancia, no la fachada de la secta más antigua y menos comprendida de todo el Sistema.</p>
+<p>Esa es, precisamente, la voluntad de la Madre. Shub-Niggurath no desea gobernar la Torre. Desea que la Torre <em>olvide</em> que el Bosque existe mientras este continúa extendiéndose bajo la superficie, piso por piso, siglo por siglo, alimentado por cada alma que la Torre misma desecha: los abandonados, los derrotados, los que ningún gremio quiso reclutar. El culto no recluta — <strong>recoge lo que la Torre ya ha tirado</strong>, y por eso nadie ha pensado nunca en detenerlo a tiempo.</p>
+<p class="hl">Cuando un grupo de aventureros finalmente lo descubre, la pregunta correcta no es "¿cuándo apareció esto?" — es "¿cuánto tiempo lleva aquí sin que nadie se diera cuenta?"</p>
+</div>
+
+<div class="navbar">
+<div class="navrow">
+<div class="navgroup-label">Los Pastores</div>
+<button class="active" data-p="lamb" onclick="showPanel('lamb',this)">🐑 Lamb</button>
+<button data-p="goat" onclick="showPanel('goat',this)">🐐 Goat</button>
+</div>
+<div class="navrow">
+<div class="navgroup-label">Los Siete Bishops</div>
+<button data-p="leshy" onclick="showPanel('leshy',this)">🌿 Leshy</button>
+<button data-p="heket" onclick="showPanel('heket',this)">🐸 Heket</button>
+<button data-p="kallamar" onclick="showPanel('kallamar',this)">🐙 Kallamar</button>
+<button data-p="shamura" onclick="showPanel('shamura',this)">🕷 Shamura</button>
+<button data-p="narinder" onclick="showPanel('narinder',this)">🐈‍⬛ Narinder</button>
+<button data-p="yngya" onclick="showPanel('yngya',this)">🦌 Yngya</button>
+</div>
+<div class="navrow">
+<div class="navgroup-label">Criaturas y Jerarquía</div>
+<button data-p="vastago" onclick="showPanel('vastago',this)">🌱 Vástago</button>
+<button data-p="vastagomayor" onclick="showPanel('vastagomayor',this)">🌑 Vástago Mayor</button>
+<button data-p="sect1" onclick="showPanel('sect1',this)">🕯 Sectario I</button>
+<button data-p="sect2" onclick="showPanel('sect2',this)">🌿 Sectario II</button>
+<button data-p="sect3" onclick="showPanel('sect3',this)">🌳 Apóstol III</button>
+<button data-p="heraldo" onclick="showPanel('heraldo',this)">🌑 Heraldo IV</button>
+<button data-p="heraldorenacido" onclick="showPanel('heraldorenacido',this)">☠️ Renacido</button>
+</div>
+</div>
+
+<!-- ============ LAMB ============ -->
+<div id="lamb" class="panel active">
+<div class="charhead">
+<div class="charhead-text">
+<span class="rank-badge">Líder de la secta</span>
+<h2 class="charname"><span class="emoji">🐑</span> Lamb</h2>
+<div class="charepithet">«El Pastor de los Mil Vástagos»</div>
+<div class="charquote">"No os traigo la salvación. Os traigo un hogar. La Madre siempre recibe a sus hijos."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Líder de la secta</span><span class="ctag">Soporte definitivo</span><span class="ctag">Energía Exterior activa</span><span class="ctag">Apóstol de Shub-Niggurath</span><span class="ctag">Neutral caótico</span><span class="ctag">La Cabra Negra de los Bosques</span></div>
+
+<div class="lore-box">
+<p>Cuando la Torre comenzó a crearse y los Administradores empezaban apenas a repartirse el control de los primeros pisos, una pequeña oveja vagó sola por los límites del Piso 89 — en una época en la que nadie llevaba la cuenta de quién entraba o salía de aquel rincón sin nombre.</p>
+<p>No era fuerte. No era un héroe. Ni siquiera era un guerrero. Solo era alguien que nunca había conocido un lugar al que llamar hogar.</p>
+<p>Fue entonces cuando escuchó una voz proveniente del Bosque Exterior. Aquella voz no exigía sacrificios. No prometía poder. No ofrecía conquistar la Torre. Solo preguntó una cosa: <em>"¿Estás solo?"</em></p>
+<p>Lamb respondió con lágrimas. Y Shub-Niggurath sonrió. Aquella noche nació el Bosque Negro — no como una conquista, sino como una semilla plantada en el silencio, en un piso que a nadie le importaba vigilar.</p>
+<p>Lo que comenzó como unos pocos árboles retorcidos terminó convirtiéndose, con generaciones enteras de crecimiento discreto, en kilómetros de raíces vivientes, flores negras y criaturas nacidas de la Energía Exterior. Los refugiados llegaron uno a uno, nunca en masa, nunca de forma que llamara la atención de un Administrador. Los abandonados. Los rechazados. Los esclavos. Los derrotados. Todos encontraban refugio, comida y protección. Pero nadie volvía a marcharse — y nadie fuera del Bosque llegó jamás a preguntarse por qué.</p>
+<p>Poco a poco el Bosque fue cambiando sus cuerpos, sus pensamientos, sus almas, hasta que todos comenzaron a llamar a Shub-Niggurath por un único nombre: "La Madre."</p>
+<p>Lamb jamás obligó a nadie a servirle. Simplemente les ofrecía un hogar. Y esa lentitud, esa ausencia total de espectáculo, fue exactamente lo que le permitió convertirse en el líder de una de las sectas más antiguas y menos descubiertas de toda la Torre.</p>
+<p class="hl">Mientras otros Exteriores buscan conquistar pisos, Lamb solo desea que el Bosque siga creciendo — porque para él, cada nueva raíz significa que alguien ha encontrado un lugar donde nunca volverá a sentirse solo, y que nadie en la Torre lo ha notado todavía.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 30</span><span><b>PG</b> 1600</span><span>Regeneración 40 PG/ronda</span><span>Movimiento 18 m</span><span>Vuelo No</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">18</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">28</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">36</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🌳 Bosque de la Madre</div><div class="ab-desc">Todo terreno en radio de 60 m alrededor de Lamb se considera Bosque de Shub-Niggurath. Posee seis niveles: aumenta uno cada ronda, con cada muerte y con cada Vástago invocado. Al alcanzar el nivel VI, todo el campo de batalla queda bajo Dominio Exterior.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">🌑 Sermón del Pastor</div><div class="ab-desc">Todos los enemigos: SAL SAB CD 32. Si fallan: desventaja para atacar a Lamb, no pueden usar Inspiración, no pueden recibir curaciones mágicas hasta su siguiente turno, y obtienen una acumulación de Germinación.</div></div>
+<div class="ability"><div class="ab-name">🌱 Bendición de la Madre</div><div class="ab-desc">Hasta 5 aliados recuperan 10d10+60 PG, obtienen +3 CA y ventaja en todas las salvaciones durante tres rondas.</div></div>
+<div class="ability"><div class="ab-name">🌳 Mil Vástagos</div><div class="ab-desc">Invoca 2d6+4 Vástagos, que actúan inmediatamente después de Lamb.</div></div>
+<div class="ability"><div class="ab-name">🌸 Jardín Negro</div><div class="ab-desc">Brotan raíces gigantes en radio de 24 m (terreno difícil). SAL FUE o queda Restringido.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">❤️ Pastor de los Perdidos</div><div class="ab-desc">Mientras Lamb viva, todos los miembros de la secta obtienen +4 CA, +4 Ataque, +4 Salvaciones y resistencia a todo daño excepto Radiante.</div></div>
+<div class="ability"><div class="ab-name">🌱 Semilla Primigenia</div><div class="ab-desc">Cuando cualquier miembro de la secta muere, su cuerpo no desaparece. Al inicio del siguiente turno de Lamb, este puede elegir: crear un Vástago, curarse 80 PG, o aumentar el Bosque un nivel.</div></div>
+<div class="ability"><div class="ab-name">🐑 Aura del Rebaño</div><div class="ab-desc">Aliados en 60 m son inmunes a Miedo, Encanto, Locura y Corrupción.</div></div>
+<div class="ability"><div class="ab-name">🌳 Bendición de la Cabra Negra</div><div class="ab-desc">Los Vástagos creados cerca de Lamb nacen con el doble de vida.</div></div>
+
+<div class="sec">Acciones legendarias (5)</div>
+<div class="ability"><div class="ab-desc"><b>🌱 Expandir Bosque</b> — el Bosque aumenta un nivel. · <b>🌸 Flor Negra</b> — explota una flor; SAL CON o Envenenado. · <b>🌳 Invocar Raíces</b> — una criatura queda inmovilizada. · <b>❤️ Abrazo de la Madre</b> — un aliado recupera 120 PG. · <b>🐑 Ven a Casa</b> — un enemigo con 3 Germinaciones repite su salvación; si vuelve a fallar, queda Dominado un turno.</div></div>
+
+<div class="mythic">
+<div class="sec">Acción mítica — 🌑 El Abrazo de la Madre</div>
+<div class="ab-desc">Una vez por combate. Cuando Lamb cae por debajo del 20% de vida, todo el Bosque florece de inmediato: aparecen 20 Vástagos, todos los Bishops recuperan toda su vida, Goat obtiene una acción adicional por ronda, el Bosque alcanza Nivel VI automáticamente, y todos los enemigos reciben dos acumulaciones de Germinación. Lamb no gana daño adicional — no lo necesita. Simplemente convierte el combate en una guerra de desgaste casi imposible.</div>
+</div>
+
+<div class="frases">
+<div class="sec">Frases</div>
+<div class="frase-item"><span class="when">Al comenzar el combate</span><q>Bienvenidos... ya no tenéis que seguir luchando.</q></div>
+<div class="frase-item"><span class="when">Cuando invoca Vástagos</span><q>La Madre nunca deja solos a sus hijos.</q></div>
+<div class="frase-item"><span class="when">Al morir</span><q>Madre... cuida... de ellos...</q></div>
+</div>
+
+<div class="appearance-note">"La voz más dulce de la Madre... y la primera que escucharás antes de perderte para siempre entre las raíces."
+
+Lamb transmite calma, belleza y peligro a la vez. Su figura es esbelta y curvilínea, con un busto abundante y una presencia física que combina maternidad, elegancia y seducción de forma natural. Su piel clara y casi porcelánica muestra apenas finas líneas verdes sobre cuello y manos, como raíces latentes, y su largo cabello blanco cae hasta la cintura con una suavidad casi sobrenatural. De entre su melena nacen dos cuernos negros, curvados y adornados con raíces doradas que brillan con Energía Exterior. Sus ojos carmesí, con pupila en forma de cruz negra, y su sonrisa serena la convierten en alguien que parece capaz de consolar a cualquiera y arrastrarlo al Bosque al mismo tiempo. Viste una túnica ceremonial blanca, negra y verde, y cada paso deja tras de sí flores, raíces y una sensación de que el Bosque la reconoce como su Pastora.</div>
+</div>
+
+<!-- ============ GOAT ============ -->
+<div id="goat" class="panel">
+<div class="charhead">
+<div class="charhead-text">
+<span class="rank-badge">Mano derecha del Pastor</span>
+<h2 class="charname"><span class="emoji">🐐</span> Goat</h2>
+<div class="charepithet">«El Cuerno de la Madre Negra»</div>
+<div class="charquote">"El Pastor ofrece misericordia. Yo solo decido quién merece recibirla."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Mano derecha del Pastor</span><span class="ctag">Verdugo del Bosque</span><span class="ctag">Energía Exterior activa</span><span class="ctag">Apóstol de Shub-Niggurath</span><span class="ctag">Caótico neutral</span><span class="ctag">La Sombra del Rebaño</span></div>
+
+<div class="lore-box">
+<p>Antes de que el Bosque Negro existiera, Lamb caminaba solo. Pero nunca estuvo realmente solo. Cuando Shub-Niggurath respondió a su llamada, una segunda presencia nació entre las sombras de las raíces, en ese mismo instante silencioso en que la Torre apenas empezaba a existir. No era otro elegido, ni un discípulo. Era el reflejo de aquello que Lamb había rechazado para convertirse en Pastor: su odio, su miedo, su deseo de destruir todo aquello que pudiera volver a dejarlo solo.</p>
+<p>Aquella sombra tomó forma bajo unos cuernos negros como el vacío. Desde entonces recibió un único nombre: Goat.</p>
+<p>Mientras Lamb recorría el Piso 89 acogiendo a los olvidados —siempre uno a uno, siempre sin ruido—, Goat recorría los mismos caminos eliminando a quienes amenazaban el crecimiento del Bosque, y hacía desaparecer cualquier rastro que pudiera delatar su existencia ante la Torre.</p>
+<p>Nunca discutieron. Nunca necesitaron hacerlo. Lamb habla por la Madre. Goat ejecuta su voluntad. Los Sectarios creen que Lamb representa el amor de Shub-Niggurath. Pero cuando el Bosque exige sangre... es Goat quien aparece. Donde pisa, las raíces no florecen. Se alimentan.</p>
+<p class="hl">Muchos creen que Goat es otro elegido. Los más antiguos conocen la verdad: Goat jamás nació. Siempre estuvo dentro de Lamb.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 31</span><span><b>PG</b> 1450</span><span>Velocidad 24 m</span><span>Escalada 18 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">30</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🩸 Sombra del Rebaño</div><div class="ab-desc">Dentro del Bosque, Goat ignora terreno difícil e inmovilización por raíces, puede atravesar árboles y raíces como si fueran sombras, y sus ataques cuentan como daño físico y de Energía Exterior simultáneamente.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">⚔️ Guadaña de las Mil Raíces</div><div class="ab-meta">+23 al impacto · Alcance 4 m</div><div class="ab-desc">8d10+18 cortante + 8d8 Energía Exterior. Si el objetivo tiene Germinación, recibe otros 6d8.</div></div>
+<div class="ability"><div class="ab-name">🌑 Paso entre las Raíces</div><div class="ab-desc">Goat se teletransporta hasta 36 m dentro del Bosque; su siguiente ataque tiene ventaja.</div></div>
+<div class="ability"><div class="ab-name">🩸 Sacrificio Necesario</div><div class="ab-desc">Un Sectario o Vástago aliado muere automáticamente. Goat obtiene +3 CA, +3 Ataque y recupera 120 PG durante dos rondas; el Bosque gana una Semilla de la Madre.</div></div>
+<div class="ability"><div class="ab-name">🌳 Cosecha Negra</div><div class="ab-desc">Todas las criaturas con 3+ Germinación reciben daño necrótico; Goat recupera esa misma cantidad de PG.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🐐 Mano de Lamb</div><div class="ab-desc">Mientras Lamb esté vivo: resistencia a todo el daño, inmunidad al miedo y al control mental, +2 acciones legendarias.</div></div>
+<div class="ability"><div class="ab-name">🌑 Instinto del Verdugo</div><div class="ab-desc">Conoce siempre la posición de cualquier enemigo que haya dañado a Lamb, destruido un Vástago o reducido el Bosque; tiene ventaja en ataques contra esos objetivos.</div></div>
+<div class="ability"><div class="ab-name">🌿 Sombra Inquebrantable</div><div class="ab-desc">La primera vez que Goat llegue a 0 PG, no muere: su cuerpo se descompone en raíces. Durante dos rondas aparecen 2d4 Vástagos y los Bishops recuperan 50 PG. Si Lamb sigue vivo, Goat renace con el 50% de sus PG; si Lamb ha muerto, Goat entra en Fase II.</div></div>
+
+<div class="sec">Acciones legendarias (4)</div>
+<div class="ability"><div class="ab-desc"><b>🌑 Emboscada</b> — se mueve la mitad de su velocidad sin provocar ataques de oportunidad. · <b>⚔️ Corte Sombrío</b> — ataque con la Guadaña. · <b>🌳 Alimentar el Bosque</b> — consume un cadáver; el Bosque gana una Semilla. · <b>🩸 Castigo del Pastor</b> — una criatura que atacó a Lamb: SAL CON o Aturdida hasta su siguiente turno.</div></div>
+
+<div class="phase2">
+<div class="sec">Fase II — «La Bestia del Bosque Negro»</div>
+<div class="ab-desc">Si Goat sobrevive a Lamb, la parte racional que este mantenía bajo control desaparece y solo queda el instinto depredador de Shub-Niggurath. Tamaño Grande, velocidad 30 m, dos ataques con la Guadaña por Acción, todos sus ataques generan Germinación automáticamente, y cada enemigo que muere a sus manos se transforma inmediatamente en Vástago, sin tirada.</div>
+</div>
+
+<div class="mythic">
+<div class="sec">Acción mítica — 🩸 El Último Sacrificio</div>
+<div class="ab-desc">Una vez por combate. Goat sacrifica toda su vida para proteger a Lamb: muere automáticamente, Lamb recupera todos sus PG, el Bosque aumenta 2 niveles, todos los Bishops recuperan el 75% de sus PG y aparecen 4d6 Vástagos por el campo de batalla. <em>"Mientras el Pastor respire... el Bosque jamás caerá."</em></div>
+</div>
+
+<div class="appearance-note">"Si Lamb extiende la mano para salvarte... Goat será quien la manche de sangre para que ella jamás tenga que hacerlo."
+
+Goat es el reverso duro del Bosque: alto, musculoso y de presencia feroz. Su espalda ancha, sus brazos marcados y sus cicatrices antiguas le dan el aspecto de un guerrero que ha vivido cien batallas para proteger a la Madre. Su piel bronceada está salpicada de raíces negras que parecen formar parte de él desde siempre, y su cabello corto, negro y grisáceo contrasta con dos enormes cuernos retorcidos cubiertos de flores oscuras y raíces vivas. Sus ojos dorados, con pupilas horizontales, no buscan impresionar: buscan identificar, marcar y destruir. En él no hay ternura, solo una violencia controlada que parece más antigua que cualquier ley.</div>
+</div>
+
+<!-- ============ LESHY ============ -->
+<div id="leshy" class="panel">
+<div class="charhead">
+<div class="portrait-wrap"><img src="images/leshy.jpg" alt="Leshy"></div>
+<div class="charhead-text">
+<span class="rank-badge">Primer Bishop</span>
+<h2 class="charname"><span class="emoji">🌿</span> Leshy</h2>
+<div class="charepithet">«El Primer Brote de la Madre»</div>
+<div class="charquote">"No escuches el viento... son las raíces aprendiendo tu nombre."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Primer Bishop</span><span class="ctag">Guardián del Bosque</span><span class="ctag">Controlador del terreno</span><span class="ctag">Energía Exterior activa</span><span class="ctag">Apóstol de Shub-Niggurath</span><span class="ctag">El Jardín Viviente</span></div>
+
+<div class="lore-box">
+<p>Mucho antes de que existiera una catedral o una ciudad dentro del Bosque Negro —cuando este era todavía apenas una semilla plantada en el silencio del Piso 89, recién nacida junto con la Torre misma— solo había un océano de árboles marchitos incapaces de soportar la Energía Exterior.</p>
+<p>Fue entonces cuando Lamb encontró a una pequeña criatura vegetal agonizando entre raíces carbonizadas. No pidió ayuda. No habló. Simplemente seguía intentando crecer.</p>
+<p>Lamb la llevó hasta el corazón del Bosque y la dejó descansar junto a la primera raíz nacida de Shub-Niggurath. Aquella raíz no la curó. La transformó. Su cuerpo dejó de pertenecer al mundo de la Torre y comenzó a formar parte del propio Bosque.</p>
+<p>Desde entonces Leshy ya no distingue dónde termina su cuerpo y dónde empiezan los árboles. Cada raíz, cada flor, cada espora, cada rama son una extensión de su voluntad.</p>
+<p class="hl">Mientras Lamb es el Pastor y Goat el Verdugo... Leshy es el Jardín. Y el Jardín nunca deja escapar a sus presas.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 29</span><span><b>PG</b> 1100</span><span>Movimiento 15 m</span><span>Trepar 15 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">30</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">27</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">38</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🌳 Cuerpo del Bosque</div><div class="ab-desc">Mientras exista Bosque, Leshy siempre sabe dónde están todas las criaturas dentro de él, ignora cobertura vegetal y terreno difícil, y no puede ser sorprendido.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">🌿 Látigo de Zarzas</div><div class="ab-meta">+21 al impacto · Alcance 9 m</div><div class="ab-desc">7d10+12 contundente + 5d10 perforante. Si el objetivo tiene Germinación, queda Restringido.</div></div>
+<div class="ability"><div class="ab-name">🌱 Raíces Devoradoras</div><div class="ab-desc">Radio 12 m. SAL FUE o quedan Restringidas, reciben 5d10 perforante, y el terreno queda ocupado por raíces 3 rondas.</div></div>
+<div class="ability"><div class="ab-name">🌲 Bosque Caminante</div><div class="ab-desc">Anima hasta 5 árboles: bloquean visión, pueden golpear enemigos cercanos y dan cobertura completa a los Sectarios.</div></div>
+<div class="ability"><div class="ab-name">🍃 Esporas de Ceguera</div><div class="ab-desc">Cono de 18 m. SAL CON o Cegado y +1 Germinación durante dos rondas.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🌿 Primer Bishop</div><div class="ab-desc">Sectarios a menos de 30 m: +2 CA, +10 m de movimiento entre vegetación, ventaja en Sigilo.</div></div>
+<div class="ability"><div class="ab-name">🌳 El Bosque es mi Carne</div><div class="ab-desc">Cada Vástago que muere cura 20 PG a Leshy. Cada árbol destruido solo le inflige la mitad del daño.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌱 Evolución de la Pasiva de la Secta — Corazón del Bosque</div>
+<div class="ab-desc">Al morir Leshy, 1d6:</div>
+<div class="evo-roll">1-3 → su cuerpo genera 4 Vástagos. · 4-6 → se transforma en un Árbol Primigenio (300 PG); mientras esté en pie, Lamb recupera 20 PG/turno, Goat obtiene ventaja en ataques y el Bosque sube un nivel cada ronda.</div>
+</div>
+
+<div class="sec">Acciones legendarias (3)</div>
+<div class="ability"><div class="ab-desc"><b>🌿 Crecimiento Instantáneo</b> — raíces en 6 m. · <b>🍃 Susurro del Bosque</b> — enemigo con Germinación: SAL SAB o sin Reacciones. · <b>🌳 Absorber Vida</b> — consume un árbol aliado, recupera 80 PG.</div></div>
+
+<div class="phase2">
+<div class="sec">Fase II — 🌑 Avatar del Bosque Negro (Nivel 8+)</div>
+<div class="ab-desc">Tamaño Enorme, todas sus habilidades duplican alcance, dos Látigos de Zarzas por Acción, invoca 1d4 Vástagos cada turno, las criaturas Restringidas reciben 4d8 perforante al inicio de su turno, y los árboles del Bosque (150 PG) pueden interceptar ataques dirigidos a Lamb o Goat.</div>
+</div>
+
+<div class="rol-box">
+<div class="sec">Rol dentro del culto</div>
+<p>Leshy convierte el escenario en el mayor enemigo de los jugadores. Si no se le derrota pronto, el campo de batalla queda cubierto por árboles, zarzas y raíces vivientes que inmovilizan, bloquean el movimiento y crean una fortaleza natural para el resto de la secta.</p>
+</div>
+
+<div class="appearance-note">Leshy aparenta ser un joven de unos veinticinco años, de complexión delgada y una belleza serena imposible de olvidar. Su piel posee un tono cálido atravesado por delicadas raíces verdes que laten lentamente bajo la superficie, mientras su cabello verde oscuro se mezcla con hojas, lianas, flores blancas y pequeños brotes que cambian con las estaciones del Bosque. Sus ojos permanecen cubiertos por una venda formada por raíces vivas, y dos cuernos negros semejantes a ramas nacen sobre su cabeza cubiertos por musgo y líquenes. Su túnica parece tejida con hojas vivas, y cada paso hace brotar pequeñas plantas incluso sobre roca desnuda.</div>
+</div>
+
+<!-- ============ HEKET ============ -->
+<div id="heket" class="panel">
+<div class="charhead">
+<div class="portrait-wrap"><img src="images/heket.jpg" alt="Heket"></div>
+<div class="charhead-text">
+<span class="rank-badge">Segunda Bishop</span>
+<h2 class="charname"><span class="emoji">🐸</span> Heket</h2>
+<div class="charepithet">«La Matrona de la Carne Floreciente»</div>
+<div class="charquote">"La enfermedad no es un castigo. Es el primer paso de una nueva vida."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Segunda Bishop</span><span class="ctag">Matrona del Bosque</span><span class="ctag">Señora de las Esporas</span><span class="ctag">Energía Exterior activa</span><span class="ctag">Apóstol de Shub-Niggurath</span><span class="ctag">La Carne Floreciente</span></div>
+
+<div class="lore-box">
+<p>Cuando el Bosque Negro comenzó a extenderse —despacio, en silencio, sin que nadie fuera de sus fronteras lo notara— muchos de los primeros refugiados enfermaban al entrar en contacto con la Energía Exterior. La mayoría moría. Algunos mutaban. Y unos pocos sobrevivían.</p>
+<p>Lamb nunca apartó a los enfermos. Fue una enorme rana quien decidió cuidarlos. Durante días y noches permanecía junto a ellos, limpiando sus heridas y alimentándolos mientras la corrupción transformaba sus cuerpos.</p>
+<p>Con el tiempo comprendió una verdad que cambiaría para siempre el destino del culto: no existían las enfermedades. Solo existían transformaciones incompletas.</p>
+<p>Desde aquel momento Heket abandonó toda medicina conocida y comenzó a estudiar directamente la voluntad de Shub-Niggurath. Aprendió a cultivar hongos imposibles, flores que crecían sobre la carne, esporas capaces de alterar el alma, parásitos nacidos de la Energía Exterior.</p>
+<p class="hl">Hoy ningún miembro del culto teme enfermar, porque toda enfermedad creada por Heket termina convirtiéndose en una bendición para los hijos de la Madre. Los enemigos, sin embargo, solo descubren demasiado tarde que ya forman parte del experimento.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 30</span><span><b>PG</b> 1350</span><span>Movimiento 12 m</span><span>Nado 18 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">35</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">32</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🍄 Jardín Micótico</div><div class="ab-desc">Cada zona del Bosque genera Colonias de Esporas (3 m). Un enemigo que entre o termine su turno en una: SAL CON CD 27 o recibe una Espora de Corrupción (máx. 5).</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">☣️ Explosión Micótica</div><div class="ab-desc">Una Colonia explota en radio 9 m: 8d8 necrótico + 6d8 Energía Exterior; los afectados obtienen una Espora adicional.</div></div>
+<div class="ability"><div class="ab-name">🐸 Lengua Parasitaria</div><div class="ab-meta">Alcance 18 m</div><div class="ab-desc">6d10 contundente; si impacta, atrae al objetivo hasta Heket.</div></div>
+<div class="ability"><div class="ab-name">🌺 Flor de la Madre</div><div class="ab-desc">Invoca una Flor Negra (120 PG). Mientras exista, cura 30 PG a aliados cercanos al inicio de su turno y los enemigos cercanos tienen desventaja contra venenos y enfermedades.</div></div>
+<div class="ability"><div class="ab-name">🦠 Cultivo Perfecto</div><div class="ab-desc">Una criatura con 5 Esporas: SAL CON o las Esporas florecen (12d10 necrótico). Si muere, su cadáver genera un Vástago de inmediato.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🌸 Bendición de la Carne</div><div class="ab-desc">Los aliados del culto son inmunes a enfermedades y venenos, y recuperan 10 PG cada vez que superan una salvación.</div></div>
+<div class="ability"><div class="ab-name">🧬 Adaptación Exterior</div><div class="ab-desc">La primera vez que recibe un tipo de daño en el combate, obtiene resistencia a ese tipo hasta el final del encuentro (no aplica a Radiante ni Divino).</div></div>
+
+<div class="evo-box">
+<div class="ab-name">☣️ Evolución de la Pasiva — Florecimiento Cadavérico</div>
+<div class="evo-roll">1-3 → libera una nube de esporas; todos los enemigos reciben 2 Esporas. · 4-6 → su cadáver florece: durante tres rondas aparecen 1d4 Vástagos por ronda y todos los aliados recuperan 25 PG.</div>
+</div>
+
+<div class="sec">Acciones legendarias (3)</div>
+<div class="ability"><div class="ab-desc"><b>🍄 Crear Colonia</b> — nueva Colonia de Esporas. · <b>☣️ Mutación</b> — un Vástago cercano obtiene +20 PG, +2 al ataque y explosión al morir. · <b>🌺 Brote Inmediato</b> — crece instantáneamente una Flor Negra.</div></div>
+
+<div class="phase2">
+<div class="sec">Fase II — 🦠 Avatar de la Plaga Exterior (Nivel 8+)</div>
+<div class="ab-desc">Todo el terreno del Bosque cuenta como Colonia de Esporas; los enemigos ganan 1 Espora automática al inicio de cada turno; cada Flor Negra invoca un Vástago al final de cada ronda; Heket recupera 40 PG cada vez que una criatura obtiene una Espora.</div>
+</div>
+
+<div class="rol-box">
+<div class="sec">Rol dentro del culto</div>
+<p>Su objetivo no es matar rápidamente, sino convertir el combate en una carrera contra el tiempo: cuanto más se alarga, más Esporas acumulan los enemigos y más cerca están de transformarse en alimento para el Bosque.</p>
+</div>
+
+<div class="appearance-note">Heket posee una belleza madura y elegante. Su piel verde oliva presenta un brillo húmedo constante semejante a la lluvia sobre las hojas, y su largo cabello recuerda a algas flotando bajo el agua mezcladas con flores acuáticas y helechos. Raíces negras recorren lentamente su cuerpo formando patrones semejantes a venas vegetales, mientras su entorno siempre parece húmedo, con flores de pantano brotando bajo sus pies y el aire impregnado de tierra mojada.</div>
+</div>
+
+<!-- ============ KALLAMAR ============ -->
+<div id="kallamar" class="panel">
+<div class="charhead">
+<div class="portrait-wrap"><img src="images/kallamar.jpg" alt="Kallamar"></div>
+<div class="charhead-text">
+<span class="rank-badge">Tercer Bishop</span>
+<h2 class="charname"><span class="emoji">🐙</span> Kallamar</h2>
+<div class="charepithet">«El Heraldo de los Mil Susurros»</div>
+<div class="charquote">"¿Escuchas esas voces...? No son mías... llevan pronunciando tu nombre desde antes de que nacieras."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Tercer Bishop</span><span class="ctag">Heraldo del Vacío</span><span class="ctag">Señor de los Susurros</span><span class="ctag">Energía Exterior activa</span><span class="ctag">Apóstol de Shub-Niggurath</span><span class="ctag">El Ojo del Lago Negro</span></div>
+
+<div class="lore-box">
+<p>Hubo un tiempo en el que Kallamar fue un explorador. Era el encargado de cartografiar los límites del Bosque Negro mientras este se extendía, sin prisa, por el Piso 89 — un crecimiento tan gradual que ni los propios Sectarios eran capaces de decir cuándo había comenzado.</p>
+<p>Durante una de sus expediciones alcanzó una región donde las raíces desaparecían bajo un lago completamente inmóvil. No existía viento. No existían animales. Ni siquiera la Energía Exterior parecía moverse.</p>
+<p>Entonces miró su reflejo. Pero el reflejo no imitó sus movimientos. Sonrió. Y habló. Aquella voz no pertenecía a Shub-Niggurath. Era algo mucho más antiguo. Mucho más lejano.</p>
+<p>Cuando Lamb encontró a Kallamar días después, ya no recordaba cuánto tiempo había permanecido junto al lago. Solo repetía una frase: "Ellos nos observan."</p>
+<p class="hl">Ahora recorre el Bosque sembrando dudas, confusión, paranoia. Quien permanece demasiado tiempo cerca de Kallamar termina olvidando por qué estaba luchando. Y quienes escuchan durante demasiado tiempo acaban escuchando voces incluso después de abandonar el Bosque.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 30</span><span><b>PG</b> 1050</span><span>Movimiento 15 m</span><span>Flotación 9 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">20</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">30</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">40</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">👁 Ecos del Exterior</div><div class="ab-desc">Cada enemigo posee un contador de Susurros (máx. 10). Lo gana al fallar una salvación, recibir Germinación, o terminar su turno dentro del Bosque.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">👁 Mirada del Lago Negro</div><div class="ab-desc">SAL SAB o recibe 5d10 psíquico, obtiene 2 Susurros, y no puede realizar Reacciones.</div></div>
+<div class="ability"><div class="ab-name">🌫 Coro Exterior</div><div class="ab-desc">Radio 18 m. SAL INT o 4 Susurros, desventaja en concentración y no pueden comunicarse verbalmente hasta su siguiente turno.</div></div>
+<div class="ability"><div class="ab-name">🐙 Tentáculos del Abismo</div><div class="ab-desc">Hasta 4 tentáculos (120 PG c/u) emergen: pueden agarrar, bloquear un pasillo o proteger a un aliado.</div></div>
+<div class="ability"><div class="ab-name">🌑 Llamada del Lago</div><div class="ab-desc">Consume todos los Susurros de un enemigo: 2d8 psíquico por Susurro. Si consume los 10, queda Aturdido una ronda.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🧠 Locura Compartida</div><div class="ab-desc">Con 5 Susurros: desventaja en SAB/INT/CAR. Con 10 Susurros: SAL SAB o ataca a la criatura más cercana un turno.</div></div>
+<div class="ability"><div class="ab-name">👁 Siempre Observando</div><div class="ab-desc">No puede ser sorprendido; ventaja en Percepción.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌊 Evolución de la Pasiva — Ecos Eternos</div>
+<div class="evo-roll">1-3 → todos los enemigos ganan 3 Susurros. · 4-6 → su mente se divide: aparecen 3 Ecos de Kallamar (80 PG c/u, pueden lanzar Mirada del Lago Negro).</div>
+</div>
+
+<div class="sec">Acciones legendarias (3)</div>
+<div class="ability"><div class="ab-desc"><b>👁 Añadir Susurro</b> — una criatura gana un Susurro. · <b>🌫 Niebla del Lago</b> — ataques contra Kallamar tienen desventaja hasta su siguiente turno. · <b>🐙 Tentáculo Instantáneo</b> — invoca un Tentáculo del Abismo.</div></div>
+
+<div class="phase2">
+<div class="sec">Fase II — 👁 El Lago que Observa (Nivel 8+)</div>
+<div class="ab-desc">Todos los enemigos ganan 1 Susurro automático al inicio de cada turno; los Tentáculos atacan por sí solos; con 10 Susurros reciben 6d10 psíquico al inicio de su turno. Si una criatura muere con 10 Susurros, no genera un Vástago: nace un Eco espectral que combate junto a la secta.</div>
+</div>
+
+<div class="rol-box">
+<div class="sec">Rol dentro del culto</div>
+<p>Su función es destruir la coordinación del grupo: hace que los jugadores desconfíen de sus propios sentidos, rompan formación y, en los peores casos, ataquen a sus propios aliados.</p>
+<p><b>Mecánica opcional — "Verdades del Exterior":</b> cada vez que un personaje alcance 10 Susurros, Kallamar le susurra una verdad imposible sobre los Exteriores (nota secreta del DM); algunas son reales, otras mentiras sembradas por Shub-Niggurath.</p>
+</div>
+
+<div class="appearance-note">Kallamar posee una belleza refinada y aristocrática. Es alto, extremadamente delgado y se mueve con una elegancia hipnótica. Su piel casi blanca presenta reflejos azulados recorridos por líneas negras semejantes a antiguas escrituras vivientes, y su larguísimo cabello azul oscuro parece moverse incluso cuando el aire permanece inmóvil. Cuatro tentáculos cubiertos por raíces negras nacen de su espalda, y sus ojos verdes jamás parpadean.</div>
+</div>
+
+<!-- ============ SHAMURA ============ -->
+<div id="shamura" class="panel">
+<div class="charhead">
+<div class="portrait-wrap"><img src="images/shamura.jpg" alt="Shamura"></div>
+<div class="charhead-text">
+<span class="rank-badge">Cuarta Bishop</span>
+<h2 class="charname"><span class="emoji">🕷</span> Shamura</h2>
+<div class="charepithet">«La Tejedora del Bosque Eterno»</div>
+<div class="charquote">"Crees que has elegido este camino... hace mucho que caminas por el hilo que tejí para ti."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Cuarta Bishop</span><span class="ctag">Oráculo del Bosque</span><span class="ctag">Tejedora del Destino</span><span class="ctag">Energía Exterior activa</span><span class="ctag">Apóstol de Shub-Niggurath</span><span class="ctag">La Araña de los Mil Futuros</span></div>
+
+<div class="lore-box">
+<p>Cuando el Bosque comenzó a extenderse, Lamb comprendió que toda vida necesitaba un propósito. Pero incluso el propósito necesita una dirección.</p>
+<p>Shamura apareció tejiendo una inmensa telaraña entre los primeros árboles del Bosque Negro. Nadie recuerda de dónde vino. Ni siquiera Lamb. Solo recuerdan que, cuando levantaron la vista, la telaraña ya estaba allí — tan discreta, tan silenciosa, que nadie fuera del Bosque llegó jamás a sospechar de su existencia.</p>
+<p>Cada hilo vibraba con acontecimientos que aún no habían ocurrido. Cada nudo representaba una decisión. Cada gota de rocío reflejaba un futuro diferente.</p>
+<p>Durante siglos —los mismos siglos en que la Torre crecía piso a piso sin advertir lo que germinaba en el 89— Shamura observó miles de posibilidades. Vio Bosques arder. Vio a Lamb morir. Vio a Goat convertirse en un monstruo. Vio a los Bishops caer uno tras otro. Y en todas aquellas posibilidades existía un único futuro donde el Bosque sobrevivía.</p>
+<p class="hl">Desde entonces dejó de luchar por la victoria. Solo lucha para mantener vivo ese único hilo. Cuando Shamura combate, no reacciona. Simplemente actúa en el momento exacto que siempre supo que llegaría.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 32</span><span><b>PG</b> 1150</span><span>Movimiento 18 m</span><span>Trepar 18 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">38</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">42</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🕸 Telar del Destino</div><div class="ab-desc">Cada enemigo posee un contador de Hilos del Destino (máx. 7). Se obtienen al fallar ataques o salvaciones, recibir Germinación, destruir un Vástago, o terminar el turno en el Bosque.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">🕸 Corte del Destino</div><div class="ab-desc">2d12 de daño psíquico por cada Hilo que posea el objetivo; después consume todos sus Hilos.</div></div>
+<div class="ability"><div class="ab-name">🕷 Prisión de Seda Exterior</div><div class="ab-desc">Telaraña de 12 m. SAL AGI o Restringido; mientras estén atrapadas, desventaja en salvaciones y no pueden teletransportarse.</div></div>
+<div class="ability"><div class="ab-name">👁 Futuro Fragmentado</div><div class="ab-desc">Ventaja en todas las tiradas, los ataques contra ella tienen desventaja, y puede repetir una tirada fallida hasta su siguiente turno.</div></div>
+<div class="ability"><div class="ab-name">🕸 Reescribir el Hilo</div><div class="ab-desc">Criatura con 7 Hilos: SAL SAB o Shamura elige: pierde su Acción, pierde su Reacción, movimiento a 0, o su siguiente ataque impacta a un aliado cercano.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">👁 Los Mil Futuros</div><div class="ab-desc">Una vez por ronda, puede convertir un crítico recibido en un impacto normal.</div></div>
+<div class="ability"><div class="ab-name">🕷 Ocho Ojos</div><div class="ab-desc">No puede ser sorprendida ni flanqueada; tiene visión verdadera.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🕸 Evolución de la Pasiva — Capullo del Destino</div>
+<div class="evo-roll">1-3 → aparecen 2 Capullos (100 PG c/u, explotan al morir causando daño psíquico). · 4-6 → queda suspendida en un capullo: durante tres rondas los aliados tienen ventaja en salvaciones y las acciones legendarias cuestan 1 menos; al final, nacen 2 Vástagos Mayores.</div>
+</div>
+
+<div class="sec">Acciones legendarias (4)</div>
+<div class="ability"><div class="ab-desc"><b>🕸 Añadir un Hilo</b> · <b>👁 Leer el Futuro</b> — desventaja a un ataque contra un aliado. · <b>🕷 Telaraña Instantánea</b> · <b>✂ Cortar el Hilo</b> — 1d12 por Hilo consumido, daño psíquico.</div></div>
+
+<div class="phase2">
+<div class="sec">Fase II — 🕸 Avatar del Destino Exterior (Nivel 8+)</div>
+<div class="ab-desc">Los enemigos ganan 1 Hilo automático al inicio de su turno; puede mantener dos zonas de Telarañas; una vez por ronda obliga a repetir una tirada exitosa; recupera 50 PG cada vez que un enemigo llega a 7 Hilos.</div>
+</div>
+
+<div class="mythic">
+<div class="sec">Acción mítica — 🕸 El Último Hilo</div>
+<div class="ab-desc">Una vez por combate. Durante una ronda: Lamb no puede bajar de 1 PG, Goat obtiene una Acción adicional, los cuatro Bishops pueden usar una Acción Legendaria sin coste, todos los Vástagos duplican velocidad y daño, y el Bosque sube un nivel.</div>
+</div>
+
+<div class="rol-box">
+<div class="sec">Rol dentro del culto</div>
+<p>Es la estratega absoluta: manipula las probabilidades del combate, obligando a los jugadores a pensar dos veces cada acción.</p>
+<p><b>Mecánica opcional — "El Telar del Piso 89":</b> antes del combate, Shamura teje en secreto tres Destinos (Muerte / Sacrificio / Renacimiento); al cumplirse la condición de uno, obtiene un beneficio poderoso.</p>
+</div>
+
+<div class="appearance-note">Shamura posee una figura alta y extremadamente esbelta. Su piel gris marfil está recorrida por finísimos hilos negros semejantes a costuras, su larguísimo cabello negro se mezcla con delicados filamentos plateados y sobre su frente permanecen cerrados seis pequeños ojos adicionales. Dos grandes cuernos arqueados sostienen delicadas telarañas donde florecen pequeñas flores negras, y sus ropas parecen tejidas con seda viva.</div>
+</div>
+
+<!-- ============ NARINDER ============ -->
+<div id="narinder" class="panel">
+<div class="charhead">
+<div class="portrait-wrap"><img src="images/narinder.jpg" alt="Narinder"></div>
+<div class="charhead-text">
+<span class="rank-badge">Quinto Bishop</span>
+<h2 class="charname"><span class="emoji">🐈‍⬛</span> Narinder</h2>
+<div class="charepithet">«El Guardián del Último Suspiro»</div>
+<div class="charquote">"La muerte no es el final del camino... solo decide de qué lado del Bosque despertarás."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Quinto Bishop</span><span class="ctag">Guardián del Ciclo</span><span class="ctag">Señor del Último Suspiro</span><span class="ctag">Energía Exterior activa</span><span class="ctag">Apóstol de Shub-Niggurath</span><span class="ctag">El Heraldo de la Muerte</span></div>
+
+<div class="lore-box">
+<p>Antes de que Lamb alzara el primer santuario, antes incluso de que el Bosque Negro echara raíces en el Piso 89, existía un único guardián que velaba por los límites entre la vida y la muerte. Su nombre era Narinder. Muchos lo llamaban el Dios de la Muerte. Él siempre rechazó ese título — la muerte nunca le perteneció, solo era el encargado de abrir y cerrar la última puerta.</p>
+<p>Cuando Shub-Niggurath extendió su voluntad sobre el Bosque, en aquellos primeros años en los que nadie en la Torre sabía siquiera que el Piso 89 escondía algo, Narinder comprendió una verdad que ni los dioses de la Torre aceptaban: la muerte no era el final. Era un terreno fértil. Toda vida caída alimentaba nuevas raíces. Toda sangre derramada fortalecía el Bosque. Toda alma podía volver a florecer bajo una nueva forma.</p>
+<p>Cuando Lamb apareció, Narinder no sintió celos. Reconoció inmediatamente al verdadero Pastor. Desde entonces se arrodilló ante él por voluntad propia — no como un siervo, sino como el guardián que entrega a cada nuevo hijo en los brazos de la Madre.</p>
+<p class="hl">Los Sectarios no temen morir, porque saben que Narinder los estará esperando al otro lado. Sin embargo, los enemigos del Bosque reciben un juicio muy distinto: Narinder decide si un cadáver merece renacer... o ser olvidado incluso por la propia muerte.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 31</span><span><b>PG</b> 1250</span><span>Movimiento 18 m</span><span>Teletransporte 18 m entre sombras del Bosque</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">36</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">40</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">☠️ Ciclo de la Madre</div><div class="ab-desc">Toda criatura que muere en el Bosque queda marcada por el Sello del Último Suspiro. Narinder puede consumir un sello (máx. 2 por ronda) para: crear un Vástago, curar 100 PG a un aliado, conceder una Semilla de la Madre, o restaurar una Acción Legendaria gastada de un Bishop.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">⚔️ Hoz del Ocaso</div><div class="ab-meta">+22 al impacto · Alcance 3 m</div><div class="ab-desc">8d10 cortante + 6d10 necrótico. Si el objetivo tiene Germinación, pierde 30 PG máximos hasta el final del combate.</div></div>
+<div class="ability"><div class="ab-name">⚰️ Juicio del Último Suspiro</div><div class="ab-desc">SAL CON o queda marcado 3 rondas. Si muere marcado, Narinder decide: renace como Vástago, o su alma queda sellada, impidiendo cualquier resurrección.</div></div>
+<div class="ability"><div class="ab-name">🩸 Cosecha de Almas</div><div class="ab-desc">Consume hasta 3 Sellos: por cada uno, recupera 60 PG, invoca un Vástago, o concede ventaja a un aliado hasta su siguiente turno.</div></div>
+<div class="ability"><div class="ab-name">🌑 Umbral entre Raíces</div><div class="ab-desc">SAL AGI o recibe 8d8 necrótico, queda Derribado y obtiene Germinación.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">⚰️ Pastor de los Caídos</div><div class="ab-desc">Cuando un miembro de la secta muere, Narinder recupera 25 PG y el Bosque obtiene un Sello.</div></div>
+<div class="ability"><div class="ab-name">☠️ La Muerte me Conoce</div><div class="ab-desc">Inmune a muerte instantánea, efectos que destruyan el alma y reducción permanente de características. La primera vez que llegue a 0 PG, queda con 1 PG y resistencia a todo el daño hasta el final de la ronda.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌑 Evolución de la Pasiva — Último Servicio</div>
+<div class="evo-roll">1-3 → libera toda su energía; los aliados recuperan 100 PG. · 4-6 → permanece inmóvil, meditando: durante tres rondas, toda criatura que muera en el Bosque se transforma en Vástago; al final, su cuerpo desaparece.</div>
+</div>
+
+<div class="sec">Acciones legendarias (4)</div>
+<div class="ability"><div class="ab-desc"><b>⚔️ Golpe del Segador</b> · <b>🌑 Cruzar el Umbral</b> — teletransporte entre sombras. · <b>☠️ Reclamar Cadáver</b> — consume un Sello para invocar un Vástago. · <b>⚰️ Silencio Eterno</b> — una criatura marcada no puede recuperar PG hasta el siguiente turno de Narinder.</div></div>
+
+<div class="phase2">
+<div class="sec">Fase II — ☠️ Avatar del Último Pastor (Nivel 9+)</div>
+<div class="ab-desc">Todas las muertes generan un Sello automáticamente; consume hasta 5 Sellos por ronda; sus Vástagos invocados son Mayores (doble PG y daño); cada Sello consumido cura 20 PG a las invocaciones permanentes del Bosque.</div>
+</div>
+
+<div class="mythic">
+<div class="sec">Acción mítica — 🌑 El Último Rebaño</div>
+<div class="ab-desc">Una vez por combate. Todos los cadáveres del campo se levantan: los Sectarios regresan Corruptos con 50% PG, los Vástagos vuelven como Mayores, los enemigos muertos se convierten en Horrores del Bosque bajo control de la secta, y el Bosque sube 2 niveles. <em>"Toda muerte alimenta a la Madre. Tú no serás la excepción."</em></div>
+</div>
+
+<div class="rol-box">
+<div class="sec">Rol dentro del culto</div>
+<p>No busca acabar rápido con los jugadores, sino convertir cada baja —amiga o enemiga— en un recurso para la secta. Cuanto más sangriento el combate, más poderoso se vuelve.</p>
+</div>
+
+<div class="appearance-note">Narinder desprende la autoridad de un antiguo rey. Su cuerpo alto y musculoso está recorrido por profundas raíces negras, su cabello negro con mechones blancos cae hasta los hombros, y sus orejas felinas permanecen siempre erguidas. Grandes cuernos agrietados emergen de su cabeza mientras raíces vivas recorren toda su superficie, y sus ojos rojos parecen contener un cielo nocturno entero.</div>
+</div>
+
+<!-- ============ YNGYA ============ -->
+<div id="yngya" class="panel">
+<div class="charhead">
+<div class="portrait-wrap"><img src="images/yngya.jpg" alt="Yngya"></div>
+<div class="charhead-text">
+<span class="rank-badge">Sexta Bishop</span>
+<h2 class="charname"><span class="emoji">🦌</span> Yngya</h2>
+<div class="charepithet">«La Voz de la Madre»</div>
+<div class="charquote">"Nadie será obligado a seguirnos... porque, cuando escuchen a la Madre, caminarán hacia ella por voluntad propia."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Sexta Bishop</span><span class="ctag">La Voz de la Madre</span><span class="ctag">Pastora de Almas</span><span class="ctag">Energía Exterior activa</span><span class="ctag">Apóstol de Shub-Niggurath</span><span class="ctag">Sembradora de Fe</span></div>
+
+<div class="lore-box">
+<p>Cuando el Bosque Negro apenas ocupaba unos pocos kilómetros del Piso 89 —una mancha diminuta que ningún Administrador había considerado siquiera digna de inspección— Lamb comprendió que ningún bosque podía sobrevivir aislado para siempre. Necesitaban más manos. Más corazones. Más hijos. Pero el Pastor jamás permitiría convertir la fe en esclavitud.</p>
+<p>Fue entonces cuando apareció Yngya. Nadie recuerda cuándo llegó. Solo recuerdan que un día comenzó a hablar con los refugiados. Escuchaba sus historias. Lloraba junto a ellos. Compartía su comida. Les enseñaba a cultivar la tierra. Nunca mencionaba a la Madre. Nunca hablaba del culto. Simplemente hacía que las personas dejaran de sentirse solas.</p>
+<p>Cuando finalmente conocían a Lamb... la decisión ya estaba tomada. No porque hubieran sido engañados. Sino porque habían encontrado un lugar donde, por primera vez en sus vidas, alguien los trataba como familia.</p>
+<p class="hl">Muchos enemigos de la secta han intentado matarla. Muy pocos han llegado a desenvainar sus armas. Porque tras hablar con Yngya, comienzan a preguntarse si realmente están luchando contra el monstruo correcto. Dicen que ninguna espada ha expandido tanto el Bosque como una sola conversación con la Voz de la Madre.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 30</span><span><b>PG</b> 1000</span><span>Movimiento 15 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">18</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">30</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">42</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">45</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🌺 Palabras que Echan Raíces</div><div class="ab-desc">Cada enemigo posee un medidor de Fe Vacilante (0-10). Se gana al fallar una salvación contra Yngya, presenciar morir a un aliado, escuchar un sermón, o permanecer demasiado en el Bosque.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">🌺 Sermón de la Madre</div><div class="ab-desc">Radio 24 m. SAL SAB o ganan 2 Fe Vacilante y desventaja para atacar miembros del culto.</div></div>
+<div class="ability"><div class="ab-name">🤝 Mano Extendida</div><div class="ab-desc">SAL CAR o el enemigo no puede atacar durante una ronda (sí puede moverse).</div></div>
+<div class="ability"><div class="ab-name">🌳 Bautismo del Bosque</div><div class="ab-desc">Enemigo con 10 Fe Vacilante: última SAL SAB o se convierte en Sectario del Bosque, conservando parte de sus habilidades y obedeciendo a Lamb. Termina solo si Lamb muere o mediante magia extremadamente poderosa (a discreción del DM).</div></div>
+<div class="ability"><div class="ab-name">🌸 Himno del Rebaño</div><div class="ab-desc">Todos los Sectarios recuperan 8d10+40 PG, obtienen ventaja en ataques e inmunidad al miedo durante dos rondas.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">❤️ Nadie Camina Solo</div><div class="ab-desc">Los Sectarios cercanos nunca huyen, son inmunes al miedo y tienen ventaja contra efectos mentales.</div></div>
+<div class="ability"><div class="ab-name">🌺 Fe Inquebrantable</div><div class="ab-desc">Mientras Lamb viva, Yngya no puede ser Encantada ni Dominada, y tiene ventaja en todas las salvaciones.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌱 Evolución de la Pasiva — Conversión Final</div>
+<div class="evo-roll">1-3 → todos los Sectarios obtienen +2 CA / +2 Ataque durante tres rondas. · 4-6 → su cuerpo florece: todos los enemigos con 8+ Fe Vacilante repiten inmediatamente la salvación contra el Bautismo del Bosque.</div>
+</div>
+
+<div class="sec">Acciones legendarias (3)</div>
+<div class="ability"><div class="ab-desc"><b>🌿 Susurro Reconfortante</b> — un punto de Fe Vacilante. · <b>❤️ Inspirar al Rebaño</b> — un Sectario se mueve de inmediato. · <b>🌺 Oración Compartida</b> — aliados recuperan 20 PG.</div></div>
+
+<div class="phase2">
+<div class="sec">Fase II — 🌳 Madre del Rebaño (Nivel 9+)</div>
+<div class="ab-desc">Los enemigos ganan 1 Fe Vacilante al inicio de su turno; los Sectarios realizan un ataque adicional cada ronda; Yngya puede usar Bautismo del Bosque dos veces por turno; cada conversión genera una Semilla de la Madre.</div>
+</div>
+
+<div class="mythic">
+<div class="sec">Acción mítica — 🌑 El Gran Sermón</div>
+<div class="ab-desc">Una vez por combate. Durante una ronda: ningún Sectario puede morir (queda a 1 PG), todos los enemigos reciben 3 Fe Vacilante, cualquiera que alcance 10 debe resistirse de inmediato al Bautismo, y Lamb y Goat recuperan el 25% de sus PG.</div>
+</div>
+
+<div class="rol-box">
+<div class="sec">Rol dentro del culto</div>
+<p>Es el rostro amable del culto — la prueba de que la influencia de Shub-Niggurath no siempre llega mediante el miedo o la violencia.</p>
+<p><b>Mecánica opcional — proceso de conversión por etapas:</b> Fe Vacilante (0-3) duda · Aceptación (4-6) empatía · Devoción (7-9) protección instintiva · Renacimiento (10) conversión en Sectario.</p>
+</div>
+
+<div class="appearance-note">Yngya posee la apariencia más cercana a la de una persona corriente, con una belleza cálida y profundamente humana. Su cabello castaño con reflejos verdes cae hasta la cintura adornado con flores negras y blancas, y elegantes cuernos de ciervo cubiertos por musgo y ramas coronan su cabeza. Su piel presenta pequeñas raíces negras sobre cuello y clavículas, y sus ojos color ámbar transmiten comprensión absoluta. Viste un vestido ceremonial blanco, negro y verde decorado con raíces doradas, y su voz transmite una sensación de hogar.</div>
+</div>
+
+<!-- ============ VASTAGO ============ -->
+<div id="vastago" class="panel">
+<div class="charhead">
+<div class="charhead-text">
+<span class="rank-badge">Criatura</span>
+<h2 class="charname"><span class="emoji">🌱</span> Vástago de Shub-Niggurath</h2>
+<div class="charquote">"No nacen. Brotan."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Criatura</span><span class="ctag">Vástago</span><span class="ctag">Energía Exterior</span><span class="ctag">Hijo de Shub-Niggurath</span><span class="ctag">Bosque Negro</span><span class="ctag">Neutral</span></div>
+
+<div class="lore-box">
+<p>Los Vástagos son los hijos más puros de la Madre. No poseen nombre. No poseen pasado. No conocen el miedo ni el dolor. Cada uno nace cuando el Bosque recibe suficiente vida para convertirla en algo nuevo.</p>
+<p>Algunos brotan directamente de las raíces. Otros emergen de flores negras. Y los más inquietantes nacen del cuerpo de un antiguo enemigo que aceptó demasiado tarde el abrazo de la Madre.</p>
+<p class="hl">No sienten odio hacia quienes combaten el Bosque. Solo sienten curiosidad — como un niño que observa un animal desconocido antes de llevarlo con su familia. Por eso nunca persiguen a una presa demasiado lejos: siempre intentan arrastrarla de vuelta al Bosque, donde todo termina floreciendo.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 16</span><span><b>PG</b> 90</span><span>Movimiento 12 m</span><span>Trepar 12 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">20</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">16</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">22</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">6</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">14</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🌱 Nacido del Bosque</div><div class="ab-desc">Mientras el Bosque exista: recupera 10 PG al inicio de su turno, ignora terreno difícil creado por el Bosque, y siempre conoce la posición de Lamb.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">🌿 Garras de Raíz</div><div class="ab-meta">+7 al impacto</div><div class="ab-desc">2d8+4 cortante + 1d8 Energía Exterior. Si impacta, aplica una Germinación.</div></div>
+<div class="ability"><div class="ab-name">🌱 Abrazo del Brote</div><div class="ab-desc">Solo contra criaturas con Germinación. Prueba enfrentada de FUE; si vence, queda Restringido y recibe 1d8 necrótico al inicio de cada turno.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🌳 Instinto de Colmena</div><div class="ab-desc">Con otro Vástago a menos de 6 m: +1 CA / +2 Ataque (máx. +4 CA / +8 Ataque).</div></div>
+<div class="ability"><div class="ab-name">❤️ Voluntad Compartida</div><div class="ab-desc">Mientras Lamb viva, los Vástagos son inmunes a Miedo, Encanto e Intimidación.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌱 Evolución del Rebaño</div>
+<div class="evo-roll">1-3 → el Bosque gana una Semilla. · 4-6 → su cadáver echa raíces; aparece una Flor Negra (40 PG) que, si sobrevive 2 rondas, engendra un nuevo Vástago.</div>
+</div>
+
+<div class="ability"><div class="ab-name">🌑 Acción especial — Alimentar a la Madre</div><div class="ab-desc">Si un enemigo muere a menos de 3 m, puede consumir el cadáver: recupera toda su vida y el Bosque gana una Semilla.</div></div>
+<div class="ability"><div class="ab-name">🌿 Rasgo especial — Nunca Luchan Solos</div><div class="ab-desc">Por cada 5 Vástagos vivos, todos obtienen +10 PG máximos y +1 al daño.</div></div>
+
+<div class="rol-box">
+<div class="sec">Rol en combate</div>
+<p>No son la principal amenaza individualmente, pero representan el crecimiento constante del Bosque: inmovilizan, aplican Germinación y obligan a los enemigos a permanecer dentro del Dominio Exterior mientras los Bishops actúan.</p>
+<p><b>Regla opcional — "Carne Fértil":</b> al reducir a una criatura a 0 PG, un Vástago no la remata: la envuelve y la deja Incapacitada. Si no es liberada antes del siguiente turno de Lamb, queda absorbida por el Bosque, con destino distinto según quién esté presente (Lamb, Narinder, Yngya, Heket o Goat).</p>
+</div>
+
+<div class="appearance-note">Mezcla entre un cabrito y una criatura vegetal: pelaje negro corto con reflejos verdosos, ojos sin pupila de un intenso esmeralda, cuernos pequeños y curvos. De sus pezuñas nacen raíces que se hunden en el suelo al detenerse. No hablan — solo chasquidos de ramas, respiraciones húmedas y susurros que parecen venir del propio Bosque.</div>
+</div>
+
+<!-- ============ VASTAGO MAYOR ============ -->
+<div id="vastagomayor" class="panel">
+<div class="charhead">
+<div class="charhead-text">
+<span class="rank-badge">Criatura élite</span>
+<h2 class="charname"><span class="emoji">🌑</span> Vástago Mayor de Shub-Niggurath</h2>
+<div class="charquote">"Cuando el Bosque necesita un hijo capaz de recordar, la Madre deja de sembrar semillas y comienza a moldear monstruos."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Criatura élite</span><span class="ctag">Vástago Mayor</span><span class="ctag">Energía Exterior</span><span class="ctag">Campeón del Bosque</span><span class="ctag">Hijo favorecido de Shub-Niggurath</span><span class="ctag">Enjambre</span></div>
+
+<div class="lore-box">
+<p>Los Vástagos normales nacen de la abundancia. Los Vástagos Mayores nacen de la necesidad. Cuando una batalla deja cientos de cadáveres entre las raíces, cuando el Bosque alcanza niveles cercanos al Dominio Exterior o cuando Narinder reclama demasiadas almas en un mismo lugar, la Madre reúne toda esa vida interrumpida y la comprime dentro de un único cuerpo.</p>
+<p>Un Vástago Mayor conserva fragmentos de aquello que lo alimentó: a veces recuerda cómo empuñar un arma, a veces imita voces humanas, a veces mira a un aventurero durante varios segundos, como si intentara reconocer un rostro que ya no existe.</p>
+<p class="hl">No son animales. Son recuerdos convertidos en carne vegetal. Los enemigos saben que encontrarse con uno significa que el Bosque ya ha devorado suficiente vida como para empezar a crear sus propios campeones.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 21</span><span><b>PG</b> 320</span><span>Movimiento 12 m</span><span>Trepar 12 m</span><span>Tamaño Grande</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">22</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">12</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">20</span></div>
+<div class="stc"><span class="stl">PA-EXT</span><span class="stv">∞</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🌑 Corazón del Enjambre</div><div class="ab-desc">Con un Vástago normal a menos de 12 m: +2 CA, resistencia a daño físico, regeneración 20 PG. Los Vástagos cercanos usan su bono de ataque.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">🌳 Desgarrar el Rebaño</div><div class="ab-meta">+13 al impacto · Alcance 4 m</div><div class="ab-desc">4d10+8 cortante + 4d8 Energía Exterior. Con 3+ Germinación, el objetivo queda Derribado automáticamente.</div></div>
+<div class="ability"><div class="ab-name">🌿 Pisotón de Raíces</div><div class="ab-desc">Radio 6 m. SAL AGI o 5d8 contundente y Restringido por raíces (2 rondas).</div></div>
+<div class="ability"><div class="ab-name">🩸 Devorar al Caído</div><div class="ab-desc">Contra criaturas a 0 PG: recupera 120 PG, invoca 2 Vástagos, o suma 1 Semilla.</div></div>
+<div class="ability"><div class="ab-name">🌑 Rugido Primigenio</div><div class="ab-desc">Cono 18 m. SAL SAB o 3d10 psíquico, 1 Germinación, y no puede acercarse a Lamb hasta su siguiente turno.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🌱 Sangre Fértil</div><div class="ab-desc">Al acumular 100 puntos de daño recibido, nacen 1d4 Vástagos adyacentes; el contador se reinicia.</div></div>
+<div class="ability"><div class="ab-name">❤️ Voluntad del Pastor</div><div class="ab-desc">Mientras Lamb viva: inmune a Miedo, Encanto, Parálisis, reducción de velocidad y destierro no divino.</div></div>
+<div class="ability"><div class="ab-name">👁 Recuerdos Robados</div><div class="ab-desc">Al reducir a 0 PG, obtiene hasta el final del combate: +2 CA, +2 ataque, +10 m movimiento, ventaja en una salvación, o una maniobra simple de la víctima.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌿 Evolución de la Pasiva — Semilla del Campeón</div>
+<div class="evo-roll">1-2 Colapso → el Bosque gana 2 Semillas. · 3-4 Brote Violento → explota (6d10 necrótico + 6d10 Exterior en 9 m), aparecen 1d6 Vástagos. · 5-6 Renacimiento de la Madre → capullo de 200 PG; si sobrevive 3 rondas, eclosiona un nuevo Vástago Mayor al 50% PG.</div>
+</div>
+
+<div class="sec">Acciones legendarias (2)</div>
+<div class="ability"><div class="ab-desc"><b>🌿 Movimiento de Enjambre</b> — se mueve sin provocar ataques de oportunidad. · <b>🌑 Orden Primordial</b> — hasta 3 Vástagos se mueven y atacan de inmediato.</div></div>
+
+<div class="phase2">
+<div class="sec">Fase II — 🌑 Avatar del Enjambre (Nivel 10 o 15+ Vástagos en combate)</div>
+<div class="ab-desc">Tamaño Enorme, +100 PG máximos, dos Desgarrar el Rebaño por Acción, los Vástagos cercanos obtienen +2 al daño y +20 PG, y recupera 15 PG cada vez que un Vástago normal muere.</div>
+</div>
+
+<div class="rol-box">
+<div class="sec">Rol en combate</div>
+<p>Si los Vástagos normales son la marea, los Mayores son las olas gigantes que rompen la formación del grupo: protegen a Lamb y a los Bishops, crean amenazas constantemente y actúan como mini-jefes en encuentros grandes.</p>
+<p><b>Regla opcional — "Recuerdo del Héroe":</b> si un Vástago Mayor nace del cadáver de un personaje importante, conserva un rasgo reconocible suyo — una técnica, una postura, una frase.</p>
+</div>
+
+<div class="appearance-note">Los Vástagos Mayores representan la madurez absoluta de los hijos de la Madre. Superan fácilmente los tres metros y medio de altura, su cuerpo está cubierto por gruesas placas de corteza negra y su pecho permanece parcialmente abierto dejando visible un enorme corazón vegetal rodeado por raíces luminosas. Sus enormes cuernos se han convertido en gigantescas astas semejantes a ramas milenarias cubiertas por flores negras, musgo y líquenes, y cada paso hace brotar flores negras y raíces.</div>
+</div>
+
+<!-- ============ SECTARIO I ============ -->
+<div id="sect1" class="panel">
+<div class="charhead">
+<div class="charhead-text">
+<span class="rank-badge">Primer rango de la secta</span>
+<h2 class="charname"><span class="emoji">🕯</span> Sectario del Bosque</h2>
+<div class="charquote">"La Madre no me pidió la vida. Me dio un propósito."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Sectario</span><span class="ctag">Primer rango</span><span class="ctag">Discípulo del Pastor</span><span class="ctag">Energía Exterior latente</span><span class="ctag">Bosque Negro</span><span class="ctag">Humanoide</span></div>
+
+<div class="lore-box">
+<p>Todo comienza con una elección. Nadie es obligado a servir al Bosque. Los futuros Sectarios llegan buscando refugio, alimento o respuestas. Durante semanas trabajan junto al resto del culto, aprenden a convivir con el Bosque y escuchan las enseñanzas de Lamb y Yngya.</p>
+<p>Solo entonces se les hace una única pregunta: "¿Deseas florecer con nosotros?" Quienes aceptan abandonan su antiguo nombre. Sus viejos títulos dejan de importar. Ya no son soldados, comerciantes ni aventureros. Son semillas.</p>
+<p class="hl">Todos saben que probablemente morirán algún día. Pero también saben que, si la Madre así lo desea, volverán a levantarse.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 16</span><span><b>PG</b> 65</span><span>Movimiento 9 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">14</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">14</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">14</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">12</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">12</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">13</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🌱 Bendición del Bosque</div><div class="ab-desc">Con el Bosque activo: recupera 5 PG al inicio de su turno, ignora terreno difícil por raíces, y ventaja en Supervivencia dentro del Bosque.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">🗡 Hoja del Peregrino</div><div class="ab-meta">+5 al impacto</div><div class="ab-desc">1d8+3 cortante. Si impacta, aplica una Germinación.</div></div>
+<div class="ability"><div class="ab-name">🌿 Raíz Improvisada</div><div class="ab-desc">Una vez por combate. A 9 m: SAL AGI o velocidad reducida a la mitad hasta su siguiente turno.</div></div>
+<div class="ability"><div class="ab-name">🛡 Defender al Pastor</div><div class="ab-desc">Reacción: si Lamb, Yngya o un Bishop a 3 m recibe un ataque, el Sectario se interpone (reduce el daño en 1d8+2).</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🤝 Fe Compartida</div><div class="ab-desc">Con otro Sectario a menos de 6 m: +1 CA / +1 Ataque (máx. +3).</div></div>
+<div class="ability"><div class="ab-name">❤️ Devoción Absoluta</div><div class="ab-desc">Mientras Lamb viva, es inmune a Miedo y Encanto, y tiene ventaja en salvaciones contra efectos que obliguen a traicionar al culto.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌱 Semilla de la Madre</div>
+<div class="evo-roll">1-3 → el Bosque gana 1 Semilla. · 4-6 → renace como Vástago al final de la siguiente ronda.</div>
+</div>
+
+<div class="ability"><div class="ab-name">🙏 Acción especial — Ofrecerse a la Madre</div><div class="ab-desc">Una vez por combate. Se sacrifica: elige que Lamb recupere 30 PG, Goat gane ventaja en su siguiente ataque, el Bosque gane 2 Semillas, o un Bishop recupere 25 PG. <em>"Mi vida alimentará el Bosque."</em></div></div>
+
+<div class="rol-box">
+<div class="sec">Rol en combate</div>
+<p>No es una gran amenaza individual. Su fuerza reside en la devoción: protege a los líderes, retrasa a los enemigos y convierte incluso su propia muerte en un recurso para el Bosque.</p>
+</div>
+
+<div class="appearance-note">A simple vista parecen personas completamente normales — solo un leve brillo verdoso en los ojos y pequeñas raíces negras discretas en cuello o muñecas delatan su naturaleza. Podrían caminar por cualquier ciudad sin levantar sospechas.</div>
+</div>
+
+<!-- ============ SECTARIO II ============ -->
+<div id="sect2" class="panel">
+<div class="charhead">
+<div class="charhead-text">
+<span class="rank-badge">Segundo rango de la secta</span>
+<h2 class="charname"><span class="emoji">🌿</span> Sectario del Bosque — Cultivador</h2>
+<div class="charquote">"Las semillas necesitan tierra. Nosotros somos esa tierra."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Sectario</span><span class="ctag">Segundo rango</span><span class="ctag">Cultivador del Bosque</span><span class="ctag">Energía Exterior despertando</span><span class="ctag">Bosque Negro</span><span class="ctag">Humanoide</span></div>
+
+<div class="lore-box">
+<p>No todos los Sectarios sobreviven lo suficiente para convertirse en Cultivadores. Solo aquellos que demuestran una fe inquebrantable reciben la Segunda Bendición de la Madre. Las raíces recorren sus brazos como venas negras; su sangre comienza a mezclarse lentamente con la Energía Exterior. Ya no necesitan aprender el camino entre los árboles — el Bosque los guía.</p>
+<p class="hl">Muchos aventureros creen haber derrotado a un simple creyente. Solo descubren su error cuando las raíces responden a una sola orden: "Proteged a vuestros hermanos." Y todo el Bosque cobra vida.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 18</span><span><b>PG</b> 120</span><span>Movimiento 9 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">18</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">17</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">18</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">13</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">15</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">15</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🌳 Sangre del Bosque</div><div class="ab-desc">Recupera 10 PG al inicio de su turno, ignora cualquier terreno difícil, y ventaja para resistir Empujones, Derribos o movimiento forzado.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">🌿 Espada de las Raíces</div><div class="ab-meta">+8 al impacto</div><div class="ab-desc">2d8+4 cortante + 2d6 Energía Exterior. Si impacta, aplica una Germinación.</div></div>
+<div class="ability"><div class="ab-name">🌱 Enredaderas Protectoras</div><div class="ab-desc">Alcance 12 m. Un aliado obtiene +2 CA y resistencia al primer ataque hasta el siguiente turno del Sectario.</div></div>
+<div class="ability"><div class="ab-name">🌳 Muro Viviente</div><div class="ab-desc">Una vez por combate. Muro de raíces de hasta 9 m (100 PG), cobertura completa, 3 rondas.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🤝 Guardianes del Rebaño</div><div class="ab-desc">A menos de 9 m de Lamb, Goat, un Bishop o Yngya: +2 CA, +2 Ataque, ventaja en salvaciones.</div></div>
+<div class="ability"><div class="ab-name">🌳 Devoción Inquebrantable</div><div class="ab-desc">Junto a otro Sectario: ambos recuperan 5 PG/turno y tienen ventaja contra efectos mentales.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌱 Segunda Bendición de la Madre</div>
+<div class="evo-roll">1-2 → el Bosque gana 2 Semillas. · 3-4 → renace como Vástago al final de la siguiente ronda. · 5-6 → renace de inmediato como Vástago al 50% PG en la siguiente iniciativa.</div>
+</div>
+
+<div class="ability"><div class="ab-name">🌑 Acción especial — Juramento del Cultivador</div><div class="ab-desc">Una vez por combate. Durante 3 rondas: resistencia a todo daño no divino, aliados a 6 m recuperan 10 PG/turno, Vástagos cercanos +2 al daño. Al terminar, sufre un nivel de agotamiento.</div></div>
+
+<div class="rol-box">
+<div class="sec">Rol en combate</div>
+<p>Deja de ser un simple soldado y se convierte en el escudo del culto: mantiene vivos a los Bishops, protege a Yngya durante sus conversiones y sostiene la línea mientras Vástagos y Bosque rodean a los enemigos.</p>
+</div>
+
+<div class="appearance-note">Las raíces empiezan a hacerse visibles: suben por los brazos como venas oscuras, con pequeñas manchas de corteza bajo la piel y brotes verdes sobre hombros y clavícula. Su mirada transmite una serenidad inquietante.</div>
+</div>
+
+<!-- ============ APOSTOL (SECTARIO III) ============ -->
+<div id="sect3" class="panel">
+<div class="charhead">
+<div class="charhead-text">
+<span class="rank-badge">Tercer rango de la secta</span>
+<h2 class="charname"><span class="emoji">🌳</span> Apóstol del Bosque</h2>
+<div class="charquote">"El Bosque no me cambió. Me mostró la forma que siempre debí tener."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Sectario</span><span class="ctag">Tercer rango</span><span class="ctag">Apóstol del Bosque</span><span class="ctag">Energía Exterior despierta</span><span class="ctag">Bosque Negro</span><span class="ctag">Comandante de la secta</span></div>
+
+<div class="lore-box">
+<p>Cuando un Cultivador demuestra durante años que jamás vacilará en su fe, los Bishops le conceden un privilegio reservado a muy pocos: la Tercera Bendición. Durante una noche completa, el elegido permanece inmóvil en el corazón del Bosque mientras las raíces atraviesan lentamente su cuerpo. Ningún grito rompe el silencio, porque el dolor desaparece antes de que pueda sentirse.</p>
+<p>Al amanecer, el antiguo Sectario ha dejado de existir. En su lugar nace un Apóstol del Bosque. Las raíces responden a su voz. Los Vástagos reconocen su autoridad. Incluso los árboles inclinan sus ramas cuando pasa junto a ellos.</p>
+<p class="hl">Cada Apóstol sirve directamente a uno de los Bishops, convirtiéndose en la extensión de su voluntad. Donde aparece un Apóstol, el Bosque nunca tarda en seguirle.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 21</span><span><b>PG</b> 220</span><span>Movimiento 10 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">22</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">18</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">18</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">18</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🌳 Bendición Apostólica</div><div class="ab-desc">Recupera 20 PG al inicio de su turno, inmune al terreno difícil, resistencia a daño necrótico y psíquico, y ve a través de niebla, esporas y vegetación.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">⚔️ Hacha de la Madre</div><div class="ab-meta">+11 al impacto</div><div class="ab-desc">3d10+6 cortante + 3d8 Energía Exterior. Si impacta, aplica 2 Germinación.</div></div>
+<div class="ability"><div class="ab-name">🌿 Orden del Apóstol</div><div class="ab-desc">Hasta 3 Sectarios o 2 Vástagos a 18 m usan su reacción para moverse o atacar de inmediato.</div></div>
+<div class="ability"><div class="ab-name">🌱 Crecimiento Repentino</div><div class="ab-desc">Zona de raíces de 6 m. SAL AGI o Restringido + 2d8 perforante, 3 rondas.</div></div>
+<div class="ability"><div class="ab-name">🌑 Bendición del Bishop</div><div class="ab-desc">Una vez por combate. Un aliado obtiene +2 CA, +2 ataque, regeneración 15 PG e inmunidad al miedo durante 3 rondas.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🤝 Voz del Bishop</div><div class="ab-desc">A menos de 24 m de un Bishop: +2 CA, ventaja en salvaciones, una Acción Legendaria menor por ronda.</div></div>
+<div class="ability"><div class="ab-name">🌳 Presencia Inspiradora</div><div class="ab-desc">Sectarios de Rango I y II a menos de 12 m: +2 ataque, +2 CA, ventaja contra miedo y encanto.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌱 Tercera Bendición de la Madre</div>
+<div class="evo-roll">1-2 → el Bosque gana 3 Semillas. · 3-4 → renace como Vástago Mayor. · 5-6 → su cuerpo se convierte en un Árbol Consagrado (200 PG): Sectarios +10 PG/turno, Vástagos +1 ataque, Lamb +15 PG/turno.</div>
+</div>
+
+<div class="ability"><div class="ab-name">🌑 Acción especial — Comunión con la Madre</div><div class="ab-desc">Una vez por combate. Durante 3 rondas: Vástagos +20 PG/turno, Sectarios ventaja en ataques, el Bosque gana 1 Semilla al final de cada ronda. Después, no puede regenerar hasta el final del combate.</div></div>
+
+<div class="rol-box">
+<div class="sec">Rol en combate</div>
+<p>El comandante táctico de la secta: mantiene unido al ejército, potencia a Sectarios y Vástagos y controla el campo de batalla.</p>
+<div class="sec" style="margin-top:1rem">🌲 Rasgo exclusivo — Elegido del Bishop</div>
+<table class="gift-table">
+<tr><td>🌿 Leshy</td><td>las raíces infligen +1d8 y duran una ronda más.</td></tr>
+<tr><td>🐸 Heket</td><td>los ataques aplican una Espora de Corrupción.</td></tr>
+<tr><td>🐙 Kallamar</td><td>los impactos añaden 1 Susurro.</td></tr>
+<tr><td>🕷 Shamura</td><td>los golpes añaden 1 Hilo del Destino.</td></tr>
+<tr><td>🐈‍⬛ Narinder</td><td>al morir un enemigo a 9 m, recupera 20 PG.</td></tr>
+<tr><td>🦌 Yngya</td><td>enemigos con 5+ Fe Vacilante tienen desventaja para atacarlo.</td></tr>
+</table>
+</div>
+
+<div class="appearance-note">La transformación resulta evidente: raíces por gran parte del cuerpo, placas de corteza en brazos, espalda y piernas, pequeños cuernos negros emergentes y, en algunos casos, flores negras en cabello o espalda. Los ojos brillan constantemente con Energía Exterior.</div>
+</div>
+
+<!-- ============ HERALDO ============ -->
+<div id="heraldo" class="panel">
+<div class="charhead">
+<div class="charhead-text">
+<span class="rank-badge">Cuarto rango de la secta</span>
+<h2 class="charname"><span class="emoji">🌑</span> Heraldo del Bosque</h2>
+<div class="charquote">"No seguimos a la Madre por fe... la seguimos porque hemos visto su verdadero rostro y aun así decidimos arrodillarnos."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Sectario</span><span class="ctag">Cuarto rango</span><span class="ctag">Heraldo del Bosque</span><span class="ctag">Elegido de la Madre</span><span class="ctag">Energía Exterior completa</span><span class="ctag">Comandante supremo</span></div>
+
+<div class="lore-box">
+<p>Solo existen unos pocos. Ni siquiera el resto de la secta conoce sus verdaderos nombres. Cuando un Apóstol demuestra durante décadas una lealtad absoluta, Lamb lo conduce personalmente hasta el corazón del Bosque Negro. Allí, donde las raíces son tan antiguas que parecen montañas, la Madre observa. No concede poder. No realiza promesas. Simplemente... mira.</p>
+<p>Quienes soportan aquella mirada regresan completamente transformados. Su cuerpo deja de pertenecer únicamente a este mundo; su alma queda unida para siempre al Bosque. Ya no necesitan dormir. Ya no envejecen. Ya no sienten miedo.</p>
+<p class="hl">Cuando un Heraldo aparece en el campo de batalla, incluso los Bishops guardan silencio durante unos instantes. No por respeto — sino porque saben que la Madre está mirando a través de sus ojos.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 25</span><span><b>PG</b> 420</span><span>Movimiento 12 m</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">32</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">24</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">24</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">🌑 Bendición Directa de la Madre</div><div class="ab-desc">Recupera 30 PG al inicio de cada turno, resistencia a todo daño no divino, inmunidad a miedo/encanto/parálisis/petrificación/enfermedad, e ignora completamente el terreno difícil.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">⚔️ Hoja del Heraldo</div><div class="ab-meta">+15 al impacto</div><div class="ab-desc">5d10+8 cortante + 4d8 Energía Exterior. Aplica 2 Germinación; si el enemigo ya la tenía, +2d8 necrótico adicional.</div></div>
+<div class="ability"><div class="ab-name">🌳 Orden de la Madre</div><div class="ab-desc">Todos los aliados en 18 m (Sectarios, Vástagos, Bishops) usan de inmediato su reacción para moverse, atacar o lanzar una habilidad.</div></div>
+<div class="ability"><div class="ab-name">🌿 Bosque Viviente</div><div class="ab-desc">Un enorme árbol negro (250 PG, dura 5 rondas): aliados recuperan 20 PG/turno y +2 CA; el área es terreno difícil para enemigos.</div></div>
+<div class="ability"><div class="ab-name">🌑 Juicio del Pastor</div><div class="ab-desc">SAL SAB o el Heraldo elige: Restringida, Asustada, pierde su Acción, o recibe 8d8 psíquico.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">🤝 Mano Derecha del Pastor</div><div class="ab-desc">Mientras Lamb o Goat vivan: ventaja en todas las tiradas, no puede ser sorprendido ni derribado por la fuerza.</div></div>
+<div class="ability"><div class="ab-name">🌿 Aura del Bosque</div><div class="ab-desc">Aliados a 12 m: +2 ataque, +2 CA, ventaja en salvaciones.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌑 Cuarta Bendición de la Madre</div>
+<div class="evo-roll">1-2 → el Bosque gana 5 Semillas. · 3-4 → renace de inmediato como Vástago Mayor, conservando 50% de sus estadísticas mentales y capacidad de dar órdenes simples. · 5-6 → su cuerpo se convierte en un Avatar del Bosque (350 PG, CA 22, 3 rondas): aliados +2 al daño y regeneración 20 PG.</div>
+</div>
+
+<div class="ability"><div class="ab-name">🌑 Acción especial — Comunión Absoluta</div><div class="ab-desc">Una vez por combate. Durante 3 rondas: dos Acciones por turno, Vástagos +30 PG/ronda, Sectarios resistencia a todo el daño, Lamb y Goat +50 PG/turno. Al terminar, pierde la regeneración durante 2 rondas.</div></div>
+
+<div class="rol-box">
+<div class="sec">Rol en combate</div>
+<p>La cima de los mortales dentro del culto: generales capaces de dirigir ejércitos enteros, mantener la cohesión del Bosque y servir de enlace directo entre Lamb y el resto de la secta.</p>
+<div class="sec" style="margin-top:1rem">👑 Rasgo exclusivo — Elegido de un Bishop</div>
+<table class="gift-table">
+<tr><td>🌿 Leshy</td><td>invoca raíces gigantes que inmovilizan y dañan.</td></tr>
+<tr><td>🐸 Heket</td><td>Corrupción Biológica — reduce curación y suma Germinación.</td></tr>
+<tr><td>🐙 Kallamar</td><td>cada golpe añade Susurros.</td></tr>
+<tr><td>🕷 Shamura</td><td>aplica Hilos del Destino.</td></tr>
+<tr><td>🐈‍⬛ Narinder</td><td>al morir un enemigo a 12 m, +40 PG y un Sello.</td></tr>
+<tr><td>🦌 Yngya</td><td>sus palabras generan Fe Vacilante en pleno combate.</td></tr>
+<tr><td>🐐 Goat</td><td>contraataque gratuito una vez por ronda.</td></tr>
+</table>
+<p style="margin-top:.6rem">Existen siete Heraldos simultáneamente, uno por cada Bishop. Dentro del culto se les llama <b>Heraldo Renacido</b>; sus enemigos los conocen como <b>Heraldo Corrupto</b>. Son quienes Narinder resucita mediante El Último Rebaño.</p>
+</div>
+
+<div class="appearance-note">La bendición de la Madre en su máximo nivel: raíces por casi todo el cuerpo formando patrones como tatuajes vivos, cuernos completamente crecidos con formas únicas según el Bishop al que sirven, piel parcialmente reemplazada por madera negra, flores negras en hombros y espalda. Transmiten una extraña sensación de paz.</div>
+</div>
+
+<!-- ============ HERALDO RENACIDO ============ -->
+<div id="heraldorenacido" class="panel">
+<div class="charhead">
+<div class="charhead-text">
+<span class="rank-badge">No muerto — conocido como "Heraldo Corrupto"</span>
+<h2 class="charname"><span class="emoji">☠️</span> Heraldo Renacido</h2>
+<div class="charquote">"La muerte fue el último vínculo que me unía al viejo mundo."</div>
+</div>
+</div>
+<div class="tagrow"><span class="ctag">Heraldo renacido</span><span class="ctag">No muerto</span><span class="ctag">Energía Exterior</span><span class="ctag">Hijo de la Madre</span><span class="ctag">Guardián eterno</span><span class="ctag">Renacido</span></div>
+
+<div class="lore-box">
+<p>La mayoría de los Heraldos aceptan morir sonriendo, porque conocen la promesa de Narinder. Cuando un Heraldo entrega su vida por el Bosque, su alma no abandona nunca las raíces. Permanece esperando. Escuchando. Soñando. Hasta que llega el momento adecuado.</p>
+<p>Entonces Narinder abre la Última Puerta. No devuelve la vida. Devuelve el propósito. El cuerpo renace cubierto de corteza negra. Las flores crecen entre los huesos. La sangre se convierte en savia. Su corazón deja de latir, porque el Bosque ahora late por él.</p>
+<p class="hl">Los enemigos llaman a estas criaturas Heraldos Corruptos. Dentro del culto reciben otro nombre: Renacidos. Porque para ellos, la muerte nunca fue una derrota. Solo el último sacramento.</p>
+</div>
+
+<div class="corestats"><span><b>CA</b> 26</span><span><b>PG</b> 550</span><span>Movimiento 12 m</span><span>No necesita respirar, comer ni dormir</span></div>
+<div class="statgrid">
+<div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+<div class="stc"><span class="stl">AGI</span><span class="stv">28</span></div>
+<div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+<div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+<div class="stc"><span class="stl">PER</span><span class="stv">22</span></div>
+<div class="stc"><span class="stl">CAR</span><span class="stv">18</span></div>
+</div>
+
+<div class="sec">Exterior</div>
+<div class="ability"><div class="ab-name">☠️ El Bosque Late por Mí</div><div class="ab-desc">Recupera 40 PG al inicio del turno, resistencia a todo el daño, e ignora estados alterados físicos. Si Lamb muere, la regeneración se reduce a la mitad; si Narinder muere, la pierde por completo.</div></div>
+
+<div class="sec">Acciones</div>
+<div class="ability"><div class="ab-name">⚔️ Hoz de las Raíces Eternas</div><div class="ab-meta">+16 al impacto</div><div class="ab-desc">6d10 cortante + 4d10 necrótico + 2d8 Energía Exterior. Si impacta, obtiene una Germinación.</div></div>
+<div class="ability"><div class="ab-name">🌑 Renacimiento Doloroso</div><div class="ab-desc">Alcance 15 m. Un cadáver: conviértelo en Vástago, levanta un Sectario Renacido, o alimenta al Bosque.</div></div>
+<div class="ability"><div class="ab-name">🌳 Bosque Inmortal</div><div class="ab-desc">3 rondas: aliados obtienen resistencia al daño, +2 CA, y recuperan 15 PG/turno.</div></div>
+<div class="ability"><div class="ab-name">☠️ Abrazo del Último Ciclo</div><div class="ab-desc">A 3 m: SAL CON o 8d8 necrótico y no puede recuperar vida durante dos rondas.</div></div>
+
+<div class="sec">Pasivas</div>
+<div class="ability"><div class="ab-name">☠️ Ya Conozco la Muerte</div><div class="ab-desc">Inmune a Veneno, Enfermedad, Sangrado, Fatiga y muerte instantánea. Los críticos contra él cuentan como impactos normales.</div></div>
+<div class="ability"><div class="ab-name">🌳 Raíces Eternas</div><div class="ab-desc">Cuando un aliado muere a menos de 12 m, recupera 25 PG y el Bosque gana 1 Semilla.</div></div>
+
+<div class="evo-box">
+<div class="ab-name">🌑 Quinta Bendición</div>
+<div class="ab-desc">Al llegar a 0 PG, no muere de inmediato:</div>
+<div class="evo-roll">1-2 → se convierte en un Árbol Negro (250 PG). · 3-4 → explota: enemigos reciben 8d10 necrótico y aparecen 2 Vástagos Mayores. · 5-6 → desaparece bajo tierra y resurge 3 rondas después con el 50% de sus PG.</div>
+</div>
+
+<div class="sec">Acciones legendarias (3)</div>
+<div class="ability"><div class="ab-desc"><b>🌿 Paso entre Raíces</b> — teletransporte 12 m. · <b>☠️ Levantar Cadáver</b> — levanta un Vástago normal. · <b>🌑 Golpe del Renacido</b> — realiza un ataque.</div></div>
+
+<div class="mythic">
+<div class="sec">Acción mítica — 🌑 El Último Milagro</div>
+<div class="ab-desc">Una vez por combate. Se clava su propia arma en el pecho; durante 4 rondas: Sectarios +30 PG, Vástagos +3 ataque/+3 daño, Bishops +40 PG/turno, Narinder puede usar Cosecha de Almas sin consumir Sellos, y Lamb obtiene una Acción Legendaria adicional cada ronda. Al finalizar, el Heraldo queda con 1 PG.</div>
+</div>
+
+<div class="rol-box">
+<div class="sec">Rol dentro del culto</div>
+<p>Prueba viviente de la promesa que sostiene todo el culto: la muerte no es el final, sino una nueva forma de servir a la Madre.</p>
+</div>
+
+<div class="appearance-note">Piel del color de la madera oscura; las raíces atraviesan completamente el cuerpo sustituyendo músculos y venas. Ojos convertidos en dos luces verdes sin pupilas. Cada movimiento deja caer pétalos negros. Su corazón ya no late — se ve cómo las raíces palpitan bajo el pecho al ritmo del Bosque. No huelen a cadáver: huelen a tierra húmeda y lluvia.</div>
+</div>
+
+<div class="rootline"><svg viewBox="0 0 520 26" preserveAspectRatio="none"><path d="M0 13 Q40 22 80 13 T160 13 Q180 4 210 13 T280 13 Q300 22 330 13 T400 13 Q430 6 460 13 T520 13" fill="none" stroke="#5C8A5E" stroke-width="1"/><circle cx="260" cy="13" r="2.5" fill="#9A2338"/></svg></div>
+<p class="fn"><b>El Bosque Negro</b> · Culto de Shub-Niggurath · Leveling with the Gods · D&D 2024<br>Facción para uso del Director de Juego. Ningún Administrador de la Torre tiene constancia oficial de su existencia.</p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

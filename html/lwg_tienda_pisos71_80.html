@@ -1,0 +1,417 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#78350F;margin:.4rem 0;letter-spacing:.4em}
+.nav-main{display:flex;gap:3px;margin:.6rem 0 .4rem;border-bottom:2px solid var(--color-border-secondary);padding-bottom:.4rem;flex-wrap:wrap}
+.nav-main button{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;border:.5px solid var(--color-border-secondary);border-bottom:none;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav-main button.active{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-main button.btn-o.active{border-color:#78350F;color:#78350F}
+.nav-main button.btn-m.active{border-color:#1E3A5F;color:#1E3A5F}
+@media(prefers-color-scheme:dark){.nav-main button.btn-o.active{color:#FDE68A}.nav-main button.btn-m.active{color:#BAE6FD}}
+.block{display:none}.block.active{display:block}
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:.5px solid var(--color-border-secondary)}
+.nav button{font-family:'Cinzel',serif;font-size:7.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.panel{display:none}.panel.active{display:block}
+.shop-banner{border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.5rem 0 .9rem}
+.sb-o{background:var(--color-background-secondary);border-left:4px solid #78350F}
+.sb-m{background:var(--color-background-secondary);border-left:4px solid #1E3A5F}
+.sb-title-o{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#78350F;margin-bottom:.2rem}
+.sb-title-m{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#1E3A5F;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.sb-title-o{color:#FDE68A}.sb-title-m{color:#BAE6FD}}
+.sb-body{font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary)}
+.t{width:100%;border-collapse:collapse;font-size:11px;margin:.4rem 0 .9rem}
+.t th{font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:.09em;text-transform:uppercase;padding:4px 6px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary);color:var(--color-text-tertiary);white-space:nowrap}
+.t td{padding:5px 6px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary)}
+.t tr:last-child td{border-bottom:none}
+.t tr:hover td{opacity:.88}
+.n{font-weight:700;color:var(--color-text-primary);font-size:11.5px}
+.d{color:var(--color-text-secondary);font-size:10px;margin-top:2px;line-height:1.4}
+.pr-o{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#78350F}
+.pr-m{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#1E3A5F}
+@media(prefers-color-scheme:dark){.pr-o{color:#FDE68A}.pr-m{color:#BAE6FD}}
+.cp{font-size:9px;font-style:italic;color:var(--color-text-tertiary)}
+.tag{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.tep{background:#FDF2F8;color:#9D174D}
+.tdiv{background:#FFF7ED;color:#78350F;border:.5px solid #D97706}
+.tleg{background:#F0FFF4;color:#14532D;border:.5px solid #16A34A}
+@media(prefers-color-scheme:dark){.tep{background:#500724;color:#F9A8D4}.tdiv{background:#1C0A00;color:#FDE68A;border-color:#92400E}.tleg{background:#052E16;color:#86EFAC;border-color:#15803D}}
+.canon{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl-o{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FEF3C7;color:#78350F;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl-m{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#EFF6FF;color:#1E3A5F;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.hef{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#F0FFF4;color:#14532D;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}.excl-o{background:#1C0A00;color:#FDE68A}.excl-m{background:#0C2340;color:#BAE6FD}.hef{background:#052E16;color:#86EFAC}}
+.sec{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .3rem;padding-bottom:2px;border-bottom:.5px solid}
+.sec-o{color:#78350F;border-color:#FDE68A}
+.sec-m{color:#1E3A5F;border-color:#BAE6FD}
+@media(prefers-color-scheme:dark){.sec-o{color:#FDE68A;border-color:#1C0A00}.sec-m{color:#BAE6FD;border-color:#0C2340}}
+.nota{font-size:10px;color:var(--color-text-tertiary);font-style:italic;margin:.2rem 0 .5rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.4rem .7rem;font-size:10.5px;color:var(--color-text-secondary);margin:.3rem 0 .6rem;line-height:1.5}
+.alerta strong{color:var(--color-text-primary)}
+.alerta ul{padding-left:1.1rem;margin-top:.2rem}
+.alerta li{font-size:10px;margin-bottom:.15rem}
+.aud-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.7rem .9rem;margin:.5rem 0}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary);padding:.25rem 0;font-size:11px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary);flex:1;font-size:10.5px}
+.aud-val-o{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#78350F;white-space:nowrap}
+.aud-val-m{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#1E3A5F;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val-o{color:#FDE68A}.aud-val-m{color:#BAE6FD}}
+.fn{font-size:9.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tiendas de los Pisos 71 al 80</div>
+<div class="ch-sub">Dos bloques · Las Puertas del Olimpo (71-75) · El Monte Olimpo (76-80)</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav-main">
+<button class="btn-o active" onclick="showBlock('bl_o')">⚡ Puertas del Olimpo — Pisos 71-75</button>
+<button class="btn-m" onclick="showBlock('bl_m')">🏛️ El Monte Olimpo — Pisos 76-80</button>
+</div>
+
+<!-- ═══════════ BLOQUE O: 71-75 ═══════════ -->
+<div id="bl_o" class="block active">
+<div class="nav">
+<button class="active" onclick="showPanel('o_info','bl_o')">📋 Info</button>
+<button onclick="showPanel('o_consumibles','bl_o')">🧪 Consumibles</button>
+<button onclick="showPanel('o_armas','bl_o')">🗡️ Armas</button>
+<button onclick="showPanel('o_armaduras','bl_o')">🛡️ Armaduras</button>
+<button onclick="showPanel('o_accesorios','bl_o')">💍 Accesorios</button>
+<button onclick="showPanel('o_habilidades','bl_o')">⚡ Habilidades</button>
+<button onclick="showPanel('o_huevos','bl_o')">🥚 Huevos</button>
+<button onclick="showPanel('o_materiales','bl_o')">⚒️ Materiales</button>
+<button onclick="showPanel('o_audiencia','bl_o')">📞 Audiencia</button>
+</div>
+
+<div id="o_info" class="panel active">
+<div class="shop-banner sb-o">
+<div class="sb-title-o">⚡ Las Puertas del Olimpo — Pisos 71 al 75</div>
+<div class="sb-body">
+<p><strong>El Segundo Olimpo en su segunda época dorada:</strong> El Olimpo que el grupo encuentra en los Pisos 71-75 no es el mismo que el de los Pisos 1-20. Zeus fue derrocado, encarcelado en Asgard, liberado bajo condición y ha vuelto más fuerte. Perdió el Rayo de Zeus original pero ganó el poder de Indra. Su rango en la clasificación es el 9.º de toda la Torre. Y Olimpo experimenta ahora su "segunda época dorada" bajo su mando renovado.</p>
+<p><strong>La semilla de Caos Insensato en el ojo izquierdo de Zeus:</strong> Esta semilla no está oculta al grupo si tienen el Ojo de Belial o la Visión del Archivista. El propio Zeus hizo un trato con Caos Insensato para sobrevivir la corrupción. La semilla lleva el nombre "Sueño que Devora la Desesperación" y Zeus la controla activamente en vez de ser controlado por ella. Es la inversión más arriesgada de toda la Torre — y Zeus lo sabe. Si el grupo revela que lo sabe al Lackey, el Lackey lo registra en silencio y no dice nada más.</p>
+<p><strong>Política de la Marca Genosha (Pisos 35-36):</strong> Canónico — los objetos de Genosha afectan la diplomacia olímpica. El grupo que llegue al Segundo Olimpo con la Marca Genosha activa tiene un 20% de recargo en todos los precios y puede ser detenido en la entrada para un "registro de PA" protocolar. La solución es el consumible de Fragancia de Neutralidad del bloque 51-56 — si el grupo lo usó y no ha expirado, la Marca no es detectable.</p>
+<p><strong>PT esperados:</strong> 2.000.000 – 5.000.000 PT. El multiplicador Alto Ranker ×4 combinado con el estatus político del Olimpo reformado produce los precios más altos de la Torre hasta el Piso 90. Los objetos de Hefesto — disponibles aquí por primera vez desde el Piso 1 en calidad de Divino — son los más caros de todo el catálogo.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones del Segundo Olimpo:</strong> El Rayo de Zeus original no está en tienda — es el arma personal de Zeus y el Sistema la bloquea. El Yelmo de Hades (el que permite invisibilidad total) tampoco está disponible. El Tridente de Poseidón canónico es el arma personal de Poseidón — solo réplicas. Las recompensas de la Gigantomaquía y de las Doce Pruebas de Hércules son eventos especiales inasequibles en tienda. <strong>La Caja de Pandora tampoco se vende</strong> — el Sistema la clasifica como objeto de era anterior a la estructura actual de la Torre.</div>
+</div>
+
+<!-- O CONSUMIBLES -->
+<div id="o_consumibles" class="panel">
+<div class="sec sec-o">🧪 Consumibles — Puertas del Olimpo</div>
+<p class="nota">Los consumibles del Olimpo reformado son los más precisos y controlados de toda la Torre. Zeus reformó el sistema de alquimia olímpica después de ser liberado de Asgard — ya no produce consumibles de efecto impreciso. Cada uno tiene un efecto exacto y documentado.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Néctar de Zeus — Grado Alto Ranker</div><div class="d">El néctar del Olimpo reformado. No el que se bebía antes de la caída de Zeus — el que Zeus reformuló con el poder de Indra integrado. Más preciso. Más potente. Más controlado.</div></td><td><span class="tag tep">Épico</span></td><td>Recupera todos los PG y todos los PA. Elimina todos los estados alterados de cualquier nivel. Durante 6 rondas: todas las estadísticas del portador +12, los ataques infligen +5d12 de PA de Rayo Olímpico y +3d10 de PA de Divinidad de Indra simultáneamente. El Kit registra "contacto con PA de Divinidad dual: Rayo y Viento". 1 por persona por bloque</td><td class="pr-o">600.000 PT</td><td class="cp">Notable o superior · 1 por persona</td></tr>
+<tr><td><div class="n">Ambrosía Reformada — Fórmula de Hefesto <span class="hef">OBRA DE HEFESTO</span></div><div class="d">Hefesto rediseñó la fórmula de la Ambrosía para el Olimpo reformado cuando Zeus se lo pidió. La Ambrosía original era imprecisa. La de Hefesto no lo es.</div></td><td><span class="tag tdiv">Divino</span></td><td>Consumible permanente. Efectos al consumir: +12 PA máximo permanente, +6 a todas las estadísticas permanentemente, y el portador obtiene una resistencia pasiva al PA de Rayo de nivel Épico (reduce 15). El portador no puede ser envenenado ni sufrir estados alterados de origen biológico de ningún nivel. El Kit muestra "Constitución: reforzada por Ambrosía reformada". 1 por campaña disponible</td><td class="pr-o">2.000.000 PT</td><td class="cp">Excelente o superior · 1 por campaña</td></tr>
+<tr><td><div class="n">Poción del Corazón de Urano <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Corazón de Urano es uno de los objetos que Kim YuWon usó para solidificar su poder de Alto Ranker Medio. Esta poción contiene un fragmento menor de ese principio — no el corazón en sí, sino un derivado del PA que el Olimpo desarrolló a partir de él.</div></td><td><span class="tag tdiv">Divino</span></td><td>Consumible permanente único. El portador obtiene permanentemente el PA de "Origen Celestial" — una Divinidad precursora vinculada al origen del Olimpo y al PA de Urano. Efectos: +15 PA máximo permanente, +8 a FUE y CON, y el portador puede percibir las semillas de Caos Insensato en radio de 30 m (el PA de Urano es anterior a Caos Insensato — puede detectarlo). Zeus, al ver al portador con este PA, lo trata con una mezcla de respeto y recelo. 1 por campaña</td><td class="pr-o">3.000.000 PT</td><td class="cp">Solo Mítico en Olimpo Reformado · 1 por campaña</td></tr>
+<tr><td><div class="n">Fragancia del Monte Olimpo — Pureza de Facción</div><div class="d">El equivalente olímpico de la Fragancia de Neutralidad del bloque 51-56. En vez de ocultar afiliaciones, muestra activamente la del Olimpo reformado.</div></td><td><span class="tag tep">Épico</span></td><td>Durante 72 horas: el Kit del portador muestra afiliación al Olimpo Reformado en vez de cualquier otra Marca activa. Los demonios del bloque 57-60 detectan el PA olímpico y pueden reaccionar (positiva o negativamente según el contexto). La Marca Genosha queda suprimida durante estas 72 horas sin ser eliminada. Los Rankers del Olimpo tratan al portador como aliado menor provisional</td><td class="pr-o">300.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- O ARMAS -->
+<div id="o_armas" class="panel">
+<div class="sec sec-o">🗡️ Armas — Puertas del Olimpo</div>
+<p class="nota">Las armas del Segundo Olimpo son las primeras que combinan sistemáticamente PA de Rayo Olímpico con PA de Divinidad desde el inicio — no como dos tipos separados sino como uno fusionado. Las obras de Hefesto, que aparecen aquí por primera vez en calidad Divino en tienda, son la cima del catálogo.</p>
+<div class="sec sec-o">Épico — Arsenal General del Olimpo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Lanza del General Olímpico — Forja Reformada</div><div class="d">El arma estándar de los generales del Olimpo reformado. No hay rastro del Olimpo que traicionó a los Gigantes — esta lanza fue forjada en la nueva era.</div></td><td><span class="tag tep">Épico</span></td><td>+12 a golpear. 8d10+22 perforante + 5d12 de PA de Rayo Olímpico. Propiedades: (1) Onda de Rayo: cada ataque exitoso genera una onda de PA de Rayo en radio 3 m (2d12 a todos en el área, SAL AGI CD 26 para mitad). (2) Lanzamiento Divino: lanzada como proyectil, el portador puede añadir PA de Divinidad precursora — el lanzamiento no tiene tirada de ataque convencional sino SAL DEX del objetivo CD 25</td><td class="pr-o">1.500.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Tridente de Poseidón — Réplica Mayor <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Poseidón controla el poder del Océano, uno de los Tres Dioses del Olimpo. Su tridente es el símbolo de ese poder. La Réplica Mayor captura el 25% del original — más que cualquier versión anterior en los pisos 1-12.</div></td><td><span class="tag tep">Épico</span></td><td>+12 a golpear. 7d10+20 perforante + 5d10 de PA de Océano. Los objetivos impactados realizan SAL CON CD 27 o quedan Empapados 3 rondas (−4 a AGI, −3 CA). Activo (PA: 65, 1/combate): el tridente invoca un tsunami de PA — línea de 24 m de ancho, 18 m de largo: 10d12 de Océano, SAL FUE CD 27 para mitad, los que fallen quedan Derribados y arrastrados 6 m. En entornos acuáticos: todo el daño ×1.5</td><td class="pr-o">2.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Espada de Ares — Legado del Dios de la Guerra <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Ares fue muerto por Kim YuWon. Su espada fue recuperada por Olimpo y el Olimpo reformado la puso en catálogo — como señal de que la era de Ares terminó. El Lackey la vende sin comentarios. Los Rankers del Olimpo que la ven reaccionan en silencio.</div></td><td><span class="tag tep">Épico</span></td><td>+12 a golpear. 8d10+22 córtante + 4d10 de PA de Guerra (tipo específico de PA de Ares — el Sistema lo clasifica como "PA de Combate: origen divino"). Los ataques con esta espada tienen un 25% de infligir el doble de daño (la espada de Ares tiene hambre de combate). En el segundo turno consecutivo atacando al mismo objetivo: el bono de daño aumenta a +6d10. Los demonios del bloque 57-60 reconocen el PA de Ares — Diablo reaccionará narrativamente si el grupo la porta</td><td class="pr-o">2.500.000 PT</td><td class="cp">Notable o superior</td></tr>
+</tbody>
+</table>
+<div class="sec sec-o">Divino — Obras de Hefesto</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Pasos de Hermes — Botas de Viaje Divino <span class="canon">CANÓNICO</span> <span class="hef">OBRA DE HEFESTO</span></div><div class="d">Canónico: Hefesto fabricó las Sandalias Aladas de Hermes. Esta es la versión que el Olimpo reformado pone en tienda — sin las alas de PA de Viento que solo el propio Hermes puede activar, pero con la base de velocidad y movilidad que Hefesto construyó.</div></td><td><span class="tag tdiv">Divino</span></td><td>Accesorio/Armadura (pies). +8 PA máximo. Velocidad base del portador ×2 permanentemente. El portador puede correr sobre agua, aire y superficies verticales sin limitación. En combate: el portador puede moverse su velocidad completa como acción bonus sin provocar ataques de oportunidad. Activo (PA: 35, 1/combate): Paso del Dios — el portador se teletransporta hasta 60 m a un punto visible en 0 tiempo (no cuenta como acción ni movimiento). Las Sandalias de Hermes del bloque 1-10 eran réplicas de segunda generación de estas</td><td class="pr-o">3.500.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Fragmento del Rayo de Zeus — Componente Menor <span class="canon">CANÓNICO</span> <span class="hef">OBRA DE HEFESTO</span></div><div class="d">Canónico: el Rayo de Zeus fue fabricado por Hefesto con el Cristal Divino del Cielo + el Cristal Divino del Mar + la Piedra Divina Negra. Este es un fragmento del proceso de fabricación — no el Rayo terminado, sino una pieza que Hefesto descartó durante la forja. Aun así es un objeto de nivel Divino.</div></td><td><span class="tag tdiv">Divino</span></td><td>Arma o material (a elección del portador). Como arma: +13 a golpear, 9d12+25 de PA de Rayo Divino — el tipo de PA más puro de Rayo de la Torre, que ignora todas las resistencias de nivel Épico o inferior. Como material en Hefesto: el resultado es garantizadamente el objeto más poderoso de PA de Rayo que Hefesto haya fabricado — el fragmento del proceso de forja del Rayo de Zeus amplifica cualquier objeto ×4 en PA de Rayo. Zeus reacciona al ver este fragmento con una emoción compleja que el Lackey no sabe describir. 1 por campaña</td><td class="pr-o">5.000.000 PT</td><td class="cp">Solo Mítico en Olimpo Reformado · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- O ARMADURAS -->
+<div id="o_armaduras" class="panel">
+<div class="sec sec-o">🛡️ Armaduras — Puertas del Olimpo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura del Olimpo Reformado — Grado Comandante</div><div class="d">La armadura estándar de los comandantes del ejército olímpico reformado. Zeus la rediseñó después de volver de Asgard: más ligera, más resistente, con PA de Rayo y de Océano integrados — reflejo de que los Tres Dioses operan ahora de forma más coordinada.</div></td><td><span class="tag tep">Épico</span></td><td>+16 CA. Sin penalización de movimiento. Resistencia a daño físico (reduce 16), PA de Rayo (reduce 14), PA de Oscuridad (reduce 12). Aura del Olimpo: en radio de 9 m, los aliados tienen +2 CA y +2 a golpear. Inmunidad al PA de semilla básica de Caos Insensato — el PA del Olimpo reformado tiene anticuerpos contra las semillas menores. Para semillas de nivel medio o superior: resistencia (reduce 12) en lugar de inmunidad</td><td class="pr-o">2.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Égida de Atenea — Réplica Mayor <span class="canon">CANÓNICO</span> <span class="hef">OBRA DE HEFESTO</span></div><div class="d">Canónico: Hefesto fabricó el Escudo Égida de Atenea. La réplica mayor — la versión que el Olimpo reformado puso en tienda con permiso de Atenea — tiene el 30% del poder del original.</div></td><td><span class="tag tdiv">Divino</span></td><td>+10 CA adicional (acumulable con armaduras). Pasiva de Égida: el portador tiene inmunidad al Estado Aterrorizado y al PA de Ilusión de nivel Épico o inferior. Activo (PA: 50, reacción): el Escudo Reflejante — cuando el portador recibe un ataque de PA dirigido, puede reflejar el PA de vuelta al atacante con el doble de intensidad (el atacante recibe el daño que iba a infligir ×2, sin salvación). 2 usos por combate. Atenea puede ver al portador del Égida desde cualquier piso</td><td class="pr-o">4.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Casco de Hades — Réplica Menor <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el Casco de Hades otorga invisibilidad completa. El casco real no está en tienda — es el arma personal de Hades. Esta réplica menor captura el 20% de esa invisibilidad de PA. No es el ocultamiento total del original — es una reducción de presencia de PA significativa.</div></td><td><span class="tag tep">Épico</span></td><td>+5 CA. Pasiva: el portador reduce su presencia de PA al 20% del nivel normal — los sistemas de detección de PA de nivel Épico o inferior detectan al portador como una presencia muy menor, equivalente a un ser de rango Plata. Los análisis de PA de nivel Divino sí detectan al portador con precisión. Activo (PA: 45, 1/combate): invisibilidad completa durante 5 rondas — incluyendo para sistemas de detección de nivel Épico, aunque no de nivel Divino</td><td class="pr-o">2.500.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- O ACCESORIOS -->
+<div id="o_accesorios" class="panel">
+<div class="sec sec-o">💍 Accesorios — Puertas del Olimpo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Anillo del Olimpo Reformado — Reconocimiento de Zeus</div><div class="d">El equivalente olímpico del Anillo de Asgard o la Tablilla del Canciller. Un anillo con el sello personal del Olimpo reformado que Zeus emite para aliados reconocidos.</div></td><td><span class="tag tep">Épico</span></td><td>+8 PA máximo. El portador es reconocido como "aliado certificado del Olimpo Reformado" — todos los Rankers del Olimpo en cualquier piso lo tratan con respeto formal. El anillo cancela automáticamente la tensión con la Marca Genosha en contexto olímpico (el Kit la oculta mientras el anillo esté equipado). En negociaciones con Zeus: ventaja en todas las tiradas sociales</td><td class="pr-o">800.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Ojos de Cuervo de Apolo — Visión Solar <span class="excl-o">EXCL. OLIMPO</span></div><div class="d">Los dos ojos de Apolo tienen la capacidad de ver con la claridad del sol — sin sombras, sin ángulos muertos, sin ilusiones. Este accesorio replica ese principio en un par de gafas de PA olímpico.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva permanente: el portador ve a través de todas las ilusiones de nivel Épico o inferior. Las áreas de oscuridad o niebla son transparentes para el portador (visión completa en oscuridad total y niebla densa). Activo (PA: 30): el portador proyecta "Luz Solar de Apolo" — todos los seres en radio de 12 m quedan Encandilados 3 rondas (SAL AGI CD 26 para mitad de duración). Las criaturas de PA de Oscuridad y PA de Sombra no tienen tirada de salvación</td><td class="pr-o">1.200.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Casco de Divinidad de Indra — Fragmento <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Zeus ganó el poder de Indra después de perder el Rayo. El PA de Divinidad de Indra (Viento + Rayo de Tormenta celestial) se fusionó con el PA olímpico de Zeus creando algo nuevo. Este fragmento del casco que Zeus encargó a Hefesto con ese PA dual canaliza ambos tipos.</div></td><td><span class="tag tdiv">Divino</span></td><td>+8 CA. +15 PA máximo. Pasiva dual: el portador tiene PA de Rayo Olímpico Y PA de Divinidad de Indra activos simultáneamente sin incompatibilidad. Los ataques del portador alternan automáticamente entre los dos tipos según la resistencia del objetivo (el Kit elige el tipo más efectivo). Activo (PA: 60): el portador fusiona ambos tipos en un ataque único — el daño no tiene tipo clasificado (ignora todas las resistencias) y el objetivo recibe 10d12+INT de daño fusionado</td><td class="pr-o">4.500.000 PT</td><td class="cp">Solo Mítico en Olimpo Reformado</td></tr>
+<tr><td><div class="n">Inventario del Olimpo — Grado Divino</div><div class="d">El mejor inventario disponible en tienda en toda la Torre. El catálogo del bloque olímpico reformado tiene capacidades que ningún inventario anterior alcanza.</div></td><td><span class="tag tep">Épico</span></td><td>Capacidad 10.000 kg sin peso. 30 ranuras rápidas. Sistema de PA activo: los objetos almacenados mantienen su temperatura, estado y PA sin degradación permanentemente (incluso el Néctar no expira, incluso los Cristales Divinos no reaccionan entre sí). Blindaje de detección: nivel Divino — invisible para cualquier sistema de análisis de PA de nivel Épico o inferior. La apariencia puede ser la de cualquier objeto pequeño elegido por el portador</td><td class="pr-o">1.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- O HABILIDADES -->
+<div id="o_habilidades" class="panel">
+<div class="sec sec-o">⚡ Habilidades — Puertas del Olimpo</div>
+<p class="nota">Las habilidades del Segundo Olimpo son las más poderosas disponibles en tienda en términos de daño de PA de Rayo y de Océano. La fusión del PA de Indra con el PA olímpico de Zeus produce tipos nuevos que el Sistema apenas puede clasificar. Las habilidades de Poseidón mezclan el PA de Océano con algo más antiguo — el PA del Dios del Mar primigenio que Urano también conocía.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Rayo de Zeus — Versión Derivada <span class="canon">CANÓNICO</span></div><div class="d">No el Rayo de Zeus real — ese es un objeto, no una habilidad. Esta es la habilidad de PA de Rayo que los generales del Olimpo desarrollaron a partir del principio del Rayo sin acceder al objeto en sí.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 80, 1/combate): el portador lanza un rayo de PA de Rayo Olímpico en línea de 30 m de ancho y longitud ilimitada (hasta el primer obstáculo sólido). 12d12+INT de Rayo Olímpico. SAL AGI CD 27 para mitad. Los que fallen quedan Paralizados 2 rondas (el PA de Rayo olímpico bloquea el sistema nervioso de PA). El rayo parte cualquier objeto de nivel Épico o inferior que no esté vinculado a un portador</td><td class="pr-o">2.500.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Control del Océano — Primer Nivel de Poseidón <span class="canon">CANÓNICO</span></div><div class="d">La habilidad de control del agua de Poseidón en su versión básica. No todo el control del océano — el primer nivel que permite al portador manipular el PA de Agua a escala significativa.</div></td><td><span class="tag tep">Épico</span></td><td>Pasiva + Activo. Pasiva: el portador puede desplazar agua (en cualquier estado — líquida, hielo, vapor de PA) en radio de 30 m sin coste de PA. Activo (PA: 70): durante 5 rondas, el portador tiene control total del PA de Océano en radio de 60 m — puede crear muros de agua (CA 25, PG 300 cada uno), corrientes que Arrastran objetivos (SAL FUE CD 27), o un maremoto de área (8d12 de Océano a todos en el radio). En entornos acuáticos: el radio se duplica</td><td class="pr-o">2.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Oscuridad de Hades — Dominio de las Sombras Divinas <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Hades tiene PA de Oscuridad y la habilidad de resurrección limitada. Esta versión de tienda captura el principio del PA de Oscuridad de Hades sin incluir la resurrección — esa es un don personal de Hades que el Sistema bloquea en tienda.</div></td><td><span class="tag tep">Épico</span></td><td>Activo (PA: 75): el portador invoca el "Dominio de Hades" — en radio de 20 m, la luz desaparece completamente (incluyendo PA de Luz Celestial y PA de Luz Solar). Solo el portador ve en el dominio. Los enemigos en el área tienen desventaja en todos sus ataques y SAL, y velocidad reducida a la mitad. Duración: 6 rondas. El PA de Oscuridad de Hades es diferente al PA de Sombra Demoníaca — los demonios en el área sienten el dominio como presencia divina y realizan SAL SAB CD 27 o quedan Aterrorizados</td><td class="pr-o">2.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Divinidad de Indra — Primer Nivel <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Zeus ganó el poder de Divinidad de Indra después de perder el Rayo original. Esta habilidad enseña el primer nivel de ese PA — el PA de Viento Sagrado de Indra que Zeus integró en el Olimpo reformado.</div></td><td><span class="tag tdiv">Divino</span></td><td>Pasiva permanente: el portador tiene PA de Divinidad de Indra activo — el PA de Viento Celestial que puede fusionarse con cualquier tipo de PA del portador añadiendo +2d10 de Viento Sagrado a todos los ataques. Activo (PA: 65): el portador invoca la "Tormenta de Indra" — viento sagrado en radio 18 m durante 4 rondas que inflige 5d10 de Viento por ronda a todos los enemigos y hace que sus ataques de proyectiles fallen automáticamente (el viento los desvía). El Vajra de Indra del bloque Egipcio-Veda reacciona al PA de Indra del portador</td><td class="pr-o">3.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- O HUEVOS -->
+<div id="o_huevos" class="panel">
+<div class="sec sec-o">🥚 Huevos — Puertas del Olimpo</div>
+<p class="nota">Las criaturas del Segundo Olimpo son las más imponentes disponibles en tienda del bloque. El Olimpo reformado cría criaturas que reflejan la nueva alianza entre los Tres Dioses — ninguna es puramente de un solo tipo de PA.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo del Pegaso Reformado <span class="excl-o">EXCL. OLIMPO</span></div><div class="d">El Pegaso del Olimpo reformado — no el original que pertenece a la mitología anterior. Incubación: 28 días. El portador debe volar (o ser llevado volando) cada día durante la incubación.</div></td><td><span class="tag tep">Épico</span></td><td>Pegaso Reformado: CA 26, PG 650. Casco de Rayo +19 (7d10+17 + 5d10 de PA de Rayo Olímpico). Vuelo 72 m. El portador sobre el Pegaso tiene acceso a la velocidad de vuelo del Pegaso (72 m por ronda) sin coste de acción. En vuelo: todos los ataques del portador tienen +2d12 de Rayo adicional. El Pegaso puede llevar a 3 personas sin penalización de velocidad. Escala al 80% hasta nivel equiv. 140</td><td class="pr-o">2.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Huevo de la Hidra de Olimpo — Linaje Regenerado <span class="excl-o">EXCL. OLIMPO</span></div><div class="d">La Hidra del Olimpo — la misma especie que Hércules enfrentó en sus Doce Pruebas. Este huevo es de una Hidra de línea controlada que el Olimpo cría desde la reforma. Incubación: 35 días en agua con PA de Rayo activo.</div></td><td><span class="tag tdiv">Divino</span></td><td>Hidra de Olimpo: CA 27, PG 900. Mordisco ×3 (por cada cabeza activa) +19 (6d10+17 + 3d8 de Veneno Divino por cabeza). La Hidra tiene 3 cabezas al nacer — por cada cabeza destruida en combate, regenera 2 cabezas al inicio del siguiente turno del portador (máximo 9 cabezas). Inmunidad a PA de Fuego y PA de Rayo. El PA de Veneno Divino de la Hidra es el único en la Torre que afecta a entidades con inmunidad a veneno convencional. Escala al 80% hasta nivel equiv. 150. 1 por campaña</td><td class="pr-o">4.000.000 PT</td><td class="cp">Excelente o superior · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- O MATERIALES -->
+<div id="o_materiales" class="panel">
+<div class="sec sec-o">⚒️ Materiales — Puertas del Olimpo</div>
+<p class="nota">Los materiales del Segundo Olimpo incluyen por primera vez los Cristales Divinos en sus versiones más puras — los mismos que Hefesto usó para fabricar el Rayo de Zeus. No los originales, sino fragmentos del proceso de fabricación que el Olimpo reformado convirtió en stock de tienda.</p>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Metal Divino de Olimpo — Lingote (1 kg) <span class="hef">FORJA DE HEFESTO</span></div><div class="d">El metal que Hefesto usa en sus obras maestras del Olimpo reformado. Auto-amplifica PA ×4.0 — el más alto de cualquier metal disponible en tienda hasta este punto. Hefesto lo reconoce al instante.</div></td><td><span class="tag tdiv">Divino</span></td><td>Material para objetos de rango Divino o superior. Los objetos fabricados tienen PA de Rayo Olímpico Y PA de Divinidad fusionados permanentemente. Auto-amplifica PA ×4.0 (en Hefesto: ×10 — el multiplicador absoluto más alto de la Torre). Puede conducir simultáneamente los tres Cristales Divinos, el PA de Divinidad de Indra, y el PA de Runa de Asgard sin interferencia. Hefesto lleva décadas buscando este metal — si el grupo se lo trae, el precio de cualquier encargo se reduce un 40%</td><td class="pr-o">2.000.000 PT por lingote</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Cristal Divino del Cielo — Fragmento <span class="canon">CANÓNICO</span> <span class="hef">COMPONENTE DEL RAYO</span></div><div class="d">Canónico: el Cristal Divino del Cielo es uno de los tres componentes del Rayo de Zeus. Zeus lo descubrió buscando mundos en la Torre — era un objeto de otra dimensión conectada a la Torre. Este fragmento menor es del mismo origen.</div></td><td><span class="tag tdiv">Divino</span></td><td>En Hefesto: el componente que añade PA de Divinidad del Cielo a cualquier objeto forjado. Sin Hefesto: puede usarse como catalizador que aumenta en ×2 el PA de Rayo Olímpico de cualquier habilidad del portador durante 1 hora (destruible al final del uso). Con el Cristal Divino del Mar (Piso 20) y la Piedra Divina Negra: Hefesto puede fabricar una réplica del Rayo de Zeus — el objeto más ambicioso disponible en la Torre. 1 por campaña</td><td class="pr-o">5.000.000 PT</td><td class="cp">Solo Mítico Olimpo Reformado · 1 por campaña</td></tr>
+<tr><td><div class="n">Piedra Divina Negra — Fragmento <span class="canon">CANÓNICO</span></div><div class="d">Canónico: la Piedra Divina Negra (Corazón de Urano / Nir) es el tercer componente del Rayo de Zeus y el objeto central que Kim YuWon usó para forjar Nir — el objeto que rivalizó con Gungnir. Este fragmento es de la misma fuente pero de escala mucho menor.</div></td><td><span class="tag tdiv">Divino</span></td><td>El material de PA más puro disponible en tienda en toda la Torre. Auto-amplifica cualquier tipo de PA ×5.0 (en Hefesto: ×12). Puede conducir el PA de Exterior de nivel básico sin destruir el objeto (el único material que puede hacerlo). El Kit muestra "material: origen extradimensional pre-Torre". Con el Cristal Divino del Cielo y el Cristal del Mar: Hefesto puede forjar la réplica del Rayo de Zeus. Hefesto advierte que el proceso le llevará 6 meses y que puede fallar. "Una sola vez en vida", dice. 1 por campaña</td><td class="pr-o">8.000.000 PT</td><td class="cp">Solo Mítico Olimpo Reformado · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- O AUDIENCIA -->
+<div id="o_audiencia" class="panel">
+<div class="sec sec-o">📞 Audiencia — Administrador Pisos 71-75</div>
+<div class="aud-card">
+<div class="aud-title" style="color:#78350F">📋 Coste de Audiencia — Administrador Pisos 71-75</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-o">3.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-o">1.800.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente</span><span class="aud-val-o">1.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-o">400.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con el Anillo del Olimpo Reformado</span><span class="aud-val-o">−600.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Con la Marca Genosha activa y no suprimida</span><span class="aud-val-o">+500.000 PT adicionales</span></div>
+<div class="aud-row"><span class="aud-label">Con la Espada de Ares en posesión del grupo</span><span class="aud-val-o">El Administrador registra la presencia — audiencia inmediata sin coste</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-o">7-21 días · Con el Anillo: 2-5 días</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer:</strong>
+<ul>
+<li>El estado actual de Pandora — si fue liberada del sello, dónde está, y si el grupo puede encontrarla. El Administrador la conoce y tiene acceso a su ubicación oficial.</li>
+<li>Información sobre la semilla de Caos Insensato en Zeus: el Administrador sabe de su existencia. No la menciona voluntariamente. Si el grupo demuestra que saben de ella, el Administrador confirma y añade un dato: la semilla tiene un nombre propio que Zeus le dio — "el precio que pagué para ganar". El Administrador cree que Zeus controla la semilla. No está seguro.</li>
+<li>Acceso al Archivo de la Gigantomaquía — los registros de la traición de Zeus a los Gigantes, la partida de Hefesto, y las consecuencias que Olimpo aún lleva. El Administrador tiene los documentos. Solo los comparte en audiencia.</li>
+<li><strong>Solo Mítico:</strong> El Administrador revela que Hércules ha cambiado de rango desde la última vez que el bloque lo registró. "Ya no es el tercero", dice. "Pero el ranking no lo ha actualizado. Eso es inusual." El Administrador no sabe el porqué — y eso lo inquieta más que el propio cambio.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ═══════════ BLOQUE M: 76-80 ═══════════ -->
+<div id="bl_m" class="block">
+<div class="nav">
+<button class="active" onclick="showPanel('m_info','bl_m')">📋 Info</button>
+<button onclick="showPanel('m_consumibles','bl_m')">🧪 Consumibles</button>
+<button onclick="showPanel('m_armas','bl_m')">🗡️ Armas</button>
+<button onclick="showPanel('m_armaduras','bl_m')">🛡️ Armaduras</button>
+<button onclick="showPanel('m_accesorios','bl_m')">💍 Accesorios</button>
+<button onclick="showPanel('m_habilidades','bl_m')">⚡ Habilidades</button>
+<button onclick="showPanel('m_huevos','bl_m')">🥚 Huevos</button>
+<button onclick="showPanel('m_materiales','bl_m')">⚒️ Materiales</button>
+<button onclick="showPanel('m_audiencia','bl_m')">📞 Audiencia</button>
+</div>
+
+<div id="m_info" class="panel active">
+<div class="shop-banner sb-m">
+<div class="sb-title-m">🏛️ El Monte Olimpo — Pisos 76 al 80</div>
+<div class="sb-body">
+<p><strong>El trono del Olimpo:</strong> Los Pisos 76-80 son el corazón del Olimpo — el Monte Olimpo donde residen los Tres Dioses y sus hijos. La tienda del Piso 76 es la más opulenta de toda la Torre: columnas de mármol de PA, objetos exhibidos sobre pedestales de luz, y un Lackey que habla con la precisión de alguien que lleva milenios en el cargo. El catálogo no tiene rangos menores que Divino.</p>
+<p><strong>El Piso 78 — La forja de Hefesto:</strong> Canónico: Hefesto se fue del Olimpo tras la Gigantomaquía. Pero el Olimpo reformado tiene una forja en el Piso 78 que Hefesto usa de vez en cuando — no porque perdone a Zeus, sino porque el metal del Piso 78 es único en la Torre y Hefesto no puede resistirlo. El Lackey del Piso 78 tiene acceso directo a Hefesto para encargos. Es la única tienda en toda la Torre donde esto es posible sin buscar a Hefesto en el Piso 1.</p>
+<p><strong>La presencia de Zeus:</strong> Zeus está en el Monte Olimpo. El grupo puede encontrarlo si tienen el nivel adecuado o el acceso correcto. No es una audiencia con el Administrador — es un encuentro con Zeus en persona. El Lackey del Piso 80 puede facilitar ese encuentro si el grupo cumple condiciones específicas.</p>
+<p><strong>PT esperados:</strong> 3.000.000 – 10.000.000 PT. El bloque comercial de mayor precio de toda la Torre antes del Piso 90. Todo es de rango Divino o superior. El bloque introduce por primera vez en tienda objetos de rango "Legendario" — la categoría entre Divino y el límite teórico del Sistema.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones absolutas del Monte Olimpo:</strong> El Rayo de Zeus completo no está en tienda — nunca lo estará. El Yelmo de Hades real tampoco. Las recompensas de las Doce Pruebas de Hércules son eventos especiales. La Caja de Pandora está bloqueada. El Cristal Divino del Mar (Piso 20) que el grupo pueda tener es el único que existe — el Olimpo no tiene más en stock. Hefesto no acepta encargos directos de ningún miembro de Olimpo en sus visitas al Piso 78 — solo de personas externas al gremio.</div>
+</div>
+
+<!-- M CONSUMIBLES -->
+<div id="m_consumibles" class="panel">
+<div class="sec sec-m">🧪 Consumibles — El Monte Olimpo</div>
+<p class="nota">Los consumibles del Monte Olimpo son los más poderosos de la Torre sin excepción antes del Piso 90. No hay Épico aquí — todo es Divino o superior. El Lackey los presenta como si fueran objetos cotidianos. Para él, lo son.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Néctar de los Dioses — Puro <span class="excl-m">EXCL. MONTE OLIMPO</span></div><div class="d">No el Néctar reformado del bloque 71-75. El original — el que Zeus y los suyos beben en el Monte. El Lackey lo vende con la condición de que el portador tenga estadísticas suficientes para sobrevivir el efecto.</div></td><td><span class="tag tdiv">Divino</span></td><td>Recupera todos los PG, todos los PA, y elimina todos los estados alterados de cualquier nivel sin excepción, incluyendo semillas de Caos Insensato de nivel medio y efectos de Outer básicos. Durante 10 rondas: todas las estadísticas del portador +18, inmunidad a PA de cualquier tipo de nivel Divino o inferior, y el portador no puede morir (cualquier daño que lo reduciría a 0 PG lo reduce a 1 en cambio). Al expirar: 10 minutos de Agotamiento 2. 1 por persona por bloque. El Lackey verifica el nivel del comprador antes de vender</td><td class="pr-m">1.500.000 PT</td><td class="cp">Excelente o superior · 1 por persona</td></tr>
+<tr><td><div class="n">Elixir de la Segunda Oportunidad — Hades <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Hades tiene una habilidad de resurrección limitada a 1 uso personal. El Olimpo reformado, bajo el liderazgo de Zeus y Hades, desarrolló una versión consumible de ese principio para uso en tienda. No es la resurrección de Hades en sí — es el principio destilado.</div></td><td><span class="tag tdiv">Divino</span></td><td>Consumible preventivo: se activa automáticamente cuando el portador llega a 0 PG por primera vez en el combate en que se consume. Al activarse: el portador regresa a 50% de PG y PA máximos instantáneamente y tiene inmunidad a todos los ataques durante 2 rondas (el PA de Hades sostiene la vida transitoriamente). Solo puede ser consumido 1 vez por combate. El portador puede solo consumirlo en descanso corto o largo. Tiene que ser consumido conscientemente — no se activa si el portador está Inconsciente. 1 por persona</td><td class="pr-m">3.000.000 PT</td><td class="cp">Notable o superior · 1 por persona</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- M ARMAS -->
+<div id="m_armas" class="panel">
+<div class="sec sec-m">🗡️ Armas — El Monte Olimpo</div>
+<p class="nota">Las armas del Monte Olimpo son las últimas disponibles en tienda antes de los pisos finales de la Torre. Hefesto tiene presencia en el Piso 78 — sus encargos directos son el objeto más codiciado del bloque. El Sistema introduce aquí la categoría "Legendario" para los objetos fabricados por Hefesto con los tres Cristales.</p>
+<div class="sec sec-m">Divino — Arsenal del Monte</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Lanza de Zeus — Réplica de Poder <span class="excl-m">EXCL. MONTE OLIMPO</span></div><div class="d">No el Rayo de Zeus — ese es el arma original. Esta es la lanza que Zeus usa en combate cuerpo a cuerpo, complemento de su Rayo. Fabricada por Hefesto con Metal Divino de Olimpo en una de sus visitas al Piso 78.</div></td><td><span class="tag tdiv">Divino</span></td><td>+14 a golpear. 10d10+28 perforante + 7d12 de PA de Rayo Divino + 4d10 de PA de Divinidad de Indra (daño triple tipo simultáneo). La lanza puede ser activada como rayo a distancia (acción de bonus, PA: 20): lanzamiento mágico hasta 60 m con el daño completo. Pasiva: el portador tiene inmunidad al PA de Rayo de nivel Divino o inferior mientras la empuña. Zeus reconoce esta lanza como salida de su forja y reacciona con una emoción que el Lackey describe como "orgullo paternal, pero más frío"</td><td class="pr-m">6.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Carro Solar de Apolo — Minirréplica <span class="canon">CANÓNICO</span> <span class="hef">OBRA DE HEFESTO</span></div><div class="d">Canónico: Hefesto fabricó el Carro Solar de Apolo. Esta minirréplica no es un carro — es una versión condensada de su principio de PA Solar en forma de escudo circular. Hefesto la fabricó como experimento de escala y la dejó en el Piso 78.</div></td><td><span class="tag tdiv">Divino</span></td><td>Arma/Accesorio: puede usarse como escudo (+10 CA) o como arma arrojadiza (+13 a golpear, 8d10+24 de PA Solar — tipo diferente al PA de Luz de Amaterasu, más antiguo y más quemante). Cuando se usa como arma arrojadiza, el escudo regresa automáticamente a la mano del portador al inicio de su siguiente turno. Activo (PA: 55, 1/combate): el escudo libera un destello solar en radio 12 m — 10d12 de Solar a todos los enemigos, los que fallen SAL AGI CD 28 quedan Cegados permanentemente hasta curación específica</td><td class="pr-m">5.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+<div class="sec sec-m">Legendario — Encargo Directo de Hefesto (Piso 78)</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Información</th><th>Condiciones</th><th>Tiempo</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Encargo a Hefesto — Obra Maestra Directa <span class="hef">HEFESTO PERSONAL</span></div><div class="d">Si el grupo se presenta en el Piso 78 cuando Hefesto está trabajando, pueden solicitarle un encargo. Hefesto acepta solo trabajos externos al Olimpo. El resultado es el objeto más poderoso de la Torre que puede obtenerse en tienda.</div></td><td><span class="tag tleg">Legendario</span></td><td>El grupo especifica el material y el propósito. Hefesto evalúa si acepta. Si acepta: el resultado es un objeto "Legendario" — una categoría que el Sistema apenas puede registrar. Las propiedades exactas dependen del material y la conversación con Hefesto. El grupo no puede elegir las propiedades — Hefesto decide qué necesita el objeto según su criterio. "No hago lo que me piden. Hago lo que el material quiere ser."</td><td>Requiere al menos un material de rango Divino. Hefesto rechaza encargos de miembros de Olimpo. El grupo debe no tener afiliación a Olimpo en el Kit. No puede ser motivado por destruir o matar como propósito principal — Hefesto dejó el Olimpo precisamente por eso</td><td>3-8 meses de campaña según la complejidad</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- M ARMADURAS -->
+<div id="m_armaduras" class="panel">
+<div class="sec sec-m">🛡️ Armaduras — El Monte Olimpo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura del Olimpo — Obra de Hefesto <span class="hef">OBRA DE HEFESTO</span></div><div class="d">Hefesto fabricó esta armadura en una de sus visitas al Piso 78 — sin que nadie se la pidiera. La dejó ahí. El Lackey no sabe para quién era. "Quizás para nadie. Quizás para quien la necesite."</div></td><td><span class="tag tdiv">Divino</span></td><td>+20 CA. Sin penalización. Resistencia a daño físico (reduce 20), PA de Rayo (inmunidad — Hefesto la fabricó para alguien que necesitara resistir el Rayo de Zeus), PA de Océano (reduce 18), PA de Oscuridad (reduce 16), PA de Fuego (reduce 15). Pasiva de Obra Maestra: la armadura no puede ser dañada ni degradada por ningún medio de nivel Divino o inferior. Si el portador recibe un Crítico mientras la lleva: la armadura absorbe completamente el daño adicional del crítico</td><td class="pr-m">7.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Coraza de los Tres Dioses — Fusión Divina <span class="excl-m">EXCL. MONTE OLIMPO</span></div><div class="d">Una coraza que integra los tres PA de los Tres Dioses del Olimpo: Rayo de Zeus, Océano de Poseidón, Oscuridad de Hades. Fabricada en el Olimpo reformado como símbolo de la unidad de los tres hermanos — que costó siglos y una guerra conseguir.</div></td><td><span class="tag tdiv">Divino</span></td><td>+18 CA. Resistencia a todos los tipos de PA de nivel Divino (reduce 14 — no importa el tipo). Inmunidad al estado Aterrorizado y al control de PA de cualquier nivel. Pasiva Triple: cuando el portador activa una habilidad de PA de Rayo, Océano u Oscuridad, los otros dos tipos se añaden automáticamente al efecto (+2d10 de cada uno de los otros dos tipos). El portador no puede ser detectado por semillas de Caos Insensato de nivel básico-medio — el PA triple las enmascara</td><td class="pr-m">8.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- M ACCESORIOS -->
+<div id="m_accesorios" class="panel">
+<div class="sec sec-m">💍 Accesorios — El Monte Olimpo</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Sello de Zeus — El Anillo del Trono <span class="excl-m">EXCL. MONTE OLIMPO</span></div><div class="d">El sello personal de Zeus — no el que usa él, sino el que emite para sus aliados de máximo nivel. El equivalente olímpico del Anillo del Trono de Valhalla. Zeus lo diseñó después de volver de Asgard como reconocimiento de que ya no dirige en solitario.</div></td><td><span class="tag tdiv">Divino</span></td><td>+15 PA máximo. El portador es reconocido como "aliado de rango absoluto del Olimpo" — el trato de Zeus en persona cambia a respeto genuino de igual. El sello contiene un fragmento del PA de Zeus: puede ser usado para reclamar protección olímpica en cualquier piso de la Torre (los Rankers del Olimpo deben intervenir si el portador es atacado). Zeus puede revocar la protección solo en persona y solo con causa justificada. La semilla de Caos Insensato en Zeus no reacciona al portador del sello — la reconoce como aliada</td><td class="pr-m">5.000.000 PT</td><td class="cp">Solo Mítico en Monte Olimpo · 1 por campaña</td></tr>
+<tr><td><div class="n">Piedra de Divinidad — Chispa del Olimpo</div><div class="d">Un fragmento de la "chispa de divinidad" que Zeus distribuyó entre los dioses del Olimpo. No es Divinidad completa — es el principio que permite evolucionar hacia ella.</div></td><td><span class="tag tdiv">Divino</span></td><td>+20 PA máximo permanente. Pasiva: el portador tiene la "Chispa de Divinidad" registrada en el Kit — una protoDivinidad que permite al portador usar habilidades de rango Legendario si las obtiene (sin la Chispa, las habilidades Legendarias destruyen el cuerpo del portador al activarse). El portador puede también sentir la presencia de Divinidades reales en radio de 60 m — el Kit las identifica por tipo pero no por nombre</td><td class="pr-m">4.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- M HABILIDADES -->
+<div id="m_habilidades" class="panel">
+<div class="sec sec-m">⚡ Habilidades — El Monte Olimpo</div>
+<p class="nota">Las habilidades del Monte Olimpo son las últimas antes del Piso 90. Incluyen la primera habilidad de rango Legendario disponible en tienda en toda la Torre — disponible solo para quien tenga la Chispa de Divinidad y calificación Mítico.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Rayo de Tormenta Combinado — Zeus e Indra <span class="excl-m">EXCL. MONTE OLIMPO</span></div><div class="d">La habilidad definitoria del Zeus reformado: la fusión de su PA de Rayo Olímpico con la Divinidad de Indra. Ningún Ranker en la Torre tiene acceso a este tipo de PA excepto Zeus. Y Zeus permite que esta versión básica esté en tienda porque "un aliado fuerte es mejor que un seguidor débil".</div></td><td><span class="tag tdiv">Divino</span></td><td>Activo (PA: 100, 1/combate): el portador funde PA de Rayo Olímpico y PA de Divinidad de Indra en un solo ataque de área — pulso de 30 m de radio. 14d12+INT de PA Fusionado (tipo no clasificado por el Sistema — el Kit muestra "PA: combinación divina, sin referencia"). SAL AGI CD 29 para mitad. Los que fallen quedan Paralizados 3 rondas. Las semillas de Caos Insensato en radio del pulso son momentáneamente suprimidas 2 rondas (no destruidas — suprimidas)</td><td class="pr-m">5.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Resurrección de Hades — Versión Básica <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Hades tiene una habilidad de resurrección personal limitada a 1 uso. Esta versión básica de tienda es diferente: no es resurrección propia — es la capacidad de resistir la muerte temporalmente, derivada del principio de Hades.</div></td><td><span class="tag tdiv">Divino</span></td><td>Pasiva permanente de activación automática: la primera vez en cada combate que el portador caería a 0 PG, cae en cambio a 1 PG y obtiene un escudo de PA de Oscuridad de 200 puntos durante 3 rondas. Si el portador ya tiene el Elixir de la Segunda Oportunidad: los dos efectos se suman (el Elixir actúa primero, la habilidad actúa si el portador cae a 0 PG de nuevo). En el bloque del Monte Olimpo: los NPCs que analicen al portador detectan el PA de Hades y reaccionan con sorpresa</td><td class="pr-m">4.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Divinidad en Desarrollo — Primer Umbral <span class="excl-m">EXCL. MONTE OLIMPO</span></div><div class="d">La habilidad más cara del catálogo del Monte Olimpo. No es una habilidad activa en el sentido convencional — es el primer umbral del proceso de obtención de Divinidad real. El Piso 100 tiene la prueba final de Divinidad. Esta habilidad prepara el cuerpo y el PA del portador para que esa prueba no los destruya.</div></td><td><span class="tag tleg">Legendario</span></td><td>Pasiva permanente de desarrollo (requiere 6 meses de campaña en activarse completamente). Al completarse: el portador tiene "Divinidad en Desarrollo" registrada en el Kit — el proceso de convertirse en una entidad de nivel Divino ha comenzado. Efectos actuales: +25 PA máximo permanente, +10 a todas las estadísticas, inmunidad a estados alterados de nivel Divino o inferior. El Piso 100 reconoce al portador como "candidato a Divinidad" — la Prueba del Piso 100 cambia de forma según este estado. Solo para quienes tengan la Chispa de Divinidad equipada. 1 por campaña</td><td class="pr-m">10.000.000 PT</td><td class="cp">Solo Mítico en Monte Olimpo + Chispa de Divinidad · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- M HUEVOS -->
+<div id="m_huevos" class="panel">
+<div class="sec sec-m">🥚 Huevos — El Monte Olimpo</div>
+<p class="nota">El Lackey del Piso 76 tiene solo dos huevos. Los presenta bajo cúpulas de luz de PA en el centro de la sala. Son los más poderosos disponibles en tienda en toda la Torre antes del Piso 90.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo del León de Nemea — Linaje del Olimpo <span class="canon">CANÓNICO</span></div><div class="d">Canónico: el León de Nemea fue la primera de las Doce Pruebas de Hércules. Era imposible de matar con armas convencionales. El linaje sigue existiendo en el Olimpo reformado en forma controlada. Incubación: 28 días. El portador debe superar un combate real cada semana durante la incubación.</div></td><td><span class="tag tdiv">Divino</span></td><td>León de Nemea: CA 30, PG 1.200. Zarpazo +22 (8d12+20 + 5d10 de PA de Divino). Velocidad 36 m. Piel de Nemea: todos los ataques de arma (no de PA puro) rebotan en el León sin efecto — solo el PA puro puede dañarlo. Los ataques del León ignoran armaduras físicas y de PA de nivel Divino o inferior. Rugido (1/combate): todos los seres en radio 30 m realizan SAL SAB CD 30 o quedan Aterrorizados 5 rondas. Hércules reacciona a este León con reconocimiento visible. Escala al 80% hasta nivel equiv. 160</td><td class="pr-m">5.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Huevo del Hijo de Zeus — Semidios <span class="excl-m">EXCL. MONTE OLIMPO</span></div><div class="d">Un huevo de una de las innumerables uniones de Zeus — en este caso con una Ranker humana de alto nivel. El hijo resultante tiene PA de Rayo Olímpico heredado. El Lackey lo tiene en catálogo "porque Zeus autorizó que los hijos que no tienen padrino encuentren propietario". El Kit muestra "criatura: semidiós de origen olímpico". Incubación: 40 días. El portador debe estar presente cada día.</div></td><td><span class="tag tleg">Legendario</span></td><td>Semidiós de Zeus: CA 28, PG 1.000. Puño de Rayo +22 (8d10+22 + 6d12 de PA de Rayo Olímpico). Velocidad 30 m, vuelo 42 m. PA de Rayo Heredado: sus ataques son del mismo tipo que el Rayo de Zeus — el Sistema los registra como "PA: origen divino directo, clasificación en proceso". Zeus puede detectar a este hijo desde cualquier piso. Hércules reacciona al verlo. La semilla de Caos Insensato en Zeus vibra brevemente al verlo — la propia semilla reconoce el linaje. Escala al 80% hasta nivel equiv. 170. 1 disponible en toda la campaña</td><td class="pr-m">8.000.000 PT</td><td class="cp">Solo Mítico Monte Olimpo · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- M MATERIALES -->
+<div id="m_materiales" class="panel">
+<div class="sec sec-m">⚒️ Materiales — El Monte Olimpo</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Metal del Monte Olimpo — Lingote (1 kg) <span class="excl-m">EXCL. MONTE OLIMPO</span></div><div class="d">El metal del núcleo del Monte Olimpo. Ni Hefesto ni ningún otro herrero de la Torre lo había visto hasta que Zeus lo mostró al reformar el Olimpo. Auto-amplifica PA ×5.0 — el más alto de cualquier metal puro disponible en tienda.</div></td><td><span class="tag tleg">Legendario</span></td><td>Material de crafting Legendario. Auto-amplifica PA ×5.0 (en Hefesto: ×14 — el multiplicador más alto de la historia de la Torre). Los objetos fabricados tienen PA de Rayo Olímpico, PA de Océano, PA de Oscuridad y PA de Divinidad fusionados permanentemente — los cuatro simultáneos sin incompatibilidad. Solo Hefesto puede trabajarlo con plena eficiencia. En manos de otro herrero de nivel inferior: el metal resiste el trabajo y el resultado tiene propiedades imprevisibles. 2 lingotes disponibles en toda la campaña</td><td class="pr-m">10.000.000 PT por lingote</td><td class="cp">Solo Mítico Monte Olimpo · 2 disponibles en toda la campaña</td></tr>
+<tr><td><div class="n">Sangre de Zeus — Ampolla Sellada <span class="excl-m">EXCL. MONTE OLIMPO</span></div><div class="d">La sangre de Zeus es tan potente que no puede ser contenida en ningún recipiente convencional de PA — el Lackey la tiene en una ampolla con sello de los tres Cristales Divinos. El Kit la identifica como "PA de origen: Rey del Olimpo, Rango 9 Torre".</div></td><td><span class="tag tleg">Legendario</span></td><td>Consumible o material de crafting (a elección). Como consumible: el portador obtiene temporalmente (24 horas) el PA de Rayo Olímpico de Zeus en su máxima intensidad — todas las habilidades del portador tienen el triple de daño de PA de Rayo y el portador puede hablar con Zeus a través de la conexión de PA (si Zeus lo permite). Como material en Hefesto: el objeto resultante tiene el PA personal de Zeus integrado permanentemente — Hefesto lo llamaría la obra de su vida si no fuera porque Zeus le cayó mal toda la existencia. 1 disponible en toda la campaña</td><td class="pr-m">12.000.000 PT</td><td class="cp">Solo Mítico Monte Olimpo + audiencia previa con Zeus · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- M AUDIENCIA -->
+<div id="m_audiencia" class="panel">
+<div class="sec sec-m">📞 Audiencia — Zeus y el Administrador del Monte Olimpo</div>
+<p class="nota">El Administrador de los Pisos 76-80 gestiona el Monte Olimpo, el lugar más políticamente tenso de toda la Torre. Pero la audiencia real que importa aquí no es con el Administrador — es con Zeus en persona. El Lackey del Piso 80 puede facilitar ese encuentro si se cumplen las condiciones.</p>
+<div class="aud-card">
+<div class="aud-title" style="color:#1E3A5F">📋 Coste de Audiencia — Administrador Monte Olimpo / Zeus</div>
+<div class="aud-row"><span class="aud-label">Audiencia con el Administrador — coste base</span><span class="aud-val-m">4.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente en 2+ Pruebas del Monte</span><span class="aud-val-m">2.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-m">800.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con el Sello de Zeus</span><span class="aud-val-m">0 PT — Zeus los convoca directamente</span></div>
+<div class="aud-row"><span class="aud-label">Encuentro con Zeus en persona — condición adicional</span><span class="aud-val-m">Calificación Mítico en el Monte + Sello de Zeus o audiencia del Administrador como puente</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene la Espada de Ares</span><span class="aud-val-m">Zeus los convoca — sin coste, sin espera</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera (Administrador)</span><span class="aud-val-m">14-30 días · Con Sello: inmediato</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador del Monte Olimpo:</strong>
+<ul>
+<li>Confirmación del estado de Pandora: si fue liberada, su ubicación actual y su estado de PA. El Administrador tiene acceso a este dato porque Pandora vive en una mansión del Olimpo en el Piso 98.</li>
+<li>Acceso al Archivo de la Gigantomaquía completo — incluyendo el capítulo que el Olimpo suprimió: la decisión de Zeus de sacrificar a los Gigantes. El Administrador lo tiene registrado porque los Administradores documentan todo. Solo lo comparte en audiencia directa.</li>
+<li>Mediación con Hefesto: si el grupo quiere llegar al Piso 78 cuando Hefesto está presente, el Administrador puede confirmar la fecha y facilitar el acceso sin alertar a Zeus de que el grupo busca a Hefesto.</li>
+</ul>
+<strong>Qué puede ofrecer Zeus en persona (solo si el encuentro se logra):</strong>
+<ul>
+<li>La única información directa sobre la semilla de Caos Insensato disponible en la Torre que no sea del propio Caos Insensato: cómo es sobrevivir una semilla, qué hace mientras la controlas, y qué pasa si dejas de controlarla. Zeus lo sabe mejor que nadie. Si el grupo pregunta: Zeus responde con exactamente 3 frases y no añade más. Las 3 frases son las más importantes del tramo.</li>
+<li>Acceso al Cristal Divino del Cielo en caso de que el grupo no lo haya comprado en tienda: Zeus puede otorgarlo directamente si considera que el grupo lo merece y tiene un propósito que no involucra usarlo contra Olimpo.</li>
+<li><strong>Solo Mítico + Sello de Zeus:</strong> Zeus muestra al grupo el ojo izquierdo donde duerme la semilla. Durante 3 segundos, el grupo puede verla directamente. El Kit registra la imagen. Zeus dice, sin emoción: <em>"Si alguna vez ves ese mismo color en otro lugar — un ojo, un objeto, una persona — es que Caos Insensato estuvo ahí. Y puede que todavía esté."</em></li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tiendas Pisos 71-80. Dos bloques: Las Puertas del Olimpo (71-75) con el arsenal reformado de Zeus, Poseidón y Hades, y El Monte Olimpo (76-80) con las obras de Hefesto, la Chispa de Divinidad y el encuentro con Zeus. Próxima tienda: Pisos 81-100 — Nibelung, Tierra de Nadie y el Techo.</p>
+</div>
+
+<script>
+function showBlock(id){
+  document.querySelectorAll('.block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-main button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelectorAll('#'+id+' .panel').forEach(p=>p.classList.remove('active'));
+  const first=document.querySelector('#'+id+' .panel');
+  if(first)first.classList.add('active');
+  document.querySelectorAll('#'+id+' .nav button').forEach(b=>b.classList.remove('active'));
+  const firstBtn=document.querySelector('#'+id+' .nav button');
+  if(firstBtn)firstBtn.classList.add('active');
+}
+function showPanel(id,block){
+  document.querySelectorAll('#'+block+' .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+block+' .nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

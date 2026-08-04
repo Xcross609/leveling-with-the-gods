@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Olimpo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Olimpo <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISOS 1-12 · DOMINIO INICIAL · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">14 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles de Olimpo: los que ya tienen ficha en el Buró de Clasificación y los que aparecen en la trama sin estar rankeados. Las fichas de los Rankers se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. Haz clic en cualquier entrada para desplegar la ficha completa.
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> Olimpo ocupa el dominio inicial de la Torre (Pisos 1 al 12) y es, junto con Veda y el Reino Celestial, uno de los tres grandes bloques religiosos originales. Zeus gobierna como Rey; Hera como Reina; Hades y el difunto Poseidón completan la generación de los «Tres Grandes» hermanos titánicos que se repartieron el cosmos tras la caída de los Titanes. El Trono Vacío se conserva como memorial en honor a Poseidón, asesinado por Kronos — su ficha no tiene estadísticas de combate activas porque no representa a un Ranker vivo.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row zeus-row" id="row10" onclick="toggleSheet('sheet10','row10')">
+    <div class="rn" style="color:var(--gold)">10<small style="color:var(--gold)">Cúspide de la Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Zeus</div>
+      <div class="row-title">«El Rey del Trueno» · Rey de Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-gold">Olimpo — Rey</span>
+        <span class="rtag rtag-pa">PA: Trueno Absoluto / Autoridad Real</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.000</span>
+      <span class="row-pg">PG 2.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet10" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #10 · CÚSPIDE DE LA CÚSPIDE · OLIMPO</span>
+    <h2 class="char-name">Zeus</h2>
+    <div class="char-epithet">«El Rey del Trueno» · Rey de Olimpo</div>
+    <div class="char-quote">"Miguel me hizo pelear en serio una vez. Fue hace mucho tiempo. No he vuelto a necesitarlo desde entonces — hasta que alguien de este registro me convenza de lo contrario."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Rey de los Doce</span><span class="ctag">PA: Trueno Absoluto</span>
+      <span class="ctag">Se enfrentó a Miguel en el pasado</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Zeus gobierna Olimpo con una autoridad que ninguno de los Doce —ni siquiera Hera, ni Hades desde su distancia— cuestiona abiertamente. Es, dentro del sistema de puntuación del Buró, el primer nombre de este registro que pertenece sin discusión a la verdadera cúspide de la Torre: no ha despertado la Divinidad, pero su poder de combate y su autoridad institucional combinados no tienen comparación fácil entre el resto de nombres revelados hasta ahora.</p>
+      <p>Los archivos más antiguos del Reino Celestial registran un enfrentamiento entre Zeus y Miguel —el comandante independiente de las huestes celestiales— en una era que ninguna de las dos partes ha querido detallar públicamente. Ninguno reclama la victoria; ambos, según el registro, se retiraron del encuentro con el mismo respeto mutuo con el que empezaron.</p>
+      <p class="hl">Su puesto marca la entrada definitiva de este registro en la cúspide de la cúspide de la Torre. Por encima de él —y de aquí en adelante en este registro— solo quedan nombres capaces de rivalizar con reyes, fundadores de gremio, y algo que ni siquiera él ha logrado alcanzar del todo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.400</span><span><b>PA</b> 1.000</span>
+      <span><b>Mov.</b> 15 m / vuelo 36 m</span><span><b>Bonus golpear</b> +24</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">48</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚡ Rayo del Rey</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc"><b>13d10 eléctrico</b>. SAL CON CD 33 para mitad. Contra criaturas que hayan desafiado su autoridad directamente, el daño aumenta a <b>+5d10 adicional</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌩️ Tormenta del Trono</div>
+      <div class="ab-meta">Radio 30 m · PA: 70</div>
+      <div class="ab-desc"><b>12d10 eléctrico</b>. SAL CON CD 32 para mitad. Los objetivos que fallen por 10 o más quedan Aturdidos 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad Real Absoluta</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ningún Ranker de Olimpo puede actuar con hostilidad directa contra él sin desafiarlo formalmente primero. +6 CAR frente a cualquier miembro de Olimpo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦅 Forma de Águila Real</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Se transforma en águila gigante; vuelo a 36 m.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Rayo del Rey (Mítico)</b> — arma innata; no existe como objeto físico separable de Zeus</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Égida Real (Legendario)</b> — versión mayor del escudo que también porta Atenea, forjada por Hefesto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 10:</b> Poder y autoridad de cúspide absoluta dentro de Olimpo. Primer nombre de este registro perteneciente sin discusión a la verdadera cúspide de la Torre — sin necesidad de Divinidad Despertada.</div>
+  </div>
+  </div>
+  <div class="rank-row vd-row" id="row11" onclick="toggleSheet('sheet11','row11')">
+    <div class="rn" style="color:var(--void)">11<small style="color:var(--void)">Registro histórico</small></div>
+    <div class="row-center">
+      <div class="row-name">El Trono Vacío</div>
+      <div class="row-title">«En Memoria de Poseidón» · Olimpo (puesto no ocupado)</div>
+      <div class="row-tags">
+        <span class="rtag rtag-void">Registro conservado tras la muerte de su titular</span>
+        <span class="rtag rtag-pa">Sin PA activo — puesto no ocupado</span>
+        <span class="rtag rtag-tipo">Cúspide · Registro histórico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--void)">— —</span>
+      <span class="row-pg">— —</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet11" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">PUESTO #11 · REGISTRO HISTÓRICO · OLIMPO</span>
+    <h2 class="char-name">El Trono Vacío</h2>
+    <div class="char-epithet">«En Memoria de Poseidón» · Puesto no ocupado</div>
+    <div class="char-quote">"Kronos lo mató en un instante de descuido. El Buró decidió, por primera vez en su historia, no reasignar un puesto de inmediato. Algunos silencios pesan más que cualquier nombre nuevo."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Puesto no ocupado</span><span class="ctag vd">Poseidón, uno de los Tres Grandes de Olimpo</span>
+      <span class="ctag vd">Muerto a manos de Kronos</span><span class="ctag vd">Registro conservado por decisión del Buró</span>
+    </div>
+    <div class="lore">
+      <p>El Buró no suele conservar puestos vacíos —cuando un Ranker muere o desaparece, su lugar se reasigna en la siguiente revisión del registro. El puesto 11 es la única excepción documentada en este tramo de la tabla. Perteneció a Poseidón, uno de los Tres Grandes de Olimpo, hasta que Kronos lo mató en un enfrentamiento que la Torre entera sigue analizando por su brevedad.</p>
+      <p>El propio Hades, hermano de Poseidón, solicitó formalmente que el Buró no reasignara el puesto de inmediato —una petición que la institución, sorprendentemente, aceptó sin oponer resistencia burocrática. Oceanus ha insinuado, sin declararlo abiertamente, interés en el dominio que Poseidón dejó vacante; el Buró, por ahora, se limita a documentar ese silencio.</p>
+      <p class="hl">Este registro no representa un poder activo, sino la memoria de uno que existió y fue detenido de forma abrupta y definitiva — un recordatorio, en medio de la cúspide de la cúspide, de que ni siquiera los Tres Grandes de Olimpo son intocables.</p>
+    </div>
+    <div class="nota-orig vd"><b>// Nota especial del Buró.</b> Este puesto no tiene estadísticas de combate activas porque no representa a un Ranker vivo. Se conserva como memorial, no como entrada jugable de esta tabla.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row34" onclick="toggleSheet('sheet34','row34')">
+    <div class="rn">34<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hades</div>
+      <div class="row-title">«El Señor del Inframundo» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Muerte / Riqueza Oculta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet34" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #34 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Hades</h2>
+    <div class="char-epithet">«El Señor del Inframundo» · Olimpo</div>
+    <div class="char-quote">"Zeus gobierna el cielo. Poseidón gobernaba el mar, hasta que Kronos se lo quitó. Yo sigo gobernando lo único que ningún Titán ha logrado arrebatarme jamás."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Uno de los Grandes Reyes de Olimpo</span><span class="ctag">PA: Muerte / Riqueza Oculta</span>
+      <span class="ctag">Rara vez abandona su dominio</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hades gobierna el inframundo con una autoridad que ninguno de los otros Grandes Reyes de Olimpo cuestiona, aunque su ausencia casi permanente de la superficie lo mantiene, en la práctica, al margen de buena parte de la política olímpica cotidiana. Es, junto a Zeus y al fallecido Poseidón, uno de los tres hermanos que se repartieron el dominio del mundo tras la caída de los Titanes.</p>
+      <p>La muerte de Poseidón a manos de Kronos ha cambiado, según los rumores que circulan por Olimpo, cómo Hades valora su propia posición: ha reforzado la seguridad de su dominio y ha dejado de descartar la posibilidad de que Kronos, si alguna vez rompe su contención, venga también por él. Esa cautela reciente explica, en parte, por qué se le ha visto interviniendo en asuntos fuera de su reino con más frecuencia últimamente.</p>
+      <p class="hl">Su puesto refleja poder de primer nivel entre los Grandes Reyes de Olimpo, moderado por una ausencia casi total de la vida pública del gremio que dificulta al Buró una evaluación más frecuente.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 2.100</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚱️ Cetro del Inframundo</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc"><b>10d10 necrótico</b>. Contra criaturas vivas (no no-muertas), el daño aumenta a <b>13d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🪖 Yelmo de Invisibilidad</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Se vuelve completamente invisible, incluso a sentidos mágicos de nivel Legendario o inferior, durante 1 minuto o hasta que ataque.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💰 Riqueza Oculta de la Tierra</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede detectar y extraer cualquier mineral, metal precioso o riqueza enterrada en un radio de varios kilómetros.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐕 Cancerbero</div>
+      <div class="ab-meta">PA: 40 · 1/día</div>
+      <div class="ab-desc">Invoca a su perro de tres cabezas (CA 22, PG 300, 3 mordiscos, 4d10+8 perforante cada uno) durante 5 rondas.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Yelmo de la Oscuridad (Mítico)</b> — otorga invisibilidad; solo puede ser retirado voluntariamente por Hades</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cetro del Inframundo (Mítico)</b> — símbolo de su dominio absoluto sobre los muertos</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 34:</b> Poder de primer nivel entre los Grandes Reyes de Olimpo, moderado por una ausencia casi total de la vida pública del gremio, agravada tras la muerte de Poseidón a manos de Kronos.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row16" onclick="toggleSheet('sheet16','row16')">
+    <div class="rn">16<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hera</div>
+      <div class="row-title">«La Reina de Olimpo» · Esposa de Zeus</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Realeza / Juramento</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet16" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #16 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Hera</h2>
+    <div class="char-epithet">«La Reina de Olimpo» · Esposa de Zeus</div>
+    <div class="char-quote">"Zeus gobierna el trono. Yo gobierno el juramento que sostiene ese trono. La diferencia importa más de lo que la mayoría de los Doce está dispuesta a admitir."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Reina, esposa de Zeus</span><span class="ctag">PA: Realeza / Juramento</span>
+      <span class="ctag">Guardiana del matrimonio y los juramentos sagrados</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hera gobierna Olimpo junto a Zeus con una autoridad que ninguno de los Doce cuestiona en asuntos de juramento, legitimidad y estructura familiar del gremio. Su poder de combate, aunque real, rara vez se despliega en público —prefiere ejercer su influencia a través de decisiones que determinan quién tiene legitimidad para actuar en nombre de Olimpo y quién no.</p>
+      <p>Su relación con Rea, madre de los Doce, es de respeto profundo, casi filial. Con Zeus mantiene una dinámica compleja de poder compartido: ninguna decisión de peso dentro de Olimpo se considera plenamente legítima sin, al menos, su conocimiento tácito.</p>
+      <p class="hl">Su puesto refleja autoridad institucional de primer nivel dentro de Olimpo, con un poder de combate real pero secundario frente a su influencia sobre la legitimidad del propio gremio.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 2.000</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m / vuelo (pavo real) 24 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">48</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Juramento Roto</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m que haya roto un juramento formal (a discreción del DJ) realiza SAL CAR CD 30 o sufre <b>10d10 psíquico</b> y queda Debilitado 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad de la Reina</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede cuestionar públicamente la legitimidad de cualquier decisión tomada "en nombre de Olimpo", forzando una revisión formal por parte de los Doce.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦚 Mil Ojos del Pavo Real</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Observa cualquier punto dentro del territorio de Olimpo a través de sus pavos reales, sin límite de distancia dentro del bloque.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Golpe de la Reina</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE contundente</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cetro de la Reina (Mítico)</b> — símbolo de su autoridad sobre la legitimidad de Olimpo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 16:</b> Autoridad institucional de primer nivel dentro de Olimpo, con poder de combate real pero secundario frente a su influencia sobre la legitimidad del propio gremio.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row3" onclick="toggleSheet('sheet3','row3')">
+    <div class="rn">3<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Hércules</div>
+      <div class="row-title">«El Segundo Rey de Olimpo» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Fuerza Heroica / Doce Trabajos</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.000</span>
+      <span class="row-pg">PG 2.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet3" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #3 · CÚSPIDE · OLIMPO</span>
+    <h2 class="char-name">Hércules</h2>
+    <div class="char-epithet">«El Segundo Rey de Olimpo»</div>
+    <div class="char-quote">"Empecé mucho más abajo de lo que la mayoría de este registro cree. Cada puesto que subí, lo subí encima de algo que casi me mata primero."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Segundo en poder tras Zeus</span><span class="ctag">PA: Fuerza Heroica</span>
+      <span class="ctag">Ascendió generación tras generación hasta la cúspide</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hércules no llegó al puesto 3 de un solo salto. Los registros más antiguos del Buró lo sitúan generaciones atrás muy por debajo de donde está hoy —y cada ascenso posterior ha sido el resultado de una prueba superada, un monstruo derrotado, un trabajo cumplido, hasta que ya nadie en Olimpo, salvo Zeus mismo, podía discutirle un lugar entre los más poderosos de toda la Torre.</p>
+      <p>Antes que fuerza física de Rey del Trueno de puesto 10, Hércules es, según muchos, el combatiente más completo de todo Olimpo: ha medido fuerzas con el Rey Demonio Toro en su mejor momento, ha sobrevivido a encuentros que habrían matado a cualquier otro Olímpico, y sigue, hasta hoy, buscando activamente el próximo desafío que valga la pena.</p>
+      <p class="hl">Su puesto refleja la culminación de generaciones de ascenso constante — el único nombre de este registro que llegó a la cúspide no por herencia divina, sino trabajo tras trabajo, monstruo tras monstruo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.700</span><span><b>PA</b> 1.000</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +25</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">58</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">54</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">💪 Fuerza de los Doce Trabajos</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Contra criaturas de tamaño Enorme o superior, o contra monstruos legendarios, gana +6 a golpear y +6 al daño.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏛️ Golpe del Segundo Rey</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc"><b>13d10+FUE contundente</b>. SAL FUE CD 33 o el objetivo es lanzado 20 m y queda Derribado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦁 Piel del León Invencible</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia a daño físico no mágico. Inmune a efectos de miedo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Voluntad Inquebrantable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al llegar a 0 PG, puede realizar una última acción completa antes de caer, siempre que no haya usado esta habilidad en las últimas 24 horas.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Piel del León de Nemea (Mítico)</b> — capa impenetrable a daño físico convencional; nunca se la quita</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Maza de Bronce (Legendario)</b> — arma forjada especialmente para él; ningún otro Ranker ha logrado levantarla del suelo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 3:</b> Culminación de generaciones de ascenso constante hasta la cúspide de Olimpo — el único nombre de este registro que llegó aquí trabajo tras trabajo, no por herencia divina.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row63" onclick="toggleSheet('sheet63','row63')">
+    <div class="rn">63<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Atenea</div>
+      <div class="row-title">«La Estratega de Olimpo» · Diosa de la Guerra Justa</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Estrategia / Luz</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 820</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet63" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #63 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Atenea</h2>
+    <div class="char-epithet">«La Estratega de Olimpo» · Diosa de la Guerra Justa</div>
+    <div class="char-quote">"Ares gana la batalla de hoy. Yo me aseguro de que valga la pena haberla luchado."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Diosa de la Sabiduría y la Guerra Justa</span><span class="ctag">PA: Estrategia / Luz</span>
+      <span class="ctag">Consultada antes de cada campaña olímpica</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Donde Ares se alimenta del caos de la batalla, Atenea la diseña antes de que empiece. Ningún gran conflicto de Olimpo se decide sin su consulta previa, y su historial de campañas ganadas sin necesidad de perder más de lo estrictamente necesario es, dentro de los Doce, casi legendario incluso para estándares divinos.</p>
+      <p>Su relación con Ares es de respeto profesional distante —ambos representan visiones opuestas de la guerra, y ambos han aprendido, con siglos de práctica, a no dejar que esa diferencia se convierta en enemistad activa. Zeus la escucha más que a la mayoría de los otros Doce, aunque la decisión final, formalmente, siempre sea suya.</p>
+      <p class="hl">Su puesto refleja poder de combate real respaldado por una influencia estratégica que pocos en Olimpo pueden igualar, contenida únicamente por preferir influir en las decisiones de otros antes que ocupar ella misma el trono.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 1.700</span><span><b>PA</b> 820</span>
+      <span><b>Mov.</b> 12 m / vuelo 18 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">34</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Égida</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Radio 12 m. Los aliados ganan +5 CA y ventaja en salvaciones contra miedo durante 3 rondas. Los enemigos que la miren directamente sin protección quedan Atemorizados 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Lanza de la Guerra Justa</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>8d10+INT perforante</b>. Ignora resistencias de criaturas que hayan iniciado el conflicto de forma injustificada (a discreción del DJ).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧠 Visión Estratégica</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Al inicio de cada combate, conoce la debilidad táctica de un enemigo (a discreción del DJ) y puede compartirla con hasta 4 aliados.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦉 Ojo de la Lechuza</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Invoca una lechuza espía que puede observar un área a hasta 1 km de distancia durante 1 hora.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Égida (Legendario)</b> — escudo forjado por Hefesto; potencia todos los efectos defensivos de Atenea</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lanza de la Guerra Justa (Legendario)</b> — otra pieza salida de la fragua de Hefesto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 63:</b> Poder e influencia estratégica de primer nivel dentro de Olimpo, contenidos por preferencia personal de influir antes que gobernar directamente.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row74" onclick="toggleSheet('sheet74','row74')">
+    <div class="rn">74<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hefesto</div>
+      <div class="row-title">«El Forjador de Olimpo» · Herrero de los Doce</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Forja / Fuego</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 700</span>
+      <span class="row-pg">PG 1.550</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet74" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #74 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Hefesto</h2>
+    <div class="char-epithet">«El Forjador de Olimpo» · Herrero de los Doce</div>
+    <div class="char-quote">"No pregunto para quién es el arma antes de forjarla. Pregunto qué necesita matar, y con eso me basta."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Forjador de armas divinas</span><span class="ctag">PA: Forja / Fuego</span>
+      <span class="ctag">Comercia fuera de la política olímpica</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Ningún arma legendaria de Olimpo sale de otra forja que no sea la suya, y esa exclusividad le da un poder que ningún otro dios olímpico puede replicar: Hefesto no necesita ganar guerras, porque cada bando que las libra probablemente empuña algo que él hizo. Trabaja en su fragua bajo el Piso 12 con una disciplina que no tiene tiempo para la política de los Doce, y esa distancia deliberada es, en parte, la razón de su bajo perfil fuera de Olimpo.</p>
+      <p>Se sabe, dentro de círculos muy reducidos, que ha forjado piezas para clientes fuera del propio gremio olímpico cuando el encargo le resulta suficientemente interesante técnicamente —independientemente de a qué gremio pertenezca quien paga. La guadaña que hoy porta Kaynus, Duodécimo Rey Demonio del Infierno, salió de su fragua en circunstancias que Hefesto se niega a discutir, y que Olimpo prefiere no investigar demasiado a fondo.</p>
+      <p class="hl">Su puesto en el ranking refleja esa misma discreción: poder de creación sin parangón, casi ningún interés en el poder de combate directo o en la política olímpica que le permitiría escalar mucho más arriba.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 1.550</span><span><b>PA</b> 700</span>
+      <span><b>Mov.</b> 9 m (cojera) / vuelo 15 m con trono mecánico</span><span><b>Bonus golpear</b> +14</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">22</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔥 Forja Instantánea</div>
+      <div class="ab-meta">PA: 50 · fuera de combate</div>
+      <div class="ab-desc">Puede forjar un objeto mágico de rareza Rara o inferior en cuestión de minutos, siempre que tenga los materiales base. Objetos Legendarios o superiores requieren días y un encargo que le resulte interesante.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🤖 Autómatas de Bronce</div>
+      <div class="ab-meta">PA: 40 · hasta 2/combate</div>
+      <div class="ab-desc">Invoca un Autómata de Bronce (CA 20, PG 180, ataque +14, 4d10+8 contundente) que actúa en su turno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚙️ Trono Mecánico</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Su trono articulado le permite volar a 15 m e ignora la desventaja de movimiento por su cojera. No puede ser derribado mientras esté sentado en él.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔨 Golpe del Yunque</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>7d10+FUE contundente + 3d10 fuego</b>. Contra objetos y construcciones, el daño se duplica.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Martillo de la Fragua Original (Mítico)</b> — herramienta con la que forjó la mayoría de las armas legendarias de Olimpo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Red de Bronce Irrompible (Legendario)</b> — inmoviliza a cualquier objetivo de tamaño Grande o menor sin posibilidad de escape física</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 74:</b> Poder de creación sin igual en toda la Torre, contenido por un desinterés casi total en el combate directo y la política de Olimpo. Su influencia real —cuántas armas legendarias de la Torre llevan su firma— no tiene equivalente en esta tabla.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row69" onclick="toggleSheet('sheet69','row69')">
+    <div class="rn">69<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Ares</div>
+      <div class="row-title">«El Dios de la Guerra» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Guerra / Sangre</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.750</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet69" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #69 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Ares</h2>
+    <div class="char-epithet">«El Dios de la Guerra» · Olimpo</div>
+    <div class="char-quote">"A Atenea le importa por qué se lucha. A mí me importa que se siga luchando."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Dios de la Guerra</span><span class="ctag">PA: Guerra / Sangre</span>
+      <span class="ctag">Impopular incluso entre los Doce</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Ares es, de los Doce Olímpicos, el que menos amigos tiene y el que más veces ha sido convocado de todos modos. Su poder en el campo de batalla es innegable —se alimenta literalmente de la violencia que lo rodea, más fuerte cuanto más sangrienta se vuelve la contienda—, pero su reputación de sembrar conflicto por el simple placer de verlo arder le ha costado buena parte de la influencia política que su poder debería garantizarle dentro de Olimpo.</p>
+      <p>A diferencia de Atenea, a quien Olimpo prefiere para decisiones estratégicas, a Ares se lo convoca cuando la estrategia ya ha fallado y solo queda la fuerza bruta. Eso lo mantiene relevante, pero rara vez al mando de nada.</p>
+      <p class="hl">Su puesto refleja poder de combate excepcional, deliberadamente contenido por una reputación que ni siquiera Olimpo se ha molestado en defender ante el resto de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.750</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🩸 Sed de Batalla</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cada vez que él o una criatura en radio 18 m sufre o inflige daño, gana 1 acumulación (máximo 8). Cada acumulación: +1 FUE, +1 CON, +1 a golpear.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Lanza de la Guerra Eterna</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE perforante</b>. Si el objetivo ya está herido (menos del 75% de sus PG), el daño aumenta a <b>12d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">😱 Grito de Pánico y Terror</div>
+      <div class="ab-meta">Radio 15 m · PA: 40</div>
+      <div class="ab-desc">SAL VOL/SAB CD 27. Quienes fallen quedan Atemorizados 2 rondas y sufren -3 a golpear.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Inmunidad al Miedo Propio</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a sus propios efectos de miedo y a los de cualquier otra fuente. Nunca puede huir de un combate mientras esté consciente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lanza de la Guerra Eterna (Legendario)</b> — jamás pierde el filo, sin importar cuánto se use</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Yelmo del Terror (Raro)</b> — potencia el Grito de Pánico y Terror en +2 CD</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 69:</b> Poder de combate de primer nivel dentro de Olimpo, contenido casi por completo por una reputación que ni el propio gremio defiende con demasiado entusiasmo.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row9" onclick="toggleSheet('sheet9','row9')">
+    <div class="rn">9<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Afrodita</div>
+      <div class="row-title">«La Diosa que Nadie Rechaza» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Deseo / Encanto Absoluto</span>
+        <span class="rtag rtag-tipo">Cúspide · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet9" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #9 · CÚSPIDE · OLIMPO</span>
+    <h2 class="char-name">Afrodita</h2>
+    <div class="char-epithet">«La Diosa que Nadie Rechaza» · Olimpo</div>
+    <div class="char-quote">"Zeus gobierna con el trueno. Yo gobierno con algo que ni siquiera un rey de Olimpo puede permitirse ignorar del todo: lo que la gente decide desear."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Diosa del Deseo y la Belleza</span><span class="ctag">PA: Deseo / Encanto Absoluto</span>
+      <span class="ctag">Influencia que trasciende gremios</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Afrodita ejerce un tipo de poder que ningún otro nombre de este registro replica del todo: su influencia no se detiene en las fronteras de Olimpo, y son pocos los Rankers de cualquier gremio —incluidos algunos que aparecen en este mismo registro— que puedan afirmar con total certeza no haber sido afectados jamás por su encanto. Esa influencia transversal es, según el Buró, la razón principal de su puesto tan alto pese a un perfil de combate directo relativamente discreto.</p>
+      <p>Su relación con Hefesto —su esposo según el mito fundacional de Olimpo— es complicada y rara vez pública. Con Ares mantiene una cercanía que Olimpo entero conoce y que nadie comenta abiertamente. Es, de los Doce, la que menos necesita imponer su voluntad por la fuerza: rara vez hace falta.</p>
+      <p class="hl">Su puesto refleja una influencia que trasciende gremios y fronteras, una de las formas de poder más difíciles de cuantificar que el Buró ha tenido que reconocer en toda la historia de este registro.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 2.000</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 12 m / vuelo (palomas) 21 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">54</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">💫 Encanto Absoluto</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 32. Si falla, no puede atacarla directamente ni actuar contra su voluntad expresa durante 3 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Cinturón de la Devoción</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Otorga ventaja permanente en todas las pruebas de CAR. Cualquier criatura que la haya visto una vez tiene desventaja en pruebas para resistir su influencia futura.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌊 Belleza que Desarma</div>
+      <div class="ab-meta">Radio 12 m · PA: 40</div>
+      <div class="ab-desc">Hasta 4 enemigos realizan SAL SAB CD 30 o bajan su arma durante 1 ronda, incapaces de atacarla directamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Palomas de Afrodita</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Vuelo a 21 m acompañada de sus palomas, que pueden distraer a un enemigo (desventaja en su próximo ataque).</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de la Devoción (Mítico)</b> — jamás se lo quita; potencia todo su encanto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 9:</b> Influencia que trasciende gremios y fronteras, una de las formas de poder más difíciles de cuantificar que el Buró reconoce en toda la historia de este registro.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row44" onclick="toggleSheet('sheet44','row44')">
+    <div class="rn">44<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Apolo</div>
+      <div class="row-title">«El Señor de la Profecía» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Luz / Profecía / Música</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet44" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #44 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Apolo</h2>
+    <div class="char-epithet">«El Señor de la Profecía» · Olimpo</div>
+    <div class="char-quote">"Ya sé cómo termina esta conversación. La estoy teniendo de todos modos porque, a veces, incluso yo prefiero llegar ahí a mi propio ritmo."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Señor de la Profecía, la Luz y la Música</span><span class="ctag">PA: Luz / Profecía</span>
+      <span class="ctag">Hermano gemelo de Artemisa</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Apolo gobierna la profecía dentro de Olimpo con una certeza que resulta, para casi todos los que lo rodean, profundamente incómoda: rara vez se sorprende, porque rara vez algo escapa a lo que ya sabía que iba a ocurrir. Esa misma certeza limita, paradójicamente, su interés en el combate directo —¿por qué esforzarse en algo cuyo resultado ya conoces?— y lo empuja hacia roles de consejero y guía antes que de comandante.</p>
+      <p>Su relación con Artemisa es de complicidad absoluta, dos mitades de una misma fuerza que rara vez actúan de forma completamente independiente cuando la otra está cerca. Zeus lo consulta en decisiones donde el futuro importa más que el presente, un terreno donde ni Atenea con su estrategia ni Hermes con su información logran igualarlo del todo.</p>
+      <p class="hl">Su puesto refleja poder de combate real, subordinado casi por completo a un desinterés genuino en usarlo salvo que la profecía misma se lo exija.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.850</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🏹 Flecha de la Plaga Certera</div>
+      <div class="ab-meta">Alcance 60 m · PA: 35</div>
+      <div class="ab-desc"><b>8d10 perforante + 4d10 radiante</b>. Nunca falla contra un objetivo cuya "sentencia" haya sido profetizada por Apolo (a discreción del DJ).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Palabra Profética</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Revela un evento futuro probable relacionado con la pregunta formulada. La información es siempre veraz, pero rara vez tan clara como quien pregunta desearía.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎵 Música que Cura o Enloquece</div>
+      <div class="ab-meta">Radio 12 m · PA: 30</div>
+      <div class="ab-desc">Elige: cura <b>6d10 PG</b> a hasta 4 aliados, o inflige <b>6d10 psíquico</b> a hasta 4 enemigos que fallen SAL SAB CD 27.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Certeza del Oráculo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser sorprendido. Ventaja en salvaciones contra efectos de engaño o ilusión.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Arco de la Plaga Certera (Legendario)</b> — jamás falla contra el objetivo correcto</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lira Dorada (Legendario)</b> — potencia todos los efectos de Música que Cura o Enloquece</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 44:</b> Poder de combate real de primer nivel, subordinado casi por completo a un desinterés genuino en usarlo fuera de lo estrictamente necesario según la profecía.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row43" onclick="toggleSheet('sheet43','row43')">
+    <div class="rn">43<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Artemisa</div>
+      <div class="row-title">«La Señora de la Cacería» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Caza / Luna</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 800</span>
+      <span class="row-pg">PG 1.750</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet43" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #43 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Artemisa</h2>
+    <div class="char-epithet">«La Señora de la Cacería» · Olimpo</div>
+    <div class="char-quote">"Apolo ve el futuro completo. Yo solo necesito ver el próximo segundo, el que decide si mi flecha llega antes que tu excusa."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Señora de la Cacería y la Luna</span><span class="ctag">PA: Caza / Luna</span>
+      <span class="ctag">Hermana gemela de Apolo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Donde Apolo prefiere saber antes de actuar, Artemisa prefiere actuar y confiar en su instinto de cazadora, afinado durante milenios persiguiendo presas que van desde bestias mundanas hasta criaturas que ningún otro Ranker de Olimpo se atrevería a rastrear a solas. Es, de los Doce, la más cómoda operando fuera de los límites cómodos del propio Olimpo, adentrándose en territorios de otros gremios cuando una cacería lo justifica.</p>
+      <p>Su relación con los Rankers mortales de la Torre es más cercana que la de la mayoría de los Olímpicos: ha guiado a más de un grupo de caza a través de zonas peligrosas sin pedir nada a cambio salvo respeto por la presa. Esa accesibilidad relativa, sin embargo, no se traduce en peso político dentro de Olimpo, donde su voz pesa menos que la de Atenea o Ares en decisiones de gremio.</p>
+      <p class="hl">Su puesto refleja un poder de caza y combate directo excepcional, con una influencia política dentro de Olimpo notablemente menor que la de su propio poder de combate.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.750</span><span><b>PA</b> 800</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🏹 Lluvia de Flechas Plateadas</div>
+      <div class="ab-meta">Alcance 45 m · PA: 40</div>
+      <div class="ab-desc">Hasta 5 objetivos distintos. Cada flecha: <b>5d10+DES perforante</b>. Contra bestias y criaturas de origen no civilizado, el daño aumenta a <b>+3d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌙 Marca de la Luna Nueva</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Marca a un objetivo en 24 m: no puede ocultarse ni escapar de su percepción durante 24 horas, sin importar la distancia.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐺 Jauría de la Cacería</div>
+      <div class="ab-meta">PA: 35 · hasta 2/combate</div>
+      <div class="ab-desc">Invoca un Lobo de Plata (CA 20, PG 140, ataque +14, 3d10+7 cortante) que actúa en su turno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌲 Rastreadora Perfecta</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca pierde un rastro que haya comenzado a seguir. Ventaja automática en pruebas de Supervivencia y Sigilo en entornos naturales.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Arco de Plata Lunar (Legendario)</b> — potencia todas sus flechas con daño radiante adicional bajo la luna</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 43:</b> Poder de caza y combate directo excepcional, con una influencia política dentro de Olimpo notablemente menor que su capacidad real de combate.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row54" onclick="toggleSheet('sheet54','row54')">
+    <div class="rn">54<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hermes</div>
+      <div class="row-title">«El Mensajero» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Velocidad / Viaje</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 760</span>
+      <span class="row-pg">PG 1.600</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet54" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #54 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Hermes</h2>
+    <div class="char-epithet">«El Mensajero» · Olimpo</div>
+    <div class="char-quote">"Puedo cruzar toda la Torre antes de que termines de decidir si de verdad quieres que lo haga."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Mensajero oficial de los Doce</span><span class="ctag">PA: Velocidad / Viaje</span>
+      <span class="ctag">Conoce todos los pisos personalmente</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hermes es, literalmente, el único Olímpico que ha estado en cada piso de la Torre en persona —su función de mensajero lo obliga a cruzar territorios que la mayoría de los Doce jamás pisan directamente. Esa familiaridad práctica con toda la Torre lo convierte en una fuente de información que Zeus consulta con más frecuencia de la que Olimpo admite en público.</p>
+      <p>Su combate rara vez es directo: prefiere la velocidad y la evasión sobre el enfrentamiento sostenido, y su reputación de neutralidad práctica —lleva mensajes de Olimpo a Asgard, a Veda, incluso ocasionalmente al Infierno sin que eso se interprete como traición— le da un acceso diplomático que casi ningún otro nombre de este registro comparte.</p>
+      <p class="hl">Su puesto refleja velocidad, alcance e información de primer nivel, contenidos por un rol que, por diseño, prioriza el movimiento sobre la confrontación directa.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.600</span><span><b>PA</b> 760</span>
+      <span><b>Mov.</b> 36 m / vuelo 36 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👟 Sandalias Aladas</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Velocidad de movimiento y vuelo de 36 m. Nunca provoca ataques de oportunidad al moverse.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Paso entre Pisos</div>
+      <div class="ab-meta">PA: 45 · 1/día</div>
+      <div class="ab-desc">Se teletransporta instantáneamente a cualquier piso de la Torre que haya visitado antes, junto con hasta 5 acompañantes.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Caduceo</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc"><b>6d10+DES contundente</b>. SAL CON CD 25 o el objetivo queda Paralizado 1 ronda por el entrelazado de serpientes del bastón.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗺️ Conocimiento de la Torre</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en cualquier prueba relacionada con geografía, rutas o ubicaciones de la Torre.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sandalias Aladas (Legendario)</b> — vinculadas; jamás pueden ser robadas mientras Hermes esté consciente</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Caduceo (Legendario)</b> — bastón de mensajero forjado por Hefesto</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 54:</b> Velocidad, alcance e información sin igual dentro de Olimpo, contenidos por un rol que prioriza el movimiento y la diplomacia sobre la confrontación directa.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row14" onclick="toggleSheet('sheet14','row14')">
+    <div class="rn">14<small>Cúspide</small></div>
+    <div class="row-center">
+      <div class="row-name">Dioniso</div>
+      <div class="row-title">«El Dios del Éxtasis» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Éxtasis / Locura Ritual</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 920</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet14" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #14 · CÚSPIDE · OLIMPO</span>
+    <h2 class="char-name">Dioniso</h2>
+    <div class="char-epithet">«El Dios del Éxtasis» · Olimpo</div>
+    <div class="char-quote">"Zeus gobierna con orden. Yo recuerdo, cada cierto tiempo, que todo Olimpo necesita también un poco de caos que elija libremente."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Dios del Vino, el Éxtasis y el Teatro</span><span class="ctag">PA: Éxtasis / Locura Ritual</span>
+      <span class="ctag">El más joven de los Doce reconocido plenamente</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Dioniso completa el círculo de los Doce Olímpicos con una función que ninguno de sus hermanos replica: libera. Su culto ritual, cuando se invoca en combate, puede transformar el estado mental de aliados y enemigos por igual, empujando a unos al frenesí de combate y a otros a una locura incapacitante, dependiendo enteramente de su voluntad.</p>
+      <p>Es, dentro de Olimpo, el más impredecible de los Doce reconocidos plenamente —no por debilidad, sino porque su propia naturaleza resiste la estructura que sostiene al resto del gremio. Hera lo tolera con más paciencia que la mayoría, y Hefesto es, quizás, su aliado más cercano entre los Doce, ambos unidos por una relación con Olimpo que nunca ha sido del todo convencional.</p>
+      <p class="hl">Su puesto marca la entrada de este registro en la verdadera cúspide de la Torre: poder ritual y de combate que pocos nombres fuera del top 15 pueden siquiera aspirar a igualar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 29</span><span><b>PG</b> 2.100</span><span><b>PA</b> 920</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">46</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🍇 Éxtasis del Frenesí</div>
+      <div class="ab-meta">Radio 18 m · PA: 45</div>
+      <div class="ab-desc">Hasta 6 criaturas (elige aliadas u hostiles) realizan SAL SAB CD 29. Los aliados que fallen ganan +4 FUE y +4 a golpear pero -4 CA durante 3 rondas; los enemigos que fallen quedan Confundidos durante el mismo tiempo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌿 Tirso del Éxtasis</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE contundente</b>. Si el objetivo está bajo efectos de locura o frenesí propio o ajeno, el daño aumenta a <b>12d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐆 Forma de Pantera</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Se transforma en pantera gigante durante 5 rondas: +6 FUE, +6 DES, 3 ataques de garra por turno (4d10+FUE cortante cada uno).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🍷 Liberación Ritual</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en salvaciones contra efectos de control mental o encantamiento; puede otorgar esa misma ventaja a un aliado en radio 9 m una vez por turno.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Tirso del Éxtasis (Legendario)</b> — bastón coronado de hojas de vid; potencia todos sus efectos rituales</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 14:</b> Poder ritual y de combate de cúspide, contenido por una naturaleza impredecible que ni el propio Olimpo ha logrado nunca estructurar del todo.</div>
+  </div>
+  </div>
+
+  <div class="rank-row" id="row91" onclick="toggleSheet('sheet91','row91')">
+    <div class="rn">91<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Teseo</div>
+      <div class="row-title">«El Hijo No Reconocido del Mar» · Ranker Superior de Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Agua / Herencia divina</span>
+        <span class="rtag rtag-tipo">Ranker superior · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 500</span>
+      <span class="row-pg">PG 1.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet91" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #91 · RANKER SUPERIOR · OLIMPO</span>
+    <h2 class="char-name">Teseo</h2>
+    <div class="char-epithet">«El Hijo No Reconocido del Mar»</div>
+    <div class="char-quote">"Si peleo hasta el final, pierdo. Así que nunca peleo hasta el final."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Hijo ilegítimo de Poseidón</span>
+      <span class="ctag">Ex Director de Prueba — Piso 20</span><span class="ctag">Buscador del Cristal del Mar</span>
+      <span class="ctag">PA: Agua / Herencia divina</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hijo ilegítimo de Poseidón, uno de los Tres Grandes de Olimpo — un origen que le da influencia real, pero nunca reconocimiento pleno. Fue Director de Prueba del Piso 20 durante años, encargado en secreto por su padre de recuperar el Cristal del Mar Divino, desafiando incluso las órdenes directas de Zeus de no confrontar a los Gigantes por ese objetivo.</p>
+      <p>Se enfrentó tres veces a Suhtahr, campeón de los Gigantes, sin que ninguno de los dos lograra cerrar el combate — los Gigantes siempre se retiraban antes del golpe final. Pero Teseo sabe la verdad que nunca dice en voz alta: si esos combates hubieran llegado hasta el final, habría perdido las tres veces.</p>
+      <p class="hl">El Cristal que persigue es el mismo que el Buró de la Torre cataloga como no comerciable — objeto que ninguna tienda ha vendido jamás y que solo puede procesarse si el grupo ya lo posee. Teseo representa, dentro del ranking, la política de un Olimpo dispuesto a desobedecer a su propio rey por ese objeto.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 1.100</span><span><b>PA</b> 500</span>
+      <span><b>Mov.</b> 15 m / natación 24 m</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">28</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌊 Sangre del Mar</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Respira bajo el agua indefinidamente. En terreno acuático: +4 a golpear, +4 CA, +10 m de movimiento.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔱 Golpe de Marea</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Cono 12 m. <b>7d10 contundente + 4d10 agua</b>. SAL FUE CD 24 o el objetivo queda Derribado y arrastrado 6 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Retirada Calculada</div>
+      <div class="ab-meta">Reacción · 1/combate</div>
+      <div class="ab-desc">Cuando cae por debajo del 30% de sus PG, puede retirarse hasta 18 m sin provocar ataques de oportunidad y ganar Invisible durante 1 ronda. Sabe medir exactamente cuándo un combate ya está perdido.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad de Director de Prueba</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Como antiguo Director del Piso 20, mantiene reconocimiento administrativo en ese piso — puede alterar condiciones menores de cualquier prueba activa allí una vez por descanso largo.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Tridente Menor de Poseidón (Legendario)</b> — regalo no oficial de su padre; +12 a golpear, 8d10+FUE de agua</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Mapa del Cristal del Mar (Único)</b> — señala la ubicación aproximada del Cristal del Mar Divino en cada ciclo de la Torre; inútil para comprarlo, solo para rastrearlo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 91:</b> Influencia real como hijo de uno de los Tres Grandes de Olimpo, combate sólido pero no excepcional, y un juicio táctico que le ha permitido sobrevivir a enfrentamientos que debería haber perdido. No sube más alto porque nunca ha sido reconocido oficialmente como heredero.</div>
+  </div>
+  </div>
+
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Olimpo · 14 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

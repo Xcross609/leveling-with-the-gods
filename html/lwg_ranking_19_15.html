@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 19 al 15</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 19 → 15 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Cielos · Foráneos · Olimpo · Veda</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo presenta a Miguel, comandante de las huestes celestiales que opera con independencia casi total de la cadena de mando de Metatrón; a Arturo y Merlín, la segunda pareja foránea de este registro tras Susanoo; a Hera, reina de Olimpo y esposa de Zeus; y a Shiva, el Destructor, tercer aspecto de la Trinidad de Veda junto a Brahma y Vishnu. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 19 — MIGUEL -->
+  <div class="rank-row" id="row19" onclick="toggleSheet('sheet19','row19')">
+    <div class="rn">19<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Miguel</div>
+      <div class="row-title">«El Comandante de las Huestes» · Reino Celestial (independiente)</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Reino Celestial — fuera de la cadena de mando de Metatrón</span>
+        <span class="rtag rtag-pa">PA: Espada de Guerra Santa / Autoridad Militar Absoluta</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 2.300</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet19" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #19 · ALTO RANKER · REINO CELESTIAL</span>
+    <h2 class="char-name">Miguel</h2>
+    <div class="char-epithet">«El Comandante de las Huestes» · Reino Celestial (independiente)</div>
+    <div class="char-quote">"Metatrón administra el Reino Celestial. Yo defendí los cielos antes de que existiera nada que administrar. Cuando de verdad hace falta, no le pido permiso a nadie."</div>
+    <div class="char-tags">
+      <span class="ctag">Reino Celestial</span><span class="ctag">Fuera de la cadena de mando administrativa de Metatrón</span>
+      <span class="ctag">PA: Espada de Guerra Santa</span><span class="ctag">Comandante original de las huestes celestiales</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Miguel es, según los registros más antiguos que el propio Reino Celestial conserva, el comandante original de sus huestes —una posición anterior a la estructura administrativa que Metatrón dirige hoy junto a Raguel, Sariel, Uriel, Gabriel y Rafael. No responde formalmente ante ninguno de ellos, aunque tampoco actúa en conflicto abierto con la jerarquía actual: simplemente opera en un plano de autoridad militar que ninguno de los arcángeles administrativos ha reclamado jamás disputarle.</p>
+      <p>Interviene directamente solo cuando una amenaza pone en riesgo genuino la existencia del propio Reino Celestial, algo que ha ocurrido con muy poca frecuencia en la historia reciente de la Torre. Su relación con Metatrón es de respeto mutuo sin subordinación —dos autoridades paralelas que rara vez necesitan coordinar nada entre sí.</p>
+      <p class="hl">Su puesto refleja poder militar de un nivel casi sin comparación dentro del Reino Celestial, moderado únicamente por una intervención tan infrecuente que el Buró apenas dispone de actividad reciente para evaluarlo con mayor precisión.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 31</span><span><b>PG</b> 2.300</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 15 m / vuelo 33 m</span><span><b>Bonus golpear</b> +23</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Espada de Guerra Santa</div>
+      <div class="ab-meta">PA: 45 · arma vinculada</div>
+      <div class="ab-desc"><b>11d10+FUE radiante</b>. Contra criaturas de naturaleza demoníaca o corrupta, el daño aumenta a <b>15d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Autoridad Militar Absoluta</div>
+      <div class="ab-meta">Radio 36 m · Pasiva</div>
+      <div class="ab-desc">Cualquier fuerza angelical en el área, sin importar su rango o cadena de mando habitual, obedece sus órdenes de combate directas cuando interviene personalmente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✨ Descenso de las Huestes</div>
+      <div class="ab-meta">PA: 70 · 1/día</div>
+      <div class="ab-desc">Convoca a toda hueste angelical disponible en un radio de varios kilómetros para movilizarse de inmediato hacia su posición.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Cuerpo Inquebrantable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a miedo, encantamiento y control mental. Ventaja en todas las salvaciones.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espada de Guerra Santa (Mítico)</b> — no puede ser retirada ni empuñada por nadie más</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 19:</b> Poder militar de un nivel casi sin comparación dentro del Reino Celestial, moderado únicamente por una intervención tan infrecuente que el Buró apenas dispone de actividad reciente que evaluar.</div>
+  </div>
+  </div>
+
+  <!-- 18 — REY ARTURO -->
+  <div class="rank-row" id="row18" onclick="toggleSheet('sheet18','row18')">
+    <div class="rn">18<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rey Arturo</div>
+      <div class="row-title">«El Rey que Regresó» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — foráneo</span>
+        <span class="rtag rtag-pa">PA: Realeza / Excalibur</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 820</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet18" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #18 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Rey Arturo</h2>
+    <div class="char-epithet">«El Rey que Regresó» · Sin gremio</div>
+    <div class="char-quote">"No vine a fundar un reino dentro de esta Torre. Vine porque Merlín me dijo que aquí todavía queda algo que vale la pena defender."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — panteón foráneo</span><span class="ctag">Portador de Excalibur</span><span class="ctag">PA: Realeza / Excalibur</span>
+      <span class="ctag">Acompañado de Merlín</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El Rey Arturo llegó a la Torre acompañado de Merlín, sin intención declarada de fundar un reino ni de sumarse formalmente a ningún gremio existente. Su autoridad no proviene de un cargo dentro de la estructura de la Torre, sino de un carisma y una legitimidad que incluso Rankers de otros panteones reconocen sin necesidad de explicación.</p>
+      <p>Combate con Excalibur, un arma cuya leyenda ha cruzado fronteras de panteón de formas que ni el propio Arturo termina de entender del todo. Su relación con Susanoo es de respeto mutuo entre guerreros foráneos que comparten la misma posición incómoda: poderosos, reconocidos, pero sin gremio que los reclame como propios.</p>
+      <p class="hl">Su puesto refleja poder de combate y liderazgo carismático de primer nivel, sin ningún anclaje institucional que el Buró pueda usar para estabilizar su clasificación con mayor precisión.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.100</span><span><b>PA</b> 820</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">44</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Excalibur</div>
+      <div class="ab-meta">PA: 40 · arma vinculada</div>
+      <div class="ab-desc"><b>10d10+FUE radiante</b>. Contra usurpadores o traidores declarados, el daño aumenta a <b>13d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Legitimidad del Rey</div>
+      <div class="ab-meta">Radio 15 m · Pasiva</div>
+      <div class="ab-desc">Los aliados en el área ganan +2 a golpear y +2 en salvaciones contra miedo mientras Arturo permanezca consciente en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Vaina de la Protección</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mientras porte la vaina de Excalibur, regenera 15 PG al inicio de cada uno de sus turnos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Golpe del Rey Justo</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>8d10+FUE cortante</b>. SAL CAR CD 27 o el objetivo queda Atemorizado 1 ronda.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Excalibur (Mítico)</b> — solo puede ser empuñada por quien Arturo considere digno o por él mismo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vaina de Excalibur (Legendario)</b> — otorga regeneración pasiva mientras esté equipada</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 18:</b> Poder de combate y liderazgo carismático de primer nivel, sin ningún anclaje institucional que el Buró pueda usar para estabilizar su clasificación con mayor precisión.</div>
+  </div>
+  </div>
+
+  <!-- 17 — MERLÍN -->
+  <div class="rank-row" id="row17" onclick="toggleSheet('sheet17','row17')">
+    <div class="rn">17<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Merlín</div>
+      <div class="row-title">«El Archimago» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — foráneo</span>
+        <span class="rtag rtag-pa">PA: Arcano Antiguo / Profecía</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet17" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #17 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Merlín</h2>
+    <div class="char-epithet">«El Archimago» · Sin gremio</div>
+    <div class="char-quote">"Traje a Arturo aquí porque vi lo que se avecina. No voy a decirte qué es. Ya viste lo que le pasó a Poseidón por confiarse."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — panteón foráneo</span><span class="ctag">Consejero y guía de Arturo</span><span class="ctag">PA: Arcano Antiguo / Profecía</span>
+      <span class="ctag">Conocimiento arcano de primer nivel en toda la Torre</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Merlín guio a Arturo hasta la Torre por razones que se ha negado a explicar por completo, ni siquiera al propio Arturo. Su dominio del arcano rivaliza con el de cualquier maestro de Veda o de Olimpo, aplicado con una discreción calculada que sugiere que sabe exactamente cuánto puede permitirse revelar sin comprometer lo que sea que está tratando de evitar.</p>
+      <p>Su relación con Ganesha, con quien ha coincidido en más de una ocasión discutiendo teoría arcana comparada, es una de las pocas amistades intelectuales genuinas que mantiene dentro de la Torre. Prefiere observar antes que intervenir, y cuando lo hace, sus hechizos suelen ser lo bastante precisos para resolver un conflicto sin necesidad de un segundo intento.</p>
+      <p class="hl">Su puesto refleja un dominio arcano de primer nivel, moderado por una discreción casi absoluta sobre sus verdaderos objetivos dentro de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 9 m</span><span><b>Bonus golpear</b> +21</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">50</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔮 Palabra Arcana Antigua</div>
+      <div class="ab-meta">PA: 55</div>
+      <div class="ab-desc">Un objetivo en 24 m realiza SAL SAB CD 30. Si falla, sufre <b>11d10 arcano</b> puro, ignorando resistencias mágicas de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Predicción del Camino</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de INT y SAB relacionadas con anticipar movimientos estratégicos de un adversario.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕯️ Sello Arcano</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL INT CD 29 o queda incapaz de lanzar magia durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦉 Forma de Búho</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en búho gigante; vuelo a 18 m.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Báculo del Archimago (Legendario)</b> — canaliza toda su magia; nunca se separa de él</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 17:</b> Dominio arcano de primer nivel, moderado por una discreción casi absoluta sobre sus verdaderos objetivos dentro de la Torre.</div>
+  </div>
+  </div>
+
+  <!-- 16 — HERA -->
+  <div class="rank-row" id="row16" onclick="toggleSheet('sheet16','row16')">
+    <div class="rn">16<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Hera</div>
+      <div class="row-title">«La Reina de Olimpo» · Esposa de Zeus</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Realeza / Juramento</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet16" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #16 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Hera</h2>
+    <div class="char-epithet">«La Reina de Olimpo» · Esposa de Zeus</div>
+    <div class="char-quote">"Zeus gobierna el trono. Yo gobierno el juramento que sostiene ese trono. La diferencia importa más de lo que la mayoría de los Doce está dispuesta a admitir."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Reina, esposa de Zeus</span><span class="ctag">PA: Realeza / Juramento</span>
+      <span class="ctag">Guardiana del matrimonio y los juramentos sagrados</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Hera gobierna Olimpo junto a Zeus con una autoridad que ninguno de los Doce cuestiona en asuntos de juramento, legitimidad y estructura familiar del gremio. Su poder de combate, aunque real, rara vez se despliega en público —prefiere ejercer su influencia a través de decisiones que determinan quién tiene legitimidad para actuar en nombre de Olimpo y quién no.</p>
+      <p>Su relación con Rea, madre de los Doce, es de respeto profundo, casi filial. Con Zeus mantiene una dinámica compleja de poder compartido: ninguna decisión de peso dentro de Olimpo se considera plenamente legítima sin, al menos, su conocimiento tácito.</p>
+      <p class="hl">Su puesto refleja autoridad institucional de primer nivel dentro de Olimpo, con un poder de combate real pero secundario frente a su influencia sobre la legitimidad del propio gremio.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 2.000</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 12 m / vuelo (pavo real) 24 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">48</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚖️ Juramento Roto</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m que haya roto un juramento formal (a discreción del DJ) realiza SAL CAR CD 30 o sufre <b>10d10 psíquico</b> y queda Debilitado 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Autoridad de la Reina</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede cuestionar públicamente la legitimidad de cualquier decisión tomada "en nombre de Olimpo", forzando una revisión formal por parte de los Doce.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦚 Mil Ojos del Pavo Real</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Observa cualquier punto dentro del territorio de Olimpo a través de sus pavos reales, sin límite de distancia dentro del bloque.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Golpe de la Reina</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE contundente</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cetro de la Reina (Mítico)</b> — símbolo de su autoridad sobre la legitimidad de Olimpo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 16:</b> Autoridad institucional de primer nivel dentro de Olimpo, con poder de combate real pero secundario frente a su influencia sobre la legitimidad del propio gremio.</div>
+  </div>
+  </div>
+
+  <!-- 15 — SHIVA -->
+  <div class="rank-row" id="row15" onclick="toggleSheet('sheet15','row15')">
+    <div class="rn">15<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Shiva</div>
+      <div class="row-title">«El Destructor» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Destrucción / Transformación</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 950</span>
+      <span class="row-pg">PG 2.150</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet15" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #15 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Shiva</h2>
+    <div class="char-epithet">«El Destructor» · Veda</div>
+    <div class="char-quote">"Brahma crea. Vishnu preserva. Yo destruyo lo que ya cumplió su propósito, para que Brahma tenga algo nuevo que crear. Ninguno de los tres existe sin los otros dos."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Tercer aspecto de la Trinidad</span><span class="ctag">PA: Destrucción / Transformación</span>
+      <span class="ctag">Rara vez interviene fuera de su ciclo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Shiva completa, junto a Brahma y Vishnu, la Trinidad conceptual que sostiene la lógica interna de Veda: creación, preservación, destrucción. Su función no es maliciosa ni caótica —a diferencia de Set en Egipto—, sino cíclica: destruye lo que ya cumplió su propósito para permitir que algo nuevo ocupe su lugar, un principio que Veda entiende como esencial, no como amenaza.</p>
+      <p>Rara vez interviene fuera de ese ciclo natural, lo que mantiene su actividad de combate directo notablemente baja pese a un poder que, según quienes lo han presenciado, rivaliza con el del propio Vishnu. Su relación con Yama es de colaboración distante: ambos gestionan aspectos de la finalización, aunque desde ángulos completamente distintos.</p>
+      <p class="hl">Su puesto refleja poder destructivo de un nivel casi sin comparación en este registro, contenido casi por completo por una función cíclica que rara vez exige intervención activa fuera de su propio ritmo natural.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 2.150</span><span><b>PA</b> 950</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +22</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔱 Danza de la Destrucción</div>
+      <div class="ab-meta">Radio 24 m · PA: 65</div>
+      <div class="ab-desc"><b>13d10 verdadero</b>. SAL SAB CD 32 para mitad. Destruye por completo cualquier estructura no orgánica de nivel Legendario o inferior en el área.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Tercer Ojo</div>
+      <div class="ab-meta">PA: 60 · 1/día</div>
+      <div class="ab-desc">Un único objetivo en 18 m realiza SAL SAB CD 32 con desventaja. Si falla, sufre <b>18d10 daño verdadero</b>, ignorando toda forma de resistencia o inmunidad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐍 Cuerpo del Yogui</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a veneno y enfermedad. Ventaja en todas las salvaciones. Puede entrar en meditación profunda para regenerar 30 PG al inicio de cada uno de sus turnos.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Trishula</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc"><b>10d10+FUE perforante</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Trishula (Mítico)</b> — el tridente original; no puede ser empuñado por nadie más</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 15:</b> Poder destructivo de un nivel casi sin comparación en este registro, contenido casi por completo por una función cíclica que rara vez exige intervención fuera de su propio ritmo natural.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 19 al 15 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Catorce nombres restantes antes del Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

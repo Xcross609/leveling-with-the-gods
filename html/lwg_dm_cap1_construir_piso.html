@@ -1,0 +1,293 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#854F0B;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#854F0B;border-bottom:1px solid #FAEEDA;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.3rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#FAC775;border-bottom-color:#412402}.ch-num,.orn{color:#FAC775}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#854F0B}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#FAC775}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #854F0B;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.1rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#FAC775}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+
+/* plantilla pasos */
+.paso-list{display:flex;flex-direction:column;gap:8px;margin:.8rem 0}
+.paso-item{display:flex;gap:.9rem;padding:.75rem 1rem;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);background:var(--color-background-primary);align-items:flex-start}
+.paso-num{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:#854F0B;flex-shrink:0;min-width:28px;line-height:1.1;margin-top:.1rem}
+@media(prefers-color-scheme:dark){.paso-num{color:#FAC775}}
+.paso-title{font-family:'Cinzel',serif;font-size:12.5px;font-weight:700;letter-spacing:.05em;margin-bottom:.25rem}
+.paso-desc{font-size:13.5px;color:var(--color-text-secondary);line-height:1.6}
+.paso-desc strong{color:var(--color-text-primary)}
+.paso-desc ul{padding-left:1rem;margin-top:.3rem}
+.paso-desc li{margin-bottom:.2rem}
+
+/* floor example card */
+.floor-card{border-radius:var(--border-radius-lg);overflow:hidden;border:.5px solid var(--color-border-secondary);margin:1rem 0}
+.floor-header{display:flex;align-items:center;gap:.9rem;padding:.75rem 1rem;background:var(--color-background-secondary)}
+.floor-icon{font-size:22px;flex-shrink:0}
+.floor-title-block{flex:1}
+.floor-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:.1rem}
+.floor-sub{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.floor-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.3rem}
+.floor-body{padding:.8rem 1rem;font-size:13.5px;line-height:1.65}
+.floor-body p{margin-bottom:.5rem;color:var(--color-text-secondary)}
+.floor-body p:last-child{margin-bottom:0}
+.floor-body strong{color:var(--color-text-primary)}
+.floor-section{margin-bottom:.5rem}
+.floor-section-label{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#854F0B;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.floor-section-label{color:#FAC775}}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#FAEEDA;color:#854F0B;padding:5px 8px;text-align:left;border-bottom:1px solid #F0CB8E}
+@media(prefers-color-scheme:dark){.tbl th{background:#412402;color:#FAC775;border-bottom-color:#5C3502}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+.tier-divider{display:flex;align-items:center;gap:.6rem;margin:2rem 0 .8rem}
+.tier-divider-line{flex:1;height:.5px;background:var(--color-border-tertiary)}
+.tier-divider-text{font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);white-space:nowrap}
+</style>
+
+<div class="root">
+<p class="eyebrow">Guía del Dungeon Master · Libro II</p>
+<p class="ch-num">Capítulo I</p>
+<div class="ch-title">El Arte de Construir un Piso</div>
+<p class="ch-sub">Plantilla universal y un ejemplo completo por cada Tramo de la Torre</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"Cada piso es un mundo. El DM no construye una habitación — construye un universo entero que existirá durante una sesión, o durante diez, y que después desaparecerá detrás de quienes lo superen."<br><br>— Nota introductoria del Archivo de Administradores</p>
+
+<!-- I. PRINCIPIOS -->
+<div class="h1">I. Principios de Diseño de Piso</div>
+<div class="prose">
+<p>Construir un piso no es decorar un mapa. Es diseñar una experiencia completa que combine atmósfera, peligro, oportunidad social y una Prueba que mida algo concreto sobre los personajes que la enfrentan. El Capítulo I del Manual del Jugador establece qué elementos son canónicos e inamovibles (el Tutorial en el Piso 1, las Pruebas en pisos décimos, los Grandes Gremios) y qué elementos son de creación libre del DM (el mundo específico, la fauna, las facciones nativas). Este capítulo te da la plantilla para llenar ese espacio de creación libre con coherencia.</p>
+<p>Un buen piso responde a una pregunta sencilla antes que a cualquier otra: <strong>¿qué va a aprender o demostrar el grupo al superarlo?</strong> Un piso de Tutorial enseña supervivencia básica. Un piso del Tramo Ranker exige dominio táctico completo del grupo. Si no sabes qué se está poniendo a prueba, no sabes qué piso estás construyendo.</p>
+</div>
+
+<!-- II. PLANTILLA -->
+<div class="h1">II. La Plantilla Universal de Piso</div>
+<div class="prose"><p>Todo piso, sin importar su Tramo, debe responder a las siguientes ocho preguntas antes de llevarse a mesa. El orden importa: cada paso informa al siguiente.</p></div>
+
+<div class="paso-list">
+<div class="paso-item">
+<div class="paso-num">1</div>
+<div>
+<div class="paso-title">Concepto y Atmósfera</div>
+<div class="paso-desc">Una frase que capture la esencia del piso. ¿Es un piso de exploración vertical, una ciudad política, un páramo de supervivencia? <strong>Ejemplo:</strong> "Un archipiélago donde la marea sube un piso cada hora y los habitantes han construido su civilización en las copas de árboles gigantes."</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">2</div>
+<div>
+<div class="paso-title">Geografía y Tamaño</div>
+<div class="paso-desc">Cada piso es un mundo completo, no una sala. Define al menos tres zonas distintas que el grupo pueda visitar: una zona segura (asentamiento, sede de Gremio), una zona de peligro medio (donde ocurren la mayoría de encuentros) y una zona de la Prueba (donde se resuelve el desafío central).</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">3</div>
+<div>
+<div class="paso-title">Habitantes Nativos</div>
+<div class="paso-desc">¿Qué razas o criaturas viven en este piso de forma permanente? No son Jugadores — son parte del mundo. Define su actitud general hacia los Jugadores (hostil, comercial, indiferente, protectora) y si tienen su propia jerarquía social o de poder.</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">4</div>
+<div>
+<div class="paso-title">Presencia de Gremios</div>
+<div class="paso-desc">¿Algún Gremio (Capítulo VI del Manual del Jugador) tiene presencia, influencia o intereses en este piso? No todos los pisos necesitan presencia de Gremio activa, pero los pisos décimos casi siempre la tienen.</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">5</div>
+<div>
+<div class="paso-title">Peligros y Encuentros</div>
+<div class="paso-desc">Define 3 a 5 encuentros posibles de dificultad variable usando las tablas de CD del Capítulo IV. No todos deben ser combate: incluye al menos un peligro ambiental y una situación social de riesgo.</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">6</div>
+<div>
+<div class="paso-title">La Prueba del Piso</div>
+<div class="paso-desc">Consulta el Capítulo V para el diseño detallado. En este paso solo necesitas definir: tipo de Prueba, condición de victoria pública, y un esbozo de 1-2 condiciones ocultas.</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">7</div>
+<div>
+<div class="paso-title">Recompensas y Ganchos</div>
+<div class="paso-desc">¿Qué objeto, Habilidad o contacto puede obtenerse en este piso? ¿Qué gancho narrativo conecta este piso con el siguiente o con la trama general de la campaña? Un piso sin gancho es un piso que se olvida en la siguiente sesión.</div>
+</div>
+</div>
+
+<div class="paso-item">
+<div class="paso-num">8</div>
+<div>
+<div class="paso-title">Texto de Llegada</div>
+<div class="paso-desc">Escribe 2-3 frases de texto leído en voz alta para el momento en que el grupo llega al piso por primera vez. Este texto fija el tono inmediatamente y ahorra al DM tener que improvisar la primera impresión.</div>
+</div>
+</div>
+</div>
+
+<div class="rule-box">
+<p class="rb-title">Regla de oro — La densidad de contenido por Tramo</p>
+<p>No todos los pisos necesitan el mismo nivel de detalle. Un piso del Tramo Tutorial puede resolverse en una sola sesión con una plantilla simplificada. Un piso del Tramo Ranker puede sostener una mini-campaña de 3 a 5 sesiones. Ajusta la profundidad de cada paso de la plantilla a la importancia narrativa del piso — no todos los pisos entre el 11 y el 99 necesitan desarrollo completo; muchos pueden resolverse como "pisos de tránsito" con una sola tirada de Prueba simplificada.</p>
+</div>
+
+<!-- III. EJEMPLOS POR TRAMO -->
+<div class="h1">III. Cinco Pisos de Ejemplo — Uno por Tramo</div>
+<div class="prose"><p>A continuación, un piso completamente desarrollado para cada uno de los cinco Tramos de la Torre, aplicando la plantilla anterior. Estos ejemplos pueden usarse directamente en mesa o servir como modelo para crear pisos propios.</p></div>
+
+<!-- TUTORIAL -->
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟩 Tramo Tutorial · Piso 4</div><div class="tier-divider-line"></div></div>
+
+<div class="floor-card">
+<div class="floor-header">
+<div class="floor-icon">🌾</div>
+<div class="floor-title-block">
+<div class="floor-name">El Llano de las Espigas Quebradas</div>
+<div class="floor-sub">Un mar de trigo dorado que oculta algo bajo la tierra</div>
+<div class="floor-tags"><span class="tag tt">Nivel 4-7</span><span class="tag td">Supervivencia</span><span class="tag tp">3 zonas</span></div>
+</div>
+</div>
+<div class="floor-body">
+<div class="floor-section"><div class="floor-section-label">Atmósfera</div><p>Un campo infinito de trigo dorado bajo un cielo sin sol visible, solo una luz ambiente difusa. El viento nunca deja de moverlo. Algo se mueve bajo la superficie del campo, y el trigo se dobla en patrones que no son naturales.</p></div>
+<div class="floor-section"><div class="floor-section-label">Zonas</div><p><strong>El Granero (segura):</strong> Un asentamiento de Jugadores de Tutorial que ya llevan tiempo en el piso. Comercian raciones e información. <strong>El Mar de Trigo (peligro medio):</strong> Encuentros con las criaturas subterráneas. <strong>El Círculo Quemado (Prueba):</strong> Un claro circular donde el trigo nunca crece, marcado por cenizas.</p></div>
+<div class="floor-section"><div class="floor-section-label">Habitantes nativos</div><p><strong>Espigantes:</strong> criaturas similares a topos gigantes hechos de raíces y tierra que se mueven bajo el campo y emergen para atacar. Indiferentes salvo que se les provoque. <strong>Granjeros del Tutorial:</strong> Jugadores humanos de nivel similar que han fundado el asentamiento del Granero, comerciales y cautelosos con los recién llegados.</p></div>
+<div class="floor-section"><div class="floor-section-label">Gremios</div><p>Ninguno tiene presencia directa — es un piso demasiado bajo. Sin embargo, reclutadores de Nova (Gremio Menor) visitan ocasionalmente para ofrecer afiliación a Jugadores prometedores.</p></div>
+<div class="floor-section"><div class="floor-section-label">Encuentros</div><p>1) Emboscada de 2-3 Espigantes (CD media) · 2) Tormenta de polvo que reduce visibilidad y obliga a tiradas de PER para no perderse (peligro ambiental) · 3) Un Granjero herido pide ayuda — puede ser una trampa de otro grupo rival o un evento genuino (situación social de riesgo) · 4) Un Espigante Alfa de mayor tamaño cerca del Círculo Quemado (CD alta, opcional).</p></div>
+<div class="floor-section"><div class="floor-section-label">La Prueba — "El Círculo Quemado"</div><p><strong>Tipo:</strong> Combate + enigma. <strong>Condición pública:</strong> Sobrevivir tres oleadas de Espigantes que emergen del Círculo al anochecer. <strong>Condición oculta:</strong> Si el grupo descubre que las cenizas del círculo son restos de un Jugador anterior y le da sepultura antes de la tercera oleada, la oleada final se reduce a la mitad de criaturas (calificación mínima garantizada: Notable).</p></div>
+<div class="floor-section"><div class="floor-section-label">Recompensas y gancho</div><p>Recompensa: Arctic Steel Sword (si nadie en el grupo la tiene) u objeto Plata equivalente. Gancho: un Granjero menciona que vio "un hombre con armadura dorada" preguntando por el grupo — primer indicio de un Gremio Mayor tomando nota del grupo.</p></div>
+<div class="floor-section"><div class="floor-section-label">Texto de llegada</div><p><em>"El trigo os llega a la cintura, dorado bajo una luz que no viene de ningún sol que podáis ver. El viento lo mueve en oleadas constantes — salvo en una zona, a lo lejos, donde el campo se dobla en círculos perfectos que ningún viento natural podría formar."</em></p></div>
+</div>
+</div>
+
+<!-- ASCENDENTE -->
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟦 Tramo Ascendente · Piso 22</div><div class="tier-divider-line"></div></div>
+
+<div class="floor-card">
+<div class="floor-header">
+<div class="floor-icon">🏙️</div>
+<div class="floor-title-block">
+<div class="floor-name">Vaelmark, la Ciudad de las Tres Mareas</div>
+<div class="floor-sub">Una ciudad portuaria que cambia de dueño cada vez que cambia la marea</div>
+<div class="floor-tags"><span class="tag tp">Nivel 22-26</span><span class="tag ta">Política · diplomacia</span><span class="tag tc">4 zonas</span></div>
+</div>
+</div>
+<div class="floor-body">
+<div class="floor-section"><div class="floor-section-label">Atmósfera</div><p>Una ciudad construida sobre tres niveles de marea: cuando el agua sube, ciertos distritos quedan inundados y otros emergen. Tres facciones rivales controlan cada nivel de marea y se disputan el control de los pasajes entre ellos.</p></div>
+<div class="floor-section"><div class="floor-section-label">Zonas</div><p><strong>El Muelle Alto (segura, marea baja):</strong> Mercado neutral. <strong>Los Canales Medios (peligro medio, marea media):</strong> Territorio disputado, constante tensión. <strong>La Cripta Sumergida (Prueba, solo accesible en marea alta):</strong> Ruinas que solo emergen bajo el agua en ciertas horas.</p></div>
+<div class="floor-section"><div class="floor-section-label">Habitantes nativos</div><p><strong>Yokai de agua (sublinaje):</strong> Controlan los Canales Medios, comerciales pero territoriales. <strong>Humanos del Muelle Alto:</strong> Mercaderes neutrales que se benefician de mantener la paz entre facciones.</p></div>
+<div class="floor-section"><div class="floor-section-label">Gremios</div><p>Murim tiene una escuela de combate acuático en el Muelle Alto. Nibelung mantiene un puesto comercial para vender objetos resistentes al agua.</p></div>
+<div class="floor-section"><div class="floor-section-label">Encuentros</div><p>1) Negociación tensa entre dos facciones que requiere al grupo como mediador (situación social, CD alta) · 2) Combate naval contra piratas del Canal (CD media) · 3) Trampa submarina en la Cripta antes de la marea correcta (peligro ambiental) · 4) Un Gremio rival intenta sobornar al grupo para sabotear a la facción opuesta.</p></div>
+<div class="floor-section"><div class="floor-section-label">La Prueba — "La Hora de la Cripta"</div><p><strong>Tipo:</strong> Exploración + temporización. <strong>Condición pública:</strong> Entrar a la Cripta Sumergida durante la única hora de marea alta del día y recuperar la Reliquia de las Tres Mareas antes de que la marea baje y la Cripta vuelva a sellarse. <strong>Condición oculta:</strong> Si el grupo negocia con las tres facciones para obtener un guía de cada una antes de entrar, evitan una trampa mortal que de otro modo es casi inevitable.</p></div>
+<div class="floor-section"><div class="floor-section-label">Recompensas y gancho</div><p>Recompensa: objeto Oro relacionado con Agua o Hielo + Reputación +1 con la facción que el grupo haya favorecido. Gancho: la Reliquia resulta ser un fragmento menor relacionado con el Cristal del Mar Divino — Poseidón podría tener interés en ella.</p></div>
+<div class="floor-section"><div class="floor-section-label">Texto de llegada</div><p><em>"El agua os llega a los tobillos cuando entráis a Vaelmark, pero los lugareños caminan como si fuera tierra seca. Tres campanas distintas suenan desde tres distritos diferentes, marcando el ritmo de una marea que decide quién gobierna qué calle en cada momento del día."</em></p></div>
+</div>
+</div>
+
+<!-- ALTO -->
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟧 Tramo Alto · Piso 47</div><div class="tier-divider-line"></div></div>
+
+<div class="floor-card">
+<div class="floor-header">
+<div class="floor-icon">⛰️</div>
+<div class="floor-title-block">
+<div class="floor-name">El Coliseo de Hierro de Murim</div>
+<div class="floor-sub">Una montaña hueca convertida en arena de torneos perpetuos</div>
+<div class="floor-tags"><span class="tag ta">Nivel 47-52</span><span class="tag tc">Torneo · combate</span><span class="tag tp">Gremio activo</span></div>
+</div>
+</div>
+<div class="floor-body">
+<div class="floor-section"><div class="floor-section-label">Atmósfera</div><p>El interior completo de una montaña, vaciado y convertido en una arena de combate de proporciones colosales. El torneo nunca termina — siempre hay un combate en curso en algún nivel de las gradas excavadas en la roca.</p></div>
+<div class="floor-section"><div class="floor-section-label">Zonas</div><p><strong>Las Gradas (segura):</strong> Donde se alojan competidores y espectadores. <strong>Los Pasillos de Entrenamiento (peligro medio):</strong> Maestros de Murim ofrecen pruebas y duelos de práctica. <strong>La Arena Central (Prueba):</strong> El corazón del Coliseo, reservado para combates oficiales.</p></div>
+<div class="floor-section"><div class="floor-section-label">Habitantes nativos</div><p><strong>Maestros de Murim:</strong> Veteranos de combate que evalúan a los recién llegados constantemente. <strong>Espectadores de innumerables razas:</strong> apostadores, comerciantes, reclutadores de Gremio.</p></div>
+<div class="floor-section"><div class="floor-section-label">Gremios</div><p>Murim controla el piso por completo. Es su sede de referencia para reclutamiento de combatientes de Tramo Alto. Otros Gremios envían observadores a los torneos.</p></div>
+<div class="floor-section"><div class="floor-section-label">Encuentros</div><p>1) Duelo de entrenamiento contra un Maestro (CD ajustable, sin muerte permanente) · 2) Sabotaje de un competidor rival antes del torneo oficial (situación social) · 3) Un combate de torneo no oficial que escala más allá de lo previsto · 4) Un Gremio rival intenta reclutar a un miembro del grupo a mitad del piso.</p></div>
+<div class="floor-section"><div class="floor-section-label">La Prueba — "El Torneo de los Tres Golpes"</div><p><strong>Tipo:</strong> Combate (torneo formal). <strong>Condición pública:</strong> Ganar tres combates consecutivos contra oponentes de nivel equivalente en la Arena Central. <strong>Condición oculta:</strong> Si algún miembro del grupo gana su tercer combate sin usar ninguna Habilidad de PA (solo técnica física), Murim le ofrece una Habilidad Mítica de Artista Marcial como recompensa adicional.</p></div>
+<div class="floor-section"><div class="floor-section-label">Recompensas y gancho</div><p>Recompensa: objeto Épico de combate + reconocimiento oficial de Murim (Reputación +2). Gancho: el ganador del torneo recibe una invitación sellada para presentarse ante el Reino Celestial en el Piso 50 — la trama avanza hacia la siguiente facción Supremo.</p></div>
+<div class="floor-section"><div class="floor-section-label">Texto de llegada</div><p><em>"El rugido llega antes que la vista: miles de voces gritando al unísono desde el interior de una montaña que, por fuera, parece completamente sólida. Cuando entráis, el techo de roca se pierde en la altura y abajo, muy abajo, dos combatientes intercambian golpes que sacuden el aire."</em></p></div>
+</div>
+</div>
+
+<!-- RANKER -->
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟥 Tramo Ranker · Piso 73</div><div class="tier-divider-line"></div></div>
+
+<div class="floor-card">
+<div class="floor-header">
+<div class="floor-icon">🌋</div>
+<div class="floor-title-block">
+<div class="floor-name">Pyrgos, el Trono Fundido de Hefesto</div>
+<div class="floor-sub">Una forja a escala de mundo, gobernada por la facción olvidada del Olimpo</div>
+<div class="floor-tags"><span class="tag tc">Nivel 73-80</span><span class="tag tk">Político · combate alto</span><span class="tag ta">Gremio Supremo</span></div>
+</div>
+</div>
+<div class="floor-body">
+<div class="floor-section"><div class="floor-section-label">Atmósfera</div><p>Un piso volcánico activo donde ríos de metal fundido sirven como vías de transporte para los Forjadores. El calor es opresivo incluso para razas resistentes al fuego. Todo el piso suena a martillos golpeando metal, día y noche.</p></div>
+<div class="floor-section"><div class="floor-section-label">Zonas</div><p><strong>El Anillo Templado (segura):</strong> Zona refrigerada artificialmente donde viven los no-forjadores. <strong>Los Cauces de Magma (peligro alto):</strong> Donde trabajan los Forjadores y donde merodean criaturas de fuego. <strong>El Yunque Eterno (Prueba):</strong> El corazón del volcán, donde Hefesto forja desde hace siglos.</p></div>
+<div class="floor-section"><div class="floor-section-label">Habitantes nativos</div><p><strong>Forjadores de Hefesto:</strong> Semidioses y Enanos de élite que han jurado servicio a la forja. Orgullosos, desconfiados de quienes no respetan su oficio. <strong>Salamandras de Fuego:</strong> criaturas elementales que protegen los Cauces.</p></div>
+<div class="floor-section"><div class="floor-section-label">Gremios</div><p>El Olimpo controla este piso a través de Hefesto, un Alto Ranker semi-independiente con tensión latente respecto al resto del Olimpo. Una oportunidad narrativa: ¿el grupo puede explotar esa tensión interna?</p></div>
+<div class="floor-section"><div class="floor-section-label">Encuentros</div><p>1) Combate contra una Salamandra de Fuego de élite (CD alta) · 2) Negociar el acceso al Yunque Eterno con los Forjadores, que exigen una prueba de respeto al oficio (situación social compleja) · 3) Sobrevivir una erupción menor mientras cruzan los Cauces (peligro ambiental severo) · 4) Encuentro opcional con un agente de un Gremio rival buscando sabotear a Hefesto.</p></div>
+<div class="floor-section"><div class="floor-section-label">La Prueba — "El Encargo de Hefesto"</div><p><strong>Tipo:</strong> Combate + artesanía + diplomacia combinados. <strong>Condición pública:</strong> Ayudar a Hefesto a recuperar un material robado de los Cauces de Magma, defendido por un grupo rival de saqueadores de alto nivel. <strong>Condición oculta:</strong> Si el grupo descubre que los "saqueadores" en realidad actúan bajo órdenes secretas de Zeus para debilitar a Hefesto, y lo revelan al propio Hefesto, este se convierte en un aliado de largo plazo contra el resto del Olimpo.</p></div>
+<div class="floor-section"><div class="floor-section-label">Recompensas y gancho</div><p>Recompensa: objeto Épico forjado a medida por Hefesto (el grupo puede elegir sus propiedades dentro de un rango) + posible aliado de Alto Ranker. Gancho: si Hefesto se convierte en aliado, su tensión con Zeus se convierte en una grieta explotable en el Gremio Supremo más poderoso de la Torre.</p></div>
+<div class="floor-section"><div class="floor-section-label">Texto de llegada</div><p><em>"El calor os golpea antes de que vuestros ojos se ajusten a la luz naranja que lo inunda todo. Ríos de metal fundido corren entre plataformas de roca negra, y en cada una de ellas, figuras encorvadas golpean el metal al ritmo de un compás que parece llevar siglos sin detenerse."</em></p></div>
+</div>
+</div>
+
+<!-- CUMBRE -->
+<div class="tier-divider"><div class="tier-divider-line"></div><div class="tier-divider-text">🟪 Tramo Cumbre · Piso 100</div><div class="tier-divider-line"></div></div>
+
+<div class="floor-card">
+<div class="floor-header">
+<div class="floor-icon">⬛</div>
+<div class="floor-title-block">
+<div class="floor-name">El Techo — La Prueba Final</div>
+<div class="floor-sub">No es un mundo. Es un espacio fuera del tiempo donde la Torre te mide a ti mismo</div>
+<div class="floor-tags"><span class="tag tk">Nivel 96-100</span><span class="tag tc">Narrativo · único</span><span class="tag td">Sin Gremios</span></div>
+</div>
+</div>
+<div class="floor-body">
+<div class="floor-section"><div class="floor-section-label">Atmósfera</div><p>El Techo no tiene geografía fija — se adapta a cada Jugador que lo enfrenta. No hay cielo, ni suelo en el sentido convencional: solo un espacio que responde a la historia personal de quien ha llegado hasta aquí. Es, deliberadamente, el piso menos "mundo" y más "prueba pura" de toda la Torre.</p></div>
+<div class="floor-section"><div class="floor-section-label">Zonas</div><p>No aplican zonas convencionales. El Techo presenta al Jugador (o grupo) una serie de escenarios construidos a partir de sus propios recuerdos y decisiones de campaña, generados por la voluntad de la Torre misma.</p></div>
+<div class="floor-section"><div class="floor-section-label">Habitantes nativos</div><p>Ninguno fijo. El Techo puede manifestar versiones de personas o criaturas significativas de la campaña del grupo —aliados caídos, enemigos derrotados, versiones de sí mismos en otros caminos posibles— como parte de la Prueba.</p></div>
+<div class="floor-section"><div class="floor-section-label">Gremios</div><p>Ninguno tiene jurisdicción aquí. Ni siquiera el Olimpo. El Techo es el único espacio de la Torre completamente neutral a la política de Gremios.</p></div>
+<div class="floor-section"><div class="floor-section-label">Encuentros</div><p>El DM diseña entre 3 y 5 "espejos" personalizados para la campaña específica: una recreación de la decisión más difícil que tomó el grupo, un combate contra la versión más oscura de uno de los personajes, una negociación con un NPC perdido que nunca se resolvió. No hay fórmula fija — el Techo se construye en torno a la campaña jugada, no al revés.</p></div>
+<div class="floor-section"><div class="floor-section-label">La Prueba — "El Espejo de la Torre"</div><p><strong>Tipo:</strong> Narrativo puro, con elementos de combate y decisión simbólica. <strong>Condición pública:</strong> Sobrevivir y responder con coherencia a la serie de escenarios personalizados que la Torre presenta. <strong>Condición oculta:</strong> No existe una condición oculta tradicional — el Techo evalúa la consistencia entre lo que el personaje dice valorar y lo que realmente elige hacer cuando se le pone a prueba.</p></div>
+<div class="floor-section"><div class="floor-section-label">Recompensas y gancho</div><p>Recompensa: <strong>Divinidad (DIV 1)</strong> al superar la Prueba — la única forma de obtenerla en todo el juego. Título de Alto Ranker garantizado. Gancho: superar el Techo no es el final de la historia. Es la apertura del Otro Reino y de todo lo que viene después — territorio de futuros libros de esta colección.</p></div>
+<div class="floor-section"><div class="floor-section-label">Texto de llegada</div><p><em>"No hay puerta. No hay umbral que cruzar. Un momento estáis en el Piso 99, y al siguiente, simplemente estáis aquí — en un lugar que no es lugar, frente a algo que se parece, de manera inquietante, a todo lo que habéis sido hasta ahora."</em></p></div>
+</div>
+</div>
+
+<!-- IV. TABLA RESUMEN -->
+<div class="h1">IV. Tabla Resumen de los Cinco Ejemplos</div>
+<table class="tbl"><thead><tr><th>Tramo</th><th>Piso</th><th>Nombre</th><th>Tipo de Prueba</th><th>Recompensa clave</th></tr></thead><tbody>
+<tr><td>Tutorial</td><td>4</td><td>Llano de las Espigas Quebradas</td><td>Combate + enigma</td><td>Objeto Plata</td></tr>
+<tr><td>Ascendente</td><td>22</td><td>Vaelmark, Ciudad de las Tres Mareas</td><td>Exploración + temporización</td><td>Objeto Oro + Reputación</td></tr>
+<tr><td>Alto</td><td>47</td><td>Coliseo de Hierro de Murim</td><td>Combate (torneo)</td><td>Objeto Épico + invitación</td></tr>
+<tr><td>Ranker</td><td>73</td><td>Pyrgos, Trono de Hefesto</td><td>Combate + artesanía + diplomacia</td><td>Objeto Épico a medida + aliado</td></tr>
+<tr><td>Cumbre</td><td>100</td><td>El Techo</td><td>Narrativo puro</td><td>Divinidad (DIV 1)</td></tr>
+</tbody></table>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Guía del Dungeon Master, Libro II · Capítulo I: El Arte de Construir un Piso. El Capítulo II desarrolla a los Administradores como personajes jugables por el DM: su naturaleza, sus límites y cómo intervienen cuando las Leyes de la Torre son puestas a prueba.</p>
+</div>

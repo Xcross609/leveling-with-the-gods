@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 100 al 95</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   TOKENS — Fantasía cian de videojuego
+══════════════════════════════════════════ */
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-glow:rgba(0,212,255,.18);
+  --cyan-soft:#00A8CC;
+  --cyan-pale:#B8F0FF;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+  --silver-dim:#3A5566;
+
+  --red:      #FF3E3E;
+  --red-dim:  #4A1010;
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+
+  --glitch1:#FF0080;
+  --glitch2:#00FFFF;
+  --glitch3:#FFE000;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+/* ══ Línea decorativa SVG ══ */
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-thick{height:2px;opacity:.35}
+
+/* ══ CABECERA ══ */
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:560px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+
+/* ══ DISCLAIMER ══ */
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+
+/* ══ TABLA RANKING ══ */
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+/* glitch row */
+.rank-row.glitch-row{
+  border-color:var(--glitch1);animation:glitch-border 3s infinite;
+}
+.rank-row.glitch-row::before{background:var(--glitch1)}
+@keyframes glitch-border{
+  0%,100%{border-color:var(--glitch1)}
+  33%{border-color:var(--glitch2)}
+  66%{border-color:var(--glitch3)}
+}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+/* glitch name */
+.glitch-name{
+  font-family:'Share Tech Mono',monospace;font-size:14px;
+  color:var(--glitch1);
+  text-shadow:2px 0 var(--glitch2), -2px 0 var(--glitch3);
+  animation:glitch-txt 2.5s infinite;letter-spacing:.1em;
+}
+@keyframes glitch-txt{
+  0%,90%,100%{text-shadow:2px 0 var(--glitch2), -2px 0 var(--glitch3);clip-path:none}
+  92%{text-shadow:-3px 0 var(--glitch1), 3px 0 var(--glitch2);clip-path:inset(0 0 70% 0)}
+  94%{text-shadow:3px 0 var(--glitch3), -3px 0 var(--glitch1);clip-path:inset(30% 0 30% 0)}
+  96%{text-shadow:-2px 0 var(--glitch2), 2px 0 var(--glitch3);clip-path:inset(80% 0 0 0)}
+}
+.glitch-sub{
+  font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--glitch3);letter-spacing:.15em;margin-top:3px;opacity:.7;
+}
+
+/* ══ PANEL DE FICHA ══ */
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+
+/* GLITCH PANEL */
+.glitch-panel{
+  border:2px solid;border-radius:4px;padding:2rem 1.4rem;margin:1rem 0 2rem;
+  text-align:center;position:relative;overflow:hidden;
+  animation:glitch-panel-anim 4s infinite;
+}
+@keyframes glitch-panel-anim{
+  0%,100%{border-color:var(--glitch1);background:rgba(255,0,128,.04)}
+  33%{border-color:var(--glitch2);background:rgba(0,255,255,.04)}
+  66%{border-color:var(--glitch3);background:rgba(255,224,0,.04)}
+}
+.glitch-screen{
+  font-family:'Share Tech Mono',monospace;font-size:13px;line-height:1.9;
+  color:var(--glitch2);letter-spacing:.1em;
+}
+.glitch-screen .err{color:var(--glitch1)}
+.glitch-screen .warn{color:var(--glitch3)}
+.glitch-screen .ok{color:var(--green)}
+.glitch-scan{
+  position:absolute;top:0;left:0;right:0;height:100%;
+  background:linear-gradient(180deg, transparent 0%, rgba(0,255,255,.03) 50%, transparent 100%);
+  animation:scan 3s linear infinite;pointer-events:none;
+}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.glitch-bar{
+  width:100%;height:2px;margin:.8rem 0;
+  background:linear-gradient(90deg,transparent,var(--glitch1),var(--glitch2),var(--glitch3),transparent);
+  animation:glitch-bar-anim 1.5s linear infinite;
+}
+@keyframes glitch-bar-anim{
+  0%{background:linear-gradient(90deg,transparent,var(--glitch1),var(--glitch2),var(--glitch3),transparent)}
+  50%{background:linear-gradient(90deg,transparent,var(--glitch3),var(--glitch1),var(--glitch2),transparent)}
+  100%{background:linear-gradient(90deg,transparent,var(--glitch2),var(--glitch3),var(--glitch1),transparent)}
+}
+
+/* cabecera del personaje */
+.char-head{display:flex;gap:1.3rem;align-items:flex-start;margin-bottom:1.2rem;flex-wrap:wrap}
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+
+/* tags de personaje */
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+
+/* lore */
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+/* stats grid */
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+
+/* sección */
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+
+/* habilidades */
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+/* items */
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+/* nota original */
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+
+/* pie */
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══ CABECERA ══ -->
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 100 → 95 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Sin post-divinidad</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Las posiciones reflejan el estado anterior a la regresión de Kim YuWon. El ranking combina fuerza individual, influencia política, logros históricos y presencia estratégica. La fuerza en combate puro <b>no es el único factor determinante</b>. El puesto 95 presenta una <b>anomalía de registro</b> — el Sistema no puede completar el análisis del sujeto. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<!-- ══ TABLA DE RANKING ══ -->
+<div class="rank-table">
+
+  <!-- 100 -->
+  <div class="rank-row" id="row100" onclick="toggleSheet('sheet100','row100')">
+    <div class="rn">100<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Namgoong Jinwoon</div>
+      <div class="row-title">«El Patriarca del Linaje Espada» · Jefe de la Familia Namgoong</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio mayor</span>
+        <span class="rtag rtag-pa">PA: Espada / Qi</span>
+        <span class="rtag rtag-tipo">Ranker humano · Murim</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 420</span>
+      <span class="row-pg">PG 850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet100" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #100 · ALTO RANKER</span>
+    <h2 class="char-name">Namgoong Jinwoon</h2>
+    <div class="char-epithet">«El Patriarca del Linaje Espada»</div>
+    <div class="char-quote">"El linaje no es sangre. Es la voluntad de quien empuña la espada sabiendo lo que hay al otro lado."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio mayor</span><span class="ctag">Murim</span><span class="ctag">PA: Espada avanzado</span>
+      <span class="ctag">PA: Qi Celestial</span><span class="ctag">Político de Murim</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El jefe de la Familia Namgoong, la mayor facción de Murim excluyendo el Culto del Demonio Celestial. Estableció una familia que estuvo al borde de la extinción y la convirtió en la cumbre del arte marcial con espada de toda la Torre.</p>
+      <p>Su posición en el ranking refleja tanto su poder personal como su influencia política en el bloque de Murim. Lleva décadas enfrentando la corrupción interna de las facciones y actualmente trabaja para reunificar el mundo marcial. Invitó al Culto del Demonio Celestial, sellado durante siglos, a unirse al grupo de Murim — una decisión que nadie antes había tenido el valor de tomar.</p>
+      <p class="hl">Su hijo Namgoong Hoon también sube la Torre, lo que pone en tensión su rol como padre y su responsabilidad como Patriarca en tiempos donde el mundo marcial empieza a mirar hacia arriba.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 850</span><span><b>PA</b> 420</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">20</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Arte Espada del Linaje — Nivel Maestro</div>
+      <div class="ab-meta">PA: 35 · 6 impactos en 1 turno</div>
+      <div class="ab-desc">Técnica de corte que ignora PA defensivo de nivel Raro o inferior. El sexto impacto consecutivo contra el mismo objetivo detona una explosión de Qi puro: <b>6d12 de Qi</b> en radio 2 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌊 Qi del Patriarca</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">+8 PA por ronda. Transmite parte del Qi a aliados de Murim en radio 6 m (+3 PA/ronda). Los aliados con técnicas de Murim tienen +2 a golpear mientras el Patriarca esté activo en combate.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏛️ Dominio del Campo de Batalla</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">+4 a golpear y CA cuando hay aliados de Murim en radio 12 m. En el bloque de Murim, los Señores Celestiales y otros Rankers del bloque reconocen la autoridad del Patriarca — no atacarán al grupo en presencia suya sin causa justificada.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Golpe de Vacío Avanzado</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Ignora todas las armaduras físicas. Daño puro de Qi: <b>8d10+DES</b>. El objetivo realiza SAL CON CD 26 o pierde 20 PA adicionales (el Vacío drena el Qi del objetivo).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Voluntad del Linaje</div>
+      <div class="ab-meta">Reacción · 1/combate</div>
+      <div class="ab-desc">Cuando un aliado de la familia Namgoong cae a 0 PG, el Patriarca entra en estado de <b>Furia Controlada</b>: doble de ataques durante 3 rondas, +6 a golpear, y los ataques ignoran resistencias de nivel Raro o inferior.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sable del Linaje Namgoong (Legendario)</b> — forjado hace 500 años; +14 a golpear, 10d12+FUE de Qi</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Armadura de Laca del Patriarca (Divino)</b> — +17 CA, sin penalización de movimiento ni Sigilo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de Qi Celestial (Raro)</b> — del bloque de Murim; +3 FUE y +3 AGI permanentes</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 100:</b> Poder personal considerable + liderazgo de la familia más poderosa de Murim excluyendo el Culto. Sin afiliación a un gran gremio de la Torre, lo que limita su influencia global — pero su base política en Murim es la más sólida de cualquier Ranker independiente del bloque.</div>
+  </div>
+  </div>
+
+  <!-- 99 -->
+  <div class="rank-row" id="row99" onclick="toggleSheet('sheet99','row99')">
+    <div class="rn">99<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Kubera</div>
+      <div class="row-title">«El Señor de las Riquezas» · Alto Ranker del Gremio Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Riqueza / Tierra / Védico</span>
+        <span class="rtag rtag-tipo">Divinidad Védica</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 480</span>
+      <span class="row-pg">PG 900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet99" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #99 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Kubera</h2>
+    <div class="char-epithet">«El Señor de las Riquezas» · Rey de los Yaksha</div>
+    <div class="char-quote">"El poder que no puede pagarse no existe. El poder que no puede protegerse, tampoco."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">PA: Riqueza Védica</span><span class="ctag">PA: Tierra sagrada</span>
+      <span class="ctag">Señor de los Yaksha</span><span class="ctag">Político de Veda</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Alto Ranker del gremio Veda — la facción hindú que incluye a Vishnu e Indra. Kubera es el dios de las riquezas en la mitología védica, señor de los Yaksha (guardianes del tesoro). En la Torre controla recursos de PT y economía de gremio a una escala que pocos Alto Rankers pueden igualar.</p>
+      <p>Su influencia política en el bloque Veda es comparable a la de Li Jing en el Reino Celestial. Mientras Vishnu representa el equilibrio y la preservación, Kubera representa la acumulación y la defensa de lo acumulado — el tesoro, los archivos y los secretos que el gremio no quiere que nadie más toque.</p>
+      <p class="hl">Su posición se sostiene tanto en poder personal como en control de recursos. Es el Alto Ranker con mayor capacidad de convertir riqueza en poder de combate de toda la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 900</span><span><b>PA</b> 480</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +15 / +18 (habilidades)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">28</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">💰 Dominio de Riqueza Védica</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede convertir PT en PA temporal durante el combate: <b>1.000 PT = 10 PA</b> (máximo 200 PA adicionales por combate). El PA convertido no puede ser drenado por efectos de absorción.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👥 Guardianes Yaksha</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc">Invoca <b>1d6+2 Yaksha</b> (CA 22, PG 300 c/u, +14 a golpear, 5d10+10 de PA Védico). Los Yaksha obedecen cualquier orden y se regeneran 20 PG por ronda mientras Kubera esté activo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔱 Maza Kaumodaki — Sagrada</div>
+      <div class="ab-meta">Pasiva de arma</div>
+      <div class="ab-desc">Su arma personal inflige <b>+4d10 de PA Védico</b> que no tiene resistencias conocidas en el Sistema. La maza no puede ser dañada ni destruida por ningún medio de nivel Épico o inferior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏛️ Tesoro Infinito</div>
+      <div class="ab-meta">Activo · 1/día</div>
+      <div class="ab-desc">Puede materializar cualquier objeto de tienda de hasta rango Épico de forma temporal (duración 1 combate). El objeto desaparece al final del combate. No puede materializar objetos de rango Divino o superior.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Protección del Señor</div>
+      <div class="ab-meta">Reacción</div>
+      <div class="ab-desc">Cuando un aliado de Veda recibe daño letal, Kubera absorbe el 50% del daño para sí mismo (sin salvación).</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Maza Kaumodaki (Legendario)</b> — arma personal de Kubera; indestructible; +16 a golpear, 10d10+FUE + 4d10 de PA Védico</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Armadura Védica del Tesoro (Divino)</b> — +18 CA; inmunidad a efectos de reducción de riqueza o recursos</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Corona de los Yaksha (Legendario)</b> — amplifica la invocación de guardianes ×2; los Yaksha tienen PG dobles</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 99:</b> influencia política y económica en el bloque Veda combinada con poder personal considerable. Su control de recursos en la Torre es único entre los Alto Rankers de este rango — puede financiar ejércitos enteros.</div>
+  </div>
+  </div>
+
+  <!-- 98 -->
+  <div class="rank-row" id="row98" onclick="toggleSheet('sheet98','row98')">
+    <div class="rn">98<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Vaelindra Ashveil</div>
+      <div class="row-title">«La Guardiana del Umbral» · Alta Sacerdotisa del Bosque del Amanecer</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Elfos — Bosque del Amanecer</span>
+        <span class="rtag rtag-pa">PA: Naturaleza / Memoria</span>
+        <span class="rtag rtag-tipo">Élfico anciano</span>
+        <span class="rtag rtag-orig">✦ Original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 550</span>
+      <span class="row-pg">PG 780</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet98" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #98 · ALTO RANKER · ORIGINAL</span>
+    <h2 class="char-name">Vaelindra Ashveil</h2>
+    <div class="char-epithet">«La Guardiana del Umbral» · Alta Sacerdotisa del Bosque del Amanecer</div>
+    <div class="char-quote">"El árbol guarda todo lo que vio. Yo guardo lo que el árbol no pudo olvidar."</div>
+    <div class="char-tags">
+      <span class="ctag">Elfos — Bosque del Amanecer</span><span class="ctag">PA: Naturaleza</span><span class="ctag">PA: Memoria Élfica</span>
+      <span class="ctag">PA: Luz Élfica</span><span class="ctag">Alta Sacerdotisa</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>La Alta Sacerdotisa más antigua del Bosque del Amanecer de los Pisos 33-37. Vaelindra es la guardiana del Árbol de la Memoria — el árbol que custodió el Medallón del Piso 36 desde antes de que los Elfos llegaran al bosque. Lleva milenios en el Piso 36.</p>
+      <p>Es la única persona viva que presenció el momento en que alguien depositó el Medallón en el árbol. No cuenta lo que vio. No porque no quiera — porque el idioma del ser que lo depositó no tiene equivalente en ningún idioma de la Torre. El árbol lleva ese recuerdo en sus raíces más profundas, y Vaelindra lo nota cada vez que lo toca.</p>
+      <p class="hl">Su SAB de 32 la convierte en la fuente de información más valiosa de la Torre en los pisos intermedios. Conoce secretos que el Archivo de Mimir no tiene — porque el árbol los vio antes de que Mimir empezara a recopilar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26 <em>(bosque: 32)</em></span><span><b>PG</b> 780</span><span><b>PA</b> 550</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +19 (habilidades)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌳 Memoria del Bosque — Acceso Total</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Accede a toda la memoria del Árbol de la Memoria sin límite de consultas. El bosque le habla en tiempo real — cualquier evento que ocurra en los Pisos 33-37 llega a ella en segundos. En combate: puede anticipar cualquier acción de un ser que el bosque haya visto antes.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌿 Raíces Eternas</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Controla las raíces del bosque en radio 100 m. Pueden Agarrar, Elevar o Destruir estructuras de nivel Divino. En terreno natural: las raíces actúan en el mismo turno de activación sin penalización.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌲 Idioma de los Árboles — Nivel Supremo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Entiende y habla con cualquier ser vegetal de PA en la Torre. Los árboles milenarios revelan información que no revelarían a nadie más. En el bosque del Amanecer: el portador nunca puede ser Sorprendido.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌟 Golpe de Luz Élfica</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">10d10+SAB de PA de Luz Élfica. Este daño <b>solo afecta a entidades que mienten o que llevan semillas de Outer God</b>. Contra esas entidades: el daño se triplica y el objetivo no puede mentir durante 5 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Velo del Umbral</div>
+      <div class="ab-meta">PA: 60 · 1/día</div>
+      <div class="ab-desc">Hace invisible al Árbol de la Memoria para cualquier sistema de detección durante 24 horas — incluyendo los de Olimpo, Asgard y Caos Insensato. Cualquier objeto vinculado al árbol queda igualmente oculto.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Arco del Amanecer Eterno (Legendario)</b> — +16 a golpear, 10d8+DES de PA de Luz Élfica; las flechas pasan a través de ilusiones sin impactar en ellas</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Veste del Árbol de la Memoria (Divino)</b> — +20 CA; en el bosque +26 CA; tejida con la seda más antigua del Piso 36</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Medallón del Árbol — La Llave Original (Legendario)</b> — el original que el Lackey del Piso 33 replica en tienda; da acceso ilimitado al Archivo completo del bosque</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Puesto 98: su SAB de 32 y su acceso a la memoria del bosque la hacen extremadamente valiosa estratégicamente, pero su poder de combate directo no alcanza los puestos superiores. Conoce más secretos de la Torre que cualquier otro Ranker de su rango. No pertenece a ningún gran gremio de la Torre.</div>
+  </div>
+  </div>
+
+  <!-- 97 -->
+  <div class="rank-row" id="row97" onclick="toggleSheet('sheet97','row97')">
+    <div class="rn">97<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Poong Baek-Rim</div>
+      <div class="row-title">«El Rey del Puño» · Kwon Cheonju del Culto del Demonio Celestial</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Culto del Demonio Celestial</span>
+        <span class="rtag rtag-pa">PA: Qi de Puño / Celestial</span>
+        <span class="rtag rtag-tipo">Ranker humano · Murim</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 500</span>
+      <span class="row-pg">PG 1.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet97" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #97 · ALTO RANKER · CULTO DEMONIO CELESTIAL</span>
+    <h2 class="char-name">Poong Baek-Rim</h2>
+    <div class="char-epithet">«El Rey del Puño» · Kwon Cheonju del Culto del Demonio Celestial</div>
+    <div class="char-quote">"No necesito una espada. Soy el arma."</div>
+    <div class="char-tags">
+      <span class="ctag">Culto del Demonio Celestial</span><span class="ctag">PA: Qi de Puño</span><span class="ctag">PA: Celestial Interno</span>
+      <span class="ctag">Kwon Cheonju</span><span class="ctag">Arte Marcial Cinco Puntos (Culto)</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El Kwon Cheonju (Señor del Puño) del Culto del Demonio Celestial. Su Qi de Puño fue considerado el más poderoso de Murim antes de que Hércules apareciera en el ranking — y Poong Baek-Rim nunca olvidó ese desplazamiento.</p>
+      <p>Kim YuWon lo enfrentó en los eventos previos a la historia principal. El combate reveló algo que pocos Alto Rankers de Murim quieren admitir: que la fuerza bruta sin versatilidad tiene un techo, y que ese techo puede ser alcanzado por alguien con suficiente técnica.</p>
+      <p class="hl">Su posición en el ranking refleja FUE y CON excepcionales y el respaldo del Culto del Demonio Celestial, la facción marcial más hermética y poderosa de toda la Torre. No alcanza puestos superiores por falta de influencia fuera del bloque marcial.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 23 <em>(Qi activo: 28)</em></span><span><b>PG</b> 1.100</span><span><b>PA</b> 500</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +18 desarmado</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">18</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👊 Puño Celestial del Demonio</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un golpe cargado de Qi que hace <b>14d10+FUE</b> de Qi puro. SAL CON CD 30 o el objetivo queda Aturdido 2 rondas. Si el objetivo ya estaba Aturdido: el golpe lo lanza <b>18 m hacia atrás</b> con daño de impacto adicional.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Cuerpo de Qi — Nivel Supremo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">+15 PG por ronda en combate. Inmunidad a estados alterados de nivel Raro o inferior. La capa de Qi protege el cuerpo constantemente — los ataques físicos de nivel Plata o inferior no pueden penetrarla.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Arte Marcial Cinco Puntos — Nivel III (Culto)</div>
+      <div class="ab-meta">Pasiva de técnica</div>
+      <div class="ab-desc">Versión interna del Culto. <b>+4d12 de daño a núcleos de PA</b> en cada impacto. A nivel III, el Qi puede desviar ataques de PA hacia el atacante como reacción (PA: 18, 2 usos por ronda).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Tormenta de Puños</div>
+      <div class="ab-meta">PA: 60 · 1/combate</div>
+      <div class="ab-desc"><b>8 ataques</b> en 1 turno, +16 c/u, 4d10+FUE c/u. Al 8.º golpe consecutivo al mismo objetivo: explosión de Qi de <b>5d12</b> en radio 3 m. Los aliados en el área pueden elegir ser inmunes.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏔️ Voluntad Indestructible</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede morir de un único golpe mientras tenga más del 10% de sus PG. El cuerpo resiste el golpe mortal quedando en 1 PG. Solo puede activarse 2 veces por combate.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Guanteletes del Rey del Puño (Legendario)</b> — +16 a golpear desarmado, +6d10 de Qi puro; el metal absorbe el impacto y lo devuelve al objetivo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Armadura Interna del Culto (Divino)</b> — +20 CA; solo es visible para quienes tienen SAB 24+ o Análisis de Primera Vista</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de Qi Celestial — Nivel Máximo (Legendario)</b> — PA máximo +20; los aliados de Murim detectan su presencia en radio 500 m</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 97:</b> FUE y CON excepcionales, arte marcial del Culto a nivel supremo, e influencia del Culto del Demonio Celestial en el bloque de Murim. No alcanza posiciones superiores por la falta de influencia fuera del bloque marcial y por la naturaleza hermética del Culto.</div>
+  </div>
+  </div>
+
+  <!-- 96 -->
+  <div class="rank-row" id="row96" onclick="toggleSheet('sheet96','row96')">
+    <div class="rn">96<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Carpes</div>
+      <div class="row-title">«El Eterno del Bosque» · Consejero Supremo del Consejo de Dragones</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Consejo de Dragones</span>
+        <span class="rtag rtag-pa">PA: Agua / Naturaleza / Dragón Celestial</span>
+        <span class="rtag rtag-tipo">Dragón Anciano</span>
+        <span class="rtag rtag-orig">✦ Original</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 600</span>
+      <span class="row-pg">PG 1.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet96" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #96 · ALTO RANKER · ORIGINAL</span>
+    <h2 class="char-name">Carpes</h2>
+    <div class="char-epithet">«El Eterno del Bosque» · Consejero Supremo del Consejo de Dragones</div>
+    <div class="char-quote">"He visto construir la Torre. Vi lo que había antes de que la construyeran. Y vi lo que vendrá cuando caiga."</div>
+    <div class="char-tags">
+      <span class="ctag">Consejo de Dragones</span><span class="ctag">PA: Agua</span><span class="ctag">PA: Naturaleza</span>
+      <span class="ctag">PA: Divinidad Precursora</span><span class="ctag">Arte de los Cinco Puntos — Nivel IV</span><span class="ctag">✦ Personaje original</span>
+    </div>
+    <div class="lore">
+      <p>El dragón más antiguo del Consejo — anterior al Consejo mismo. Carpes existe desde antes de que la Torre tomara su forma actual. Ha visto a gremios nacer y morir, a dioses caer y levantarse, y a Caos Insensato moverse en las sombras desde mucho antes de que los Rankers supieran su nombre.</p>
+      <p>Es el ser que pronuncia el nombre del árbol anciano del Piso 40 en la audiencia con calificación Mítico, añadiendo: <em>"Lo reconoceréis cuando lleguéis al Piso 93."</em> Es el vínculo entre el Consejo de Dragones y el Culto Divino del Dragón de Murim. Conoce el Arte de los Cinco Puntos mejor que cualquier ser fuera del Culto.</p>
+      <p class="hl">Su escala de poder supera a cualquier dragón disponible en tienda. No alcanza puestos superiores porque el Consejo de Dragones tiene influencia limitada a sus propios pisos y no es un gremio mayor — pero su conocimiento sobre la Torre es comparable al de Mimir.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 30</span><span><b>PG</b> 1.400</span><span><b>PA</b> 600</span>
+      <span><b>Mov.</b> 18 m / vuelo 36 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">20</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">24</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🌊 Aliento del Dragón Anciano</div>
+      <div class="ab-meta">PA: 60</div>
+      <div class="ab-desc">Cono 24 m. <b>14d12 de PA de Agua + 8d10 de PA de Naturaleza + 4d10 de PA de Divinidad Precursora</b>. SAL CON CD 32 para mitad. El área queda inundada de PA de Dragón durante 3 rondas — todos los ataques en el área tienen +2d8 adicional de PA de Agua.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚡ Arte de los Cinco Puntos — Nivel IV Completo</div>
+      <div class="ab-meta">Pasiva de técnica</div>
+      <div class="ab-desc">La versión que daña núcleos de Exteriores. No requiere PA para activarse. En cada ataque físico de Carpes: el objetivo debe realizar SAL CON CD 32 o su núcleo de PA queda dañado — pierde el 20% de su PA máximo permanentemente hasta un descanso largo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐉 Escamas del Dragón Eterno</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Resistencia absoluta a PA de cualquier tipo de nivel Divino. Inmunidad a Fuego, Agua y Naturaleza de cualquier nivel. Los críticos contra Carpes cuentan como impactos normales.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌐 Nombre del Árbol Anciano</div>
+      <div class="ab-meta">Activo · 1/campaña</div>
+      <div class="ab-desc">Pronuncia el nombre de Caos Insensato en el idioma anterior a la Torre. El Kit de <b>todos los seres en radio 30 m</b> muestra "error de traducción: idioma anterior a la Torre". Caos Insensato, si puede percibirlo, siente el eco durante 24 horas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧠 Memoria del Dragón</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Recuerda todo lo que presenció desde el nacimiento de la Torre. 3 veces por descanso largo: puede revelar al grupo información sobre cualquier evento histórico de la Torre que ocurriera en los Pisos 38-40 o que el Consejo de Dragones presenció directamente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Escamas Propias (innatas)</b> — equivalen a armadura +25 CA permanente; no pueden ser dañadas por medios de nivel Divino</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Garras del Anciano (innatas)</b> — +20 a golpear, 12d12+FUE de PA de Dragón; el daño pasa a través de escudos de PA de nivel Épico o inferior</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vínculo con el Árbol Anciano (del Piso 40)</b> — el árbol lo reconoce como hermano de PA; puede comunicarse con él telepáticamente desde cualquier piso</div></div>
+    </div>
+    <div class="nota-orig"><b>// Personaje original del sourcebook.</b> Puesto 96: FUE y CON máximas en su rango, conocimiento del Arte de los Cinco Puntos a nivel IV completo, y vínculo único con el árbol anciano del Piso 40. No alcanza puestos superiores porque el Consejo de Dragones no es un gran gremio de la Torre — su influencia termina en el Piso 40.</div>
+  </div>
+  </div>
+
+  <!-- 95 — LAMB (GLITCH) -->
+  <div class="rank-row glitch-row" id="row95" onclick="toggleSheet('sheet95','row95')">
+    <div class="rn" style="color:var(--glitch1)">95<small style="color:var(--glitch3)">???</small></div>
+    <div class="row-center">
+      <div class="glitch-name">L̷̢̡̧̨̩̱̝̱̣͔̰̭̲̳͖̲̮̽͊͊̑̈̾̇̊̊̓̄̀͑͝A̸̡̡̲̱̗͎̥̤͇͕̔̒͆M̷͔̖͇̓B̷̟̲̪̩̖̣͉͍̞̫̥̻̯͔͙̯͒̀̌̂̚</div>
+      <div class="glitch-sub">// CLASIFICACIÓN: [ERROR] · AFILIACIÓN: [NO REGISTRADA] //</div>
+      <div class="row-tags" style="margin-top:6px">
+        <span class="rtag" style="border-color:var(--glitch1);color:var(--glitch1);background:rgba(255,0,128,.06)">⚠ ANOMALÍA DE REGISTRO</span>
+        <span class="rtag" style="border-color:var(--glitch2);color:var(--glitch2);background:rgba(0,255,255,.06)">SISTEMA: TIMEOUT</span>
+        <span class="rtag" style="border-color:var(--glitch3);color:var(--glitch3);background:rgba(255,224,0,.06)">PA: ∞ / TIPO: ???</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--glitch1)">PA ???</span>
+      <span class="row-pg" style="color:var(--glitch2)">PG ???</span>
+      <span class="chevron" style="color:var(--glitch3)">▼</span>
+    </div>
+  </div>
+  <div id="sheet95" class="sheet-panel">
+  <div class="glitch-panel">
+    <div class="glitch-scan"></div>
+    <div class="glitch-bar"></div>
+    <div class="glitch-screen">
+      <div class="err">[ ERROR 0x4C414D42 — ACCESO DENEGADO ]</div>
+      <br>
+      <div class="warn">// INTENTANDO RECUPERAR DATOS DEL SUJETO... //</div>
+      <br>
+      NOMBRE................... L̷A̸M̷B̷<br>
+      RANGO.................... 95 [CONFIRMADO]<br>
+      AFILIACIÓN............... <span class="err">█████████████</span><br>
+      TIPO DE ENTIDAD.......... <span class="err">CLASIFICACIÓN IMPOSIBLE</span><br>
+      PA MÁXIMO................ <span class="warn">∞ [DESBORDAMIENTO]</span><br>
+      PG....................... <span class="warn">FUERA DE RANGO</span><br>
+      GREMIO MAYOR............. <span class="err">NO REGISTRADO</span><br>
+      PRESENCIA EN TORRE....... <span class="warn">ANTERIOR A REGISTRO</span><br>
+      <br>
+      <div class="warn">// RECUPERANDO HISTORIAL... TIMEOUT //</div>
+      <br>
+      PRUEBA P99............... <span class="err">DATOS CORRUPTOS</span><br>
+      TÉCNICAS................. <span class="err">CLASIFICACIÓN IMPOSIBLE</span><br>
+      OBJETOS VINCULADOS....... <span class="warn">DETECTADOS: ████ [INACCESIBLE]</span><br>
+      OBSERVACIONES............ <span class="err">BORRADAS</span><br>
+      <br>
+      <div class="glitch-bar"></div>
+      <div class="warn">// EL BURÓ DE CLASIFICACIÓN NO PUEDE COMPLETAR ESTE REGISTRO //</div>
+      <br>
+      <div class="ok">→ El sujeto existe en el ranking. El sujeto ocupa el puesto 95.</div>
+      <div class="ok">→ El sujeto es detectado por el Sistema.</div>
+      <div class="err">→ El sujeto NO puede ser analizado por el Sistema.</div>
+      <br>
+      <div class="warn">[ FICHA COMPLETA: PENDIENTE DE DATOS DEL DIRECTOR DE JUEGO ]</div>
+    </div>
+    <div class="glitch-bar"></div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 100 al 95 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  El puesto 95 presenta anomalía de registro activa. El Buró no puede garantizar la exactitud de los datos de dicho sujeto.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  // cerrar todos
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    if(rowId !== 'row95') row.classList.add('active-row');
+    // scroll suave a la fila
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

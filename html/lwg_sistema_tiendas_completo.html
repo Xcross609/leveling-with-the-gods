@@ -1,0 +1,699 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:transparent}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#854F0B;margin:.4rem 0;letter-spacing:.4em}
+
+/* ── TABS ── */
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 1rem;border-bottom:1px solid var(--color-border-secondary);padding-bottom:.4rem}
+.nav button{font-family:'Cinzel',serif;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:var(--border-radius-md);border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.nav button:hover,.nav button.active{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.panel{display:none}.panel.active{display:block}
+
+/* ── REGLAS GENERALES ── */
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.8rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#854F0B;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#FAC775}}
+.rule-box p,.rule-box li{font-size:12.5px;margin-bottom:.35rem;line-height:1.6}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+
+/* ── TIENDA CARD ── */
+.shop-card{border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0;border:.5px solid var(--color-border-secondary)}
+.shop-header{padding:.65rem 1rem;display:flex;align-items:center;gap:.8rem}
+.shop-icon{font-size:20px;flex-shrink:0}
+.shop-info{flex:1}
+.shop-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;margin-bottom:.1rem}
+.shop-meta{font-size:11px;font-style:italic;color:var(--color-text-secondary)}
+.shop-body{padding:.7rem 1rem;background:var(--color-background-primary)}
+
+/* ── TABLA DE ITEMS ── */
+.item-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:.5rem 0}
+.item-table th{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;text-align:left;border-bottom:1px solid var(--color-border-secondary)}
+.item-table td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.item-table tr:nth-child(even) td{background:var(--color-background-secondary)}
+.item-table tr:last-child td{border-bottom:none}
+.item-name{font-weight:600;color:var(--color-text-primary)}
+.item-desc{color:var(--color-text-secondary);font-size:11px}
+.price{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;white-space:nowrap}
+
+/* colores de rango */
+.r-comun{color:#6B7280}.r-plata{color:#6B7280;font-style:italic}.r-oro{color:#854F0B}.r-raro{color:#1A56BD}.r-epico{color:#7C3AED}.r-mitico{color:#7A1A0A}.r-div{color:#9A7B0A}
+@media(prefers-color-scheme:dark){.r-comun{color:#9CA3AF}.r-plata{color:#D1D5DB}.r-oro{color:#FAC775}.r-raro{color:#93B8F5}.r-epico{color:#D8B4FE}.r-mitico{color:#F5C4B3}.r-div{color:#FAC775}}
+
+/* ── AUDIENCIAS ── */
+.audience-table{width:100%;border-collapse:collapse;font-size:12px;margin:.5rem 0}
+.audience-table th{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;text-align:left;border-bottom:1px solid var(--color-border-secondary);background:var(--color-background-secondary)}
+.audience-table td{padding:6px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.audience-table tr:nth-child(even) td{background:var(--color-background-secondary)}
+.aud-floor{font-family:'Cinzel',serif;font-size:10px;font-weight:700}
+.aud-cost{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:#854F0B;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-cost{color:#FAC775}}
+.aud-note{font-size:11px;color:var(--color-text-secondary)}
+
+/* ── SECTION HEADER ── */
+.sec-h{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;color:#854F0B;margin:1rem 0 .4rem;padding-bottom:2px;border-bottom:.5px solid var(--color-border-secondary)}
+@media(prefers-color-scheme:dark){.sec-h{color:#FAC775}}
+
+/* colores de cabecera por bloque */
+.h-tutorial{background:#E1F5EE}.h-olimpo{background:#FAEEDA}.h-egipcio{background:#FEF9ED}.h-veda{background:#FAECE7}.h-murim{background:#E1F5EE}.h-elfos{background:#EEEDFE}.h-dragones{background:#FEF9ED}.h-celestial{background:#E8F0FE}.h-infierno{background:#FAECE7}.h-asgard{background:#EEEDFE}.h-olimpo2{background:#FAEEDA}.h-nadie{background:var(--color-background-secondary)}
+@media(prefers-color-scheme:dark){.h-tutorial{background:#04342C}.h-olimpo{background:#412402}.h-egipcio{background:#2A1E00}.h-veda{background:#4A1B0C}.h-murim{background:#04342C}.h-elfos{background:#26215C}.h-dragones{background:#2A1E00}.h-celestial{background:#0D2451}.h-infierno{background:#4A1B0C}.h-asgard{background:#26215C}.h-olimpo2{background:#412402}.h-nadie{background:var(--color-background-secondary)}}
+
+.tag{display:inline-block;font-size:8px;font-weight:700;padding:1px 6px;border-radius:99px;font-family:'Cinzel',serif}
+.t-c{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.t-s{background:#E5E7EB;color:#374151}
+.t-o{background:#FAEEDA;color:#854F0B}
+.t-r{background:#E8F0FE;color:#1A56BD}
+.t-e{background:#F3E8FF;color:#7C3AED}
+.t-m{background:#FAECE7;color:#7A1A0A}
+.t-d{background:#1E1B4B;color:#D8B4FE}
+@media(prefers-color-scheme:dark){.t-c{background:#1F2937;color:#9CA3AF}.t-s{background:#374151;color:#D1D5DB}.t-o{background:#412402;color:#FAC775}.t-r{background:#0D2451;color:#93B8F5}.t-e{background:#2E1065;color:#D8B4FE}.t-m{background:#4A1B0C;color:#F5C4B3}.t-d{background:#0D0B2A;color:#D8B4FE}}
+
+.nota{font-size:11px;color:var(--color-text-tertiary);font-style:italic;margin:.3rem 0}
+.fn{font-size:10px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style>
+
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema Económico Canónico</p>
+<div class="ch-title">Las Tiendas de la Torre — Catálogo Completo</div>
+<div class="ch-sub">Una tienda por bloque de pisos · Gestionada por el Administrador y sus Emisarios · Precios escalados por tramo</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav">
+<button class="active" onclick="show('reglas')">📋 Reglas del Sistema</button>
+<button onclick="show('tutorial_shop')">🌿 Tutorial</button>
+<button onclick="show('olimpo1_shop')">⚡ Olimpo I (1-12)</button>
+<button onclick="show('egipcio_shop')">☀️ Egipcio (13-17)</button>
+<button onclick="show('veda_shop')">🔱 Veda (18-21)</button>
+<button onclick="show('murim_shop')">🥋 Murim (22-32)</button>
+<button onclick="show('elfos_shop')">🌿 Elfos-Genosha (33-40)</button>
+<button onclick="show('celestial_shop')">☁️ Celestial (41-55)</button>
+<button onclick="show('infierno_shop')">🔥 Infierno (56-62)</button>
+<button onclick="show('asgard_shop')">🌩️ Asgard (63-75)</button>
+<button onclick="show('olimpo2_shop')">⚡ Olimpo II (76-89)</button>
+<button onclick="show('nadie_shop')">⬛ Tierra de Nadie (90-100)</button>
+<button onclick="show('audiencias')">📞 Audiencias con Administradores</button>
+</div>
+
+<!-- ════ REGLAS DEL SISTEMA ════ -->
+<div id="reglas" class="panel active">
+<div class="rule-box">
+<p class="rb-title">⚙️ Cómo Funciona el Sistema de Tiendas — Canónico</p>
+<p><strong>Cada bloque de pisos tiene su propia tienda</strong>, gestionada por el Administrador de ese bloque y ejecutada por sus Emisarios (la mayoría son hadas de tamaño reducido). La tienda cambia de catálogo en cada nuevo bloque — lo que había disponible en el Olimpo I no está disponible en Murim, y viceversa. Sin embargo, los objetos comprados en tiendas anteriores pueden ser llevados a pisos posteriores.</p>
+<p><strong>Bloques de tienda:</strong> Las tiendas cambian cada bloque de facción (no cada 10 pisos exactamente, sino al cambiar de facción). Un bloque puede tener entre 3 y 14 pisos.</p>
+<p><strong>Dos tipos de tienda:</strong></p>
+<ul>
+<li><strong>Point Shop (Tienda de Puntos/PT):</strong> La tienda general. Muestra todos los objetos y habilidades disponibles en ese bloque. Cualquier Jugador puede usarla. Los Emisarios la gestionan sin intervención directa del Administrador.</li>
+<li><strong>CP Shop (Tienda de Puntos de Cumplimiento):</strong> Solo muestra los objetos que el Jugador específico puede comprar según su CP acumulado (puntos de cumplimiento de Pruebas). La calificación de las Pruebas anteriores determina qué aparece aquí. Una calificación Mítico muestra objetos que ningún otro Jugador puede ver en la misma tienda.</li>
+</ul>
+<p><strong>Las estadísticas NO se pueden comprar con puntos.</strong> Solo objetos, habilidades y materiales.</p>
+</div>
+<div class="rule-box">
+<p class="rb-title">💰 Escala de Precios por Tramo</p>
+<table class="item-table">
+<thead><tr><th>Tramo</th><th>Pisos</th><th>Rango de PT del grupo</th><th>Multiplicador de precios</th></tr></thead>
+<tbody>
+<tr><td>Tutorial</td><td>T1-T4</td><td>100 – 3.000 PT</td><td>×0.1 — Precios mínimos</td></tr>
+<tr><td>Ascendente Bajo</td><td>1-20</td><td>3.000 – 30.000 PT</td><td>×0.3</td></tr>
+<tr><td>Ascendente Alto</td><td>21-39</td><td>30.000 – 150.000 PT</td><td>×1 (base)</td></tr>
+<tr><td>Tramo Alto</td><td>40-59</td><td>150.000 – 600.000 PT</td><td>×4</td></tr>
+<tr><td>Ranker Bajo</td><td>60-75</td><td>600.000 – 2.000.000 PT</td><td>×15</td></tr>
+<tr><td>Ranker Alto</td><td>76-99</td><td>2.000.000+ PT</td><td>×60</td></tr>
+<tr><td>Cumbre</td><td>100</td><td>Variable extremo</td><td>×250</td></tr>
+</tbody>
+</table>
+<p class="nota">Los precios en cada sección se dan en PT base del Tramo correspondiente. Multiplicar por el factor del tramo para obtener el precio real según el grupo.</p>
+</div>
+<div class="rule-box">
+<p class="rb-title">🏷️ Rangos de objetos y habilidades</p>
+<table class="item-table">
+<thead><tr><th>Rango</th><th>Disponibilidad</th><th>CP Shop mínimo</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-c">Común</span></td><td>Todas las tiendas desde el Tutorial</td><td>Suficiente</td></tr>
+<tr><td><span class="tag t-s">Plata</span></td><td>Desde Piso 1</td><td>Suficiente</td></tr>
+<tr><td><span class="tag t-o">Oro</span></td><td>Desde Piso 10</td><td>Notable</td></tr>
+<tr><td><span class="tag t-r">Raro</span></td><td>Desde Piso 20</td><td>Notable</td></tr>
+<tr><td><span class="tag t-e">Épico</span></td><td>Desde Piso 40</td><td>Excelente</td></tr>
+<tr><td><span class="tag t-m">Mítico</span></td><td>Desde Piso 70</td><td>Mítico</td></tr>
+<tr><td><span class="tag t-d">Divino</span></td><td>Solo Piso 100</td><td>Mítico absoluto</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- ════ TUTORIAL ════ -->
+<div id="tutorial_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-tutorial">
+<div class="shop-icon">🌿</div>
+<div class="shop-info">
+<div class="shop-name">Tienda del Tutorial — El Primer Catálogo</div>
+<div class="shop-meta">Administrador del Tutorial · Emisarios: hadas verdes pequeñas · PT disponibles: 100-3.000 normalmente</div>
+</div>
+</div>
+<div class="shop-body">
+<p class="nota">Canónico: el Administrador del Tutorial acusa a Kim YuWon de tener 160.000 PT al final del Tutorial, cuando lo normal son 1.000-3.000 PT. La tienda del Tutorial tiene muy pocas cosas — YuWon tarda 30 minutos en revisar todo el catálogo. Los Emisarios deben estar presentes para que la tienda funcione durante el Tutorial.</p>
+
+<div class="sec-h">🗡️ Objetos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Poción de Recuperación Menor</span><div class="item-desc">Recupera 1d8+2 PG al instante</div></td><td><span class="tag t-c">Común</span></td><td>Usa básica de primera asistencia</td><td class="price">50 PT</td></tr>
+<tr><td><span class="item-name">Poción de PA Menor</span><div class="item-desc">Recupera 10 PA al instante</div></td><td><span class="tag t-c">Común</span></td><td>La más básica</td><td class="price">80 PT</td></tr>
+<tr><td><span class="item-name">Daga de Hierro</span><div class="item-desc">+1 a tiradas de ataque, 1d4+1 de daño</div></td><td><span class="tag t-c">Común</span></td><td>Arma básica</td><td class="price">120 PT</td></tr>
+<tr><td><span class="item-name">Espada Corta</span><div class="item-desc">1d6+1 de daño</div></td><td><span class="tag t-c">Común</span></td><td>Arma básica</td><td class="price">200 PT</td></tr>
+<tr><td><span class="item-name">Armadura de Cuero</span><div class="item-desc">+2 CA</div></td><td><span class="tag t-c">Común</span></td><td>Protección mínima</td><td class="price">300 PT</td></tr>
+<tr><td><span class="item-name">Inventario Personal</span><div class="item-desc">Bolsa de dimensión: 20 kg de capacidad sin peso</div></td><td><span class="tag t-s">Plata</span></td><td>Imprescindible. No visible externamente</td><td class="price">800 PT</td></tr>
+<tr><td><span class="item-name">Kit de Curación</span><div class="item-desc">5 usos. Cada uso: 2d6 PG + detiene hemorragia</div></td><td><span class="tag t-c">Común</span></td><td>Consumible múltiple</td><td class="price">400 PT</td></tr>
+<tr><td><span class="item-name">Antorcha de PA</span><div class="item-desc">Ilumina 9 m de radio. Dura 8 horas. Recargable</div></td><td><span class="tag t-c">Común</span></td><td>Utilidad</td><td class="price">60 PT</td></tr>
+<tr><td><span class="item-name">Botas de Movimiento</span><div class="item-desc">+1 m de velocidad permanente mientras se lleven</div></td><td><span class="tag t-s">Plata</span></td><td>Primer objeto de estadística</td><td class="price">1.500 PT</td></tr>
+<tr><td><span class="item-name">Cristal de PA Menor</span><div class="item-desc">Aumenta el PA máximo en +5 de forma permanente al consumir</div></td><td><span class="tag t-s">Plata</span></td><td>CP Shop — Calificación Notable</td><td class="price">2.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Refuerzo Físico I</span><div class="item-desc">+1 FUE temporal durante 1 minuto (1 uso/descanso)</div></td><td><span class="tag t-c">Común</span></td><td>La habilidad más básica de combate</td><td class="price">300 PT</td></tr>
+<tr><td><span class="item-name">Pulso de PA Menor</span><div class="item-desc">Proyectil de PA. +3 a golpear, 1d6+INT de daño, 9 m</div></td><td><span class="tag t-c">Común</span></td><td>Ataque a distancia básico</td><td class="price">500 PT</td></tr>
+<tr><td><span class="item-name">Regeneración Pasiva I</span><div class="item-desc">Recupera 1 PG por ronda automáticamente fuera de combate</div></td><td><span class="tag t-s">Plata</span></td><td>Primera pasiva de sustentación</td><td class="price">1.200 PT</td></tr>
+<tr><td><span class="item-name">Sentido de Combate</span><div class="item-desc">+1 a Iniciativa y +1 PER pasiva permanentes</div></td><td><span class="tag t-s">Plata</span></td><td>CP Shop — Suficiente</td><td class="price">1.500 PT</td></tr>
+<tr><td><span class="item-name">Escudo de PA</span><div class="item-desc">Activo 5 PA: barrera que absorbe 1d8+INT de daño (1 golpe)</div></td><td><span class="tag t-s">Plata</span></td><td>Primera defensa mágica</td><td class="price">1.800 PT</td></tr>
+<tr><td><span class="item-name">Análisis de Objeto</span><div class="item-desc">Pasiva: el Kit revela las propiedades de objetos desconocidos al tocarlos</div></td><td><span class="tag t-s">Plata</span></td><td>CP Shop — Notable</td><td class="price">2.500 PT</td></tr>
+<tr><td><span class="item-name">Paso Rápido</span><div class="item-desc">Acción bonus: moverse 3 m adicionales sin provocar oportunidad</div></td><td><span class="tag t-c">Común</span></td><td>Movilidad básica</td><td class="price">400 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ OLIMPO I ════ -->
+<div id="olimpo1_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-olimpo">
+<div class="shop-icon">⚡</div>
+<div class="shop-info">
+<div class="shop-name">Tienda del Olimpo I — Pisos 1-12</div>
+<div class="shop-meta">Administrador del Olimpo bajo · Catálogo olímpico · PT esperados: 3.000-30.000</div>
+</div>
+</div>
+<div class="shop-body">
+
+<div class="sec-h">🗡️ Objetos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Poción de Recuperación Media</span><div class="item-desc">Recupera 3d8+5 PG. Elimina Sangrado y Veneno menor</div></td><td><span class="tag t-s">Plata</span></td><td>Mejora significativa respecto al Tutorial</td><td class="price">800 PT</td></tr>
+<tr><td><span class="item-name">Poción de PA Media</span><div class="item-desc">Recupera 30 PA al instante</div></td><td><span class="tag t-s">Plata</span></td><td>Estándar del Tramo Ascendente</td><td class="price">1.200 PT</td></tr>
+<tr><td><span class="item-name">Espada de PA Menor</span><div class="item-desc">+2 a ataque, 1d8+2 + 1d4 de PA del Atributo del portador</div></td><td><span class="tag t-s">Plata</span></td><td>Primera arma con PA</td><td class="price">4.000 PT</td></tr>
+<tr><td><span class="item-name">Armadura de Placas Ligeras</span><div class="item-desc">+4 CA, no penaliza Sigilo</div></td><td><span class="tag t-s">Plata</span></td><td>Protección sólida</td><td class="price">5.500 PT</td></tr>
+<tr><td><span class="item-name">Inventario Mejorado</span><div class="item-desc">100 kg de capacidad sin peso. Compartimentos separados</div></td><td><span class="tag t-o">Oro</span></td><td>Upgrade del inventario del Tutorial</td><td class="price">8.000 PT</td></tr>
+<tr><td><span class="item-name">Anillo de PA +5</span><div class="item-desc">+5 PA máximo permanente al equipar</div></td><td><span class="tag t-o">Oro</span></td><td>Objeto de mejora de estadística</td><td class="price">12.000 PT</td></tr>
+<tr><td><span class="item-name">Escudo de Adamantium Menor</span><div class="item-desc">+3 CA. Reacción: reduce daño de un ataque en 1d8+CON</div></td><td><span class="tag t-o">Oro</span></td><td>CP Shop — Notable. Exclusivo del Olimpo</td><td class="price">18.000 PT</td></tr>
+<tr><td><span class="item-name">Fragmento del Cristal Divino</span><div class="item-desc">Consumible: aumenta el PA máximo en +10 permanentemente</div></td><td><span class="tag t-o">Oro</span></td><td>CP Shop — Excelente</td><td class="price">25.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades del Olimpo</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Refuerzo Físico II</span><div class="item-desc">+2 FUE/AGI a elegir durante 2 minutos (2 usos/descanso)</div></td><td><span class="tag t-s">Plata</span></td><td>Mejora del Tutorial</td><td class="price">3.000 PT</td></tr>
+<tr><td><span class="item-name">Pulso de PA Medio</span><div class="item-desc">+5 a golpear, 2d8+INT de daño, 18 m</div></td><td><span class="tag t-s">Plata</span></td><td>Ataque a distancia mejorado</td><td class="price">4.500 PT</td></tr>
+<tr><td><span class="item-name">Aura del Olimpo</span><div class="item-desc">Pasiva: +1 a todos los ataques mientras se esté en territorio olímpico. Insignia de jugador olímpico.</div></td><td><span class="tag t-o">Oro</span></td><td>Exclusiva del Olimpo. Solo con afiliación</td><td class="price">10.000 PT</td></tr>
+<tr><td><span class="item-name">Relámpago I</span><div class="item-desc">Activo 15 PA: proyectil de Rayo. +6 a golpear, 3d8+INT de Rayo, 30 m. El objetivo realiza SAL AGI CD 14 o queda Aturdido 1 turno</div></td><td><span class="tag t-o">Oro</span></td><td>Habilidad de Atributo Rayo. Solo usuarios con ese Atributo</td><td class="price">15.000 PT</td></tr>
+<tr><td><span class="item-name">Regeneración de PA I</span><div class="item-desc">Pasiva: recupera 2 PA por ronda automáticamente en combate</div></td><td><span class="tag t-o">Oro</span></td><td>CP Shop — Notable</td><td class="price">14.000 PT</td></tr>
+<tr><td><span class="item-name">Escudo del Olimpo</span><div class="item-desc">Activo 20 PA: barrera que absorbe 3d8+INT de daño del siguiente ataque. Si absorbe completamente, el exceso se devuelve al atacante</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Excelente</td><td class="price">22.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ EGIPCIO ════ -->
+<div id="egipcio_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-egipcio">
+<div class="shop-icon">☀️</div>
+<div class="shop-info">
+<div class="shop-name">Tienda Egipcia — Pisos 13-17 (incluye Frontera 13)</div>
+<div class="shop-meta">Administrador Egipcio · Especialidad: conocimiento y habilidades de PA de Luz/Sombra · PT esperados: 5.000-40.000</div>
+</div>
+</div>
+<div class="shop-body">
+
+<div class="sec-h">🗡️ Objetos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Escarabeo del Sol</span><div class="item-desc">Amuleto: +2 a salvaciones de PA de Oscuridad. 1/descanso largo: recupera 20 PA</div></td><td><span class="tag t-o">Oro</span></td><td>Característico del bloque egipcio</td><td class="price">8.000 PT</td></tr>
+<tr><td><span class="item-name">Vendajes del Inframundo</span><div class="item-desc">Kit de curación egipcio: 3 usos, cada uno recupera 4d10 PG + cura Maldición menor</div></td><td><span class="tag t-o">Oro</span></td><td>Mejora notable de los kits del Tutorial</td><td class="price">6.000 PT</td></tr>
+<tr><td><span class="item-name">Pergamino de Thoth</span><div class="item-desc">Consumible: el portador puede leer cualquier idioma de la Torre durante 24 horas</div></td><td><span class="tag t-o">Oro</span></td><td>Utilidad para investigación</td><td class="price">5.000 PT</td></tr>
+<tr><td><span class="item-name">Bastón de Ra</span><div class="item-desc">Arma: +3 ataque, 2d6+4 de daño de Luz Sagrada. 1/combate: emisión de luz cegadora (SAL AGI CD 16 o cegado 1 turno)</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Notable</td><td class="price">28.000 PT</td></tr>
+<tr><td><span class="item-name">Ojo de Ra</span><div class="item-desc">Amuleto: PER +3 permanente. Detecta ilusiones automáticamente</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Excelente</td><td class="price">35.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades Egipcias</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Luz de Ra</span><div class="item-desc">Activo 18 PA: explosión de Luz Sagrada en radio 6 m. 4d8+INT de Luz. SAL AGI CD 15 para mitad</div></td><td><span class="tag t-o">Oro</span></td><td>Solo Atributo Luz</td><td class="price">12.000 PT</td></tr>
+<tr><td><span class="item-name">Sombra de Anubis</span><div class="item-desc">Activo 20 PA: el portador se vuelve invisible para criaturas no-muertas y espectros durante 1 minuto</div></td><td><span class="tag t-o">Oro</span></td><td>Utilidad en el Inframundo</td><td class="price">14.000 PT</td></tr>
+<tr><td><span class="item-name">Lectura de Karma</span><div class="item-desc">Pasiva: el Jugador puede ver el historial de PA de cualquier ser que toque (sus Atributos, sus Habilidades conocidas, su nivel aproximado)</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Notable. Exclusiva de Egipto</td><td class="price">30.000 PT</td></tr>
+<tr><td><span class="item-name">Maldición de Osiris</span><div class="item-desc">Activo 35 PA: el objetivo realiza SAL CON CD 18 o queda Maldito: −2 a todas las estadísticas durante 3 días de juego o hasta que sea purgado</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Excelente</td><td class="price">40.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ VEDA ════ -->
+<div id="veda_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-veda">
+<div class="shop-icon">🔱</div>
+<div class="shop-info">
+<div class="shop-name">Tienda del Veda — Pisos 18-22</div>
+<div class="shop-meta">Administrador Veda · Especialidad: PA de Luz/Tormenta, curación masiva · PT esperados: 8.000-60.000</div>
+</div>
+</div>
+<div class="shop-body">
+
+<div class="sec-h">🗡️ Objetos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Poción del Océano de Leche</span><div class="item-desc">Recupera todos los PG y 50 PA. Elimina todos los estados alterados. 1 uso</div></td><td><span class="tag t-r">Raro</span></td><td>La mejor poción de curación hasta el bloque</td><td class="price">25.000 PT</td></tr>
+<tr><td><span class="item-name">Vajra de Indra (réplica)</span><div class="item-desc">Arma: +4 ataque, 2d10+5 de Rayo. Réplica menor del arma de Indra</div></td><td><span class="tag t-r">Raro</span></td><td>Solo Atributo Rayo</td><td class="price">45.000 PT</td></tr>
+<tr><td><span class="item-name">Manto de los Tres Mundos</span><div class="item-desc">Armadura ligera: +5 CA. El portador no puede ser empujado, atraído ni teletransportado contra su voluntad</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Excelente</td><td class="price">55.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades del Veda</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Rayo de Indra I</span><div class="item-desc">Activo 25 PA: +8 a golpear, 5d10+INT de Rayo, 45 m. Área secundaria: 2d10 en radio 3 m del impacto</div></td><td><span class="tag t-r">Raro</span></td><td>Solo Atributo Rayo o Tormenta</td><td class="price">40.000 PT</td></tr>
+<tr><td><span class="item-name">Meditación del Dharma</span><div class="item-desc">Pasiva: durante un descanso corto en lugar de 1 dado de golpe, el Jugador recupera 2 dados de golpe</div></td><td><span class="tag t-o">Oro</span></td><td>Universal</td><td class="price">18.000 PT</td></tr>
+<tr><td><span class="item-name">Preservación de Vishnu</span><div class="item-desc">Activo 30 PA: una vez por combate, cuando un aliado en radio 18 m caería a 0 PG, queda en 1 PG en su lugar</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Excelente</td><td class="price">50.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ MURIM ════ -->
+<div id="murim_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-murim">
+<div class="shop-icon">🥋</div>
+<div class="shop-info">
+<div class="shop-name">Tienda de Murim — Pisos 22-32</div>
+<div class="shop-meta">Administrador de Murim · Especialidad: técnicas marciales, PA corporal, pergaminos de estilo · PT esperados: 15.000-120.000</div>
+</div>
+</div>
+<div class="shop-body">
+<p class="nota">La tienda de Murim es la única donde se venden técnicas marciales independientes (no las de las cuatro escuelas, que solo se obtienen entrenando con ellas). Los pergaminos de técnicas perdidas del Piso 27 también aparecen aquí en versiones certificadas.</p>
+
+<div class="sec-h">🗡️ Objetos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Cinturón del Practicante</span><div class="item-desc">Equipo: +1 FUE y +1 AGI permanentes. El portador es reconocido como miembro de Murim en todos los pisos del bloque</div></td><td><span class="tag t-o">Oro</span></td><td>Objeto de identidad marcial</td><td class="price">20.000 PT</td></tr>
+<tr><td><span class="item-name">Pergamino de Técnica Perdida</span><div class="item-desc">Otorga una Habilidad de rango Oro de un clan extinto del Piso 27. El DM elige cuál de la tabla del río de estilos perdidos</div></td><td><span class="tag t-o">Oro</span></td><td>CP Shop — Notable</td><td class="price">35.000 PT</td></tr>
+<tr><td><span class="item-name">Arma de Clan</span><div class="item-desc">Arma de rango Raro crafteada según el estilo de la escuela del portador. +3 ataque, propiedades específicas según la escuela</div></td><td><span class="tag t-r">Raro</span></td><td>Solo miembros de una escuela. CP Shop — Excelente</td><td class="price">80.000 PT</td></tr>
+<tr><td><span class="item-name">Píldora de Purificación de PA</span><div class="item-desc">Consumible: elimina todas las impurezas de PA del cuerpo. Aumenta el PA máximo en +15 permanente</div></td><td><span class="tag t-r">Raro</span></td><td>Muy codiciada. Stock limitado (1 por grupo)</td><td class="price">100.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades Marciales</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Endurecimiento del Cuerpo I</span><div class="item-desc">Pasiva: +3 PG máximos permanentes y +1 a salvaciones de CON</div></td><td><span class="tag t-o">Oro</span></td><td>Universal</td><td class="price">15.000 PT</td></tr>
+<tr><td><span class="item-name">Lectura de PA Marcial</span><div class="item-desc">Activo 10 PA: identifica el estilo de combate y el Atributo de PA del objetivo en radio 9 m. El DM revela una Habilidad activa del objetivo</div></td><td><span class="tag t-o">Oro</span></td><td>Universal pero más útil en Murim</td><td class="price">18.000 PT</td></tr>
+<tr><td><span class="item-name">Golpe de Qi Concentrado</span><div class="item-desc">Activo 20 PA: un ataque físico que añade 4d8 de PA puro al daño. Ignora resistencias a daño físico convencional</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Notable. Requisito: entrenamiento en cualquier escuela</td><td class="price">60.000 PT</td></tr>
+<tr><td><span class="item-name">Técnica de los Cien Pasos</span><div class="item-desc">Activo 15 PA: el portador puede moverse hasta 30 m en línea recta sin provocar ataques de oportunidad. Al final del movimiento, el siguiente ataque tiene ventaja</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Excelente</td><td class="price">70.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ ELFOS-GENOSHA ════ -->
+<div id="elfos_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-elfos">
+<div class="shop-icon">🌿</div>
+<div class="shop-info">
+<div class="shop-name">Tienda de los Elfos, Genosha y Dragones — Pisos 33-40</div>
+<div class="shop-meta">Tres sub-administradores · Catálogos parcialmente distintos por bloque élfico / genosha / dragones · PT esperados: 30.000-200.000</div>
+</div>
+</div>
+<div class="shop-body">
+<p class="nota">Este bloque tiene tres secciones de tienda separadas por sub-administrador. Los objetos de Genosha son los únicos en la Torre fabricados con material de PA "sin clasificar". Los de los Dragones son los objetos de conocimiento más valiosos disponibles antes del bloque del Reino Celestial.</p>
+
+<div class="sec-h">🌲 Objetos Élficos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Arco del Amanecer Perpetuo</span><div class="item-desc">Arma: +4 ataque, 2d8+5 de Luz. Las flechas se generan solas (PA: 5 por flecha). Nunca se agotan</div></td><td><span class="tag t-r">Raro</span></td><td>Solo usuarios de Arco. CP Shop — Notable</td><td class="price">90.000 PT</td></tr>
+<tr><td><span class="item-name">Hoja de la Noche Sin Fin</span><div class="item-desc">Daga élfica oscura: +4 ataque, 2d6+4 de Oscuridad. El portador no produce sonido al moverse. En oscuridad completa: invisibilidad pasiva</div></td><td><span class="tag t-r">Raro</span></td><td>Especialidad Elfos Oscuros</td><td class="price">85.000 PT</td></tr>
+<tr><td><span class="item-name">Memoria del Árbol</span><div class="item-desc">Cristal: almacena hasta 3 memorias de combate propias. El portador puede revivirlas para aprender la técnica de un oponente derrotado (una Habilidad de rango Plata u Oro del enemigo)</div></td><td><span class="tag t-r">Raro</span></td><td>CP Shop — Excelente. Exclusivo del bloque élfico</td><td class="price">120.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Objetos de Genosha (PA Sin Clasificar)</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Aleación de PA Sin Clasificar</span><div class="item-desc">Material de crafting: puede ser usado por Hefesto (o artesanos de nivel equiv. 30+) para añadir la propiedad "Sin clasificar" a cualquier arma, lo que hace que los ataques no puedan ser resistidos por campos de supresión de PA</div></td><td><span class="tag t-r">Raro</span></td><td>Exclusivo de Genosha. Stock muy limitado</td><td class="price">150.000 PT</td></tr>
+<tr><td><span class="item-name">Insignia de Alto Ranker de Genosha</span><div class="item-desc">Equipo: los seres con PA "sin clasificar" en radio de 30 m reconocen al portador como aliado de Genosha. +2 a todas las salvaciones en territorio de Genosha</div></td><td><span class="tag t-r">Raro</span></td><td>Solo con aprobación de Magneto</td><td class="price">60.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">📚 Objetos de los Dragones</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Catálogo del Nivel I</span><div class="item-desc">Libro: contiene información sobre todos los Atributos de PA conocidos por los Dragones, sus debilidades, sus interacciones. +2 efectivo a todas las tiradas de INT relacionadas con PA</div></td><td><span class="tag t-r">Raro</span></td><td>Solo disponible en Nivel I de la Biblioteca</td><td class="price">50.000 PT</td></tr>
+<tr><td><span class="item-name">Escama del Dragón Celestial</span><div class="item-desc">Armadura: +3 CA. Resistencia permanente a daño de PA de Luz y PA de Agua. Reacción: 1/descanso, reduce daño de un ataque en 3d10</div></td><td><span class="tag t-e">Épico</span></td><td>CP Shop — Mítico solo (o si se obtuvo en combate)</td><td class="price">200.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades del bloque</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Paso del Bosque</span><div class="item-desc">Pasiva: en cualquier zona con vegetación, el portador no puede ser seguido por medios convencionales (rastro, olor, sonido). La detección de PA requiere superar su PER</div></td><td><span class="tag t-r">Raro</span></td><td>Élfica</td><td class="price">80.000 PT</td></tr>
+<tr><td><span class="item-name">Análisis de PA Avanzado</span><div class="item-desc">Pasiva: el portador ve el Atributo de PA de cualquier ser en radio de 18 m automáticamente, incluyendo Atributos ocultos o disfrazados</div></td><td><span class="tag t-r">Raro</span></td><td>Dragones. CP Shop — Notable</td><td class="price">100.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ CELESTIAL ════ -->
+<div id="celestial_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-celestial">
+<div class="shop-icon">☁️</div>
+<div class="shop-info">
+<div class="shop-name">Tienda del Reino Celestial — Pisos 41-55</div>
+<div class="shop-meta">Canciller Li Jing como gestor · Acceso condicionado al Protocolo · PT esperados: 50.000-600.000</div>
+</div>
+</div>
+<div class="shop-body">
+<p class="nota">La tienda del Reino Celestial tiene restricciones de protocolo: algunos objetos solo están disponibles para visitantes de Nivel 2 o superior. Violar el protocolo puede resultar en restricción de acceso a la tienda.</p>
+
+<div class="sec-h">🗡️ Objetos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Píldora Celestial de Curación</span><div class="item-desc">Recupera todos los PG y todo el PA. Cura cualquier estado alterado incluyendo Maldición. 1 uso</div></td><td><span class="tag t-e">Épico</span></td><td>La mejor curación disponible en el bloque</td><td class="price">180.000 PT</td></tr>
+<tr><td><span class="item-name">Armadura del Ejército Celestial</span><div class="item-desc">+7 CA. Resistencia a daño de PA de Sombra. El portador tiene ventaja en salvaciones de Miedo</div></td><td><span class="tag t-e">Épico</span></td><td>Solo visitantes de Nivel 2+</td><td class="price">300.000 PT</td></tr>
+<tr><td><span class="item-name">Tótem del Jade Emperador</span><div class="item-desc">Accesorio: los seres del Reino Celestial de nivel equiv. inferior a 40 no atacarán al portador como primera acción</div></td><td><span class="tag t-e">Épico</span></td><td>CP Shop — Excelente. Requiere audiencia aprobada</td><td class="price">250.000 PT</td></tr>
+<tr><td><span class="item-name">Fragmento del Melocotón Negro</span><div class="item-desc">Consumible: efecto variable según Atributo del portador. El DM determina el efecto (ver Piso 43)</div></td><td><span class="tag t-e">Épico</span></td><td>CP Shop — Solo si el grupo descubrió el sector norte del Jardín</td><td class="price">No tiene precio — solo se vende si el grupo lo encontró</td></tr>
+<tr><td><span class="item-name">Espada del General Celestial</span><div class="item-desc">+5 ataque, 3d10+7 de Luz Sagrada. 1/combate: convoca a 2 Generales Celestiales menores (nivel equiv. 35) por 3 rondas</div></td><td><span class="tag t-e">Épico</span></td><td>CP Shop — Mítico</td><td class="price">500.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades del Reino Celestial</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Protocolo Celestial Interiorizado</span><div class="item-desc">Pasiva: el portador nunca comete errores de protocolo en el Reino Celestial (incluyendo la regla no escrita). Además: +3 a tiradas sociales con seres del bloque</div></td><td><span class="tag t-r">Raro</span></td><td>Utilidad diplomática exclusiva del bloque</td><td class="price">80.000 PT</td></tr>
+<tr><td><span class="item-name">Lluvia Celestial</span><div class="item-desc">Activo 40 PA: invoca lluvia de PA de Luz en área de 12 m. Aliados recuperan 2d8 PG/turno durante 3 turnos. Enemigos realizan SAL AGI CD 22 o reciben 4d8 de Luz/turno durante 3 turnos</div></td><td><span class="tag t-e">Épico</span></td><td>Solo Atributo Luz o Agua</td><td class="price">200.000 PT</td></tr>
+<tr><td><span class="item-name">Sello del Sistema</span><div class="item-desc">Activo 50 PA: crea un campo de supresión de PA de Oscuridad en radio 9 m durante 5 rondas. Los ataques de PA de Oscuridad dentro del campo tienen su daño reducido a la mitad</div></td><td><span class="tag t-e">Épico</span></td><td>CP Shop — Excelente</td><td class="price">350.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ INFIERNO ════ -->
+<div id="infierno_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-infierno">
+<div class="shop-icon">🔥</div>
+<div class="shop-info">
+<div class="shop-name">Tienda del Infierno — Pisos 56-62</div>
+<div class="shop-meta">Administrador del Infierno · Gestionada por emisarios demoniacos · Especialidad: fuerza bruta y habilidades de Sombra/Fuego · PT esperados: 100.000-1.000.000</div>
+</div>
+</div>
+<div class="shop-body">
+<p class="nota">La tienda del Infierno tiene una sección especial accesible solo con Reputación ≥ +3 con el gremio: la "Tienda de los Reyes", donde Asmodeo gestiona objetos que "no existen en ningún inventario oficial".</p>
+
+<div class="sec-h">🗡️ Objetos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Armadura Demoniaca Pura</span><div class="item-desc">+8 CA. El portador reduce en 20 cualquier daño físico recibido (pre-resistencias). Resistencia a Fuego e inmunidad a Veneno</div></td><td><span class="tag t-e">Épico</span></td><td>Especialidad del Infierno</td><td class="price">400.000 PT</td></tr>
+<tr><td><span class="item-name">Garra del Rey Demonio</span><div class="item-desc">Arma: +5 ataque, 4d8+8 de Fuego Demoniaco. Pasa a través de escudos de PA convencionales</div></td><td><span class="tag t-e">Épico</span></td><td>Solo linaje demoniaco o aprobación de Diablo</td><td class="price">350.000 PT</td></tr>
+<tr><td><span class="item-name">Poción de la Sangre del Demonio</span><div class="item-desc">Consumible: durante 1 hora, el portador tiene resistencia a todos los daños físicos y +10 FUE temporal. Al expirar, queda Exhausto 1 nivel</div></td><td><span class="tag t-e">Épico</span></td><td>Potente pero con coste</td><td class="price">200.000 PT</td></tr>
+<tr><td><span class="item-name">Plato del Castillo Dorado</span><div class="item-desc">Invitación a Valhalla (Piso 65). Acceso garantizado sin pasar por el Pabellón de los Candidatos del Piso 48</div></td><td><span class="tag t-r">Raro</span></td><td>Solo disponible en "Tienda de los Reyes" de Asmodeo</td><td class="price">600.000 PT</td></tr>
+<tr><td><span class="item-name">Tesoro del Infierno</span><div class="item-desc">Objeto de rango Mítico oculto en el Piso 60. El objeto varía — el DM lo determina. Solo Reputación ≥ +5 con el Infierno</div></td><td><span class="tag t-m">Mítico</span></td><td>Solo Reputación Hermandad. No tiene precio en PT</td><td class="price">Requiere servicio directo a Diablo</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades del Infierno</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Dominio del Fuego Demoniaco</span><div class="item-desc">Activo 35 PA: el portador genera un campo de Fuego Demoniaco en radio 6 m durante 3 rondas. Los enemigos en el área reciben 3d10/ronda y tienen desventaja en salvaciones de Miedo</div></td><td><span class="tag t-e">Épico</span></td><td>Solo Atributo Fuego o linaje demoniaco</td><td class="price">280.000 PT</td></tr>
+<tr><td><span class="item-name">Resistencia Demoniaca</span><div class="item-desc">Pasiva: el portador reduce en 15 cualquier daño recibido de PA de Luz. Además, +5 a salvaciones de CON</div></td><td><span class="tag t-e">Épico</span></td><td>Universal. CP Shop — Notable</td><td class="price">250.000 PT</td></tr>
+<tr><td><span class="item-name">Grito del Rey</span><div class="item-desc">Activo 45 PA: todos los seres en radio 18 m realizan SAL SAB CD 24 o quedan Aterrados durante 3 rondas y tienen desventaja en todos los ataques contra el portador durante ese tiempo</div></td><td><span class="tag t-e">Épico</span></td><td>CP Shop — Excelente</td><td class="price">400.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ ASGARD ════ -->
+<div id="asgard_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-asgard">
+<div class="shop-icon">🌩️</div>
+<div class="shop-info">
+<div class="shop-name">Tienda de Asgard — Pisos 63-75</div>
+<div class="shop-meta">Administrador de Asgard · Los mejores artesanos de la Torre (Svartalfheim) · PT esperados: 200.000-2.000.000</div>
+</div>
+</div>
+<div class="shop-body">
+<p class="nota">La tienda de Asgard incluye la sección especial de Svartalfheim (Piso 69) donde los Elfos Oscuros pueden mejorar objetos Épicos a rango Mítico si el grupo tiene el material adecuado. Es el único servicio de mejora de rango disponible en toda la Torre.</p>
+
+<div class="sec-h">🗡️ Objetos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Réplica de Gungnir</span><div class="item-desc">Arma: +6 ataque. Daño 4d12+10 de Trueno. La lanza nunca puede ser desviada por escudos convencionales. Si golpea, el objetivo realiza SAL CON CD 25 o queda Derribado</div></td><td><span class="tag t-m">Mítico</span></td><td>CP Shop — Mítico. Solo con aprobación de Odin</td><td class="price">1.500.000 PT</td></tr>
+<tr><td><span class="item-name">Armadura de Valquiria</span><div class="item-desc">+9 CA. Vuelo 15 m permanente (alas de PA). 1/combate: el portador puede ignorar la muerte (queda en 1 PG en lugar de 0, una vez)</div></td><td><span class="tag t-m">Mítico</span></td><td>CP Shop — Mítico. Solo guerreras</td><td class="price">1.200.000 PT</td></tr>
+<tr><td><span class="item-name">Mejora a Mítico — Svartalfheim</span><div class="item-desc">Servicio: los Elfos Oscuros mejoran un objeto Épico del grupo al rango Mítico. Requiere el material correcto (material no catalogado de era anterior o material de nivel Épico+ equivalente)</div></td><td><span class="tag t-m">Mítico</span></td><td>Servicio. No objeto. Solo en el Piso 69</td><td class="price">800.000 PT + material</td></tr>
+<tr><td><span class="item-name">Runas de Poder</span><div class="item-desc">Set de 3 runas grabables en cualquier objeto: cada runa añade un efecto específico (el DM elige de una tabla de 12 efectos posibles de rango Raro)</div></td><td><span class="tag t-r">Raro</span></td><td>Craft service de Svartalfheim</td><td class="price">400.000 PT por runa</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades de Asgard</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Magia de Runa I</span><div class="item-desc">Activo 50 PA: el portador puede inscribir una runa de efecto en cualquier superficie. La runa se activa cuando alguien la pisa/toca: efecto de área de rango Épico a elección del DM</div></td><td><span class="tag t-e">Épico</span></td><td>CP Shop — Excelente</td><td class="price">500.000 PT</td></tr>
+<tr><td><span class="item-name">Presencia del Guerrero</span><div class="item-desc">Pasiva: los aliados en radio 15 m del portador tienen +2 a todas las tiradas de ataque. La presencia del portador es reconocida por todos los Rankers de Asgard como Superior</div></td><td><span class="tag t-m">Mítico</span></td><td>CP Shop — Mítico</td><td class="price">1.000.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ OLIMPO II ════ -->
+<div id="olimpo2_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-olimpo2">
+<div class="shop-icon">⚡</div>
+<div class="shop-info">
+<div class="shop-name">Tienda del Olimpo II — Pisos 76-89</div>
+<div class="shop-meta">Administrador del Olimpo alto · Catálogo máximo del gremio · PT esperados: 500.000-5.000.000</div>
+</div>
+</div>
+<div class="shop-body">
+
+<div class="sec-h">🗡️ Objetos</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Rayo de Zeus — Réplica de Combate</span><div class="item-desc">+7 ataque. 6d12+15 de Rayo. El rayo impacta automáticamente en el área de 3 m del objetivo (no puede esquivarse). No puede ser bloqueado por escudos de PA inferiores a 100 de potencia</div></td><td><span class="tag t-m">Mítico</span></td><td>Solo con aprobación de Zeus o Hefesto</td><td class="price">3.000.000 PT</td></tr>
+<tr><td><span class="item-name">Cristal Divino del Cielo</span><div class="item-desc">Material de crafting: el material más valioso del Olimpo. Puede ser usado por Hefesto para forjar un arma con propiedades divinas únicas</div></td><td><span class="tag t-m">Mítico</span></td><td>CP Shop — Mítico. Solo con Reputación máxima con el Olimpo</td><td class="price">4.000.000 PT</td></tr>
+<tr><td><span class="item-name">Ambrosia</span><div class="item-desc">Consumible: el portador recupera todos sus PG y PA y queda inmune a la muerte durante 1 hora (si cae a 0 PG en ese período, regresa a 1 PG una vez)</div></td><td><span class="tag t-m">Mítico</span></td><td>La ambrosía de los dioses. Stock de 1 unidad por visita del grupo</td><td class="price">2.500.000 PT</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⚡ Habilidades del Olimpo alto</div>
+<table class="item-table">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Rayo de Dios</span><div class="item-desc">Activo 80 PA: el rayo más poderoso disponible en la tienda. +18 a golpear, 10d10+20 de Rayo. El objetivo realiza SAL CON CD 28 o queda Paralizado 2 rondas. Solo Atributo Rayo avanzado</div></td><td><span class="tag t-m">Mítico</span></td><td>CP Shop — Mítico. Solo Atributo Rayo</td><td class="price">2.000.000 PT</td></tr>
+<tr><td><span class="item-name">Divinidad Menor</span><div class="item-desc">Pasiva (versión comprable): el portador obtiene una chispa de Divinidad — +5 a una estadística de su elección permanentemente y una propiedad divina menor (DM determina)</div></td><td><span class="tag t-m">Mítico</span></td><td>CP Shop — Calificación global Mítico en Olimpo II</td><td class="price">3.500.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ TIERRA DE NADIE ════ -->
+<div id="nadie_shop" class="panel">
+<div class="shop-card">
+<div class="shop-header h-nadie">
+<div class="shop-icon">⬛</div>
+<div class="shop-info">
+<div class="shop-name">Tienda de la Tierra de Nadie y el Piso 100 — Pisos 90-100</div>
+<div class="shop-meta">El único Administrador neutro con tienda física: la Administradora del Piso 95 · PT esperados: 1.000.000+</div>
+</div>
+</div>
+<div class="shop-body">
+<p class="nota">La Tierra de Nadie no tiene tienda propia en la mayoría de sus pisos — el Sistema la clasifica como "no establecida". Los únicos puntos de compra son la posada del Piso 90 (artículos de segunda mano dejados por Rankers anteriores) y la Administradora del Piso 95 que gestiona una tienda especial con objetos que el Sistema normalmente no registra.</p>
+
+<div class="sec-h">🗡️ Objetos de la Posada del Piso 90 (segunda mano)</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Objetos dejados por Rankers anteriores</span><div class="item-desc">El DM determina 1d4+2 objetos aleatorios de rangos Raro a Épico dejados por grupos anteriores. Pueden estar dañados o modificados</div></td><td><span class="tag t-r">Raro</span> – <span class="tag t-e">Épico</span></td><td>Aleatoria — depende de la tirada del DM</td><td class="price">Negociable con el posadero</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">⬛ Tienda de la Administradora del Piso 95 — Objetos "No Registrados"</div>
+<table class="item-table">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Descripción</th><th>Precio PT</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Fragmento de Era Anterior</span><div class="item-desc">Un fragmento de material no catalogado procesado. Puede ser usado por Hefesto para crear el Sello mejorado o como munición Anti-Exterior. El Sistema no registra su venta</div></td><td><span class="tag t-m">Mítico</span></td><td>Solo si el grupo tiene relación con la Administradora</td><td class="price">5.000.000 PT</td></tr>
+<tr><td><span class="item-name">Grieta de PA de Caos</span><div class="item-desc">Arma consumible de uso único: un concentrado de PA de las semillas de Caos Insensato en forma controlada. Inflige 20d10 de daño de Caos Exterior a un único objetivo. Solo puede dañar entidades del Vacío</div></td><td><span class="tag t-d">Divino</span></td><td>Solo Piso 95. Solo con relación establecida con la Administradora</td><td class="price">No tiene precio — se entrega si el grupo le da una información que ella no tiene</td></tr>
+</tbody>
+</table>
+
+<div class="sec-h">☁️ Tienda del Piso 100 — El Catálogo Final</div>
+<table class="item-table">
+<thead><tr><th>Objeto/Habilidad</th><th>Rango</th><th>Descripción</th><th>Precio CP</th></tr></thead>
+<tbody>
+<tr><td><span class="item-name">Divinidad DIV+1</span><div class="item-desc">El Sistema otorga un nivel adicional de Divinidad al grupo. Solo disponible si confrontaron la Segunda Sombra en el Techo</div></td><td><span class="tag t-d">Divino</span></td><td>CP Shop — Solo si calificación Mítico + confrontación de la sombra</td><td class="price">Todo el CP acumulado en la campaña</td></tr>
+<tr><td><span class="item-name">Registro del Patrón Completo</span><div class="item-desc">El Kit de Jugador registra permanentemente el mapa completo de Caos Insensato en la Torre. En campañas futuras, este conocimiento da ventaja en todos los encuentros relacionados con Exteriores</div></td><td><span class="tag t-d">Divino</span></td><td>Solo si el grupo tiene el medallón del Piso 36 Y superó el Piso 100</td><td class="price">Gratuito — es el legado de la campaña</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ════ AUDIENCIAS ════ -->
+<div id="audiencias" class="panel">
+<div class="rule-box">
+<p class="rb-title">📞 Sistema de Audiencias con Administradores — Canónico</p>
+<p>Canónico: <em>"Si una Prueba estándar tomaba cien jugadores y cien puntos de cada uno, una Prueba del Administrador para una persona tomaría diez mil puntos. Era la máxima ineficiencia."</em> Solicitar una audiencia personal con el Administrador de cualquier piso tiene un coste enorme en puntos. Lo que se obtiene a cambio varía — puede ser información que ningún otro ser de la Torre puede dar, puede ser una Prueba personalizada con recompensas únicas, o puede ser una intervención directa del Administrador en un conflicto.</p>
+<p>El precio escala drásticamente con el número del piso. Un Administrador de piso más alto cuesta exponencialmente más convocar — y también tiene más poder para ayudar.</p>
+</div>
+
+<div class="sec-h">💰 Tabla de costes de audiencia</div>
+<table class="audience-table">
+<thead><tr><th>Piso del Administrador</th><th>Coste de audiencia (PT)</th><th>Tiempo de espera</th><th>Qué puede ofrecer</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="aud-floor">Tutorial</div></td>
+<td class="aud-cost">10.000 PT</td>
+<td class="aud-note">Inmediato</td>
+<td class="aud-note">Acceso a la tienda sin Emisario. Información sobre el Tutorial. No puede cambiar las Pruebas.</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Pisos 1-10</div></td>
+<td class="aud-cost">50.000 PT</td>
+<td class="aud-note">1-3 días en el piso</td>
+<td class="aud-note">Información sobre Rankers del bloque. Puede modificar la dificultad de una Prueba pendiente (solo una vez). Acceso a objetos de CP Shop fuera de la tienda habitual.</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Pisos 11-20</div></td>
+<td class="aud-cost">150.000 PT</td>
+<td class="aud-note">3-7 días</td>
+<td class="aud-note">Todo lo anterior. Puede intervenir en conflictos entre gremios en su piso. Puede revelar información clasificada de ese piso específico.</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Pisos 21-30</div></td>
+<td class="aud-cost">400.000 PT</td>
+<td class="aud-note">1-2 semanas</td>
+<td class="aud-note">Todo lo anterior. Puede convocar a un Ranker local para una misión específica del grupo. Puede desbloquear acceso a zonas restringidas del piso.</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Pisos 31-40</div></td>
+<td class="aud-cost">800.000 PT</td>
+<td class="aud-note">2 semanas</td>
+<td class="aud-note">Todo lo anterior. Puede otorgar una Prueba personalizada con recompensa Épica garantizada (en lugar de la estándar).</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Pisos 41-50</div></td>
+<td class="aud-cost">2.000.000 PT</td>
+<td class="aud-note">1 mes</td>
+<td class="aud-note">Todo lo anterior. Puede intervenir directamente en combate bajo condiciones muy específicas. Puede revelar información sobre el bloque del Reino Celestial que el grupo no obtendría por otros medios.</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Pisos 51-60</div></td>
+<td class="aud-cost">5.000.000 PT</td>
+<td class="aud-note">1-2 meses</td>
+<td class="aud-note">Acceso a la CP Shop del Administrador directamente. Puede modificar permanentemente las condiciones de una Prueba ya completada (cambio de calificación retroactivo, extremadamente raro).</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Pisos 61-70</div></td>
+<td class="aud-cost">10.000.000 PT</td>
+<td class="aud-note">2-3 meses</td>
+<td class="aud-note">Todo lo anterior. Puede desbloquear rutas alternativas entre pisos que no aparecen en el Kit de Jugador estándar.</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Pisos 71-80</div></td>
+<td class="aud-cost">25.000.000 PT</td>
+<td class="aud-note">3-6 meses</td>
+<td class="aud-note">Puede otorgar un título del Sistema de rango Ranker antes de que el grupo haya superado el Piso 100 (título provisional, sujeto a revocación si no alcanzan el 100).</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Pisos 81-90</div></td>
+<td class="aud-cost">60.000.000 PT</td>
+<td class="aud-note">6 meses - 1 año</td>
+<td class="aud-note">Prácticamente nadie lo convoca. Puede modificar las condiciones del Piso 100 para el grupo (ajuste de dificultad del Reflejo Final dentro de parámetros del Sistema).</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Piso 95 (la Administradora)</div></td>
+<td class="aud-cost">0 PT — pero requiere respuesta honesta a su pregunta</td>
+<td class="aud-note">Inmediato</td>
+<td class="aud-note">La única Administradora que tiene audiencias sin coste. Pero su precio es intangible — si la respuesta que da el grupo no es honesta, la audiencia no ocurre. Si es honesta, comparte información que ningún otro Administrador comparte.</td>
+</tr>
+<tr>
+<td><div class="aud-floor">Piso 100 (Grand Administrator)</div></td>
+<td class="aud-cost">Todo el CP del grupo acumulado</td>
+<td class="aud-note">Solo en el momento de superar el Piso 100</td>
+<td class="aud-note">El Gran Administrador del Piso 100 solo concede audiencia automáticamente al superar el Techo. No puede ser convocado antes. Su audiencia es el momento en que el Sistema otorga la Divinidad y el título de Ranker.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="rule-box" style="margin-top:1rem">
+<p class="rb-title">⚠️ Reglas especiales de audiencia</p>
+<ul>
+<li><strong>Cancelación:</strong> Una audiencia solicitada no puede cancelarse. Si el grupo cambia de piso antes de que el Administrador responda, los PT son perdidos y la audiencia se programa para cuando el grupo regrese a ese piso.</li>
+<li><strong>Denegación:</strong> Un Administrador puede denegar una audiencia sin devolver los PT si considera que la solicitud viola el código de neutralidad (por ejemplo: pedir que un Administrador tome partido en un conflicto político entre gremios sin justificación de Sistema).</li>
+<li><strong>Descuento por CP acumulado:</strong> Si el grupo tiene calificación Excelente o Mítico en el piso del Administrador convocado, el coste de audiencia se reduce en un 30%.</li>
+<li><strong>Audiencia de emergencia:</strong> En situaciones donde el Sistema detecta una violación grave de las leyes de la Torre (un corrompido matando un Administrador, por ejemplo), el Administrador del bloque puede aparecer sin ser convocado. Sin coste pero sin control del grupo sobre el resultado.</li>
+</ul>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Sistema de Tiendas. Precios y catálogos escalados por tramo. Una tienda por bloque de facción. Audiencias con Administradores según escala canónica de la novela.</p>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>

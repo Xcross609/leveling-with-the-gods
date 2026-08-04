@@ -1,0 +1,309 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body,.root{background:transparent;color:var(--color-text-primary);font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.75}
+.root{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-num{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7F77DD;text-align:center;margin-bottom:.4rem}
+.ch-title{font-family:'Cinzel',serif;font-size:24px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.25rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:12px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1.2rem}
+.orn{text-align:center;font-size:16px;color:#7F77DD;margin:.8rem 0;letter-spacing:.4em}
+.intro{font-style:italic;font-size:14.5px;color:var(--color-text-secondary);text-align:center;max-width:520px;margin:0 auto 1.5rem;line-height:1.7}
+.h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:#3C3489;border-bottom:1px solid #AFA9EC;padding-bottom:4px;margin:2rem 0 .8rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:1.4rem 0 .5rem}
+@media(prefers-color-scheme:dark){.h1{color:#CECBF6;border-bottom-color:#534AB7}.ch-num,.orn{color:#AFA9EC}}
+.prose p{margin-bottom:.8rem;font-size:15px}
+.prose p:first-of-type::first-letter{font-family:'Cinzel',serif;font-size:2.8em;font-weight:700;line-height:.8;float:left;margin:.06em .08em 0 0;color:#7F77DD}
+@media(prefers-color-scheme:dark){.prose p:first-of-type::first-letter{color:#AFA9EC}}
+.read-aloud{background:var(--color-background-secondary);border-left:3px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:.8rem 1.1rem;margin:1.2rem 0;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin:1.1rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.55rem}
+@media(prefers-color-scheme:dark){.rb-title{color:#CECBF6}}
+.rule-box p,.rule-box li{font-size:13.5px;margin-bottom:.4rem;line-height:1.6}
+.rule-box ul{padding-left:1.1rem}
+.rule-box p:last-child{margin-bottom:0}
+.class-header{display:flex;align-items:flex-start;gap:1rem;margin:2.4rem 0 .7rem;padding-bottom:.8rem;border-bottom:1px solid var(--color-border-tertiary)}
+.class-glyph{width:52px;height:52px;border-radius:var(--border-radius-lg);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.class-meta{flex:1}
+.class-name{font-family:'Cinzel',serif;font-size:19px;font-weight:700;line-height:1.1;margin-bottom:.2rem}
+.class-tagline{font-size:13.5px;font-style:italic;color:var(--color-text-secondary);margin-bottom:.35rem}
+.class-tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-block;font-size:9.5px;font-weight:500;padding:2px 8px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.tk{background:#FBEAF0;color:#993556}.tg{background:#E8F0FE;color:#1A56BD}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}.tk{background:#4B1528;color:#F4C0D1}.tg{background:#0D2451;color:#93B8F5}}
+.qs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.7rem 0}
+.qs-item{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.45rem .65rem;background:var(--color-background-primary);text-align:center}
+.qs-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:.15rem}
+.qs-val{font-size:13px;font-weight:500}
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px;margin:.7rem 0}
+.sub-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem .9rem;background:var(--color-background-primary)}
+.sub-name{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;letter-spacing:.05em;margin-bottom:.15rem}
+.sub-unlock{font-size:10px;color:#7F77DD;font-family:'Cinzel',serif;margin-bottom:.25rem}
+@media(prefers-color-scheme:dark){.sub-unlock{color:#AFA9EC}}
+.sub-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.5}
+.sub-canon{font-size:10.5px;color:var(--color-text-tertiary);margin-top:.25rem;font-style:italic}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:.7rem 0}
+.tbl th{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:#EEEDFE;color:#3C3489;padding:5px 8px;text-align:left;border-bottom:1px solid #AFA9EC}
+@media(prefers-color-scheme:dark){.tbl th{background:#26215C;color:#CECBF6;border-bottom-color:#534AB7}.tbl tr:nth-child(even) td{background:#1a1a2e}}
+.tbl td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.class-divider{border:none;border-top:.5px solid var(--color-border-tertiary);margin:2.5rem 0 0}
+.fn{font-size:12px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2.5rem;padding-top:.7rem;font-style:italic}
+.meta-line{font-size:12.5px;color:var(--color-text-secondary);font-style:italic;margin-top:.6rem}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin:.8rem 0}
+.ov-card{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem .9rem;background:var(--color-background-primary)}
+.ov-name{font-family:'Cinzel',serif;font-size:12px;font-weight:700;margin-bottom:.15rem}
+.ov-role{font-size:11.5px;color:var(--color-text-secondary)}
+.ov-canon{font-size:10.5px;color:var(--color-text-tertiary);font-style:italic;margin-top:.15rem}
+</style>
+
+<div class="root">
+<h2 class="sr-only">Capítulo IV: Clases y Subclases — Manual del Jugador LwtG D&D</h2>
+<p class="eyebrow">Manual del Jugador · Libro I</p>
+<p class="ch-num">Capítulo IV</p>
+<div class="ch-title">Clases y Subclases</div>
+<p class="ch-sub">Los arquetipos del Sistema de la Torre y sus especializaciones</p>
+<div class="orn">✦ ✦ ✦</div>
+<p class="intro">"En la Torre, la clase no te define. Te señala. Te dice en qué dirección puedes crecer más rápido. Pero el techo lo pones tú." — Kim YuWon</p>
+
+<div class="h1">I. El Sistema de Clases</div>
+<div class="prose"><p>Cuando un Jugador supera la primera Prueba del Piso 1 y su Poder Árcano se desbloquea, el Kit de Jugador le presenta su Clase. La Clase no es una profesión ni un juramento: es el camino de crecimiento que el Sistema reconoce como más compatible con la naturaleza del Jugador.</p></div>
+<div class="rule-box">
+<p class="rb-title">Norma — Elección de Clase y Subclase</p>
+<p><strong>Clase:</strong> Se elige al desbloquear el PA al final del Tutorial. Inamovible una vez elegida.</p>
+<p><strong>Primera Subclase:</strong> Se desbloquea al nivel 20, al terminar el Tramo Tutorial.</p>
+<p><strong>Segunda Subclase:</strong> Se desbloquea al nivel 60, al iniciar el Tramo Ranker.</p>
+</div>
+
+<div class="h1">II. Visión General</div>
+<div class="overview-grid">
+<div class="ov-card"><div class="ov-name">⚔️ Luchador</div><div class="ov-role">DPS / Flex — físico + PA</div><div class="ov-canon">Kim YuWon · Asura · Hercules</div></div>
+<div class="ov-card"><div class="ov-name">🔮 Mago</div><div class="ov-role">DPS / Control — PA puro</div><div class="ov-canon">Odin · Merlín · Hypnos</div></div>
+<div class="ov-card"><div class="ov-name">🌀 Invocador</div><div class="ov-role">Control / Masa — Vasallos</div><div class="ov-canon">Creador de Quimeras</div></div>
+<div class="ov-card"><div class="ov-name">🛡️ Guardián</div><div class="ov-role">Tanque / Ancla — CON</div><div class="ov-canon">Gigantes de Vanguardia</div></div>
+<div class="ov-card"><div class="ov-name">🗡️ Cazador</div><div class="ov-role">DPS único / Scout</div><div class="ov-canon">Susanoo · Eladores</div></div>
+<div class="ov-card"><div class="ov-name">✨ Portador</div><div class="ov-role">Soporte / Curación</div><div class="ov-canon">Figuras celestiales</div></div>
+</div>
+
+<!-- LUCHADOR -->
+<hr class="class-divider">
+<div class="class-header">
+<div class="class-glyph" style="background:#F5EBE8">⚔️</div>
+<div class="class-meta">
+<div class="class-name">Luchador</div>
+<div class="class-tagline">"El combate no es solo fuerza. Es la suma perfecta de estadísticas, habilidades y voluntad."</div>
+<div class="class-tags"><span class="tag tc">Combate</span><span class="tag td">Físico + PA</span><span class="tag tt">Alta versatilidad</span></div>
+</div></div>
+<div class="prose"><p>El Luchador es el arquetipo de combate más versátil de la Torre. Kim YuWon representa su forma más pura: un combatiente de medio alcance que mezcla velocidad y PA de Oscuridad, adaptándose a cada situación en lugar de especializarse rígidamente. Su estilo mixto es el más común en los pisos bajos porque la flexibilidad salva vidas cuando los recursos escasean.</p></div>
+<div class="qs-grid">
+<div class="qs-item"><div class="qs-label">Dado de Golpe</div><div class="qs-val">d10</div></div>
+<div class="qs-item"><div class="qs-label">Stat clave</div><div class="qs-val">FUE / AGI</div></div>
+<div class="qs-item"><div class="qs-label">PA requerido</div><div class="qs-val">Bajo–Medio</div></div>
+<div class="qs-item"><div class="qs-label">Rol</div><div class="qs-val">DPS / Flex</div></div>
+<div class="qs-item"><div class="qs-label">Armadura</div><div class="qs-val">Ligera y Media</div></div>
+<div class="qs-item"><div class="qs-label">Armas</div><div class="qs-val">Todas</div></div>
+</div>
+<div class="rule-box">
+<p class="rb-title">Rasgos de Clase — Luchador</p>
+<p><strong>Instinto de Combate (nv.1):</strong> Al inicio de cada combate tira PER. Por cada 5 puntos sobre CD 10, tiene ventaja en 1 acción de la primera ronda.</p>
+<p><strong>PA en el Puño (nv.5):</strong> Una vez por turno añade 1d6 de daño de Atributo a un ataque cuerpo a cuerpo. Escala: 2d6 al nv.20 · 3d6 al nv.40 · 4d6 al nv.60.</p>
+<p><strong>Combate de Alcance Medio (nv.10):</strong> Proyecta PA hasta 9 metros. Sus ataques físicos con PA infundido funcionan a distancia en ese rango.</p>
+<p><strong>Explosión de Poder (nv.30):</strong> Una vez por descanso largo, durante 1 minuto: doble dado de daño de PA + movimiento +6 m.</p>
+</div>
+<div class="h2">Subclases del Luchador</div>
+<div class="sub-grid">
+<div class="sub-card"><div class="sub-name">🗡️ Guerrero de Armas</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Su arma elegida se convierte en extensión de su PA: puede infundirla permanentemente, lanzarla como proyectil y convocarla a distancia.</div><div class="sub-canon">Canon: Asura · King Arthur</div></div>
+<div class="sub-card"><div class="sub-name">🥋 Artista Marcial</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Ha eliminado las armas convencionales. Sus golpes cuerpo a cuerpo causan daño de PA puro y pueden romper defensas mágicas.</div><div class="sub-canon">Canon: Son OhGong · Hercules</div></div>
+<div class="sub-card"><div class="sub-name">⚡ Luchador Árcano</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Maximiza el PA en combate: Habilidades que mezclan movimiento físico y descarga mágica en un mismo ataque.</div><div class="sub-canon">Canon: Kim YuWon · Hypnos</div></div>
+</div>
+<table class="tbl"><thead><tr><th>Nivel</th><th>Habilidad desbloqueada</th></tr></thead><tbody>
+<tr><td>1</td><td>Instinto de Combate · Competencia en todas las armas</td></tr>
+<tr><td>5</td><td>PA en el Puño (1d6)</td></tr>
+<tr><td>10</td><td>Combate de Alcance Medio</td></tr>
+<tr><td>20</td><td>Primera Subclase · PA en el Puño (2d6)</td></tr>
+<tr><td>30</td><td>Explosión de Poder</td></tr>
+<tr><td>40</td><td>PA en el Puño (3d6) · Resistencia a un tipo de daño</td></tr>
+<tr><td>60</td><td>Segunda Subclase · Explosión de Poder mejorada</td></tr>
+<tr><td>80</td><td>PA en el Puño (4d6) · Habilidad Mítica disponible</td></tr>
+<tr><td>100</td><td>Mito del Luchador — Habilidad única al superar el Piso 100</td></tr>
+</tbody></table>
+
+<!-- MAGO -->
+<hr class="class-divider">
+<div class="class-header">
+<div class="class-glyph" style="background:#EEEDFE">🔮</div>
+<div class="class-meta">
+<div class="class-name">Mago</div>
+<div class="class-tagline">"El PA no es un arma. Es un lenguaje. Y yo lo domino mejor que nadie."</div>
+<div class="class-tags"><span class="tag tp">PA puro</span><span class="tag td">Daño masivo</span><span class="tag tg">Control arcano</span></div>
+</div></div>
+<div class="prose"><p>Los Magos han entregado todo al Poder Árcano. A cambio de fragilidad física disponen del mayor potencial de daño masivo, control del campo y alcance extremo de todas las clases. Odin, el segundo Alto Ranker de la Torre, es su encarnación máxima: su lanza Gungnir es menos un arma física que un canal para su PA devastador.</p></div>
+<div class="qs-grid">
+<div class="qs-item"><div class="qs-label">Dado de Golpe</div><div class="qs-val">d6</div></div>
+<div class="qs-item"><div class="qs-label">Stat clave</div><div class="qs-val">INT / PA</div></div>
+<div class="qs-item"><div class="qs-label">PA requerido</div><div class="qs-val">Alto</div></div>
+<div class="qs-item"><div class="qs-label">Rol</div><div class="qs-val">DPS / Control</div></div>
+<div class="qs-item"><div class="qs-label">Armadura</div><div class="qs-val">Sin / Ligera</div></div>
+<div class="qs-item"><div class="qs-label">Armas</div><div class="qs-val">Simples · bastones</div></div>
+</div>
+<div class="rule-box">
+<p class="rb-title">Rasgos de Clase — Mago</p>
+<p><strong>Reserva de PA (nv.1):</strong> Reserva = nivel × mod. INT. Recuperación: completa en descanso largo, mitad en descanso corto.</p>
+<p><strong>Amplificación Arcana (nv.1):</strong> Gastando el doble de PA, duplica el dado de daño o el área de efecto de cualquier Habilidad (no ambos).</p>
+<p><strong>Barrera de PA (nv.8):</strong> Reacción: absorbe hasta su nivel en puntos de daño (1 PA = 1 punto de daño).</p>
+<p><strong>Sobrecarga Arcana (nv.40):</strong> Una vez por descanso largo, usa Habilidades sin coste de PA durante 1 minuto. Al terminar: 2 niveles de Agotamiento.</p>
+</div>
+<div class="h2">Subclases del Mago</div>
+<div class="sub-grid">
+<div class="sub-card"><div class="sub-name">💥 Mago de Destrucción</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Mayor potencial de daño de la Torre. Especializado en eliminar objetivos únicos o arrasar grupos con ataques en área.</div><div class="sub-canon">Canon: Zeus · Indra</div></div>
+<div class="sub-card"><div class="sub-name">🌀 Mago de Ilusión</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Sus efectos de control mental y percepción son los más difíciles de resistir. Un boss paralizado es un boss muerto.</div><div class="sub-canon">Canon: Hypnos</div></div>
+<div class="sub-card"><div class="sub-name">🔗 Mago de Manipulación</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Altera propiedades de objetos, habilidades y entorno. Puede potenciar armas aliadas o degradar armaduras enemigas.</div><div class="sub-canon">Canon: Odin · Merlín</div></div>
+</div>
+
+<!-- INVOCADOR -->
+<hr class="class-divider">
+<div class="class-header">
+<div class="class-glyph" style="background:#F0EEFA">🌀</div>
+<div class="class-meta">
+<div class="class-name">Invocador</div>
+<div class="class-tagline">"Solo no soy gran cosa. Con ellos, soy una legión."</div>
+<div class="class-tags"><span class="tag tp">Pacto y control</span><span class="tag td">Vasallos</span><span class="tag ta">Alta complejidad</span></div>
+</div></div>
+<div class="prose"><p>El Invocador es la clase más compleja y, en manos hábiles, la más devastadora a largo plazo. Usa el PA para abrir canales hacia otras dimensiones y traer entidades al campo de batalla. El Creador de Quimeras del Piso 50 representa el extremo más oscuro de este arquetipo.</p></div>
+<div class="qs-grid">
+<div class="qs-item"><div class="qs-label">Dado de Golpe</div><div class="qs-val">d8</div></div>
+<div class="qs-item"><div class="qs-label">Stat clave</div><div class="qs-val">INT / PA</div></div>
+<div class="qs-item"><div class="qs-label">PA requerido</div><div class="qs-val">Medio–Alto</div></div>
+<div class="qs-item"><div class="qs-label">Rol</div><div class="qs-val">Control / Masa</div></div>
+<div class="qs-item"><div class="qs-label">Armadura</div><div class="qs-val">Ligera</div></div>
+<div class="qs-item"><div class="qs-label">Complejidad</div><div class="qs-val">Alta</div></div>
+</div>
+<div class="rule-box">
+<p class="rb-title">Rasgos de Clase — Invocador</p>
+<p><strong>Vasallo (nv.1):</strong> 1 Vasallo permanente de rango Común. Actúa en la iniciativa del Invocador. Estadísticas escalan con el nivel. Si cae a 0 PG: eliminado hasta el siguiente descanso largo.</p>
+<p><strong>Vínculo de PA (nv.1):</strong> 1 PA = 2 PG del Vasallo. El vínculo es bidireccional: el exceso de daño que supere los PG del Vasallo lo recibe el Invocador.</p>
+<p><strong>Múltiple Invocación:</strong> 2 Vasallos al nv.15 · 3 al nv.40 · 4 al nv.70.</p>
+<p><strong>Pacto Mayor (nv.50):</strong> Una vez por campaña: entidad Épica o Mítica actúa 3 turnos. Consume toda la Reserva de PA.</p>
+</div>
+<div class="h2">Subclases del Invocador</div>
+<div class="sub-grid">
+<div class="sub-card"><div class="sub-name">👁️ Invocador de Sombras</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Vasallos de oscuridad: rápidos, invisibles por defecto, ataques desde ángulos imposibles. Requiere Atributo de Oscuridad.</div></div>
+<div class="sub-card"><div class="sub-name">⚗️ Forjador de Quimeras</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Crea sus propias criaturas mediante PA. Vasallos únicos y personalizables, pero requieren tiempo de construcción.</div><div class="sub-canon">Canon: Creador de Quimeras</div></div>
+<div class="sub-card"><div class="sub-name">🌌 Maestro de Pactos</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Vasallos más poderosos e independientes, con inteligencia propia. El Maestro negocia en tiempo real, no controla.</div></div>
+</div>
+
+<!-- GUARDIÁN -->
+<hr class="class-divider">
+<div class="class-header">
+<div class="class-glyph" style="background:#EAF0FB">🛡️</div>
+<div class="class-meta">
+<div class="class-name">Guardián</div>
+<div class="class-tagline">"Nadie pasa. Nadie. Esa es la única Habilidad que importa."</div>
+<div class="class-tags"><span class="tag tg">Defensa</span><span class="tag td">Control de línea</span><span class="tag tc">Alta CON</span></div>
+</div></div>
+<div class="prose"><p>El Guardián hace posible que todos los demás sobrevivan. En la Torre, donde cualquier enemigo puede ser devastadoramente letal, tener a alguien que aguante en la línea delantera es la diferencia entre superar una Prueba y ser expulsado al piso anterior. La mayoría de Gigantes que entran al Tutorial terminan eligiendo esta clase de forma natural.</p></div>
+<div class="qs-grid">
+<div class="qs-item"><div class="qs-label">Dado de Golpe</div><div class="qs-val">d12</div></div>
+<div class="qs-item"><div class="qs-label">Stat clave</div><div class="qs-val">CON / FUE</div></div>
+<div class="qs-item"><div class="qs-label">PA requerido</div><div class="qs-val">Bajo</div></div>
+<div class="qs-item"><div class="qs-label">Rol</div><div class="qs-val">Tanque / Ancla</div></div>
+<div class="qs-item"><div class="qs-label">Armadura</div><div class="qs-val">Todas + escudo</div></div>
+<div class="qs-item"><div class="qs-label">Armas</div><div class="qs-val">Todas exc. precisión</div></div>
+</div>
+<div class="rule-box">
+<p class="rb-title">Rasgos de Clase — Guardián</p>
+<p><strong>Muro Viviente (nv.1):</strong> Acción — Postura de Muro: puede recibir en su lugar cualquier ataque contra un aliado adyacente hasta el inicio de su próximo turno.</p>
+<p><strong>Fortaleza (nv.1):</strong> Añade el doble del modificador de CON a los PG máximos. Retroactivo al elegir la clase.</p>
+<p><strong>Provocación (nv.5):</strong> Acción bonus: todos los enemigos en radio de 4,5 m tienen desventaja en ataques contra objetivos que no sean el Guardián durante 1 turno.</p>
+<p><strong>Piel de Hierro (nv.20):</strong> Resistencia pasiva a un tipo de daño físico. Al nv.60: segundo tipo.</p>
+<p><strong>Último Bastión (nv.50):</strong> Primera vez que cae a 0 PG en un combate: permanece en pie con 1 PG y activa Postura de Muro automáticamente. Una vez por combate.</p>
+</div>
+<div class="h2">Subclases del Guardián</div>
+<div class="sub-grid">
+<div class="sub-card"><div class="sub-name">🏔️ Bastión</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Máxima resistencia. PG más altos del sistema. Las resistencias se expanden para incluir daño mágico a partir del nv.40.</div><div class="sub-canon">Canon: Guardianes de Asgard</div></div>
+<div class="sub-card"><div class="sub-name">⚡ Guardián de Represalia</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Acumula Energía de Represalia con cada impacto recibido. Al superar el umbral, la libera como ataque de PA devastador.</div></div>
+<div class="sub-card"><div class="sub-name">🌊 Guardián de Vanguardia</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Lidera la carga. Sus movimientos de control (derribos, empujes, cargas) son los más poderosos del sistema.</div><div class="sub-canon">Canon: Heracles</div></div>
+</div>
+
+<!-- CAZADOR -->
+<hr class="class-divider">
+<div class="class-header">
+<div class="class-glyph" style="background:#E8F4EE">🗡️</div>
+<div class="class-meta">
+<div class="class-name">Cazador</div>
+<div class="class-tagline">"El mejor combate es el que el enemigo no sabe que está teniendo."</div>
+<div class="class-tags"><span class="tag tt">Precisión</span><span class="tag td">Sigilo</span><span class="tag ta">Un golpe decisivo</span></div>
+</div></div>
+<div class="prose"><p>El Cazador elige a su presa, la estudia y la elimina en el momento más eficiente posible. Susanoo y los hermanos Elfos Eladores de Pantemium representan distintas variantes de este arquetipo: velocidad y precisión como herramienta de muerte.</p></div>
+<div class="qs-grid">
+<div class="qs-item"><div class="qs-label">Dado de Golpe</div><div class="qs-val">d8</div></div>
+<div class="qs-item"><div class="qs-label">Stat clave</div><div class="qs-val">AGI / PER</div></div>
+<div class="qs-item"><div class="qs-label">PA requerido</div><div class="qs-val">Bajo–Medio</div></div>
+<div class="qs-item"><div class="qs-label">Rol</div><div class="qs-val">DPS único / Scout</div></div>
+<div class="qs-item"><div class="qs-label">Armadura</div><div class="qs-val">Ligera</div></div>
+<div class="qs-item"><div class="qs-label">Armas</div><div class="qs-val">Fineza · arco · arrojadizas</div></div>
+</div>
+<div class="rule-box">
+<p class="rb-title">Rasgos de Clase — Cazador</p>
+<p><strong>Marca del Cazador (nv.1):</strong> Acción bonus: marca un objetivo. Todos los ataques contra ese objetivo infligen 1d6 adicional de PA. Solo una Marca activa a la vez.</p>
+<p><strong>Golpe Preciso (nv.1):</strong> Si ataca a un objetivo que no le ha atacado este turno, tiene ventaja.</p>
+<p><strong>Paso Silencioso (nv.8):</strong> Puede ocultarse como acción bonus en combate con cobertura parcial o luz tenue.</p>
+<p><strong>Ejecución (nv.30):</strong> Atacando a un objetivo Marcado desde ocultación, el primer impacto trata los dados de daño como máximo. Una vez por turno.</p>
+<p><strong>Análisis de Presa (nv.50):</strong> Acción al inicio del combate: el DM revela resistencias, inmunidades y vulnerabilidades del objetivo.</p>
+</div>
+<div class="h2">Subclases del Cazador</div>
+<div class="sub-grid">
+<div class="sub-card"><div class="sub-name">🌑 Asesino de Sombras</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Elimina objetivos desde la invisibilidad en un solo golpe. Puede moverse sin rastro y volverse invisible por turnos.</div><div class="sub-canon">Canon: Susanoo</div></div>
+<div class="sub-card"><div class="sub-name">🏹 Arquero de PA</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Proyectiles infundidos con PA que doblan esquinas, ignoran cobertura y detonan con el Atributo elegido. Mayor alcance del sistema.</div><div class="sub-canon">Canon: Eladores de Pantemium</div></div>
+<div class="sub-card"><div class="sub-name">⚔️ Duelista</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">No se oculta: enfrenta a su presa cara a cara con superioridad técnica absoluta. Ráfaga de ataques encadenados devastadora.</div><div class="sub-canon">Canon: Paladinte y Elador</div></div>
+</div>
+
+<!-- PORTADOR -->
+<hr class="class-divider">
+<div class="class-header">
+<div class="class-glyph" style="background:#FEF9ED">✨</div>
+<div class="class-meta">
+<div class="class-name">Portador</div>
+<div class="class-tagline">"Sin mí, ninguno de vosotros llega al siguiente piso. Y lo sabéis."</div>
+<div class="class-tags"><span class="tag tg">Soporte</span><span class="tag td">PA divino</span><span class="tag tk">Alta PER</span></div>
+</div></div>
+<div class="prose"><p>El Portador es la clase de soporte activo de la Torre. No espera en la retaguardia: canaliza PA hacia sus aliados, amplifica sus Habilidades y elimina estados alterados que de otra forma serían letales. En la Torre, incluso una maldición de bajo nivel puede arruinar una Prueba entera.</p></div>
+<div class="qs-grid">
+<div class="qs-item"><div class="qs-label">Dado de Golpe</div><div class="qs-val">d8</div></div>
+<div class="qs-item"><div class="qs-label">Stat clave</div><div class="qs-val">PER / PA</div></div>
+<div class="qs-item"><div class="qs-label">PA requerido</div><div class="qs-val">Medio</div></div>
+<div class="qs-item"><div class="qs-label">Rol</div><div class="qs-val">Soporte / Curación</div></div>
+<div class="qs-item"><div class="qs-label">Armadura</div><div class="qs-val">Ligera y Media</div></div>
+<div class="qs-item"><div class="qs-label">Armas</div><div class="qs-val">Simples · fineza</div></div>
+</div>
+<div class="rule-box">
+<p class="rb-title">Rasgos de Clase — Portador</p>
+<p><strong>Canal de PA (nv.1):</strong> Acción bonus: transfiere PA de su reserva a un aliado, que puede usarlo para potenciar su próxima Habilidad activa.</p>
+<p><strong>Pulso de Restauración (nv.1):</strong> Acción: cura a un aliado adyacente (1d8 + mod. PER por cada 5 PA gastados). Ignora resistencias mágicas.</p>
+<p><strong>Purificación de PA (nv.10):</strong> Elimina por toque estados alterados causados por PA enemigo. Sin coste de PA. Sobre sí mismo: acción bonus.</p>
+<p><strong>Amplificación de Aliado (nv.20):</strong> Reacción: cuando un aliado usa una Habilidad activa, el Portador la amplifica usando su propio PA al mismo coste.</p>
+<p><strong>Campo de Protección (nv.40):</strong> Una vez por descanso largo, radio de 9 m durante 1 minuto: todos los aliados tienen ventaja en salvaciones contra PA enemigo.</p>
+</div>
+<div class="h2">Subclases del Portador</div>
+<div class="sub-grid">
+<div class="sub-card"><div class="sub-name">💫 Sanador Divino</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Pulsos curan el doble. Puede resucitar aliados caídos con gasto masivo de PA. Revierte maldiciones de rango Épico.</div><div class="sub-canon">Canon: figuras celestiales</div></div>
+<div class="sub-card"><div class="sub-name">⚔️ Portador de Batalla</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Combina curación con ataques de PA propios. Sus amplificaciones son las más eficientes mientras participa en combate.</div><div class="sub-canon">Canon: guerreros-sacerdotes</div></div>
+<div class="sub-card"><div class="sub-name">🌐 Oráculo</div><div class="sub-unlock">Nivel 20</div><div class="sub-desc">Predice ataques, ve a través de ilusiones, detecta Habilidades activas. En niveles altos, percibe la presencia del Vacío antes de que llegue.</div><div class="sub-canon">Canon: Mimir</div></div>
+</div>
+
+<!-- TABLA COMPARATIVA -->
+<hr class="class-divider">
+<div class="h1" style="margin-top:2rem">III. Tabla Comparativa</div>
+<table class="tbl"><thead><tr><th>Clase</th><th>DG</th><th>Stat clave</th><th>PA</th><th>Rol</th><th>Complejidad</th></tr></thead><tbody>
+<tr><td><strong>Luchador</strong></td><td>d10</td><td>FUE/AGI</td><td>Bajo–Medio</td><td>DPS/Flex</td><td><span class="tag tt">Baja</span></td></tr>
+<tr><td><strong>Mago</strong></td><td>d6</td><td>INT/PA</td><td>Alto</td><td>DPS/Control</td><td><span class="tag ta">Media</span></td></tr>
+<tr><td><strong>Invocador</strong></td><td>d8</td><td>INT/PA</td><td>Medio–Alto</td><td>Control/Masa</td><td><span class="tag tc">Alta</span></td></tr>
+<tr><td><strong>Guardián</strong></td><td>d12</td><td>CON/FUE</td><td>Bajo</td><td>Tanque/Ancla</td><td><span class="tag tt">Baja</span></td></tr>
+<tr><td><strong>Cazador</strong></td><td>d8</td><td>AGI/PER</td><td>Bajo–Medio</td><td>DPS único</td><td><span class="tag ta">Media</span></td></tr>
+<tr><td><strong>Portador</strong></td><td>d8</td><td>PER/PA</td><td>Medio</td><td>Soporte</td><td><span class="tag ta">Media</span></td></tr>
+</tbody></table>
+
+<div class="orn" style="margin-top:2rem">✦ ✦ ✦</div>
+<p class="fn">Leveling with the Gods — Manual del Jugador, Libro I · Capítulo IV: Clases y Subclases. Las Habilidades específicas de cada clase se desarrollan en el Capítulo V.</p>
+</div>

@@ -1,0 +1,383 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{max-width:740px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:15px;line-height:1.75;color:var(--color-text-primary)}
+.eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:.2rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:11px;text-align:center;color:var(--color-text-secondary);letter-spacing:.06em;margin-bottom:1rem}
+.orn{text-align:center;font-size:14px;color:#0F6E56;margin:.6rem 0;letter-spacing:.4em}
+.h1{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:#0F6E56;border-bottom:1px solid #E1F5EE;padding-bottom:3px;margin:1.8rem 0 .7rem;letter-spacing:.04em}
+.h2{font-family:'Cinzel',serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-secondary);margin:1.2rem 0 .4rem}
+@media(prefers-color-scheme:dark){.h1{color:#9FE1CB;border-bottom-color:#04342C}.orn{color:#9FE1CB}}
+
+.rule-box{border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-primary)}
+.rb-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F6E56;margin-bottom:.5rem}
+.rule-box p,.rule-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65}
+.rule-box ul,.rule-box ol{padding-left:1.1rem}
+.rule-box p:last-child,.rule-box li:last-child{margin-bottom:0}
+
+.dm-box{border:1px dashed #534AB7;border-radius:var(--border-radius-lg);padding:.85rem 1.1rem;margin:.9rem 0;background:var(--color-background-secondary)}
+.dm-title{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#534AB7;margin-bottom:.5rem}
+@media(prefers-color-scheme:dark){.dm-title{color:#AFA9EC}}
+.dm-box p,.dm-box li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.dm-box ul{padding-left:1.1rem}
+.dm-box strong{color:var(--color-text-primary)}
+
+/* clan card */
+.clan-card{border-radius:var(--border-radius-lg);overflow:hidden;margin:1rem 0;border:.5px solid var(--color-border-secondary)}
+.clan-header{display:flex;align-items:center;gap:.9rem;padding:.7rem 1rem;background:var(--color-background-secondary)}
+.clan-icon{font-size:22px;flex-shrink:0}
+.clan-name{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:.1rem}
+.clan-motto{font-size:12px;font-style:italic;color:var(--color-text-secondary)}
+.clan-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:.3rem}
+.clan-body{padding:.8rem 1rem}
+
+/* rango table */
+.rango-table{width:100%;border-collapse:collapse;font-size:12px;margin:.8rem 0}
+.rango-table th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:#E1F5EE;color:#0F6E56;padding:5px 8px;text-align:left;border-bottom:1px solid #9FE1CB}
+@media(prefers-color-scheme:dark){.rango-table th{background:#04342C;color:#9FE1CB;border-bottom-color:#0F6E56}.rango-table tr:nth-child(even) td{background:#1a1a2e}}
+.rango-table td{padding:5px 8px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5;font-size:12.5px}
+.rango-table tr:nth-child(even) td{background:var(--color-background-secondary)}
+.rango-table td:first-child{font-family:'Cinzel',serif;font-size:11px;font-weight:700;white-space:nowrap}
+
+/* habilidad item */
+.hab-item{border-left:3px solid #0F6E56;padding:.45rem .9rem;margin:.3rem 0;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;font-size:12.5px;color:var(--color-text-secondary);line-height:1.6}
+.hab-name{font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;color:var(--color-text-primary);margin-bottom:.15rem}
+
+/* culto cards */
+.culto-card{border-radius:var(--border-radius-lg);overflow:hidden;margin:1rem 0}
+.culto-card.demonio{border:2px solid #534AB7}
+.culto-card.dragon{border:2px solid #9A7B0A}
+.culto-header{padding:.7rem 1rem;display:flex;align-items:center;gap:.8rem}
+.culto-header.demonio{background:#1a1535}
+.culto-header.dragon{background:#1A1400}
+.culto-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700}
+.culto-title.demonio{color:#CECBF6}
+.culto-title.dragon{color:#FAC775}
+.culto-body{padding:.9rem 1rem;background:var(--color-background-primary)}
+.culto-body p,.culto-body li{font-size:13px;margin-bottom:.4rem;line-height:1.65;color:var(--color-text-secondary)}
+.culto-body ul,.culto-body ol{padding-left:1.1rem}
+.culto-body strong{color:var(--color-text-primary)}
+
+/* habilidad especial */
+.skill-box{border-radius:var(--border-radius-lg);overflow:hidden;margin:.8rem 0;border:.5px solid var(--color-border-secondary)}
+.skill-header{padding:.55rem .9rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.skill-header.s-demonio{background:#26215C}
+.skill-header.s-dragon{background:#2A1E00}
+.skill-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700}
+.skill-name.demonio{color:#CECBF6}
+.skill-name.dragon{color:#FAC775}
+.skill-rango{font-size:10px;font-family:'Cinzel',serif;font-weight:700;padding:2px 9px;border-radius:99px}
+.skill-rango.demonio{background:#534AB7;color:#fff}
+.skill-rango.dragon{background:#9A7B0A;color:#fff}
+.skill-body{padding:.75rem .9rem;background:var(--color-background-primary);font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.skill-body p{margin-bottom:.4rem}
+.skill-body p:last-child{margin-bottom:0}
+.skill-body strong{color:var(--color-text-primary)}
+
+/* camino A/B */
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:.8rem 0}
+@media(max-width:520px){.path-grid{grid-template-columns:1fr}}
+.path-card{border-radius:var(--border-radius-lg);padding:.75rem .9rem;border:.5px solid var(--color-border-secondary);background:var(--color-background-primary)}
+.path-label{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+.path-label.a{color:#0F6E56}
+.path-label.b{color:#534AB7}
+.path-title{font-family:'Cinzel',serif;font-size:12.5px;font-weight:700;margin-bottom:.25rem}
+.path-desc{font-size:12.5px;color:var(--color-text-secondary);line-height:1.55}
+
+.tag{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;font-family:'Cinzel',serif;letter-spacing:.04em}
+.tp{background:#EEEDFE;color:#3C3489}.tt{background:#E1F5EE;color:#0F6E56}.ta{background:#FAEEDA;color:#854F0B}.tc{background:#FAECE7;color:#993C1D}.td{background:var(--color-background-secondary);color:var(--color-text-secondary)}.tk{background:#FEF9ED;color:#9A7B0A}
+@media(prefers-color-scheme:dark){.tp{background:#26215C;color:#CECBF6}.tt{background:#04342C;color:#9FE1CB}.ta{background:#412402;color:#FAC775}.tc{background:#4A1B0C;color:#F5C4B3}}
+
+.fn{font-size:11.5px;color:var(--color-text-tertiary);border-top:.5px solid var(--color-border-tertiary);margin-top:2rem;padding-top:.6rem;font-style:italic}
+</style>
+
+<div class="root">
+<p class="eyebrow">Torre II · Murim · Sistema de Clanes y Cultos</p>
+<div class="ch-title">Los Clanes y Cultos del Reino Marcial</div>
+<div class="ch-sub">Cuatro escuelas · Dos cultos secretos · Habilidades por rango · Los dos caminos</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<!-- SISTEMA GENERAL -->
+<div class="h1">I. Sistema de Rangos Universal de Murim</div>
+<div class="rule-box">
+<p class="rb-title">Estructura de rangos — aplica a todos los clanes excepto los cultos</p>
+<p>Cada clan de Murim tiene cinco rangos internos. Subir de rango requiere superar una prueba interna del clan y la aprobación del maestro actual del rango anterior. Cada rango desbloquea una Habilidad específica de la escuela que puede aprenderse — no se aprende automáticamente, requiere entrenamiento (mínimo una sesión entre Pruebas de piso). Las Habilidades de rango son exclusivas del clan: no pueden aprenderse en otro clan ni por entrenamiento independiente.</p>
+<table class="rango-table"><thead><tr><th>Rango</th><th>Nombre interno</th><th>Requisito de nivel</th><th>Prueba interna</th></tr></thead><tbody>
+<tr><td>1 — Iniciado</td><td>Varía por clan</td><td>Nivel 1+ (al entrar)</td><td>Superar el Piso 23 con calificación Notable</td></tr>
+<tr><td>2 — Aprendiz</td><td>Varía por clan</td><td>Nivel 25+</td><td>Combate interno contra un miembro de Rango 3</td></tr>
+<tr><td>3 — Discípulo</td><td>Varía por clan</td><td>Nivel 40+</td><td>Superar una Prueba de piso de Murim con calificación Excelente</td></tr>
+<tr><td>4 — Maestro</td><td>Varía por clan</td><td>Nivel 60+</td><td>Combate contra el maestro actual del clan (no a muerte)</td></tr>
+<tr><td>5 — Gran Maestro</td><td>Varía por clan</td><td>Nivel 80+ · Solo un puesto disponible</td><td>Derrotar al Gran Maestro anterior o que este lo designe como sucesor</td></tr>
+</tbody></table>
+<p><strong>Abandono del clan:</strong> Un Jugador puede abandonar un clan en cualquier momento. Conserva las Habilidades aprendidas hasta el rango en que estaba, pero no puede avanzar en ellas sin la formación del clan. No puede unirse a otro clan del bloque de Murim salvo aprobación del nuevo Gran Maestro — quien siempre consulta con el clan anterior.</p>
+</div>
+
+<!-- CLAN 1 — VIENTO DEL SUR -->
+<div class="clan-card">
+<div class="clan-header">
+<div class="clan-icon">🌪️</div>
+<div>
+<div class="clan-name">Escuela del Viento del Sur</div>
+<div class="clan-motto">"El ataque que no se puede seguir no puede ser bloqueado"</div>
+<div class="clan-tags"><span class="tag tt">Velocidad · AGI</span><span class="tag td">Evasión · Ráfaga</span></div>
+</div>
+</div>
+<div class="clan-body">
+<p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:.7rem">Filosofía: el combatiente perfecto no necesita resistir los golpes porque nunca está donde el golpe llega. La Escuela del Viento del Sur enseña que la velocidad no es solo movimiento de piernas — es movimiento de decisión. Actúas antes de que el enemigo termine de pensar.</p>
+<table class="rango-table"><thead><tr><th>Rango</th><th>Nombre</th><th>Habilidad desbloqueada</th></tr></thead><tbody>
+<tr><td>1 — Iniciado</td><td>Brisa</td><td><strong>Paso Ligero:</strong> El Jugador puede moverse hasta 3 m adicionales como acción bonus una vez por turno. Este movimiento no provoca ataques de oportunidad.</td></tr>
+<tr><td>2 — Aprendiz</td><td>Corriente</td><td><strong>Ráfaga del Sur:</strong> Como acción, realiza dos ataques rápidos con −2 a la tirada de cada uno pero con +1d4 de daño adicional por la velocidad de impacto. Puede moverse hasta 4,5 m entre los dos ataques.</td></tr>
+<tr><td>3 — Discípulo</td><td>Torbellino</td><td><strong>Velo de Viento:</strong> Pasiva. La primera vez que un enemigo ataca al Jugador en cada turno, puede usar su reacción para reducir el daño a la mitad si el ataque es físico (no de PA puro).</td></tr>
+<tr><td>4 — Maestro</td><td>Tifón</td><td><strong>Danza del Tifón:</strong> Durante 1 minuto, el Jugador gana +6 m de velocidad y ventaja en todas las tiradas de AGI. Además, los ataques de oportunidad contra él tienen desventaja. Una vez por descanso largo.</td></tr>
+<tr><td>5 — Gran Maestro</td><td>El Viento</td><td><strong>Instante de Vacío:</strong> Una vez por combate, como reacción ante cualquier ataque que le impacte, el Jugador puede desaparecer del punto de impacto y reaparecer hasta 9 m de distancia — el ataque falla. No requiere PA. El Jugador simplemente no está donde el golpe llega.</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<!-- CLAN 2 — ROCA INAMOVIBLE -->
+<div class="clan-card">
+<div class="clan-header">
+<div class="clan-icon">🪨</div>
+<div>
+<div class="clan-name">Escuela de la Roca Inamovible</div>
+<div class="clan-motto">"Lo que no puede moverse no puede ser derrotado"</div>
+<div class="clan-tags"><span class="tag ta">Resistencia · CON</span><span class="tag td">Defensa · Golpe definitivo</span></div>
+</div>
+</div>
+<div class="clan-body">
+<p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:.7rem">Filosofía: el combatiente que aguanta es el que gana. No por estrategia, sino por hecho físico — si tú sigues en pie y tu enemigo no, tú ganas. La Roca Inamovible enseña que el cuerpo es la primera y última arma, y que endurecerlo no es preparación para el combate: es el combate.</p>
+<table class="rango-table"><thead><tr><th>Rango</th><th>Nombre</th><th>Habilidad desbloqueada</th></tr></thead><tbody>
+<tr><td>1 — Iniciado</td><td>Grava</td><td><strong>Piel de Piedra I:</strong> Pasiva. El Jugador añade +1 a su CA natural (sin armadura) o reduce en 1 punto cualquier daño físico recibido.</td></tr>
+<tr><td>2 — Aprendiz</td><td>Piedra</td><td><strong>Postura de Raíz:</strong> Como acción bonus, adopta una postura estacionaria. Mientras permanece en ella (sin moverse voluntariamente), los ataques cuerpo a cuerpo contra él tienen desventaja y su daño de golpe aumenta en +1d6 (el peso del cuerpo inmóvil detrás del impacto).</td></tr>
+<tr><td>3 — Discípulo</td><td>Roca</td><td><strong>Golpe de Montaña:</strong> Como acción, un único golpe con toda la fuerza acumulada: +8 a la tirada, 3d8+modificador de FUE. Si impacta, el objetivo realiza salvación de FUE (CD = 10 + mod FUE del atacante) o es derribado y desplazado 3 m.</td></tr>
+<tr><td>4 — Maestro</td><td>Peñasco</td><td><strong>Piel de Piedra II:</strong> Pasiva mejorada. El Jugador tiene resistencia permanente a daño contundente. Además, cuando es reducido a 0 PG por primera vez en un combate, puede hacer una salvación de CON (CD 15) para quedar en 1 PG en su lugar. Una vez por descanso largo.</td></tr>
+<tr><td>5 — Gran Maestro</td><td>La Montaña</td><td><strong>Inmovible:</strong> Pasiva definitiva. El Jugador no puede ser empujado, derribado, teletransportado contra su voluntad ni desplazado por ningún efecto de PA. Además, cuando un enemigo intenta moverlo por medios físicos, recibe 2d6 de daño contundente de rebote automático.</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<!-- CLAN 3 — DOS RÍOS -->
+<div class="clan-card">
+<div class="clan-header">
+<div class="clan-icon">🌊</div>
+<div>
+<div class="clan-name">Escuela de los Dos Ríos</div>
+<div class="clan-motto">"Dos flujos que se encuentran son más fuertes que cualquiera solo"</div>
+<div class="clan-tags"><span class="tag tp">Combate en pareja</span><span class="tag td">Sincronía · Apoyo mutuo</span></div>
+</div>
+</div>
+<div class="clan-body">
+<p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:.7rem">Filosofía: ningún combatiente es perfecto solo. Los Dos Ríos enseñan que la coordinación entre dos personas que se conocen bien crea un combatiente de nivel superior a la suma de sus partes. La escuela solo acepta estudiantes en pares — si uno abandona, el otro debe hacerlo también.</p>
+<table class="rango-table"><thead><tr><th>Rango</th><th>Nombre</th><th>Habilidad desbloqueada</th></tr></thead><tbody>
+<tr><td>1 — Iniciado</td><td>Afluente</td><td><strong>Flujo Compartido:</strong> Cuando el compañero de entrenamiento ataca al mismo objetivo que el Jugador en el mismo turno, ambos obtienen +2 a la tirada de ataque. Requiere que ambos miembros del par estén en la misma sesión de juego.</td></tr>
+<tr><td>2 — Aprendiz</td><td>Corriente</td><td><strong>Cubierta del Río:</strong> Como reacción cuando el compañero recibe un ataque, el Jugador puede interponerse y recibir la mitad del daño en su lugar si está adyacente. Sin coste de PA.</td></tr>
+<tr><td>3 — Discípulo</td><td>Confluencia</td><td><strong>Ataque de Confluencia:</strong> Una vez por turno, si el compañero ya atacó al mismo objetivo este turno, el Jugador puede realizar un ataque adicional contra ese objetivo como acción bonus con ventaja.</td></tr>
+<tr><td>4 — Maestro</td><td>Caudal</td><td><strong>Sincronía Total:</strong> Una vez por combate, el par puede actuar en el mismo turno de iniciativa durante 2 rondas — cada uno tiene su turno completo pero en el mismo número de iniciativa. Para activarse, ambos deben declararlo simultáneamente al inicio de su turno.</td></tr>
+<tr><td>5 — Gran Maestro</td><td>El Delta</td><td><strong>Un Solo Cuerpo:</strong> Pasiva definitiva del par. Mientras ambos estén en el mismo combate y en radio de 18 m, cuando uno sube a Ranker cualquier Habilidad nueva de la escuela la aprende automáticamente el otro también. Además, cuando uno cae a 0 PG, el otro recupera 2d10 PG inmediatamente (el río sigue fluyendo aunque un afluente se seque).</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<!-- CLAN 4 — SUSURRO VACÍO -->
+<div class="clan-card">
+<div class="clan-header">
+<div class="clan-icon">🌀</div>
+<div>
+<div class="clan-name">Escuela del Susurro Vacío</div>
+<div class="clan-motto">"El PA que no se ve es el que no se puede bloquear"</div>
+<div class="clan-tags"><span class="tag tp">PA integrado</span><span class="tag td">Físico + Arcano</span><span class="tag tt">Alta complejidad</span></div>
+</div>
+</div>
+<div class="clan-body">
+<p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:.7rem">Filosofía: el PA no es una herramienta externa — es el cuerpo mismo. El Susurro Vacío enseña a integrar el PA tan completamente en cada movimiento físico que deja de ser distinguible del combate convencional. Sus estudiantes tienen el umbral de entrada más alto de los cuatro clanes principales — el Anciano Pak solo acepta a quienes ya demostraron en tres pisos que entienden la diferencia entre usar el PA y ser el PA.</p>
+<table class="rango-table"><thead><tr><th>Rango</th><th>Nombre</th><th>Habilidad desbloqueada</th></tr></thead><tbody>
+<tr><td>1 — Iniciado</td><td>Silencio</td><td><strong>Infusión Silenciosa:</strong> El Jugador puede infundir PA en cualquier ataque físico sin que sea perceptible visualmente. Los ataques así infundidos pasan a ser de tipo mágico y tratan la resistencia física como resistencia reducida a la mitad.</td></tr>
+<tr><td>2 — Aprendiz</td><td>Vacío</td><td><strong>Lectura del PA Enemigo:</strong> Pasiva. Al inicio del combate, el Jugador puede gastar su acción del primer turno para "leer" el PA de un enemigo visible: el DM revela su Atributo de PA, un rasgo pasivo y su estadística más alta. Solo una lectura por combate.</td></tr>
+<tr><td>3 — Discípulo</td><td>Resonancia</td><td><strong>Golpe Resonante:</strong> Cuando el Jugador impacta con un ataque físico con PA infundido, puede gastar 10 PA adicionales para hacer que el impacto resuene en el cuerpo del objetivo: el objetivo sufre −2 a su siguiente tirada de salvación de PA y −1d4 a su siguiente ataque. Dura hasta el inicio del próximo turno del objetivo.</td></tr>
+<tr><td>4 — Maestro</td><td>Integración</td><td><strong>Cuerpo de PA:</strong> Durante 1 minuto, el Jugador no distingue entre ataque físico y de PA — todos sus ataques usan el mejor modificador entre FUE/AGI e INT automáticamente. Además, los efectos que normalmente bloquean PA (campos de supresión, zonas de interferencia) no afectan a sus ataques. Una vez por descanso largo.</td></tr>
+<tr><td>5 — Gran Maestro</td><td>El Susurro</td><td><strong>PA Invisible:</strong> Pasiva definitiva. El PA del Jugador es completamente invisible para cualquier forma de detección — ni Cinder Eyes, ni Sensory Field, ni Lectura del PA Enemigo pueden revelar sus Atributos o Habilidades activas. Para los enemigos, el Jugador parece pelear sin PA incluso cuando lo usa a máxima potencia.</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<!-- ══════ CULTOS ══════ -->
+<div class="h1">II. Los Dos Cultos Secretos — Sistema de Doble Camino</div>
+
+<div class="rule-box">
+<p class="rb-title">Norma universal de los cultos — lo que los diferencia de los clanes</p>
+<p>Los dos cultos no tienen sistema de rangos convencional. No hay Iniciado ni Aprendiz ni Gran Maestro en el sentido de los cuatro clanes. En su lugar, los cultos tienen <strong>dos caminos</strong> que se ramifican en un punto concreto:</p>
+<ul>
+<li><strong>Camino A — La progresión estándar del culto:</strong> El camino al que llegan la mayoría de miembros. Cinco niveles internos con sus propias Habilidades. Un camino de poder genuino pero dentro de los límites del culto como institución.</li>
+<li><strong>Camino B — El camino del heredero:</strong> Solo accesible para quien cumple la condición extraordinaria: <strong>sorprender genuinamente a los sabios, los jefes y el líder del culto</strong> — no solo derrotarlos, sino hacerles ver algo que ningún miembro anterior había mostrado. Quien entra al Camino B recibe el título de <em>Aprendiz del Señor</em> y acceso a la Prueba por el título de <em>Heredero / Vice Señor del Culto</em>.</li>
+</ul>
+<p><strong>Condición crítica:</strong> La condición para el Camino B no es de nivel ni de Habilidades — es narrativa. El DM juzga si el grupo genuinamente sorprendió a la jerarquía del culto. No es una tirada de dados. Es una evaluación de comportamiento durante toda la estancia en el bloque de Murim.</p>
+</div>
+
+<!-- CULTO DEMONIO CELESTIAL -->
+<div class="culto-card demonio">
+<div class="culto-header demonio">
+<div style="font-size:22px">🌑</div>
+<div>
+<div class="culto-title demonio">Culto del Demonio Celestial</div>
+<div style="font-size:12px;color:#AFA9EC;font-style:italic">El conocimiento que la Torre no quiere que tengas · El fuego que nace del miedo ajeno</div>
+</div>
+</div>
+<div class="culto-body">
+
+<div class="path-grid">
+<div class="path-card">
+<div class="path-label a">Camino A — Progresión estándar</div>
+<div class="path-title">El Estudioso del Demonio</div>
+<div class="path-desc">El miembro del culto que aprende su conocimiento de forma gradual y sistemática. Acceso a las Habilidades del culto en orden. No tiene acceso a la Llama Divina.</div>
+</div>
+<div class="path-card">
+<div class="path-label b">Camino B — El Heredero</div>
+<div class="path-title">Aprendiz del Señor Demoniaco</div>
+<div class="path-desc">Solo accesible por condición extraordinaria. Lleva directamente a la Llama Divina y al título de Vice Señor del Culto si supera la Prueba del Heredero.</div>
+</div>
+</div>
+
+<p><strong>Niveles del Camino A:</strong></p>
+
+<div class="hab-item"><div class="hab-name">Nivel 1 — Observador · Habilidad: Lectura del Miedo</div>Pasiva. El Jugador percibe automáticamente el estado emocional de cualquier enemigo en radio de 9 m — específicamente si sienten miedo y en qué intensidad (leve, moderado, severo, terror). No requiere tirada ni coste de PA.</div>
+
+<div class="hab-item"><div class="hab-name">Nivel 2 — Explorador · Habilidad: Amplificar el Miedo</div>Activa (8 PA). El Jugador puede amplificar el miedo que un objetivo ya siente — no crea miedo donde no existe, solo intensifica el presente. El objetivo realiza salvación de SAB (CD 14) o su nivel de miedo sube un grado durante 1 minuto.</div>
+
+<div class="hab-item"><div class="hab-name">Nivel 3 — Conocedor · Habilidad: Proyección Demoniaca</div>Activa (12 PA). El Jugador proyecta una presencia de PA oscuro que hace que enemigos de nivel inferior al del Jugador en 5 o más realicen salvación de SAB (CD 16) o queden Asustados durante 1 turno.</div>
+
+<div class="hab-item"><div class="hab-name">Nivel 4 — Sabio · Habilidad: Consumir el Miedo</div>Activa (15 PA). El Jugador puede absorber el miedo de un objetivo (que lo pierde temporalmente — se vuelve más valiente durante 1 minuto) para convertirlo en PA propio: recupera PA igual al nivel de miedo × 5 (Leve=5, Moderado=10, Severo=15, Terror=25).</div>
+
+<div class="hab-item"><div class="hab-name">Nivel 5 — Maestro del Culto · Habilidad: Semilla del Demonio</div>Activa (25 PA). El Jugador planta una Semilla de PA demoniaco en un objetivo que falla una salvación de SAB CD 18. La Semilla es invisible e indetectable salvo por miembros del culto de rango 4+. Cada vez que el objetivo siente miedo en el futuro, la Semilla genera 1 punto de PA que el Jugador puede recuperar a distancia ilimitada (dentro del mismo piso). Máximo 3 Semillas activas a la vez.</div>
+
+<p style="margin-top:.8rem"><strong>Condición del Camino B — Sorprender a la jerarquía:</strong> El DM evalúa si el personaje, durante su estancia en el culto, demostró una comprensión del miedo que los sabios y el líder no habían visto antes. Posibles vías: usar el miedo de forma compasiva en lugar de manipuladora, encontrar una aplicación del conocimiento del culto que los propios maestros no habían considerado, o actuar con valentía en una situación donde el miedo ajeno habría paralizado a cualquier miembro del culto.</p>
+
+<p><strong>La Prueba del Heredero:</strong> El candidato debe enfrentarse a los tres sabios del culto y al líder en pruebas consecutivas — no necesariamente de combate. Cada prueba es diseñada por ese sabio/líder específico para evaluar la dimensión del miedo que ese miembro domina. El candidato no sabe de antemano qué se evaluará.</p>
+</div>
+</div>
+
+<!-- LLAMA DIVINA -->
+<div class="skill-box">
+<div class="skill-header s-demonio">
+<div class="skill-name demonio">🔥 Llama Divina — Habilidad del Camino B del Culto del Demonio Celestial</div>
+<div class="skill-rango demonio">Épico → Mítico</div>
+</div>
+<div class="skill-body">
+<p><strong>Descripción canónica:</strong> La Llama Divina nace del miedo. No del miedo del propio portador, sino del miedo de quienes lo rodean — especialmente de los enemigos. El poder de los Dioses Exteriores fluye de las emociones de los habitantes de la Torre, y la Llama Divina es el reflejo de ese principio llevado al combate mortal: un fuego que se alimenta directamente del terror que el portador inspira.</p>
+<p><strong>Mecánica completa:</strong></p>
+<p><strong>Activación:</strong> La Llama Divina sustituye permanentemente todas las Habilidades de Fuego del portador. No se activa con una acción — existe mientras el portador tiene enemigos con miedo en su radio de percepción (9 m por defecto, escalable con el Nivel de Observador activo).</p>
+<p><strong>Intensidad basada en el miedo del objetivo:</strong></p>
+<ul>
+<li><strong>Miedo Leve (objetivo ligeramente nervioso):</strong> La llama añade 1d6 de daño extra de fuego a todos los ataques del portador. El estado de Quemadura resultante dura 1 turno (1d4 daño al inicio del turno del objetivo).</li>
+<li><strong>Miedo Moderado (objetivo claramente asustado):</strong> La llama añade 2d6 de daño extra. El estado de Quemadura dura 2 turnos y el objetivo tiene desventaja en tiradas de ataque contra el portador mientras la llama arda.</li>
+<li><strong>Miedo Severo (objetivo aterrado, posiblemente temblando):</strong> La llama añade 3d8 de daño extra. El estado de Quemadura dura hasta que el objetivo supere una salvación de CON CD 17 al inicio de cada uno de sus turnos. El fuego tiene color violeta oscuro — visible como una manifestación de PA excepcional.</li>
+<li><strong>Terror (el objetivo está en pánico puro):</strong> La llama alcanza su estado máximo. Daño extra 4d10. La Quemadura del Terror es un estado especial: el daño no se limita al fuego físico — el fuego quema directamente el PA del objetivo, eliminando 1d6 puntos de PA del objetivo por turno además del daño de PG. El fuego tiene color negro con destellos dorados. Los aliados del objetivo con Miedo Moderado o superior que vean este estado realizan salvación de SAB CD 15 o suben un nivel de miedo ellos también.</li>
+</ul>
+<p><strong>Interacción con el Vacío Exterior:</strong> La Llama Divina, al basarse en el mismo principio de "emoción como fuente de poder" que los Dioses Exteriores, tiene un efecto anómalo sobre criaturas del Vacío. Las entidades del Vacío que no tienen miedo convencional tienen en su lugar una versión específica del miedo al portador que se activa si este ha demostrado voluntad de enfrentarlas — la llama reacciona a esa versión y puede dañar directamente el "núcleo emocional" de la entidad del Vacío. Mecánicamente: la Llama Divina ignora las resistencias de entidades del Vacío si el portador tiene Puntos de Corrupción 0 en el momento del combate.</p>
+</div>
+</div>
+
+<!-- CULTO DIVINO DEL DRAGÓN CELESTIAL -->
+<div class="culto-card dragon">
+<div class="culto-header dragon">
+<div style="font-size:22px">🐉</div>
+<div>
+<div class="culto-title dragon">Culto Divino del Dragón Celestial</div>
+<div style="font-size:12px;color:#C4A44A;font-style:italic">El PA que no se usa — el PA que se es · El arte que crece hasta el infinito</div>
+</div>
+</div>
+<div class="culto-body">
+
+<div class="path-grid">
+<div class="path-card">
+<div class="path-label a">Camino A — Progresión estándar</div>
+<div class="path-title">El Practicante del Dragón</div>
+<div class="path-desc">El miembro que aprende la integración del PA de forma gradual. Cinco niveles de Habilidades basadas en percepción corporal y PA interno. No accede a las dos Habilidades definitivas del Camino B.</div>
+</div>
+<div class="path-card">
+<div class="path-label b">Camino B — El Heredero</div>
+<div class="path-title">Aprendiz del Señor del Dragón</div>
+<div class="path-desc">Solo accesible para quien cumplió la condición del Piso 23 Y sorprendió genuinamente a los sabios y al líder del culto. Accede a los Ojos de Estrella y al Arte Marcial.</div>
+</div>
+</div>
+
+<p><strong>Niveles del Camino A:</strong></p>
+
+<div class="hab-item"><div class="hab-name">Nivel 1 — Latente · Habilidad: Pulso Interior</div>Pasiva. El Jugador siente el PA de todos los seres en radio de 6 m como una vibración en su propio cuerpo — no como información visual sino como sensación física. No puede ser suprimido por campos de interferencia de PA.</div>
+
+<div class="hab-item"><div class="hab-name">Nivel 2 — Despierto · Habilidad: Flujo Natural</div>El Jugador puede redirigir el PA de un ataque que le impacta, reduciendo el daño en 1d8 + modificador de INT como reacción. El PA redirigido no desaparece — el Jugador lo absorbe y puede añadirlo a su siguiente ataque (+1d4 daño de cualquier tipo). Una vez por turno.</div>
+
+<div class="hab-item"><div class="hab-name">Nivel 3 — Integrado · Habilidad: Cuerpo-Río</div>Durante 1 minuto, el Jugador puede moverse a través de ataques de PA de área sin recibir daño si supera una salvación de AGI (CD = CD original del ataque). No esquiva el ataque — fluye a través de él como el agua alrededor de una roca. Una vez por descanso corto.</div>
+
+<div class="hab-item"><div class="hab-name">Nivel 4 — Fundido · Habilidad: Ataque del Dragón Interior</div>Un ataque que combina PA interno y físico de una forma que los detectores de PA no pueden clasificar. +INT a la tirada de ataque además del modificador de FUE/AGI. El daño es de tipo "PA integrado" — ignora resistencias a daño físico Y resistencias a daño de PA simultáneamente.</div>
+
+<div class="hab-item"><div class="hab-name">Nivel 5 — Completo · Habilidad: Presencia del Dragón</div>Pasiva. El Jugador emite un Aura de PA tan completamente integrado en su cuerpo que los seres que lo perciben tienen dificultad para localizarlo en el espacio — tienen desventaja en la primera tirada de ataque contra él en cada combate. Además, los efectos de localización (rastreo de PA, Sensory Field ajeno, etc.) lo detectan con un retraso de 1 turno.</div>
+
+<p style="margin-top:.8rem"><strong>Condición del Camino B:</strong> El personaje ya cumplió la condición inicial (combate con espada de qi / manos desnudas, contacto en el Piso 23, calificación Mítico individual en la Prueba). Para acceder al Camino B completo debe, durante los pisos de Murim, demostrar en al menos dos combates presenciados por miembros del culto que su PA no es una herramienta separada de su cuerpo — que cada movimiento, ofensivo o defensivo, tiene PA integrado de forma indistinguible del movimiento físico. No es una tirada de dados — el DM evalúa los combates reales del personaje.</p>
+
+<p><strong>La Prueba del Heredero del Dragón:</strong> El candidato combate consecutivamente contra cada uno de los tres sabios del culto y finalmente contra el líder. Cada combate tiene una condición especial impuesta por ese sabio: el primero exige combate sin Habilidades activas, el segundo exige combate ciego (PER bloqueado artificialmente), el tercero exige combate con un arma que el candidato nunca ha usado antes. El líder no impone condición — simplemente combate al máximo y observa cómo el candidato responde a lo que no puede anticipar.</p>
+</div>
+</div>
+
+<!-- OJOS DE ESTRELLA -->
+<div class="skill-box">
+<div class="skill-header s-dragon">
+<div class="skill-name dragon">✨ Ojos de Estrella — Primera Habilidad del Camino B del Culto Divino</div>
+<div class="skill-rango dragon">Épico</div>
+</div>
+<div class="skill-body">
+<p><strong>Descripción:</strong> Similar en apariencia a los Cinder Eyes canónicos de Kim YuWon, pero de naturaleza completamente diferente. Donde los Cinder Eyes analizan la esencia de lo que existe, los Ojos de Estrella perciben el flujo del PA en el cuerpo del adversario — específicamente los puntos de presión donde ese flujo es más vulnerable. Los ojos del portador adquieren un brillo plateado apenas visible cuando están activos.</p>
+<p><strong>Activación:</strong> Acción bonus. Coste: 10 PA/turno. Máximo activo mientras el portador tenga concentración (como una Habilidad de Canal).</p>
+<p><strong>Efecto base — Visión de puntos de presión:</strong> Mientras están activos, el portador ve los puntos de presión de cualquier objetivo en combate como marcas luminosas sobre el cuerpo del adversario. Esto permite dos opciones de uso activo (elegir una por turno, como acción bonus adicional):</p>
+<ul>
+<li><strong>Opción Debilitar:</strong> Si el portador ataca un punto de presión marcado (el DM determina cuáles están disponibles según el movimiento del objetivo — siempre hay entre 1 y 3 marcados), el ataque tiene ventaja y el objetivo sufre −2 a su siguiente tirada de salvación de PA. El portador puede atacar puntos de presión incluso a través de armadura convencional (la armadura no los cubre porque son flujos internos de PA).</li>
+<li><strong>Opción Desviar:</strong> Como reacción ante un ataque que el portador puede ver venir (el ataque no fue hecho desde ocultación y el portador no está Sorprendido), puede usar los Ojos de Estrella para predecir la trayectoria exacta del ataque y desviarla parcialmente — reduce el daño en 1d10 + modificador de PER y, si el ataque tenía efectos secundarios de PA (estado alterado, daño adicional), esos efectos son anulados completamente.</li>
+</ul>
+<p><strong>Mejora con el Arte Marcial:</strong> Cuando el portador tiene activos simultáneamente los Ojos de Estrella y el Arte Marcial, la Opción Desviar puede usarse para redirigir el ataque hacia un objetivo adyacente al portador (no al atacante original — al objetivo que el portador elija dentro de 3 m). Requiere que el Arte Marcial esté en progreso ≥ 30%.</p>
+</div>
+</div>
+
+<!-- ARTE MARCIAL CINCO PUNTOS -->
+<div class="skill-box">
+<div class="skill-header s-dragon">
+<div class="skill-name dragon">🐉 Arte Marcial de los Cinco Puntos — Segunda Habilidad del Camino B</div>
+<div class="skill-rango dragon">Rango S → Incalculable (progresión)</div>
+</div>
+<div class="skill-body">
+<p><strong>Origen:</strong> Un arte marcial que combina lanza y PA árcano para "fluir con el universo" — atacar, contraatacar y desviar en un flujo continuo que no distingue entre ofensa y defensa. Inspirado en el arte marcial de Qin Shi Huang basado en Chi You de Shuumatsu no Valkyrie: un estilo que usa la fuerza del adversario como parte del propio ataque.</p>
+<p><strong>Sistema de progresión — Porcentaje de Aprendizaje:</strong></p>
+<p>El Arte Marcial de los Cinco Puntos no sube de rango por número de usos sino por <strong>calidad del desafío</strong>. Solo los combates contra enemigos significativamente más poderosos que el portador aumentan el porcentaje. Los combates contra iguales o inferiores no lo aumentan. El DM lleva el contador.</p>
+<table class="rango-table"><thead><tr><th>% de Aprendizaje</th><th>Rango</th><th>Capacidades desbloqueadas</th></tr></thead><tbody>
+<tr><td>0% — 19%</td><td>S (Iniciado)</td><td>Los cinco ataques base están disponibles. Probabilidad de fallo alta contra enemigos de nivel superior (30% base contra +10 niveles). Solo el portador puede usar el arte — no puede enseñarse.</td></tr>
+<tr><td>20% — 39%</td><td>S+ (Asentado)</td><td>La probabilidad de fallo se reduce al 20% contra +10 niveles. El portador empieza a combinar dos de los cinco ataques en un mismo turno.</td></tr>
+<tr><td>40% — 59%</td><td>SS (Consolidado)</td><td>Fallo reducido al 10% contra +10 niveles. El portador puede usar el arte sin lanza — la lanza se vuelve opcional, el flujo se mantiene con cualquier arma o manos desnudas. Los Ojos de Estrella y el Arte Marcial activos simultáneamente desbloquean la redirección de ataques (ver Ojos de Estrella).</td></tr>
+<tr><td>60% — 79%</td><td>SS+ (Dominado)</td><td>Fallo reducido al 5% incluso contra enemigos de nivel Ranker. El portador empieza a percibir el PA de todo el campo de batalla como extensiones del propio flujo — puede "sentir" ataques que no puede ver si sus Ojos de Estrella están activos.</td></tr>
+<tr><td>80% — 99%</td><td>SSS (Maestría)</td><td>Fallo prácticamente eliminado salvo contra entidades de rango Mítico extremo o Dioses Exteriores. El arte funciona contra PA de cualquier origen incluyendo PA de Oscuridad y Caos. El portador puede elegir no matar en ningún ataque — puede controlar la fuerza con una precisión que hace imposible el daño letal involuntario.</td></tr>
+<tr><td>100%</td><td>Incalculable</td><td>Ver abajo.</td></tr>
+</tbody></table>
+
+<p><strong>Los Cinco Ataques Base:</strong></p>
+<ul>
+<li><strong>Primer Punto — La Corriente:</strong> Ataque de lanza estándar pero con PA integrado. El daño ignora resistencias a daño físico. +modificador INT a la tirada de ataque.</li>
+<li><strong>Segundo Punto — El Reflejo:</strong> Reacción ante un ataque entrante. El portador usa el momento del ataque enemigo para girar y lanzar su propio ataque — usa la energía del ataque recibido como impulso. Daño = daño recibido × 0,5 + daño propio normal. El portador recibe el daño completo del ataque enemigo, pero inflige daño adicional escalado.</li>
+<li><strong>Tercer Punto — La Desviación:</strong> Como reacción, el portador desvía un ataque entrante usando la punta de la lanza. El ataque original sufre −50% de daño (el portador absorbe la mitad). Si el ataque era de PA, ese PA es temporalmente capturado y puede liberarse en el siguiente ataque del portador (+2d6 del mismo tipo de PA).</li>
+<li><strong>Cuarto Punto — El Flujo Interrumpido:</strong> Acción. El portador ataca al PA interno del objetivo directamente en lugar de su cuerpo físico. No hace daño de PG — en su lugar, desorganiza el flujo de PA del objetivo: el objetivo pierde 1d8 × 2 puntos de PA y tiene desventaja en su próxima Habilidad activa. CD = 10 + modificador INT del portador para resistir parcialmente (éxito = solo la mitad del efecto).</li>
+<li><strong>Quinto Punto — La Convergencia:</strong> Requiere que los cuatro puntos anteriores se hayan usado en el mismo combate. Un ataque que combina todos los principios del arte: velocidad, reflejo, desviación y desorganización del PA en un único impacto. Solo puede usarse una vez por combate. Daño: 6d10 + modificador INT + modificador FUE/AGI. Ignora todas las resistencias. Si impacta, el objetivo no puede usar Habilidades activas durante 1 turno completo.</li>
+</ul>
+
+<p><strong>Al llegar al 100% — Rango Incalculable:</strong></p>
+<p>El arte deja de ser una serie de técnicas y se convierte en una comprensión del flujo universal de PA. El portador no distingue entre su propio PA y el PA del entorno — puede usar el PA ambiental de cualquier piso como extensión de su arte sin coste adicional. El Quinto Punto puede usarse dos veces por combate. Y la propiedad más importante del rango Incalculable:</p>
+<p><strong>Combate directo contra Exteriores:</strong> El Arte Marcial al 100% permite al portador atacar directamente el núcleo de energía de una entidad del Vacío Exterior — que normalmente solo puede ser contenida o evadida, no dañada de forma convencional. El arte al rango Incalculable no "mata" a un Dios Exterior (eso es imposible incluso a este nivel) pero puede <em>dañar su núcleo</em>, lo que obliga a la entidad a retirarse del piso en el que se encuentre. En términos de juego: el portador puede contribuir mecánicamente a la Contención de un Dios Exterior en lugar de depender únicamente de ritual o sacrificio (Capítulo VI de la Guía del DM). Esta es la única Habilidad en todo el sistema que tiene este efecto.</p>
+</div>
+</div>
+
+<div class="dm-box">
+<p class="dm-title">🎲 Nota para el DM — Equilibrio y uso de los cultos</p>
+<p><strong>Sobre el Camino B:</strong> La condición de "sorprender genuinamente" a la jerarquía del culto es deliberadamente difusa para que el DM tenga control total. No es una tirada de dados ni una lista de condiciones mecánicas — es una evaluación narrativa. El DM debería tomar nota durante todo el bloque de Murim de los momentos donde un personaje demuestra algo que ningún miembro del culto anticipaba. Cuando ese momento llegue, reconocerlo públicamente hace que el acceso al Camino B se sienta merecido.</p>
+<p><strong>Sobre el Arte Marcial al 100%:</strong> Que el arte llegue al rango Incalculable no debería ocurrir antes del Tramo Cumbre — la condición de "solo contra enemigos mucho más fuertes" garantiza una progresión lenta. Un personaje que entra al Culto Divino del Dragón Celestial en el Piso 23 y llega al Piso 100 con suficientes combates extraordinarios podría estar en el 60-70%. El 100% es un objetivo de campaña, no de bloque.</p>
+<p><strong>Sobre quién puede ver al Culto Divino:</strong> Recuérdalo: solo 1 o 2 personajes del grupo pueden cumplir la condición de visibilidad. Si ninguno la cumple en esta campaña, el Culto Divino del Dragón Celestial no existe para ese grupo. Eso es correcto y canónico — es el culto más raro de Murim por una razón.</p>
+</div>
+
+<p class="fn">Torre II · Sistema completo de Clanes y Cultos de Murim. Cuatro escuelas principales con cinco rangos y cinco Habilidades cada una. Dos cultos secretos con doble camino. Llama Divina, Ojos de Estrella y Arte Marcial de los Cinco Puntos completamente mecánicos y listos para mesa.</p>
+</div>

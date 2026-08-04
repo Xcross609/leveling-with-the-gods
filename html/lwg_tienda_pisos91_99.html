@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:transparent}
+.root{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.75;color:var(--color-text-primary,#111)}
+.eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-tertiary,#666);text-align:center;margin-bottom:.3rem}
+.ch-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;text-align:center;margin-bottom:.15rem}
+.ch-sub{font-family:'Cinzel',serif;font-size:10.5px;text-align:center;color:var(--color-text-secondary,#444);letter-spacing:.05em;margin-bottom:.8rem}
+.orn{text-align:center;font-size:12px;color:#4C1D95;margin:.4rem 0;letter-spacing:.4em}
+/* nav principal */
+.nav-main{display:flex;gap:3px;margin:.6rem 0 .4rem;border-bottom:2px solid var(--color-border-secondary,#ddd);padding-bottom:.4rem;flex-wrap:wrap}
+.nav-main button{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:6px 6px 0 0;border:.5px solid var(--color-border-secondary,#ddd);border-bottom:none;background:var(--color-background-secondary,#f5f5f5);color:var(--color-text-secondary,#555);cursor:pointer}
+.nav-main button.active{background:var(--color-background-primary,#fff);color:var(--color-text-primary,#111)}
+.btn-n.active{border-color:#5B21B6!important;color:#5B21B6!important}
+.btn-p.active{border-color:#7F1D1D!important;color:#7F1D1D!important}
+.block{display:none}.block.active{display:block}
+/* nav secundario */
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin:.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:.5px solid var(--color-border-secondary,#ddd)}
+.nav button{font-family:'Cinzel',serif;font-size:7.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:4px;border:.5px solid var(--color-border-secondary,#ddd);background:var(--color-background-secondary,#f5f5f5);color:var(--color-text-secondary,#555);cursor:pointer}
+.nav button:hover,.nav button.active{background:var(--color-background-primary,#fff);color:var(--color-text-primary,#111);border-color:var(--color-border-primary,#999)}
+.panel{display:none}.panel.active{display:block}
+/* banners */
+.shop-banner{border-radius:8px;padding:.85rem 1.1rem;margin:.5rem 0 .9rem}
+.sb-n{background:var(--color-background-secondary,#f5f5f5);border-left:4px solid #5B21B6}
+.sb-p{background:var(--color-background-secondary,#f5f5f5);border-left:4px solid #7F1D1D}
+.sb-title-n{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#5B21B6;margin-bottom:.2rem}
+.sb-title-p{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#7F1D1D;margin-bottom:.2rem}
+@media(prefers-color-scheme:dark){.sb-title-n{color:#C4B5FD}.sb-title-p{color:#FCA5A5}}
+.sb-body{font-size:12px;color:var(--color-text-secondary,#555);line-height:1.65}
+.sb-body p{margin-bottom:.3rem}.sb-body p:last-child{margin-bottom:0}
+.sb-body strong{color:var(--color-text-primary,#111)}
+/* tabla */
+.t{width:100%;border-collapse:collapse;font-size:11px;margin:.4rem 0 .9rem}
+.t th{font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:.09em;text-transform:uppercase;padding:4px 6px;text-align:left;border-bottom:1.5px solid var(--color-border-secondary,#ddd);color:var(--color-text-tertiary,#888);white-space:nowrap}
+.t td{padding:5px 6px;border-bottom:.5px solid var(--color-border-tertiary,#eee);vertical-align:top;line-height:1.5}
+.t tr:nth-child(even) td{background:var(--color-background-secondary,#f9f9f9)}
+.t tr:last-child td{border-bottom:none}
+.n{font-weight:700;color:var(--color-text-primary,#111);font-size:11.5px}
+.d{color:var(--color-text-secondary,#666);font-size:10px;margin-top:2px;line-height:1.4}
+.pr-n{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#5B21B6}
+.pr-p{font-family:'Cinzel',serif;font-size:10px;font-weight:700;white-space:nowrap;color:#7F1D1D}
+@media(prefers-color-scheme:dark){.pr-n{color:#C4B5FD}.pr-p{color:#FCA5A5}}
+.cp{font-size:9px;font-style:italic;color:var(--color-text-tertiary,#888)}
+/* rangos */
+.tag{display:inline-block;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px;font-family:'Cinzel',serif;white-space:nowrap}
+.tep{background:#FDF2F8;color:#9D174D}
+.tdiv{background:#FFF7ED;color:#78350F;border:.5px solid #D97706}
+.tleg{background:#F0FFF4;color:#14532D;border:.5px solid #16A34A}
+.tabs{background:#EFF6FF;color:#1E3A8A;border:.5px solid #3B82F6}
+.tabys{background:#F5F3FF;color:#4C1D95;border:.5px solid #7C3AED}
+@media(prefers-color-scheme:dark){.tep{background:#500724;color:#F9A8D4}.tdiv{background:#1C0A00;color:#FDE68A;border-color:#92400E}.tleg{background:#052E16;color:#86EFAC;border-color:#15803D}.tabs{background:#0C1A40;color:#BAE6FD;border-color:#1D4ED8}.tabys{background:#1E0F40;color:#C4B5FD;border-color:#6D28D9}}
+/* badges */
+.canon{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FAECE7;color:#7A1A0A;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl-n{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#EDE9FE;color:#5B21B6;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.excl-p{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FEE2E2;color:#7F1D1D;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+.aviso{display:inline-block;font-size:6.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:#FEF3C7;color:#78350F;font-family:'Cinzel',serif;margin-left:3px;vertical-align:middle}
+@media(prefers-color-scheme:dark){.canon{background:#4A1B0C;color:#F5C4B3}.excl-n{background:#1E0F40;color:#C4B5FD}.excl-p{background:#450A0A;color:#FCA5A5}.aviso{background:#1C0A00;color:#FDE68A}}
+/* secciones */
+.sec{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:1rem 0 .3rem;padding-bottom:2px;border-bottom:.5px solid}
+.sec-n{color:#5B21B6;border-color:#C4B5FD}
+.sec-p{color:#7F1D1D;border-color:#FCA5A5}
+@media(prefers-color-scheme:dark){.sec-n{color:#C4B5FD;border-color:#1E0F40}.sec-p{color:#FCA5A5;border-color:#450A0A}}
+.nota{font-size:10px;color:var(--color-text-tertiary,#888);font-style:italic;margin:.2rem 0 .5rem;line-height:1.5}
+.alerta{background:var(--color-background-secondary,#f5f5f5);border-radius:6px;padding:.4rem .7rem;font-size:10.5px;color:var(--color-text-secondary,#555);margin:.3rem 0 .6rem;line-height:1.5}
+.alerta strong{color:var(--color-text-primary,#111)}
+.alerta ul{padding-left:1.1rem;margin-top:.2rem}
+.alerta li{font-size:10px;margin-bottom:.15rem}
+/* audiencia */
+.aud-card{border:.5px solid var(--color-border-secondary,#ddd);border-radius:8px;padding:.7rem .9rem;margin:.5rem 0}
+.aud-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5px solid var(--color-border-tertiary,#eee);padding:.25rem 0;font-size:11px;gap:.5rem}
+.aud-row:last-child{border-bottom:none}
+.aud-label{color:var(--color-text-secondary,#666);flex:1;font-size:10.5px}
+.aud-val-n{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#5B21B6;white-space:nowrap}
+.aud-val-p{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#7F1D1D;white-space:nowrap}
+@media(prefers-color-scheme:dark){.aud-val-n{color:#C4B5FD}.aud-val-p{color:#FCA5A5}}
+.fn{font-size:9.5px;color:var(--color-text-tertiary,#888);border-top:.5px solid var(--color-border-tertiary,#eee);margin-top:1.5rem;padding-top:.4rem;font-style:italic;text-align:center}
+</style></head><body>
+<div class="root">
+<p class="eyebrow">Leveling with the Gods · D&D 2024 · Sistema de Tiendas</p>
+<div class="ch-title">Tiendas de los Pisos 91 al 99</div>
+<div class="ch-sub">Dos bloques · Nibelung y el Sueño Bajo la Tierra (91-95) · Los Pisos Finales (96-99)</div>
+<div class="orn">✦ ✦ ✦</div>
+
+<div class="nav-main">
+<button class="btn-n active" onclick="showBlock('bl_n')">🌑 Nibelung — Pisos 91-95</button>
+<button class="btn-p" onclick="showBlock('bl_p')">🌌 Los Pisos Finales — 96-99</button>
+</div>
+
+<!-- ═══════════ BLOQUE N: 91-95 ═══════════ -->
+<div id="bl_n" class="block active">
+<div class="nav">
+<button class="active" onclick="showPanel('n_info','bl_n')">📋 Info</button>
+<button onclick="showPanel('n_consumibles','bl_n')">🧪 Consumibles</button>
+<button onclick="showPanel('n_armas','bl_n')">🗡️ Armas</button>
+<button onclick="showPanel('n_armaduras','bl_n')">🛡️ Armaduras</button>
+<button onclick="showPanel('n_accesorios','bl_n')">💍 Accesorios</button>
+<button onclick="showPanel('n_habilidades','bl_n')">⚡ Habilidades</button>
+<button onclick="showPanel('n_huevos','bl_n')">🥚 Huevos</button>
+<button onclick="showPanel('n_materiales','bl_n')">⚒️ Materiales</button>
+<button onclick="showPanel('n_audiencia','bl_n')">📞 Audiencia</button>
+</div>
+
+<div id="n_info" class="panel active">
+<div class="shop-banner sb-n">
+<div class="sb-title-n">🌑 Nibelung — Pisos 91 al 95</div>
+<div class="sb-body">
+<p><strong>El gremio que espera a su líder:</strong> Nibelung representa el Piso 91 de la Torre. Siegfried lo fundó y lo gobernó — hasta que se adentró en las profundidades donde duerme Ubbo-Sathla y fue "perdido". No está muerto. El Sistema no registra su muerte. El Kit de sus compañeros lo muestra como "estado: indefinido". Los miembros de Nibelung que sobrevivieron mantienen el gremio funcionando con una disciplina que roza la liturgia religiosa — porque todos esperan que Siegfried regrese.</p>
+<p><strong>Ubbo-Sathla bajo el suelo:</strong> Canónico: Ubbo-Sathla es uno de los tres Outer Gods que los Rankers consideraron imposibles de vencer incluso con toda la Torre unida. Duerme bajo Nibelung. Los Rankers supervivientes de Nibelung han aprendido a vivir con esa presencia — saben exactamente a qué profundidad llega su influencia, qué partes del gremio están "bajo el umbral" y cuáles no. El Lackey de la tienda trabaja en la zona más alta del gremio, lejos del umbral. El suelo de su tienda nunca tiembla. El suelo de los pisos inferiores sí.</p>
+<p><strong>El color violeta de los Outer Gods:</strong> Canónico: el poder de los Outer Gods es violeta. En los Pisos 91-95, hay momentos en que el cielo del Piso 94 se tiñe de ese color durante segundos. Nadie lo menciona. Todo el mundo lo ha visto. El Lackey tiene una ventana que da al exterior. La mantiene cubierta en esos momentos.</p>
+<p><strong>PT esperados:</strong> 15.000.000 – 40.000.000 PT. Los precios más altos de la Torre salvo el Piso 100. El catálogo se centra en una sola cosa: sobrevivir a lo que duerme bajo los pies y prepararse para lo que hay más allá del Piso 95.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones absolutas de Nibelung:</strong> Ubbo-Sathla no tiene objetos ni técnicas en tienda — su PA no puede ser contenido, procesado ni convertido en objeto comercial. El Sistema lo bloquea antes incluso de que alguien intente catalogarlo. La influencia de Ubbo-Sathla tampoco puede ser "comprada" como protección — la única defensa real es la Voluntad. Los objetos de Nibelung tienen una característica: llevan grabado el nombre de quien los encargó. Si ese nombre es Siegfried, el Kit del portador lo registra.</div>
+</div>
+
+<!-- N CONSUMIBLES -->
+<div id="n_consumibles" class="panel">
+<div class="sec sec-n">🧪 Consumibles — Nibelung</div>
+<p class="nota">Los consumibles de Nibelung son los últimos disponibles en tienda antes del Piso 96. Sin excepción, todos fueron desarrollados teniendo en mente una sola amenaza: Ubbo-Sathla. Sus efectos principales son la curación física y la resistencia a la influencia del Outer God que duerme bajo sus pies.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Gran Elixir de Nibelung — Voluntad Sobre Todo</div><div class="d">El nombre lo dice todo. Los Rankers de Nibelung no hablan de fuerza o de velocidad. Hablan de voluntad. Este elixir refuerza esa cualidad sobre cualquier otra.</div></td><td><span class="tag tleg">Legendario</span></td><td>Recupera todos los PG, todos los PA, y elimina todos los estados de cualquier nivel incluyendo la influencia básica de Ubbo-Sathla. Durante 10 rondas: el portador es inmune a todos los efectos de Control, Dominio y alteración mental de cualquier origen, incluyendo Outer Gods de nivel no supremo. Al expirar: el portador mantiene la inmunidad al Control durante 24 horas adicionales a potencia reducida (SAL SAB CD 30 en vez de inmunidad). 1 por persona por bloque</td><td class="pr-n">10.000.000 PT</td><td class="cp">Abierta a todos · 1 por persona</td></tr>
+<tr><td><div class="n">Píldora de Nombre — Resistencia a Ubbo-Sathla <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">"Ubbo-Sathla no tiene Nombre. Lo que no tiene Nombre no puede nombrarte", explica el Lackey. Esta píldora refuerza el Nombre del portador — su identidad de PA — de forma que la influencia sin nombre de Ubbo-Sathla no puede encontrar la grieta que necesita para entrar.</div></td><td><span class="tag tleg">Legendario</span></td><td>Consumible permanente. El portador tiene su "Nombre" reforzado en el Kit — el Sistema lo registra como "Identidad de PA: anclada". Los efectos de Ubbo-Sathla de cualquier nivel requieren una SAL SAB adicional con CD 35 antes de aplicarse al portador. Si el portador ya tiene Voluntad Irrompible del bloque 87-90: los dos efectos se combinan — la influencia de Ubbo-Sathla de nivel básico y avanzado simplemente no se aplica. Contra el nivel supremo: SAL SAB CD 35. 1 por persona</td><td class="pr-n">20.000.000 PT</td><td class="cp">Notable o superior · 1 por persona</td></tr>
+<tr><td><div class="n">Esencia de los Supervivientes — Registro de Nibelung <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">Preparada con el PA colectivo de los miembros de Nibelung que sobrevivieron cuando Siegfried fue perdido. Un recordatorio de que algunos resistieron. Lleva el PA de docenas de guerreros que decidieron no rendirse.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Consumible permanente de grupo. Al consumirlo en descanso corto junto a todo el grupo: cada miembro del grupo obtiene permanentemente +25 PA máximo y la "Marca de Nibelung" — un vínculo de PA entre los miembros del grupo que hace que cuando uno caiga por debajo del 25% de PG, todos los demás sienten el umbral y tienen +3 a todas las tiradas durante 3 rondas. La Marca es visible para Siegfried si alguna vez lo encuentran. 1 por campaña — afecta al grupo completo</td><td class="pr-n">30.000.000 PT</td><td class="cp">Solo Mítico Nibelung · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N ARMAS -->
+<div id="n_armas" class="panel">
+<div class="sec sec-n">🗡️ Armas — Nibelung</div>
+<p class="nota">Las armas de Nibelung son las últimas disponibles en tienda en la Torre. No hay tiendas en los Pisos 96-99 con catálogos de armas — solo Pandora y el Administrador del Piso 99. Lo que se compra aquí es lo último que puede comprarse.</p>
+<div class="sec sec-n">Trascendente — El Arsenal Final de la Torre</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Espada de Nibelung — La que Siegfried No Llevó <span class="canon">CANÓNICO</span></div><div class="d">Siegfried encargó tres espadas antes de adentrarse donde Ubbo-Sathla duerme. Se llevó una. Dejó dos "para quien pudiera continuar lo que él no terminó". El Lackey tiene las dos. Esta es la segunda.</div></td><td><span class="tag tabys">Trascendente</span></td><td>+16 a golpear. 14d12+FUE córtante + 10d10 de PA de Nibelung (tipo histórico — el Sistema lo clasifica como "PA: saga del norte, fundación de gremio, sin resistencias registradas"). Pasiva de Continuación: cuando el portador cae por debajo del 30% de PG, el daño de la espada se triplica automáticamente durante 3 rondas (la espada recuerda a Siegfried — quien continúa su legado lucha más fuerte cuando está al límite). Contra Ubbo-Sathla o su influencia: el daño es ×4. Si Siegfried regresa: reconoce la espada y la reacción narrativa es la más significativa del bloque</td><td class="pr-n">25.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Lanza Anti-Exterior — Segunda Generación <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">Mejorada sobre el prototipo del Piso 90. Los investigadores de Nibelung estudiaron la influencia de Ubbo-Sathla durante años para mejorar la primera generación. El resultado es el primer arma de tienda con efecto real contra Outer Gods de nivel mayor.</div></td><td><span class="tag tabys">Trascendente</span></td><td>+16 a golpear. 14d10+AGI perforante + 10d10 de PA Anti-Exterior Segunda Generación. Contra Outer Gods menores: daño ×3, objetivo no puede escapar del combate. Contra Outer Gods mayores (incluyendo Shub-Niggurath, Ubbo-Sathla despierto): daño normal ×2 y el objetivo debe realizar SAL CON CD 34 o ser ralentizado 3 rondas — el único efecto de ralentización conocido contra seres de ese nivel. Contra Nyarlathotep / Caos Insensato: el daño es estándar pero el Kit del portador puede registrar el combate con fidelidad completa (los combates con Caos Insensato normalmente borran el registro)</td><td class="pr-n">35.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Bastón de los Nombres — Arma de la Identidad <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">Fabricado por los investigadores de Nibelung basándose en la única propiedad que descubrieron que los Outer Gods sin Nombre temen: los seres con Nombre fuerte. Este bastón amplifica el Nombre del portador hasta convertirlo en arma.</div></td><td><span class="tag tabys">Trascendente</span></td><td>+15 a golpear con habilidades. 12d8+INT de PA de Nombre (tipo único — el daño no es PA convencional sino la fuerza del Nombre del portador convertida en energía ofensiva). Contra seres sin Nombre registrado (incluyendo Ubbo-Sathla y Outer Gods menores sin nombre): el daño se dobla y el objetivo no puede regenerar el PA que pierde durante 3 rondas. El bastón tiene una propiedad única: quien lo lleve no puede ser "olvidado" por ningún efecto de nivel Trascendente o inferior — el Nombre del portador es permanente e inamovible</td><td class="pr-n">30.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N ARMADURAS -->
+<div id="n_armaduras" class="panel">
+<div class="sec sec-n">🛡️ Armaduras — Nibelung</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Estadísticas</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Armadura de Nibelung — La que Siegfried Llevó <span class="canon">CANÓNICO</span></div><div class="d">Siegfried llevó esta armadura cuando se adentró donde duerme Ubbo-Sathla. Regresó sin Siegfried. El Lackey la limpia cada semana. "Por si acaso", dice siempre. Nadie pregunta de qué.</div></td><td><span class="tag tabys">Trascendente</span></td><td>+26 CA. Resistencia a daño físico (reduce 26), PA de cualquier tipo de nivel Trascendente (reduce 20), PA de Exterior de nivel básico y avanzado (reduce 25 — la armadura fue diseñada específicamente para eso). El portador no puede ser dominado por Ubbo-Sathla de ningún nivel. Pasiva de Siegfried: cuando el portador está en territorio bajo influencia de Ubbo-Sathla, la armadura emite una vibración de PA que los miembros de Nibelung pueden sentir — saben que alguien digno lleva la armadura de su líder. La armadura tiene el nombre de Siegfried grabado en el interior. El portador puede añadir el suyo debajo</td><td class="pr-n">30.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Escudo de los Nombres — Barrera de Identidad <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">El equivalente defensivo del Bastón de los Nombres. El escudo protege al portador convirtiendo su identidad de PA en una barrera que los seres sin Nombre no pueden atravesar.</div></td><td><span class="tag tabys">Trascendente</span></td><td>+12 CA adicional. Los ataques de seres sin Nombre registrado tienen un 40% de fallar automáticamente contra el portador (la barrera de identidad los confunde). Activo (PA: 60, 1/combate): el portador puede "publicar" su Nombre en el campo de batalla durante 5 rondas — todos los aliados en radio de 15 m tienen la misma resistencia anti-Outer que el escudo otorga, y ningún efecto de Ubbo-Sathla puede iniciar su influencia en esas 5 rondas en el área</td><td class="pr-n">25.000.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N ACCESORIOS -->
+<div id="n_accesorios" class="panel">
+<div class="sec sec-n">💍 Accesorios — Nibelung</div>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Anillo de Nibelung — El Sello del Gremio <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">El sello oficial de Nibelung — el que los líderes del gremio llevan desde que Siegfried fue perdido. El portador es reconocido como representante oficial del gremio en la Torre.</div></td><td><span class="tag tleg">Legendario</span></td><td>+22 PA máximo. El portador es reconocido como "representante de Nibelung" por todos los Rankers y NPCs de la Torre — incluyendo Siegfried si alguna vez regresa. La influencia de Ubbo-Sathla sobre el portador es visible en el Kit como "interferencia externa detectada" — el portador puede saber en tiempo real cuánto está siendo afectado. Pasiva: el portador puede compartir su resistencia a Ubbo-Sathla con 1 aliado en contacto físico durante 3 rondas (transferencia de PA de Nombre)</td><td class="pr-n">15.000.000 PT</td><td class="cp">Suficiente o superior</td></tr>
+<tr><td><div class="n">Ojo de Nibelung — Visión Bajo la Influencia <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">Los miembros de Nibelung que sobrevivieron desarrollaron una visión específica — la capacidad de ver la diferencia entre lo real y lo que Ubbo-Sathla proyecta sobre la mente. Este accesorio replica ese sentido.</div></td><td><span class="tag tleg">Legendario</span></td><td>Pasiva permanente: el portador puede distinguir entre la realidad y los efectos de ilusión de Ubbo-Sathla con claridad total. Los efectos de alteración mental de Outer Gods se vuelven visibles como una superposición violeta sobre la realidad — el portador sabe en todo momento qué está viendo de verdad y qué es proyección. En combate contra Outer Gods: los efectos de ilusión no tienen efecto alguno sobre el portador. Contra seres controlados por Ubbo-Sathla: el portador puede ver el "hilo de control" y tiene +8 en tiradas de desvinculación</td><td class="pr-n">20.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Inventario de Nibelung — Sin Registro Externo</div><div class="d">El mejor inventario de la Torre después del de la Tierra de Nadie. Fabricado específicamente para que su contenido no sea detectable por PA de Exterior — porque los Outer Gods usan la información de lo que llevan sus objetivos para planear sus ataques.</div></td><td><span class="tag tleg">Legendario</span></td><td>Capacidad sin límite conocido. 60 ranuras rápidas. Invisible para PA de Exterior de cualquier nivel — los Outer Gods no pueden detectar el contenido del inventario ni saber que el portador lleva objetos de anti-Exterior. Pasiva: los materiales de PA Anti-Exterior almacenados no emiten señales que los Outer Gods puedan rastrear. El inventario puede almacenar el Fragmento de la Muralla del Mundo del Piso 90 sin que Ubbo-Sathla lo detecte</td><td class="pr-n">12.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N HABILIDADES -->
+<div id="n_habilidades" class="panel">
+<div class="sec sec-n">⚡ Habilidades — Nibelung</div>
+<p class="nota">Las habilidades de Nibelung son las últimas disponibles en tienda en toda la Torre. Se centran en dos principios: la identidad del portador como escudo (el Nombre) y el daño Anti-Exterior como arma. Son también las primeras habilidades de la Torre con efecto documentado y repetible contra Outer Gods de nivel mayor.</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Grito del Nombre — Identificación Absoluta <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">Los Outer Gods sin Nombre temen a los seres con Nombre fuerte — no por su poder, sino porque el Nombre les recuerda lo que no tienen. Esta habilidad convierte ese principio en un ataque.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Activo (PA: 80, 1/combate): el portador pronuncia su Nombre con toda la fuerza de su PA — un pulso de Identidad en radio de 20 m. Los Outer Gods sin Nombre en el área realizan SAL SAB CD 36 o quedan Paralizados 2 rondas (la presencia de un Nombre fuerte los colapsa momentáneamente). Los aliados en el área reciben +5 a todas sus tiradas durante 3 rondas. Los seres bajo influencia de Ubbo-Sathla realizan SAL SAB CD 36 o se liberan temporalmente de la influencia 1 ronda. Caos Insensato es inmune al Paralizados pero no al efecto sobre seres bajo su influencia</td><td class="pr-n">25.000.000 PT</td><td class="cp">Notable o superior</td></tr>
+<tr><td><div class="n">Golpe Anti-Exterior — Tercer Nivel <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">El tercer nivel del principio Anti-Exterior desarrollado entre los Pisos 90 y 95. Los primeros dos niveles estaban en los bloques anteriores. Este es el que Nibelung desarrolló estudiando a Ubbo-Sathla de cerca durante décadas.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Pasiva permanente: todos los ataques del portador tienen PA Anti-Exterior Tercer Nivel integrado — los Outer Gods de cualquier nivel reciben el daño completo sin resistencias (el PA Anti-Exterior de tercer nivel supera la inmunidad convencional de los Outer Gods mayores). Activo (PA: 90, 1/combate): durante 5 rondas, el daño Anti-Exterior del portador se triplica y los Outer Gods que reciban daño del portador no pueden usar habilidades de regeneración durante esas rondas. El único arma más efectiva contra Outer Gods que esta habilidad es Nir — el objeto de YuWon que rivaliza con Gungnir</td><td class="pr-n">35.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Armadura de Nombre — Identidad como Defensa <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">La habilidad definitiva de Nibelung. No es un escudo, no es una barrera de PA — es la identidad del portador convertida en la defensa más sólida que puede existir contra lo que no tiene Nombre.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Pasiva permanente de desarrollo (4 meses en activarse). Al completarse: el portador tiene "Armadura de Nombre" activa permanentemente — una barrera de Identidad que rodea al portador y reduce en 30 puntos cualquier daño de PA de Exterior de cualquier nivel. Los Outer Gods sin Nombre tienen desventaja en todos sus ataques contra el portador. La barrera no puede ser suprimida por efectos de nivel Trascendente o inferior. Cuando Caos Insensato intenta usar sus "ojos especiales" sobre el portador: la Armadura de Nombre lo bloquea — Caos Insensato no puede leer al portador</td><td class="pr-n">40.000.000 PT</td><td class="cp">Solo Mítico Nibelung · 1 por persona</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N HUEVOS -->
+<div id="n_huevos" class="panel">
+<div class="sec sec-n">🥚 Huevos — Nibelung</div>
+<p class="nota">El Lackey de Nibelung tiene exactamente dos huevos. Ambos llevan el nombre de quien los encargó grabado en la cáscara. Ambos fueron encargados por Siegfried.</p>
+<table class="t">
+<thead><tr><th>Huevo</th><th>Rango</th><th>Criatura / Características</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Huevo del Dragón de Nibelung — Linaje de Siegfried <span class="canon">CANÓNICO</span></div><div class="d">En la saga original de Nibelung, Siegfried mató a un dragón y se bañó en su sangre para ganar invulnerabilidad. Este huevo es de ese mismo linaje de dragón — el que Siegfried consideró su primera prueba real. Incubación: 35 días. El nombre de Siegfried está grabado en la cáscara. Habría que añadir el nuevo.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Dragón de Nibelung: CA 36, PG 2.500. Zarpazo de PA de Nibelung +24 (14d12+26). Aliento de Nibelung (cono 18 m, 14d12 de PA de Nibelung + 8d10 Anti-Exterior, SAL CON CD 36 para mitad). Vuelo 54 m. Resistencia a PA de Exterior de nivel básico y avanzado (reduce 25). El dragón puede oler la influencia de Ubbo-Sathla en cualquier ser en radio de 60 m — alerta al portador. Si Siegfried regresa: el dragón lo reconoce como su amo original. Escala al 80% hasta nivel equiv. 210</td><td class="pr-n">30.000.000 PT</td><td class="cp">Excelente o superior</td></tr>
+<tr><td><div class="n">Huevo del Guardián de Identidad — Sin Nombre Propio <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">Una criatura que Nibelung desarrolló específicamente para proteger a sus miembros de la influencia de Ubbo-Sathla. No tiene nombre propio — el Lackey dice que "su nombre es el de quien lo cría". Incubación: 28 días en zona libre de influencia de Ubbo-Sathla.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Guardián de Identidad: CA 34, PG 2.200. Ataque de Nombre +24 (13d12+24 de PA de Nombre — tipo único: el daño refleja la identidad del portador). Velocidad 30 m, vuelo 48 m. Inmunidad total a PA de Exterior de nivel no supremo. Pasiva de Guardián: en radio de 12 m del portador, ningún efecto de Ubbo-Sathla puede iniciarse sobre nadie (barrera de identidad compartida). El guardián adopta el nombre del portador como propio al eclosionar — el Kit los registra como vinculados. Escala al 80% hasta nivel equiv. 220</td><td class="pr-n">35.000.000 PT</td><td class="cp">Notable o superior · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N MATERIALES -->
+<div id="n_materiales" class="panel">
+<div class="sec sec-n">⚒️ Materiales — Nibelung</div>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Metal de Nombre — Lingote (1 kg) <span class="excl-n">EXCL. NIBELUNG</span></div><div class="d">El metal que Nibelung desarrolló al descubrir que la Identidad de PA podía ser física. Auto-amplifica PA ×8.0 — el mayor multiplicador de cualquier metal disponible en la Torre.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Auto-amplifica PA ×8.0 (en Hefesto: ×20 — absoluto máximo de la Torre). Conduce PA Anti-Exterior sin degradación. Los objetos fabricados tienen "Nombre del Portador" integrado — el objeto es indestructible para seres sin Nombre registrado en el Sistema. La influencia de Ubbo-Sathla no puede alterar propiedades de objetos fabricados con este metal. 1 lingote disponible en toda la campaña</td><td class="pr-n">40.000.000 PT</td><td class="cp">Solo Mítico Nibelung · 1 en toda la campaña</td></tr>
+<tr><td><div class="n">Eco de Ubbo-Sathla — Contenido <span class="aviso">PELIGROSO</span></div><div class="d">Un fragmento del PA de Ubbo-Sathla que se "desprendió" durante uno de los terremotos del Piso 93 y fue contenido por los investigadores de Nibelung antes de que se disipara. El Lackey lo tiene en una cámara sellada separada de la tienda. El Kit del grupo muestra "advertencia máxima" al aproximarse.</div></td><td><span class="tag tabys">Trascendente</span></td><td>En Hefesto con Metal de Nombre: el resultado es el único objeto de la Torre con PA Anti-Exterior Y PA de Exterior simultáneamente — una paradoja de PA que Hefesto intenta pero advierte que puede destruir la forja si falla. Si tiene éxito: el objeto puede dañar a Ubbo-Sathla directamente, ignorando su escala (único objeto con esa propiedad en la Torre). El Eco tiembla cuando Ubbo-Sathla se acerca a despertar. No debe nunca liberarse del contenedor fuera de Hefesto. 1 disponible en toda la campaña</td><td class="pr-n">50.000.000 PT</td><td class="cp">Solo Mítico Nibelung + audiencia con el Administrador · 1 por campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- N AUDIENCIA -->
+<div id="n_audiencia" class="panel">
+<div class="sec sec-n">📞 Audiencia — Administrador Pisos 91-95</div>
+<div class="aud-card">
+<div class="aud-title" style="color:#5B21B6">📋 Coste de Audiencia — Administrador Pisos 91-95</div>
+<div class="aud-row"><span class="aud-label">Coste base</span><span class="aud-val-n">30.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en 2+ Pruebas del bloque</span><span class="aud-val-n">18.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente</span><span class="aud-val-n">10.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Mítico</span><span class="aud-val-n">4.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene la Armadura de Siegfried del Piso 89</span><span class="aud-val-n">0 PT — el Administrador los convoca</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo tiene el Anillo de Nibelung del Piso 89</span><span class="aud-val-n">−10.000.000 PT del coste</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera</span><span class="aud-val-n">Inmediato si Mítico · 1-3 días en otros casos</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador de los Pisos 91-95:</strong>
+<ul>
+<li>El estado exacto de Siegfried: el Administrador tiene el registro completo. Siegfried no está muerto — su señal de PA está "encapsulada". Ubbo-Sathla no lo absorbió. Lo preservó. El Administrador no sabe por qué. Pero el Kit de Siegfried muestra una frecuencia de PA que coincide con la frecuencia de las grietas de la Muralla — igual que el Administrador del Piso 89 encontró. "La coincidencia ya no parece una coincidencia", dice.</li>
+<li>El protocolo de acceso a las profundidades de Nibelung — la zona bajo el umbral de influencia de Ubbo-Sathla. No está prohibido bajar. Está muy desaconsejado. Con el protocolo: el grupo sabe exactamente hasta dónde puede llegar antes de que la influencia sea irresistible incluso para quien tenga Voluntad Irrompible.</li>
+<li>Información sobre los Pisos 96-99: el Administrador conoce a Pandora del Piso 98. Puede facilitar un encuentro. Advierte que Pandora es la única persona de la Torre que conoce a Azathoth mejor que el propio Caos Insensato — porque ella heredó la memoria de Azathoth cuando le dieron la semilla.</li>
+<li><strong>Solo Mítico:</strong> El Administrador revela lo que nadie más sabe sobre Ubbo-Sathla: "No llegó de fuera de la Torre. Llegó de antes de que la Torre existiera. Su PA no es Exterior en el sentido convencional. Es Primordial. Y lo que Siegfried encontró en las profundidades no era a Ubbo-Sathla dormido. Era a Ubbo-Sathla esperando. Hay una diferencia." El Administrador no explica más. "Aún no lo entiendo yo mismo."</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ═══════════ BLOQUE P: 96-99 ═══════════ -->
+<div id="bl_p" class="block">
+<div class="nav">
+<button class="active" onclick="showPanel('p_info','bl_p')">📋 Info</button>
+<button onclick="showPanel('p_consumibles','bl_p')">🧪 Consumibles</button>
+<button onclick="showPanel('p_accesorios','bl_p')">💍 Pandora (Piso 98)</button>
+<button onclick="showPanel('p_habilidades','bl_p')">⚡ Habilidades</button>
+<button onclick="showPanel('p_materiales','bl_p')">⚒️ Materiales</button>
+<button onclick="showPanel('p_audiencia','bl_p')">📞 Audiencia</button>
+</div>
+
+<div id="p_info" class="panel active">
+<div class="shop-banner sb-p">
+<div class="sb-title-p">🌌 Los Pisos Finales — Pisos 96 al 99</div>
+<div class="sb-body">
+<p><strong>Los cuatro pisos más extraños de la Torre:</strong> Los Pisos 96-99 no tienen gremio dominante. El Piso 99 tiene la estructura más peculiar de toda la Torre — rascacielos en medio de un páramo y un bosque inexplorado, donde los intereses cruzados del Reino Celestial (ya en decadencia desde el Piso 50), los Deva y el Cielo coexisten sin claridad política. El mundo del Piso 99 tiene días muy cortos y noches interminables.</p>
+<p><strong>La Prueba del Piso 99 — La más difícil de la Torre:</strong> Canónico: la Prueba del Piso 99 es la que distingue entre Jugadores normales y Rankers. Más de la mitad de los Jugadores que la alcanzan fracasan. La dificultad varía para cada persona — no hay dos Pruebas iguales. La Prueba pone ante los ojos del Jugador lo que más teme. No es una ilusión — el Sistema materializa literalmente la entidad del miedo del portador. No hay atajos. No hay objetos que la eviten. Solo la voluntad del portador puede superarla.</p>
+<p><strong>Pandora en el Piso 98:</strong> Canónico: Pandora es la mujer más fuerte del Olimpo, sellada miles de años y liberada por Zeus como arma. Su semilla de Outer God fue eliminada — pero la memoria de Azathoth que absorbió permanece. Vive sola en una mansión de Olimpo en el Piso 98. El contacto con Pandora es el único acceso en toda la Torre a la memoria de Azathoth desde adentro. No tiene tienda — pero comparte información con quien llega hasta su puerta con las condiciones adecuadas.</p>
+<p><strong>No hay tiendas convencionales en el Piso 96, 97 ni 98.</strong> La única actividad comercial disponible es la conversación con Pandora (Piso 98) y la audiencia con el Administrador del Piso 99 — que tiene un catálogo minúsculo de objetos extraordinarios. Ningún Lackey convencional opera aquí.</p>
+</div>
+</div>
+<div class="alerta"><strong>Restricciones absolutas de los Pisos Finales:</strong> La Prueba del Piso 99 no puede ser comprada, evitada ni facilitada por ningún objeto de tienda. Los objetos ayudan a prepararse — pero la Prueba misma depende exclusivamente del portador. Los recuerdos de Azathoth que Pandora comparte no pueden ser registrados en el Kit — el Sistema los bloquea como "información de origen exterior a la Torre". El portador solo puede llevar consigo lo que recordó en el momento, sin registro digital.</div>
+</div>
+
+<!-- P CONSUMIBLES -->
+<div id="p_consumibles" class="panel">
+<div class="sec sec-p">🧪 Consumibles — Los Pisos Finales (Administrador Piso 99)</div>
+<p class="nota">El Administrador del Piso 99 tiene un catálogo de consumibles extraordinariamente pequeño. Solo ocho objetos. Los ocho fueron desarrollados específicamente para la Prueba del Piso 99 — no para la Prueba en sí, que no puede ser comprada, sino para la preparación mental y física que la precede.</p>
+<table class="t">
+<thead><tr><th>Objeto</th><th>Rango</th><th>Efecto</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Elixir de la Prueba — Preparación Final</div><div class="d">El consumible que el Administrador diseñó para los Jugadores que llegan al Piso 99. No para superar la Prueba — para llegar a ella en condiciones óptimas.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Recupera todos los PG, todos los PA, y elimina todos los estados de cualquier nivel sin excepción — incluyendo Agotamiento acumulado de todo el viaje por la Torre. Durante 24 horas previas a la Prueba: el portador tiene todas sus estadísticas al máximo absoluto, no puede ser Sorprendido, y su PA se regenera al doble. No tiene efectos durante la Prueba en sí — el Administrador explica que el Sistema bloquea los consumibles durante la Prueba del Piso 99. El elixir funciona solo en la preparación</td><td class="pr-p">20.000.000 PT</td><td class="cp">Abierta a todos</td></tr>
+<tr><td><div class="n">Tintura de Anclaje — El Nombre en la Tormenta <span class="excl-p">EXCL. PISO 99</span></div><div class="d">"La Prueba te muestra lo que más temes. La Tintura de Anclaje no reduce el miedo — te recuerda quién eres mientras lo sientes", explica el Administrador. Fue el último consumible que añadió al catálogo después de ver demasiados fracasos.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Consumible que actúa durante la Prueba del Piso 99 (el único que el Sistema permite): durante la Prueba, el portador mantiene la claridad de su Nombre de PA — no puede ser confundido sobre su identidad aunque la Prueba proyecte variaciones del miedo que incluyan confusión de identidad. Los efectos de la Prueba que dependan de que el portador "olvide quién es" no funcionan. No facilita superar la Prueba — solo garantiza que el portador la enfrente como sí mismo. 1 por persona</td><td class="pr-p">30.000.000 PT</td><td class="cp">Abierta a todos · 1 por persona</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- P PANDORA -->
+<div id="p_accesorios" class="panel">
+<div class="sec sec-p">🔮 Pandora — Piso 98 (Encuentro Narrativo)</div>
+<p class="nota">Pandora no es una tienda — es un encuentro. El grupo que llega a su mansión del Piso 98 puede hablar con ella. No vende objetos — comparte información. La información que Pandora puede compartir es la más valiosa de la Torre: la memoria de Azathoth, padre de todos los Outer Gods, que ella absorbió cuando Zeus le dio la semilla de Caos Insensato.</p>
+<div class="alerta"><strong>Cómo acceder a Pandora:</strong>
+<ul>
+<li>El Administrador del Piso 91-95 puede facilitar una carta de presentación (requiere audiencia con ese Administrador).</li>
+<li>Si el grupo tiene la Marca de Nibelung (consumible del bloque 91-95): Pandora los recibe — el PA de Nibelung le recuerda a alguien en quien confía.</li>
+<li>Si el grupo tiene el Sello de Zeus del Piso 76-80: Pandora los recibe — Zeus la liberó, y ese sello representa su vínculo con él.</li>
+<li>Si el grupo tiene objetos que eliminaron semillas de Caos Insensato: Pandora los detecta al acercarse y sale a recibirlos.</li>
+<li>Sin ninguna de las anteriores: Pandora no abre la puerta. No porque no quiera — sino porque no puede distinguir a los aliados de los agentes de Caos Insensato sin esas señales de confianza.</li>
+</ul>
+</div>
+<table class="t">
+<thead><tr><th colspan="2">Lo que Pandora puede compartir (no es tienda — es conversación)</th></tr></thead>
+<tbody>
+<tr><td style="width:35%"><div class="n">Memoria de Azathoth — Los Nombres</div><div class="d">Pandora heredó la memoria de Azathoth al recibir la semilla. Sabe los Nombres de todos los Outer Gods — no los humanos que les pusieron los Rankers, sino los Nombres reales que Azathoth les dio.</div></td><td><div class="d" style="font-size:11px;line-height:1.6">El grupo puede preguntar los Nombres reales de hasta 3 Outer Gods. Cada Nombre real es información que el Kit no puede registrar — el portador lo memoriza como recuerdo humano, no como dato del Sistema. Los Nombres reales tienen propiedades: pronunciar el Nombre real de un Outer God en presencia de otro Outer God de nivel menor hace que el menor huya o se rinda (el Sistema de jerarquía de los Outer Gods responde al Nombre real). Caos Insensato es el único Outer God cuyos Nombres son demasiados para pronunciar todos.</div></td></tr>
+<tr><td><div class="n">La Naturaleza de Azathoth — El Padre</div><div class="d">Pandora sabe algo que nadie más sabe: Azathoth no quiere destruir la Torre. Quiere verla crecer. La paradoja es que Caos Insensato, su "hijo" favorito, quiere destruirla — y Azathoth no lo sabe todavía.</div></td><td><div class="d" style="font-size:11px;line-height:1.6">Información narrativa que cambia el contexto de todo el bloque final: los Outer Gods no tienen un objetivo unificado. Los que destruyen son los que siguen a Caos Insensato. Los que no seguían a Caos Insensato (Ubbo-Sathla, Shub-Niggurath) tenían objetivos propios. Pandora cree que hay una fractura en el exterior que los Rankers no han visto — y que esa fractura puede ser usada. El Administrador del Piso 99 confirma que esta información es la razón por la que YuWon eligió la regresión en vez de otra táctica.</div></td></tr>
+<tr><td><div class="n">La Preparación para la Prueba del Piso 99</div><div class="d">Pandora fue sometida a una versión de la Prueba del Piso 99 cuando su semilla de Outer God fue eliminada. Lo que vio en esa versión fue a sí misma sin la semilla — vacía. Y sobrevivió.</div></td><td><div class="d" style="font-size:11px;line-height:1.6">Pandora puede describir la naturaleza de la Prueba desde dentro: "No es lo que temes lo que la Prueba muestra. Es la versión de ti que cedió a ese miedo. La entidad que verás no es un monstruo — eres tú. La única forma de superarla es reconocer que esa versión existió y elegir ser la otra." Esta información otorga al grupo una ventaja en la Prueba del Piso 99: la primera vez que el miedo proyectado intenta paralizarlos, pueden repetir la SAL con ventaja (solo una vez por portador).</div></td></tr>
+<tr><td><div class="n">El Huevo de Pandora — Lo que Queda</div><div class="d">Canónico: el ?'s Egg en la novela absorbió la semilla de Azathoth de Pandora. En este sourcebook, Pandora guarda algo análogo — no el huevo de YuWon, sino el fragmento de semilla que quedó después de que su semilla fue eliminada. No tiene PA de Outer God — pero tiene el molde de lo que fue.</div></td><td><div class="d" style="font-size:11px;line-height:1.6">Pandora puede entregar el fragmento de molde al grupo si los considera dignos. No es un objeto de tienda — es un regalo personal. El fragmento de molde permite a Hefesto fabricar un objeto con la "forma del PA de Azathoth" — no el PA en sí (eso destruiría a Hefesto), sino su forma. El resultado es un objeto que Azathoth puede reconocer como "de su linaje" y no atacará al portador primero. El Administrador del Piso 99 lo clasifica como "objeto singular, sin categoría en el Sistema".</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- P HABILIDADES -->
+<div id="p_habilidades" class="panel">
+<div class="sec sec-p">⚡ Habilidades — Administrador del Piso 99</div>
+<p class="nota">El Administrador del Piso 99 tiene exactamente tres habilidades en su catálogo. Las tres fueron desarrolladas por el Administrador mismo — no las compró ni las encargó. Las desarrolló observando a los Jugadores que pasaron la Prueba durante siglos. "No vendo estas habilidades por dinero. Las ofrezco a quien demuestre que las necesita más de lo que yo las necesito guardadas."</p>
+<table class="t">
+<thead><tr><th>Habilidad</th><th>Rango</th><th>Efecto</th><th>Condición</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Forma de No-Miedo <span class="excl-p">EXCL. PISO 99</span></div><div class="d">La habilidad que el Administrador observó en los Jugadores que superaron la Prueba del Piso 99 con calificación Mítico. No elimina el miedo — lo transforma.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Pasiva permanente: cuando el portador siente miedo (por cualquier efecto o situación), el miedo no reduce sus estadísticas — lo aumenta. Por cada efecto de Miedo o Terror que se active contra el portador: +4 a FUE, AGI y CON durante 3 rondas. Los efectos de Paralización por Miedo no funcionan en el portador. Durante la Prueba del Piso 99: la habilidad transforma el miedo proyectado en combustible — el portador entra en un estado de "claridad de no-miedo" que el Administrador describe como "lo que siente quien ya ganó sin saber que ganó"</td><td>Solo disponible tras superar la Prueba del Piso 99 con calificación Excelente o Mítico. El Administrador la ofrece en el acto — sin PT si fue Mítico</td></tr>
+<tr><td><div class="n">Divinidad — Segundo Umbral <span class="excl-p">EXCL. PISO 99</span></div><div class="d">El segundo nivel del proceso de Divinidad que comenzó en el Monte Olimpo (Piso 76-80). El Piso 99 marca el umbral donde la Divinidad real deja de ser teórica.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Pasiva permanente de desarrollo (requiere 6 meses adicionales tras el Primer Umbral). Al completarse: el portador tiene "Divinidad en Desarrollo — Segundo Umbral" en el Kit. Efectos actuales: +35 PA máximo permanente, +12 a todas las estadísticas, y el portador puede usar habilidades de rango Legendario sin el coste de PA habitual de esas habilidades (la Divinidad absorbe parte del coste). El Piso 100 reconoce al portador como "candidato avanzado a Divinidad" — la Prueba del Piso 100 cambia de forma significativa. Solo si tiene el Primer Umbral. 1 por persona</td><td>Requiere la Divinidad — Primer Umbral del Monte Olimpo y calificación Mítico en el Piso 99. 25.000.000 PT · 1 por persona</td></tr>
+<tr><td><div class="n">Conocimiento del Exterior — Primer Contacto Real</div><div class="d">La habilidad más extraña del catálogo. El Administrador la llama "lo que aprendes cuando dejas de intentar entenderlos y simplemente los observas". La desarrolló en silencio durante siglos observando desde la frontera del Piso 99.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Pasiva permanente: el portador puede "leer" a los Outer Gods — no entenderlos, que sería imposible, sino detectar sus patrones de comportamiento en tiempo real. En combate contra cualquier Outer God: el portador puede predecir el próximo movimiento del Outer God con una tirada de PER (CD ajustada al poder del Outer God). Si tiene éxito: ventaja en todas sus tiradas durante ese turno. El portador también puede detectar si un Outer God está actuando según sus propios objetivos o siguiendo las órdenes de Caos Insensato — la diferencia es relevante narrativamente</td><td>Calificación Mítico en el Piso 99 + conversación con Pandora completada. 20.000.000 PT</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- P MATERIALES -->
+<div id="p_materiales" class="panel">
+<div class="sec sec-p">⚒️ Materiales — Los Pisos Finales</div>
+<p class="nota">El Administrador del Piso 99 tiene tres materiales. Solo tres. Cada uno fue recolectado por el Administrador mismo durante siglos de trabajo silencioso en la frontera de lo que la Torre puede contener.</p>
+<table class="t">
+<thead><tr><th>Material</th><th>Rango</th><th>Propiedades / Usos</th><th>Precio PT</th><th>CP Shop</th></tr></thead>
+<tbody>
+<tr><td><div class="n">Polvo del Piso 99 — Tierra de la Prueba <span class="excl-p">EXCL. PISO 99</span></div><div class="d">El suelo del Piso 99 tiene propiedades únicas — después de siglos de Pruebas que materializan los miedos de miles de Jugadores, el suelo absorbió algo de cada uno. El Administrador recolectó este polvo de las zonas donde más Pruebas ocurrieron.</div></td><td><span class="tag tabys">Trascendente</span></td><td>Material de crafting singular: los objetos fabricados con este polvo tienen la propiedad de "Memoria de la Prueba" — el objeto recuerda el momento más fuerte de voluntad del portador y puede activarlo 1 vez por combate (recuperar 50 PA instantáneamente cuando el portador está por debajo del 20% de PG). En Hefesto: puede ser integrado en cualquier objeto para añadir "Voluntad de la Prueba" permanente — el portador de ese objeto nunca puede quedar Dominado mientras lo lleve. 3 frascos disponibles</td><td class="pr-p">15.000.000 PT por frasco</td><td class="cp">Excelente o superior · 3 disponibles</td></tr>
+<tr><td><div class="n">Cristal del Miedo Superado <span class="excl-p">EXCL. PISO 99</span></div><div class="d">Un cristal que se forma en el suelo del Piso 99 cuando un Jugador supera la Prueba con calificación Mítico. El Administrador recolectó estos durante siglos. Solo tiene cinco. "Cada uno es un Jugador que se conoció a sí mismo en el peor momento posible."</div></td><td><span class="tag tabys">Trascendente</span></td><td>Incrustado en cualquier arma de rango Trascendente: el arma tiene la propiedad "Voluntad Manifiesta" — cuando el portador está por debajo del 30% de PG, el daño del arma se multiplica ×3 (la voluntad que el Jugador que formó el cristal demostró fluye al portador en el momento más difícil). En Hefesto con Metal de Nombre de Nibelung: resultado de nivel "más allá de Trascendente" — el Sistema no puede clasificar el resultado. 5 disponibles en toda la campaña</td><td class="pr-p">25.000.000 PT</td><td class="cp">Solo Mítico Piso 99 · 5 en toda la campaña</td></tr>
+<tr><td><div class="n">Fragmento de Tiempo — Cronos Residual <span class="canon">CANÓNICO</span></div><div class="d">Canónico: Chronos usó su poder para enviar a YuWon al pasado — el único ser capaz de alterar el tiempo en la Torre. Un fragmento de su PA temporal quedó en el Piso 99 después de ese evento. El Administrador lo encontró y lo conservó sin saber exactamente qué era durante años. "Hasta que un día lo entendí. Es tiempo que sobró."</div></td><td><span class="tag tabys">Trascendente</span></td><td>Material de crafting absolutamente único. En Hefesto: el único uso posible es fabricar un objeto que tenga la propiedad "Un Instante Atrás" — 1 vez por campaña, el portador puede volver 1 turno atrás (deshaciendo todas las acciones de ese turno para todos los seres en el combate, incluyendo sus propias acciones). No es regresión — es un segundo de tiempo recuperado. Los Outer Gods no pueden deshacer el efecto una vez activado. Hefesto advierte que fabricar este objeto es la obra que más lo ha impresionado en toda su vida — y que podría matarlo si falla. 1 disponible en toda la campaña</td><td class="pr-p">50.000.000 PT</td><td class="cp">Solo Mítico Piso 99 + conversación con Pandora completa · 1 en toda la campaña</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- P AUDIENCIA -->
+<div id="p_audiencia" class="panel">
+<div class="sec sec-p">📞 Audiencia — Administrador del Piso 99</div>
+<p class="nota">El Administrador del Piso 99 es el más peculiar de todos los Administradores. Lleva aquí desde antes de que el Sistema tuviera su forma actual. Ha visto a más Jugadores fracasar que cualquier otro Administrador — y a más Jugadores convertirse en lo que pueden ser. Tiene la paciencia de quien ha esperado mucho y sabe que lo que viene vale la espera.</p>
+<div class="aud-card">
+<div class="aud-title" style="color:#7F1D1D">📋 Coste de Audiencia — Administrador del Piso 99</div>
+<div class="aud-row"><span class="aud-label">Pre-Prueba (antes de superar el Piso 99)</span><span class="aud-val-p">40.000.000 PT — para quien llega sin calificación</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Notable en Pruebas anteriores</span><span class="aud-val-p">20.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Con calificación Excelente</span><span class="aud-val-p">10.000.000 PT</span></div>
+<div class="aud-row"><span class="aud-label">Post-Prueba con calificación Mítico</span><span class="aud-val-p">0 PT — el Administrador los convoca inmediatamente</span></div>
+<div class="aud-row"><span class="aud-label">Si el grupo habló con Pandora antes de la Prueba</span><span class="aud-val-p">−5.000.000 PT del coste (el Administrador lo sabe y lo valora)</span></div>
+<div class="aud-row"><span class="aud-label">Tiempo de espera Pre-Prueba</span><span class="aud-val-p">Inmediato — el Administrador no hace esperar a nadie aquí</span></div>
+</div>
+<div class="alerta"><strong>Qué puede ofrecer el Administrador del Piso 99:</strong>
+<ul>
+<li><strong>Pre-Prueba:</strong> El Administrador puede describir la naturaleza de la Prueba del Piso 99 sin spoilers sobre qué verá cada portador específicamente — pero sí puede explicar su mecánica, que los consumibles están bloqueados durante ella, y que la única herramienta disponible es la Tintura de Anclaje. También puede compartir las estadísticas históricas: de cada 10 Jugadores que llegan, 4 pasan. De los que pasan, 1 en 50 obtiene Mítico. El último que obtuvo Mítico fue hace mucho tiempo.</li>
+<li><strong>Post-Prueba con calificación Notable o Excelente:</strong> El Administrador ofrece acceso al Piso 100 con la información de lo que espera allí: la Prueba de Divinidad. La prueba final no es de combate — es de identidad. El Administrador no puede dar más detalles sin comprometer la Prueba, pero puede decir: "El Piso 100 no pregunta qué puedes hacer. Pregunta qué eres."</li>
+<li><strong>Post-Prueba con calificación Mítico:</strong> El Administrador hace algo que nunca hace con nadie más — se sienta. Literalmente, toma asiento y habla durante todo el tiempo que el grupo necesite. Comparte lo siguiente sin reservas:
+<ul style="margin-top:.3rem">
+<li>La historia completa del Piso 99 — incluyendo los nombres de todos los Jugadores que obtuvieron Mítico antes. Hay siete en total desde que el Sistema tiene su forma actual. El más reciente fue Chronos.</li>
+<li>Lo que el Piso 100 realmente evalúa: no la Divinidad en sí, sino la capacidad de elegir quién se es cuando se tiene el poder de ser cualquier cosa. "La Divinidad no se gana. Se decide."</li>
+<li>La información más importante del bloque: "Caos Insensato no puede leer a quien superó la Prueba del Piso 99 con Mítico. Sus ojos especiales — los que lee el interior de todos — fallan ante alguien que se conoce a sí mismo completamente. Eso es lo que la Prueba enseña. Y es la única ventaja real que tienen contra él."</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="fn">Leveling with the Gods · D&D 2024 · Tiendas Pisos 91-99. Dos bloques: Nibelung (91-95) con Siegfried desaparecido, Ubbo-Sathla esperando, y el arsenal final Anti-Exterior; y Los Pisos Finales (96-99) con Pandora y la memoria de Azathoth, la Prueba del Piso 99 y el Fragmento de Tiempo de Chronos. El Piso 100 — la Prueba de Divinidad — no tiene tienda.</p>
+</div>
+
+<script>
+function showBlock(id){
+  document.querySelectorAll('.block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-main button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelectorAll('#'+id+' .panel').forEach(p=>p.classList.remove('active'));
+  const first=document.querySelector('#'+id+' .panel');
+  if(first)first.classList.add('active');
+  document.querySelectorAll('#'+id+' .nav button').forEach(b=>b.classList.remove('active'));
+  const firstBtn=document.querySelector('#'+id+' .nav button');
+  if(firstBtn)firstBtn.classList.add('active');
+}
+function showPanel(id,block){
+  document.querySelectorAll('#'+block+' .panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#'+block+' .nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</div></body></html>

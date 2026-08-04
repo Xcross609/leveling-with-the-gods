@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Asgard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Asgard <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISOS 64-75 · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">10 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles de Asgard: los que ya tienen ficha en el Buró de Clasificación y los que aparecen en la trama sin estar rankeados. Las fichas de los Rankers se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. Los NPC no rankeados están marcados en gris y documentados a partir del propio lore del proyecto. Haz clic en cualquier entrada para desplegar la ficha completa.
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> Asgard ocupa los Pisos 64 al 75 de la Torre. Odín gobierna como Rey y Frigg como Reina; Thor y Baldur son sus hijos legítimos, mientras que Loki —adoptado— ejerce una influencia real muy por encima de lo que su puesto reconoce oficialmente. Freya domina el Seidr y rivaliza en poder político con la propia familia real. Heimdall, atado por deber a vigilar el Bifrost, y Brünhilde, al mando de las Valquirias, completan la estructura militar. Hela gobierna Helheim al margen de la política activa, y Siegfried carga con la única defensa parcial conocida contra el linaje de Ubbo-Sathla.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row" id="row59" onclick="toggleSheet('sheet59','row59')">
+    <div class="rn">59<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Odín</div>
+      <div class="row-title">«El Padre de Todo» · Rey de Asgard</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Sabiduría / Runas</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet59" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #59 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Odín</h2>
+    <div class="char-epithet">«El Padre de Todo» · Rey de Asgard</div>
+    <div class="char-quote">"Sacrifiqué un ojo por sabiduría y colgué nueve días de un árbol por las runas. Perdóname si ya no me impresiona con facilidad un desafío en un piso cualquiera de esta Torre."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Rey de Asgard</span><span class="ctag">PA: Sabiduría / Runas</span>
+      <span class="ctag">Padre de Thor, Loki y Freya (adoptiva)</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Odín gobierna Asgard con una autoridad que ninguno de sus hijos —ni siquiera Loki en sus momentos más ambiciosos— ha intentado seriamente disputar. Su sabiduría, comprada literalmente al precio de un ojo y de nueve días de sacrificio suspendido en Yggdrasil, le da acceso a un conocimiento rúnico que ningún otro Ranker de Asgard puede igualar.</p>
+      <p>Es plenamente consciente del papel que cada uno de sus hijos juega: la fuerza pública de Thor, la manipulación privada de Loki, la magia invisible de Freya. Los deja actuar con relativa libertad porque entiende que un reino gobernado únicamente desde el trono es, tarde o temprano, un reino más frágil que uno gobernado desde múltiples direcciones a la vez.</p>
+      <p class="hl">Su puesto refleja poder y sabiduría de primer nivel, contenidos por una preferencia deliberada de gobernar desde la distancia y dejar que otros —incluidos sus propios hijos— libren las batallas visibles en su nombre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.900</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 15 m / vuelo (Sleipnir) 30 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Gungnir, la Lanza que Nunca Falla</div>
+      <div class="ab-meta">PA: 40 · arma vinculada</div>
+      <div class="ab-desc">Nunca falla su objetivo una vez lanzada. <b>10d10+FUE perforante</b>. Regresa a su mano automáticamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Runas del Padre de Todo</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 30. Si falla, queda Aturdido 1 ronda y pierde acceso a su fuente de poder principal (PA, ED, etc.) durante ese tiempo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👁️ Ojo del Sacrificio</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de SAB e INT relacionadas con el destino o el futuro próximo de cualquier criatura que haya observado directamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐦 Huginn y Muninn</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Envía a sus dos cuervos a observar cualquier punto de la Torre a hasta 10.000 km de distancia; recibe la información al final de su turno siguiente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Gungnir (Mítico)</b> — no puede ser robada ni empuñada por nadie más</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Sleipnir (Único)</b> — montura de ocho patas; ignora terreno difícil y ralentización mágica por completo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 59:</b> Poder y sabiduría de primer nivel dentro de Asgard, contenidos por preferencia deliberada de gobernar desde la distancia antes que ocupar el frente de cada conflicto.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row29" onclick="toggleSheet('sheet29','row29')">
+    <div class="rn">29<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Frigg</div>
+      <div class="row-title">«La Reina de Asgard» · Esposa de Odín</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Destino / Hogar</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 870</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet29" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #29 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Frigg</h2>
+    <div class="char-epithet">«La Reina de Asgard» · Esposa de Odín</div>
+    <div class="char-quote">"Hice jurar a casi todas las cosas del mundo que no herirían a mi hijo. Casi todas. Pregúntale a Loki qué piensa de esa palabra."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Reina, esposa de Odín</span><span class="ctag">PA: Destino / Hogar</span>
+      <span class="ctag">Madre de Baldur</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Frigg gobierna Asgard junto a Odín con una autoridad que rara vez se manifiesta en combate abierto, pero que ningún miembro de la familia real cuestiona en asuntos del hogar y del destino. Fue ella quien, según el mito fundacional, hizo jurar a prácticamente todas las cosas del mundo que jamás herirían a Baldur —un juramento que sostiene, hasta hoy, la invulnerabilidad de su hijo.</p>
+      <p>Su capacidad para ver fragmentos del destino rivaliza con la de Odín mismo, aunque ella rara vez comparte lo que ve con la misma franqueza que su esposo. Su relación con Loki es de cautela mutua desde hace tiempo —una tensión que ninguno de los dos ha explicado abiertamente, pero que ambos parecen recordar con la misma claridad.</p>
+      <p class="hl">Su puesto refleja poder relacionado con el destino y la protección de primer nivel, aplicado casi siempre en formas defensivas y domésticas que el Buró rara vez puede medir con precisión de combate.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 870</span>
+      <span><b>Mov.</b> 12 m / vuelo (capa de halcón) 24 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🧵 Hilo del Destino</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Un objetivo en 18 m realiza SAL SAB CD 29. Si falla, su próxima acción resulta en el peor resultado posible razonable (a discreción del DJ), como si el destino mismo conspirara contra él.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🏰 Bendición del Hogar</div>
+      <div class="ab-meta">Radio 15 m · PA: 40</div>
+      <div class="ab-desc">Los aliados en el área regeneran <b>7d10 PG</b> y ganan resistencia a una condición negativa a elección de Frigg durante 1 hora.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦅 Capa de Plumas de Halcón</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en halcón o vuela a 24 m en su forma normal.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Fragmentos que No Comparte</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Conoce parte del destino probable de cualquier criatura con la que interactúe directamente, información que decide compartir o no a su entera discreción.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Capa de Plumas de Halcón (Legendario)</b> — la misma que Freya también posee; ambas comparten el diseño original</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 29:</b> Poder relacionado con el destino y la protección de primer nivel, aplicado casi siempre en formas defensivas que el Buró rara vez puede medir con precisión de combate.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row89" onclick="toggleSheet('sheet89','row89')">
+    <div class="rn">89<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Thor</div>
+      <div class="row-title">«El Príncipe de Asgard» · Heredero al trono</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Rayo / Mjolnir</span>
+        <span class="rtag rtag-tipo">Familia Real · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 750</span>
+      <span class="row-pg">PG 1.650</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet89" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #89 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Thor</h2>
+    <div class="char-epithet">«El Príncipe de Asgard» · Hijo de Odín</div>
+    <div class="char-quote">"Un rey que no puede mirar a su pueblo a los ojos no merece el trono. Yo pienso mirarlos siempre."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Familia Real</span><span class="ctag">Hijo de Odín</span>
+      <span class="ctag">PA: Rayo</span><span class="ctag">El más beligerante de Asgard</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>El príncipe de Asgard, destinado a heredar el trono de Odín. Rubio, de mandíbula marcada y cuerpo forjado por siglos de guerra, Thor es el más beligerante de los Rankers de Asgard — un guerrero de la era actual que rechaza las formalidades y se mezcla con su pueblo sin ceremonia, algo que le ha ganado un fervor genuino entre los habitantes del reino.</p>
+      <p>El Buró lo mantiene al mismo nivel que Poseidón, uno de los Tres Grandes de Olimpo, dentro del top 100. Kim YuWon ha compartido campo de batalla con él en más de una ocasión y lo describe como un aliado fiable, aunque con un defecto que todos en Asgard conocen: su necesidad de atención y reconocimiento, incluso a costa de mostrarse más cerca del pueblo que de la corte.</p>
+      <p class="hl">Su ambición no es discreta. Espera, algún día, hacer sentir a su padre verdaderamente orgulloso — una meta que lo empuja constantemente al frente de cada conflicto de Asgard, para bien o para mal.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.650</span><span><b>PA</b> 750</span>
+      <span><b>Mov.</b> 15 m / vuelo 30 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚡ Mjolnir, Martillo del Trueno</div>
+      <div class="ab-meta">PA: 30 · arma vinculada</div>
+      <div class="ab-desc">Solo puede ser empuñado por quien Mjolnir considere digno. <b>9d10+FUE contundente + 6d10 eléctrico</b>. Regresa a su mano tras ser lanzado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌩 Convocar la Tormenta</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Radio 18 m. <b>8d10 eléctrico</b>. SAL DES CD 26 para mitad. Los objetivos que fallen quedan Aturdidos 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Coraje del Príncipe</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Los aliados de Asgard en radio 12 m obtienen ventaja en salvaciones contra miedo. +2 a golpear cuando lucha frente a sus propias tropas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✈️ Vuelo del Trueno</div>
+      <div class="ab-meta">PA: 15</div>
+      <div class="ab-desc">Vuela hasta 30 m arrastrando una estela eléctrica que inflige <b>3d10 eléctrico</b> a quien atraviese.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Mjolnir (Mítico)</b> — no puede ser robado ni empuñado por indignos; regresa siempre a Thor</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cinturón de Megingjord (Legendario)</b> — duplica el bonus de FUE mientras esté equipado</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 89:</b> Poder de combate equiparable a un Gran Dios de Olimpo, respaldado por el peso de la familia real de Asgard. No sube más porque, mientras Odín viva, su rol sigue siendo el de heredero, no el de gobernante.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row35" onclick="toggleSheet('sheet35','row35')">
+    <div class="rn">35<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Baldur</div>
+      <div class="row-title">«El Amado de Asgard» · Hijo de Odín</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Luz / Invulnerabilidad Jurada</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet35" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #35 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Baldur</h2>
+    <div class="char-epithet">«El Amado de Asgard» · Hijo de Odín</div>
+    <div class="char-quote">"Toda Asgard juró que nada podría herirme. Toda Asgard, salvo una cosa que nadie pensó en preguntar."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Hijo de Odín</span><span class="ctag">PA: Luz / Invulnerabilidad Jurada</span>
+      <span class="ctag">El más querido de todo Asgard</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Baldur es, sin discusión posible dentro de Asgard, el más querido de todos sus habitantes —tan amado que Frigg, según el mito que Asgard sigue reconociendo como fundacional, hizo jurar a casi todas las cosas del mundo que jamás le harían daño. Esa invulnerabilidad casi absoluta, sumada a su propia luz y carisma naturales, lo convierte en un símbolo de estabilidad que el propio Odín cultiva deliberadamente.</p>
+      <p>Su relación con Loki es cordial en la superficie, aunque una tensión antigua persiste bajo ella —una tensión que Loki nunca ha explicado del todo y que Baldur prefiere no forzar. Su relación con Thor es de hermandad genuina, sin la rivalidad que a veces existe entre herederos al mismo trono.</p>
+      <p class="hl">Su puesto en este registro coincide, de forma poco habitual, exactamente con el número que los propios archivos internos de Asgard le asignan —una rareza estadística que el Buró atribuye a la estabilidad casi perfecta de su reputación, que no varía de una evaluación a otra.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.700</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 15 m / vuelo 24 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">46</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">✨ Juramento del Mundo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Inmune a daño físico convencional (cortante, contundente, perforante) de origen no mágico. Vulnerable únicamente a daño de fuentes que "nadie pensó en jurar" — a discreción del DJ, algo tan improbable como para justificar la excepción narrativamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Resplandor del Amado</div>
+      <div class="ab-meta">Radio 15 m · PA: 35</div>
+      <div class="ab-desc"><b>7d10 radiante</b>. Los aliados en el área ganan +2 a golpear mientras dure el resplandor (1 ronda).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕊️ Carisma que Detiene Guerras</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Puede intentar detener un combate en curso mediante negociación directa. SAL CAR del oponente CD 26 o accede a una tregua temporal.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗡️ Golpe Luminoso</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc"><b>7d10+FUE radiante</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Baldur no necesita armadura ni armas convencionales dado su Juramento del Mundo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 35:</b> Invulnerabilidad casi absoluta y carisma de primer nivel dentro de Asgard. Su número de puesto coincide exactamente con el que los archivos internos de Asgard le atribuyen — coincidencia que el Buró documenta sin explicación adicional.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row84" onclick="toggleSheet('sheet84','row84')">
+    <div class="rn">84<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Loki</div>
+      <div class="row-title">«El Príncipe que Nadie Invita» · Hijo adoptivo de Odín</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Ilusión / Metamorfosis</span>
+        <span class="rtag rtag-tipo">Familia Real · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.300</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet84" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #84 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Loki</h2>
+    <div class="char-epithet">«El Príncipe que Nadie Invita» · Hijo adoptivo de Odín</div>
+    <div class="char-quote">"Thor gana las guerras que se ven. Yo gano las que nadie sabe que empezaron."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Familia Real (adoptivo)</span><span class="ctag">Origen Jötunn</span>
+      <span class="ctag">PA: Ilusión / Metamorfosis</span><span class="ctag">Reputación bajo vigilancia</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Loki es, técnicamente, de la familia real de Asgard — hermano adoptivo de Thor, hijo de Odín en todo salvo en sangre. Nacido Jötunn, criado como Aesir, nunca ha dejado de ser tratado como ambas cosas y ninguna al mismo tiempo, algo que él mismo explota mejor que cualquiera que intente definirlo.</p>
+      <p>No combate como Thor ni gobierna como Odín. Su guerra se libra en susurros, favores cobrados con años de retraso, e ilusiones tan perfectas que la víctima nunca llega a saber que lo fueron. El Buró tiene constancia de al menos media docena de conflictos internos de Asgard resueltos —o provocados— por su mano, sin que ninguno pueda probarse formalmente.</p>
+      <p class="hl">Su puesto se mantiene deliberadamente bajo por decisión de Odín: reconocerlo oficialmente como un Alto Ranker de primer nivel significaría legitimar métodos que Asgard prefiere no admitir que usa. Loki no protesta. Un rango bajo es, para él, la mejor de las coberturas.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 1.300</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +14</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🎭 Rostro Prestado</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Se transforma en cualquier criatura o persona que haya visto de cerca, incluyendo su voz y PA superficial. La ilusión resiste inspección casual; requiere prueba de INT CD 28 para detectarla activamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌀 Espejismo del Salón</div>
+      <div class="ab-meta">Radio 18 m · PA: 40</div>
+      <div class="ab-desc">Crea hasta 6 duplicados ilusorios de sí mismo indistinguibles a distancia (SAL INT CD 27 para identificar al real al tacto o con daño directo).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔥 Golpe del Impostor</div>
+      <div class="ab-meta">PA: 20 · requiere sorpresa</div>
+      <div class="ab-desc">Si ataca desde una ilusión no detectada: <b>7d10 daño de su arma + 4d10 psíquico</b>, con ventaja automática.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🗝️ Deuda Guardada</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Mantiene favores pendientes con NPCs de casi cualquier gremio mayor. Una vez por sesión de juego (a discreción del DJ), puede "cobrar" uno de esos favores para obtener información, un pequeño objeto o acceso a un lugar restringido.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Capa de Mil Rostros (Legendario)</b> — potencia Rostro Prestado, elimina el rastro de PA residual de la transformación</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Daga Jötunn (Raro)</b> — inflige daño de frío adicional; se enfría al tacto solo para quien la empuña con intención hostil</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 84:</b> Poder real de manipulación e influencia muy por encima de lo que su rango sugiere. Odín mantiene su clasificación baja a propósito — reconocerlo más alto sería reconocer cuánto de Asgard funciona gracias a él.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row79" onclick="toggleSheet('sheet79','row79')">
+    <div class="rn">79<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Freya</div>
+      <div class="row-title">«La Dama del Seidr» · Maestra de la magia de Asgard</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Seidr / Encantamiento</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 820</span>
+      <span class="row-pg">PG 1.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet79" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #79 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Freya</h2>
+    <div class="char-epithet">«La Dama del Seidr» · Maestra de la magia de Asgard</div>
+    <div class="char-quote">"Odín gobierna con la lanza. Yo gobierno con lo que la gente decide creer que siente."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Maestra del Seidr</span><span class="ctag">PA: Encantamiento / Guerra</span>
+      <span class="ctag">Vanir por nacimiento, Aesir por matrimonio político</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Freya llegó a Asgard como parte de un pacto entre los Vanir y los Aesir, y se quedó porque descubrió que gobernar la magia de un reino desde dentro es más eficaz que hacerlo desde fuera. Es la única en todo Asgard capaz de enseñar Seidr —la magia que teje el destino y la mente— a quien ella considere digno, y muy pocos lo son.</p>
+      <p>Su capa de plumas de halcón le permite recorrer los Nueve Reinos en cuestión de horas, y su carro tirado por sus dos gatos gigantes es tan reconocible en las fronteras de Asgard como el propio Mjolnir de Thor. Reparte la mitad de las almas caídas en batalla con Odín, un derecho que ningún otro Ranker de Asgard, ni siquiera de la familia real, comparte con ella.</p>
+      <p class="hl">Su puesto refleja poder mágico e influencia política de primer nivel, contenido únicamente por su propia preferencia de operar tras el trono en lugar de sobre él.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.400</span><span><b>PA</b> 820</span>
+      <span><b>Mov.</b> 12 m / vuelo 30 m con capa de halcón</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🔮 Seidr — Tejido del Destino</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Obliga a un objetivo en 18 m a realizar una acción específica y no letal en su próximo turno, salvo SAL SAB CD 28. No funciona contra criaturas con Divinidad Despertada.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🦅 Capa de Plumas de Halcón</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Se transforma en halcón gigante o vuela a 30 m en su forma normal. Ventaja en pruebas de Percepción mientras vuela.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Bendición de Guerra</div>
+      <div class="ab-meta">Radio 12 m · PA: 35</div>
+      <div class="ab-desc">Hasta 4 aliados ganan +3 a golpear y +3 en salvaciones durante 3 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💔 Lágrimas de Oro</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Cuando llora, sus lágrimas se convierten en oro puro. Puede generar hasta 500 PT en oro físico por descanso largo, sin coste de PA.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Brísingamen (Legendario)</b> — collar que amplifica todo encantamiento en +6 CD; jamás se lo quita</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Carro de Gatos Gigantes (Único)</b> — vehículo vinculado; ignora terreno difícil por completo</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 79:</b> Dominio absoluto del Seidr e influencia política que rivaliza con la de la propia familia real. No asciende más porque su forma de ejercer poder es, por naturaleza, invisible para cualquier sistema de puntuación que solo mida golpes y territorio.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row65" onclick="toggleSheet('sheet65','row65')">
+    <div class="rn">65<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Heimdall</div>
+      <div class="row-title">«El Guardián del Bifrost» · Asgard</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-pa">PA: Percepción Absoluta / Luz</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 760</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet65" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #65 · ALTO RANKER · ASGARD</span>
+    <h2 class="char-name">Heimdall</h2>
+    <div class="char-epithet">«El Guardián del Bifrost» · Asgard</div>
+    <div class="char-quote">"Puedo oír la hierba crecer al otro lado de la Torre. Puedo ver a quien intenta esconderse en el Piso 1. Y aun así, tú crees que puedes sorprenderme."</div>
+    <div class="char-tags">
+      <span class="ctag">Asgard</span><span class="ctag">Guardián del Bifrost</span><span class="ctag">PA: Percepción Absoluta / Luz</span>
+      <span class="ctag">Nunca abandona su puesto</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Heimdall custodia el Bifrost, el puente que conecta Asgard con el resto de los Nueve Reinos, y no lo abandona jamás por voluntad propia —ni siquiera para participar en los grandes conflictos de Asgard, salvo que la amenaza llegue directamente a su puente. Su percepción es tan absoluta que puede detectar movimiento hostil en pisos enteros de distancia, mucho antes de que ese movimiento se convierta en un problema real.</p>
+      <p>Loki lo considera, en privado, el único habitante de Asgard al que nunca ha logrado engañar de forma sostenida —un dato que ninguno de los dos comparte abiertamente, pero que ambos saben. Su lealtad a Odín y a la seguridad de Asgard es absoluta y nunca ha sido puesta en duda por nadie dentro del reino.</p>
+      <p class="hl">Su puesto refleja poder e influencia notables, limitados casi por completo por una función que, por diseño, lo mantiene fijo en un único lugar de la Torre.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 28</span><span><b>PG</b> 1.700</span><span><b>PA</b> 760</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">26</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">👁️ Percepción Absoluta</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca puede ser sorprendido. Puede detectar cualquier movimiento significativo dentro de un radio de 50 km del Bifrost, incluyendo criaturas invisibles o etéreas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌈 Gjallarhorn</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Hace sonar su cuerno: todos los aliados de Asgard en la Torre reciben una advertencia instantánea, sin importar la distancia. En combate, aturde a criaturas en 12 m (SAL CON CD 26).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Espada de Filo Ardiente</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc"><b>8d10+FUE cortante + 3d10 radiante</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌉 Custodio del Bifrost</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede sellar o abrir el acceso al Bifrost a voluntad. Ninguna criatura puede cruzarlo sin su permiso mientras él esté consciente y presente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Gjallarhorn (Legendario)</b> — no puede ser robado; solo suena para su portador legítimo</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espada de Filo Ardiente (Raro)</b> — insignia del Guardián del Bifrost</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 65:</b> Percepción y poder defensivo de primer nivel, limitados casi por completo por una función que lo mantiene atado, por elección y por deber, a un único punto de la Torre.</div>
+  </div>
+  </div>
+  <!-- NR1 — BRÜNHILDE -->
+  <div class="rank-row" id="rownr1" onclick="toggleSheet('sheetnr1','rownr1')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeada</small></div>
+    <div class="row-center">
+      <div class="row-name">Brünhilde</div>
+      <div class="row-title">«La Capitana de las Valquirias» · Asgard</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+        <span class="rtag rtag-pa">Rayo / Luz</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 240</span>
+      <span class="row-pg">PG 480</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheetnr1" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DEL TOP 100</span>
+    <h2 class="char-name">Brünhilde</h2>
+    <div class="char-epithet">«La Capitana de las Valquirias»</div>
+    <div class="char-quote">"No hace falta un puesto en el registro del Buró para saber a quién sigo. Sé exactamente a quién sirvo, y por qué."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Asgard</span><span class="ctag vd">Comandante de las Valquirias</span><span class="ctag vd">Lanza forjada por Hefesto</span>
+    </div>
+    <div class="lore vd">
+      <p>Brünhilde no aparece en el registro del Buró de Clasificación porque nunca ha buscado ascender por mérito propio — su poder y su propósito están entrelazados con el mando de las Valquirias, no con la búsqueda individual de rango. Es, para efectos prácticos, la mano ejecutora de Odín y Freya en cualquier asunto que requiera fuerza organizada y disciplina de combate coordinado.</p>
+      <p class="hl">Su rango dentro del sistema de la Torre ronda el entorno del puesto 180, muy fuera del Top 100, pero su influencia real dentro de Asgard —y su capacidad de movilizar un escuadrón de Valquirias en minutos— la convierte en una presencia imprescindible para cualquier grupo que trate con el gremio.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="vd">CA</b> 23</span><span><b class="vd">PG</b> 480</span><span><b class="vd">PA</b> 240 (Rayo/Luz)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc vd"><span class="stl">FUE</span><span class="stv">26</span></div>
+      <div class="stc vd"><span class="stl">AGI</span><span class="stv">26</span></div>
+      <div class="stc vd"><span class="stl">CON</span><span class="stv">24</span></div>
+      <div class="stc vd"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc vd"><span class="stl">PER</span><span class="stv">24</span></div>
+    </div>
+    <div class="sec vd">Habilidades</div>
+    <div class="ability vd">
+      <div class="ab-name">🗡️ Lanza de Valquiria</div>
+      <div class="ab-meta">Ataque con arma, +16 a golpear</div>
+      <div class="ab-desc">7d8+13 de daño. La lanza fue forjada y reforzada por Hefesto — puede dañar directamente a entidades de naturaleza no convencional que las armas ordinarias no alcanzan.</div>
+    </div>
+    <div class="ability vd">
+      <div class="ab-name">🕊️ Cuerpo de Valquirias</div>
+      <div class="ab-meta">Acción legendaria, 3 usos</div>
+      <div class="ab-desc">Convoca 1d6+3 Valquirias de nivel equivalente 55. Su presencia como capitana les otorga +4 a impactar y +3 a la CA mientras luchen bajo su mando.</div>
+    </div>
+    <div class="nota-orig vd"><b>// Nota del Buró:</b> No figura en el registro porque nunca ha solicitado evaluación individual — su rol de mando colectivo no encaja en los criterios estándar de clasificación personal.</div>
+  </div>
+  </div>
+
+  <!-- NR2 — SIEGFRIED -->
+  <div class="rank-row" id="rownr2" onclick="toggleSheet('sheetnr2','rownr2')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeado</small></div>
+    <div class="row-center">
+      <div class="row-name">Siegfried</div>
+      <div class="row-title">«El que ya No Carga Solo» · Asgard</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+        <span class="rtag rtag-pa">Espada / Tierra</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 260</span>
+      <span class="row-pg">PG 540</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheetnr2" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DEL TOP 100</span>
+    <h2 class="char-name">Siegfried</h2>
+    <div class="char-epithet">«El que ya No Carga Solo»</div>
+    <div class="char-quote">"Todos me dijeron que enfrentar algo así, uno se pierde a sí mismo. Nadie me dijo qué pasa si hay alguien sujetando la otra punta de la cuerda."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Asgard</span><span class="ctag vd">Superviviente de un encuentro con Ubbo-Sathla</span>
+    </div>
+    <div class="lore vd">
+      <p>Canónico: en el timeline original de la novela, Siegfried se pierde a manos de Ubbo-Sathla, uno de los Dioses Exteriores menores que se filtra por las grietas del Vacío. En esta mesa, el DM puede decidir que sobrevivió — el peso compartido de ese encuentro, en lugar de destruirlo, lo marcó de una forma que ningún otro guerrero de Asgard puede replicar.</p>
+      <p class="hl">No está en el registro del Buró porque su historia con Ubbo-Sathla nunca fue reportada oficialmente — Asgard prefiere no llamar la atención de la Torre sobre ese encuentro. Es, sin embargo, el único ser conocido con una defensa parcial natural contra ese linaje de Exteriores.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="vd">CA</b> 24</span><span><b class="vd">PG</b> 540</span><span><b class="vd">PA</b> 260 (Espada/Tierra)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc vd"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc vd"><span class="stl">AGI</span><span class="stv">24</span></div>
+      <div class="stc vd"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc vd"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc vd"><span class="stl">PER</span><span class="stv">20</span></div>
+    </div>
+    <div class="sec vd">Habilidades</div>
+    <div class="ability vd">
+      <div class="ab-name">🛡️ El Portador de Ubbo-Sathla</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Siegfried presenció el despertar de Ubbo-Sathla y sobrevivió al encuentro. Los Exteriores menores de ese linaje lo reconocen parcialmente como "el que portó la carga" y tienen desventaja en sus ataques contra él.</div>
+    </div>
+    <div class="nota-orig vd"><b>// Nota del Buró:</b> Su encuentro con un Dios Exterior nunca fue documentado oficialmente por decisión de Asgard. El DM puede usar este NPC como puente hacia tramos de campaña que involucren al Vacío Exterior (ver Capítulo VI de la Guía del DM).</div>
+  </div>
+  </div>
+
+  <!-- NR3 — HELA -->
+  <div class="rank-row" id="rownr3" onclick="toggleSheet('sheetnr3','rownr3')">
+    <div class="rn" style="color:var(--void)"><small style="color:var(--void)">No rankeada</small></div>
+    <div class="row-center">
+      <div class="row-name">Hela</div>
+      <div class="row-title">«La que Sabe pero No Actúa» · Reina de Helheim</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Asgard</span>
+        <span class="rtag rtag-tipo">NPC no rankeado</span>
+        <span class="rtag rtag-pa">Muerte / Conocimiento</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">Info valiosa</span>
+      <span class="row-pg">Helheim</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheetnr3" class="sheet-panel">
+  <div class="sheet-wrap vd-wrap">
+    <span class="char-rank-badge vd">NPC NO RANKEADO · FUERA DEL TOP 100</span>
+    <h2 class="char-name">Hela</h2>
+    <div class="char-epithet">«La que Sabe pero No Actúa (normalmente)»</div>
+    <div class="char-quote">"Pregúntame lo que quieras sobre lo que vino antes de la Torre. Solo recuerda que aquí, todo tiene un precio, y el mío nunca es oro."</div>
+    <div class="char-tags">
+      <span class="ctag vd">Asgard · Helheim</span><span class="ctag vd">Guardiana de conocimiento pre-Torre</span><span class="ctag vd">Candidata a corrupción documentada</span>
+    </div>
+    <div class="lore vd">
+      <p>Hela gobierna Helheim, el reino de los muertos de Asgard, y se mantiene deliberadamente al margen de la política activa del gremio — no por debilidad, sino porque su verdadero poder no es de combate, sino de información. Posee conocimiento sobre los Dioses Exteriores y la era anterior a la Torre que ningún otro ser vivo conserva de forma tan completa.</p>
+      <p class="hl">No figura en el registro del Buró de Clasificación porque nunca ha protagonizado un combate público que justifique una entrada — su influencia es casi enteramente invisible para cualquier sistema que solo mida poder de combate y territorio.</p>
+    </div>
+    <div class="sec vd">Rasgo</div>
+    <div class="ability vd">
+      <div class="ab-name">💀 El Precio del Conocimiento</div>
+      <div class="ab-meta">Rasgo social — no es una habilidad de combate</div>
+      <div class="ab-desc">Hela comercia información sobre los Exteriores — sus debilidades, sus nombres verdaderos, sus puntos de origen. El precio nunca es un objeto: es una vida ya perdida, cuya alma puede liberar de Helheim a cambio de la información. El grupo (o el DM en su nombre) debe decidir si el precio es aceptable.</div>
+    </div>
+    <div class="nota-orig vd"><b>// Nota del Buró:</b> Existe una versión documentada de Hela corrompida por una semilla de Caos Insensato ("Reina sin Fronteras") para escenarios de post-colapso de la Torre — ver Guía del DM, material de Vacío Exterior, si la campaña llega a ese punto.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Asgard · 10 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

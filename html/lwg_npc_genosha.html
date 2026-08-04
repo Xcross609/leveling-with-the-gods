@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Compendio de NPCs — Genosha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --void:     #8B8FA8;
+  --void-dim: #2A2D3A;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+.scanline-gold{background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold),var(--gold-dim),transparent);opacity:.7;height:2px}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--gold)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:620px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-gold{color:var(--gold);border-color:var(--gold-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--gold)}
+.disclaimer b.vd{color:var(--void)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--gold-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--gold)}
+.rank-row.active-row{border-color:var(--gold);background:var(--card2)}
+.rank-row.active-row::before{background:var(--gold)}
+
+.rank-row.vd-row{border-color:var(--void-dim)}
+.rank-row.vd-row::before{background:var(--void)}
+.rank-row.vd-row:hover, .rank-row.vd-row.active-row{border-color:var(--void);background:var(--card2)}
+.rank-row.vd-row:hover::before, .rank-row.vd-row.active-row::before{background:var(--void)}
+
+.rank-row.zeus-row{border-color:var(--gold)}
+.rank-row.zeus-row::before{background:var(--gold);width:4px}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-gold{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-void{background:rgba(139,143,168,.1);color:var(--void);border-color:var(--void-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--gold);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(232,184,75,.06), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.vd-wrap{border-top:3px solid var(--void)}
+.sheet-wrap.vd-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(139,143,168,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--gold);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.vd{background:var(--void)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(232,184,75,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--gold-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.vd-wrap .char-quote{border-left-color:var(--void-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.vd{color:var(--void);border-color:var(--void-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.vd{border-left-color:var(--void-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--gold);font-size:12px}
+.stats-core b.vd{color:var(--void)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4;
+}
+.stc.vd::before{background:var(--void);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);margin-top:3px}
+.stc.vd .stv{color:var(--void)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--gold);font-size:10px}
+.sec.vd{color:var(--void)}
+.sec.vd::before{content:'∅';color:var(--void)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--gold-dim)}
+.ability.vd{border-left-color:var(--void-dim)}
+.ability.vd::before{background:var(--void-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--gold-dim);margin-top:2px}
+.ability.vd .ab-meta{color:var(--void-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--gold-dim);margin-top:5px}
+.item.vd .item-dot{background:var(--void-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.vd{border-color:var(--void-dim);background:rgba(139,143,168,.05)}
+.nota-orig.vd b{color:var(--void)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--gold)}
+
+.territory-note{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan);
+  border-radius:3px;padding:.9rem 1.2rem;margin:1.2rem 0;
+  font-size:13px;line-height:1.75;color:var(--ink-soft);
+}
+.territory-note b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Compendio de NPCs de la Torre</div>
+  <h1 class="title">Genosha <span class="hi">· Fichas Imprescindibles</span></h1>
+  <div class="subtitle">// TERRITORIO: PISO 35 · SISTEMA v4.7.1 //</div>
+  <div class="badge-row">
+    <span class="badge badge-gold">8 entradas</span>
+    <span class="badge">Ordenado por importancia narrativa</span>
+    <span class="badge">Fichas copiadas del registro del Buró</span>
+  </div>
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="disclaimer">
+  <b>// NOTA DEL COMPENDIO —  CÓMO USAR ESTE DOCUMENTO //</b><br>
+  Este dossier reúne, en un solo lugar y ordenados por peso narrativo (no por puesto numérico), a todos los NPCs imprescindibles de Genosha. Las fichas se han copiado tal cual de su bloque de origen en el ranking — el puesto entre paréntesis en cada nombre indica dónde se puede contrastar el registro original. No se han encontrado NPCs no rankeados adicionales anclados en el lore propio: Magneto, Rogue y Gambit ya son los tres PNJ clave que documenta el capítulo del Piso 35. Haz clic en cualquier entrada para desplegar la ficha completa.
+</div>
+
+<div class="territory-note">
+  <b>Sobre este territorio.</b> Genosha ocupa el Piso 35 y es, a diferencia del resto de bloques de este compendio, un <b>mundo convocado</b>: un lugar de otro universo absorbido por la Torre, no una facción de gremio convencional. Sus habitantes no ascendieron desde el Tutorial — llegaron con su propia historia, jerarquía y poderes ya desarrollados, que el Sistema registra como «Atributo: sin clasificar» en lugar de Atributos convencionales. Magneto negoció con los Administradores la soberanía del piso, algo sin precedente en la historia de la Torre. Internamente existe tensión: una facción liderada informalmente por Rogue y Gambit desea mayor apertura hacia el resto de la Torre, mientras otra desea mayor aislamiento del que ya mantiene Magneto.
+</div>
+
+<div class="scanline scanline-gold"></div>
+
+<div class="rank-table">
+
+  <div class="rank-row top5-row" id="row5" onclick="toggleSheet('sheet5','row5')">
+    <div class="rn" style="color:var(--gold)">5<small style="color:var(--gold)">TOP 5</small></div>
+    <div class="row-center">
+      <div class="row-name">Magneto</div>
+      <div class="row-title">«El Soberano de Genosha» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha — Soberano absoluto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Dominio Magnético Total</span>
+        <span class="rtag rtag-tipo">TOP 5 · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 1.050</span>
+      <span class="row-pg">PG 2.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet5" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #5 · TOP 5 · GENOSHA</span>
+    <h2 class="char-name">Magneto</h2>
+    <div class="char-epithet">«El Soberano de Genosha» · Erik Lehnsherr</div>
+    <div class="char-quote">"Coloso, Rogue, Gambit, Storm, Cíclope, Emma. Cada uno de ellos podría gobernar Genosha por sí solo. Y aun así, cuando el metal de esta isla entera responde a una sola voluntad, esa voluntad sigue siendo la mía."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Soberano absoluto e indiscutido</span><span class="ctag">PA: sin clasificar — Dominio Magnético Total</span>
+      <span class="ctag">Superior directo de todo el consejo de Genosha</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Magneto gobierna Genosha con una autoridad que ninguno de los nombres ya presentes en este registro —Coloso, Rogue, Gambit, Storm, Cíclope, Emma Frost, Wolverine— ha cuestionado jamás abiertamente. Su control del campo magnético no se limita al metal visible: puede sentir y manipular cualquier partícula ferromagnética en un radio que ningún otro Ranker de la Torre ha logrado medir con precisión, desde el hierro en la sangre de un enemigo hasta la estructura misma de una armadura completa.</p>
+      <p>Fundó Genosha como refugio y como declaración: un territorio dentro de la Torre gobernado enteramente por mutantes, sin necesidad de reconocimiento ni aprobación de ningún otro gremio mayor. Ese proyecto, sostenido durante generaciones, es tan parte de su poder como su propio dominio magnético — Genosha existe, en última instancia, porque Magneto decidió que existiera y se ha asegurado de que nadie más pueda deshacerlo.</p>
+      <p class="hl">Su puesto en el top 5 de la Torre refleja esa combinación excepcional: poder de combate de cúspide absoluta, sostenido por la fundación y gobierno indiscutido de un territorio soberano completo dentro de la Torre — un logro que ningún otro nombre foráneo o "sin gremio" de este registro ha replicado jamás.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 32</span><span><b>PG</b> 2.400</span><span><b>PA</b> 1.050</span>
+      <span><b>Mov.</b> 12 m / vuelo (campo magnético) 36 m</span><span><b>Bonus golpear</b> +24</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">48</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🧲 Dominio Magnético Total</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Controla todo material ferromagnético en un radio de varios kilómetros. Puede reorientar, atraer, repeler o destruir cualquier objeto metálico como acción a voluntad. Las armas o armaduras metálicas usadas en su contra sufren desventaja automática.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Tormenta de Metal Puro</div>
+      <div class="ab-meta">Radio 24 m · PA: 65</div>
+      <div class="ab-desc"><b>13d10 cortante/contundente</b>. SAL DES CD 33 para mitad. Requiere metal disponible en un radio amplio; en un entorno completamente libre de metal, su daño se reduce a la mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🩸 Manipulación de Hierro Vital</div>
+      <div class="ab-meta">PA: 55 · solo contra criaturas orgánicas con sangre ferrosa</div>
+      <div class="ab-desc">Un objetivo en 12 m realiza SAL CON CD 32. Si falla, sufre <b>10d10 daño verdadero</b> por la manipulación directa del hierro en su propia sangre.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Soberanía de Genosha</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Dentro del territorio de Genosha, su autoridad es absoluta e indiscutible. Cualquier mutante del Piso 35, incluidos los ya presentes en este registro, obedece sus órdenes directas sin excepción.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Casco de Campo Cerrado Mayor (Mítico)</b> — versión superior del casco de Lyra Voss; bloquea toda intrusión psíquica de nivel Legendario o inferior</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Trono de Genosha (Único)</b> — objeto de territorio; amplifica su Dominio Magnético mientras esté en el Piso 35</div></div>
+    </div>
+    <div class="nota-orig"><b>// Puesto #5 — Top 5 oficial de la Torre.</b> Poder de combate de cúspide absoluta, sostenido además por la fundación y gobierno indiscutido de un territorio soberano propio — logro sin equivalente entre el resto de nombres "sin gremio" de este registro.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row86" onclick="toggleSheet('sheet86','row86')">
+    <div class="rn">86<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Piotr Rasputin</div>
+      <div class="row-title">«Coloso» · Guardián Errante de Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · leal a Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Forma de Acero Orgánico</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 600</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet86" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #86 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Piotr Rasputin</h2>
+    <div class="char-epithet">«Coloso» · Guardián Errante de Genosha</div>
+    <div class="char-quote">"Puedes golpear el acero todo lo que quieras. El acero no se cansa antes que tú."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">X-Men</span><span class="ctag">Leal a Magneto sin ser parte de su corte</span>
+      <span class="ctag">PA: sin clasificar — Acero Orgánico</span><span class="ctag">Pintor en su tiempo libre</span>
+    </div>
+    <div class="lore">
+      <p>Como el resto del pueblo que llegó con Genosha, el Kit de Jugador registra el don de Piotr Rasputin como «Atributo: sin clasificar» — en su mundo de origen lo habrían llamado mutación. Puede transformar su cuerpo entero en un metal orgánico similar al acero, sin perder movilidad ni sensibilidad, multiplicando su fuerza y volviéndose casi inmune al daño físico convencional. Es, junto a Rogue, de los pocos habitantes de Genosha que se mueve libremente fuera del Piso 35 sin que eso se interprete como una maniobra política de Magneto.</p>
+      <p>No ocupa ningún cargo de gobierno. No lo quiere. Coloso pasa buena parte de su tiempo protegiendo convoyes de Genosha que cruzan la Frontera Neutral, escoltando comerciantes del piso o, simplemente, entrenando en silencio — una disciplina que arrastra desde mucho antes de llegar a la Torre. Cuando no está en forma de acero, dibuja: los pocos que han visto sus cuadernos aseguran que sus bocetos son lo único en él que parece frágil.</p>
+      <p class="hl">El Buró es claro respecto a su puesto: por encima de Coloso, además de Magneto —que ocupará un lugar en el top 5 de este mismo registro—, hay otros Rankers de Genosha cuyos puestos todavía no se han revelado en esta tabla. Genosha, pese a ser un único piso, cuenta con más de un nombre por encima del 86.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.900</span><span><b>PA</b> 600</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">18</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">22</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🔩 Forma de Acero Orgánico</div>
+      <div class="ab-meta">Acción bonus · sin coste de PA</div>
+      <div class="ab-desc">Transforma todo su cuerpo en un metal orgánico similar al acero. Mientras dura: resistencia a daño cortante, perforante y contundente de origen no mágico, +8 FUE, +8 CON, y ventaja en salvaciones de FUE y CON. Puede mantener la forma indefinidamente sin fatiga.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👊 Puño de Acero</div>
+      <div class="ab-meta">PA: 15 · en Forma de Acero</div>
+      <div class="ab-desc"><b>8d10+FUE contundente</b>. Si el objetivo falla una SAL FUE CD 24, queda Derribado y retrocede 6 m.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🛡️ Muro de Genosha</div>
+      <div class="ab-meta">Reacción · PA: 20</div>
+      <div class="ab-desc">Se interpone entre un aliado y un ataque entrante, reduciendo el daño recibido por el aliado en un 75% mientras esté en Forma de Acero.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎨 Disciplina Silenciosa</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en pruebas de VOL para resistir provocación o manipulación emocional. No puede ser Asustado mientras un aliado directo esté en peligro inminente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Insignia de Genosha (Raro)</b> — identifica a su portador como ciudadano protegido del Piso 35 en cualquier punto de la Torre</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Cuaderno de bocetos (objeto personal, sin valor de venta)</b> — Coloso se niega rotundamente a comerciar con él bajo ninguna circunstancia</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Guardián errante, no gobernante. Magneto ocupará un puesto en el top 5 de este ranking; otros Rankers de Genosha por encima de Coloso aparecerán en tramos posteriores de este registro.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row60" onclick="toggleSheet('sheet60','row60')">
+    <div class="rn">60<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Emma Frost</div>
+      <div class="row-title">«La Reina Blanca» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · consejera de Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Telepatía / Diamante</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.500</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet60" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #60 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Emma Frost</h2>
+    <div class="char-epithet">«La Reina Blanca» · Genosha</div>
+    <div class="char-quote">"Coloso protege el cuerpo de Genosha. Rogue y Gambit protegen sus fronteras. Yo protejo lo único que de verdad importa: lo que la gente piensa de nosotros antes de que lo digan en voz alta."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Consejera personal de Magneto</span><span class="ctag">PA: sin clasificar — Telepatía / Diamante</span>
+      <span class="ctag">Ex-aristócrata mutante</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Emma Frost es, dentro del círculo de Magneto, la única voz que combina poder de combate real con un peso político comparable al de un consejero de Estado. Su don —clasificado como «Atributo: sin clasificar», igual que el del resto de Genosha— le permite leer y manipular mentes con una precisión que ni Sariel ni Uriel del Reino Celestial han logrado replicar del todo con sus propios medios angelicales.</p>
+      <p>Transforma su piel en un diamante orgánico impenetrable cuando el combate se vuelve físico, una defensa que complementa perfectamente su ataque mental. A diferencia de Rogue o Gambit, que operan con relativa independencia, Emma es, en la práctica, la mano derecha política de Magneto dentro de Genosha —la que negocia, la que evalúa amenazas antes de que lleguen a ser urgentes, la que decide quién merece una audiencia con el Soberano.</p>
+      <p class="hl">Su puesto, el más alto de Genosha hasta ahora en este registro salvo el del propio Magneto —que ocupará un lugar en el top 5—, refleja esa combinación poco común de poder de combate y peso político directo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.500</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +17</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">38</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🧠 Intrusión Telepática</div>
+      <div class="ab-meta">PA: 40</div>
+      <div class="ab-desc">Un objetivo en 24 m realiza SAL SAB CD 27. Si falla, Emma lee sus pensamientos superficiales o le inflige <b>7d10 psíquico</b>, a su elección.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💎 Forma de Diamante</div>
+      <div class="ab-meta">Acción bonus · sin coste de PA</div>
+      <div class="ab-desc">Su piel se transforma en diamante orgánico: resistencia a daño físico no mágico, +6 CA. Mientras dura, no puede usar habilidades telepáticas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎭 Ilusión Mental</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc">Hace que un objetivo perciba una escena falsa completa durante 1 minuto. SAL SAB CD 27 para notar la ilusión si algo la contradice directamente.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👑 Consejera del Soberano</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede autorizar o denegar audiencias con Magneto en su nombre. Ventaja en todas las pruebas de CAR relacionadas con negociación política dentro de Genosha.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Diadema de Cristal Mental (Raro)</b> — potencia Intrusión Telepática en +2 CD</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> El puesto más alto de Genosha en este registro hasta ahora, salvo el de Magneto —reservado para el top 5.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row39" onclick="toggleSheet('sheet39','row39')">
+    <div class="rn">39<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Storm</div>
+      <div class="row-title">«Ororo» · Consejo de Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · consejo de Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Control Climático</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 880</span>
+      <span class="row-pg">PG 1.700</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet39" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #39 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Storm</h2>
+    <div class="char-epithet">«Ororo» · Consejo de Genosha</div>
+    <div class="char-quote">"Emma lee tu mente. Yo simplemente decido si el cielo sobre tu cabeza va a colaborar contigo hoy."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Miembro del consejo de Magneto</span><span class="ctag">PA: sin clasificar — Control Climático</span>
+      <span class="ctag">Venerada casi como figura religiosa antes de llegar a Genosha</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Storm se sienta en el consejo de Magneto junto a Emma Frost, aunque su estilo de liderazgo no podría ser más distinto: donde Emma negocia y calcula, Ororo simplemente actúa con una autoridad natural que ni siquiera ella misma parece buscar activamente. Su control sobre el clima —clasificado, como toda mutación de Genosha, como «Atributo: sin clasificar»— le permite alterar el entorno de un combate entero antes de que este realmente comience.</p>
+      <p>Antes de llegar a Genosha, en su mundo de origen, fue venerada casi como una deidad menor por comunidades que dependían de la lluvia que ella podía invocar. Esa experiencia moldea cómo ejerce autoridad ahora: nunca impone, pero rara vez necesita hacerlo —la gente tiende a seguir a quien puede, literalmente, cambiar el cielo.</p>
+      <p class="hl">Su puesto refleja poder de área devastador combinado con un peso político real dentro de Genosha, ligeramente por debajo del de Emma Frost por preferir la acción directa a la negociación prolongada.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.700</span><span><b>PA</b> 880</span>
+      <span><b>Mov.</b> 12 m / vuelo 33 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">⛈️ Tormenta Total</div>
+      <div class="ab-meta">Radio 30 m · PA: 55</div>
+      <div class="ab-desc"><b>9d10 eléctrico + 5d10 contundente</b> (granizo y viento). SAL CON CD 29 para mitad. El área queda con visibilidad reducida durante 2 rondas.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌪️ Tornado de Contención</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Un objetivo en 18 m queda Atrapado en un tornado vertical. SAL FUE CD 28 o queda Suspendido e Incapacitado durante 1 ronda.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✈️ Vuelo con el Viento</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Vuelo a 33 m mientras haya viento disponible (casi siempre, salvo en espacios completamente sellados).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌩️ Rayo Dirigido</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Alcance 45 m. <b>8d10 eléctrico</b>.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Diadema de Enfoque Climático (Raro)</b> — mejora la precisión de sus efectos de área, reduciendo el riesgo de dañar a aliados</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Poder de área devastador y peso político real dentro de Genosha, ligeramente por debajo de Emma Frost en la jerarquía informal del consejo.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row37" onclick="toggleSheet('sheet37','row37')">
+    <div class="rn">37<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Cíclope</div>
+      <div class="row-title">«Scott Summers» · Comandante de Campo de Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · comandante bajo Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Rayos de Fuerza</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 780</span>
+      <span class="row-pg">PG 1.750</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet37" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #37 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Cíclope</h2>
+    <div class="char-epithet">«Scott Summers» · Comandante de Campo de Genosha</div>
+    <div class="char-quote">"Storm decide el clima. Emma decide la política. Yo decido dónde se para cada persona en el campo de batalla, y por qué eso importa más de lo que crees."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Comandante de Campo bajo Magneto</span><span class="ctag">PA: sin clasificar — Rayos de Fuerza</span>
+      <span class="ctag">Estratega militar disciplinado</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Cíclope comanda las fuerzas de campo de Genosha con una disciplina táctica que complementa, más que compite con, la autoridad política de Emma Frost y Storm dentro del consejo de Magneto. Su visión —literalmente, un rayo de fuerza concentrada que emana de sus ojos sin control salvo a través de una visera especial— es tan destructiva como precisa, capaz de derribar objetivos a gran distancia con un margen de error mínimo.</p>
+      <p>A diferencia de Wolverine, que actúa por cuenta propia, Cíclope opera siempre dentro de una cadena de mando clara, algo que Magneto valora especialmente en él: es la garantía de que, cuando Genosha necesita movilizar una fuerza organizada, hay alguien capaz de coordinarla sin fisuras.</p>
+      <p class="hl">Su puesto refleja poder ofensivo de precisión excepcional y disciplina de mando, ligeramente por debajo de Storm y Emma Frost en peso político directo dentro del consejo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.750</span><span><b>PA</b> 780</span>
+      <span><b>Mov.</b> 12 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">32</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">👁️ Rayo de Fuerza Óptico</div>
+      <div class="ab-meta">Línea 45 m · PA: 35</div>
+      <div class="ab-desc"><b>9d10 fuerza</b>. Puede ajustar la intensidad para no matar, reduciendo el daño a la mitad a voluntad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎯 Barrido de Fuerza</div>
+      <div class="ab-meta">Cono 24 m · PA: 45</div>
+      <div class="ab-desc"><b>7d10 fuerza</b>. SAL DES CD 27 para mitad. Todos los objetivos en el área quedan Derribados si fallan por 8 o más.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🥽 Visera de Contención</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Le permite controlar por completo su rayo óptico; sin ella, su visión es un rayo de fuerza incontrolable y constante.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">📋 Mando de Campo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Los aliados de Genosha bajo su mando directo ganan +2 a golpear mientras sigan sus órdenes tácticas explícitas.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Visera de Cuarzo Rubí (Único)</b> — objeto personal irremplazable; sin ella no puede combatir con precisión</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Precisión ofensiva excepcional y disciplina de mando, ligeramente por debajo de Storm y Emma Frost en peso político dentro del consejo de Genosha.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row51" onclick="toggleSheet('sheet51','row51')">
+    <div class="rn">51<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Wolverine</div>
+      <div class="row-title">«Logan» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · veterano independiente</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Regeneración / Garras</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 650</span>
+      <span class="row-pg">PG 2.100</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet51" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #51 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Wolverine</h2>
+    <div class="char-epithet">«Logan» · Genosha</div>
+    <div class="char-quote">"Puedes hacerme todo el daño que quieras. Solo asegúrate de que valga la pena, porque en cinco minutos ya no va a importarte."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Veterano independiente, sin cargo formal</span><span class="ctag">PA: sin clasificar — Regeneración / Garras</span>
+      <span class="ctag">El más antiguo de Genosha con vida</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>Wolverine no tiene cargo dentro de Genosha, no forma parte del consejo de Magneto como Emma Frost, ni opera con la independencia relativa de Rogue o Gambit —simplemente está ahí cuando algo lo requiere, y desaparece del resto de la vida cotidiana del Piso 35 sin que nadie le pregunte por qué. Es, con diferencia, el más antiguo de los mutantes de Genosha con vida, algo que su propio factor de curación explica mejor que cualquier otra cosa.</p>
+      <p>Su cuerpo se regenera de heridas que matarían a cualquier otro nombre de este registro, y sus garras retráctiles —una extensión ósea de su propio esqueleto, no un arma externa— hacen que desarmarlo sea, en la práctica, imposible. No busca reconocimiento del Buró ni de nadie más; combate porque alguien tiene que hacerlo, y ha decidido, hace mucho tiempo, que ese alguien puede ser él.</p>
+      <p class="hl">Su puesto refleja durabilidad y letalidad de combate directo de primer nivel, sin ningún peso político que lo empuje más arriba —algo que a él, a diferencia de casi cualquier otro nombre de esta tabla, parece darle exactamente igual.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 24</span><span><b>PG</b> 2.100</span><span><b>PA</b> 650</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">20</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🩸 Factor de Curación</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Regenera 40 PG al inicio de cada uno de sus turnos. Inmune a venenos y enfermedades. Puede regenerar miembros amputados en 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔪 Garras Óseas</div>
+      <div class="ab-meta">Acción bonus · sin coste de PA</div>
+      <div class="ab-desc">Extiende garras óseas de sus antebrazos. <b>3 ataques por turno, 3d10+FUE cortante cada uno</b>. No pueden ser desarmadas: son parte de su propio esqueleto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">👃 Sentidos Aumentados</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja permanente en pruebas de Percepción basadas en olfato. No puede ser sorprendido por criaturas cuyo olor haya percibido con anterioridad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">😤 Furia Berserker</div>
+      <div class="ab-meta">Cuando cae por debajo del 25% de sus PG</div>
+      <div class="ab-desc">+4 a golpear, +4 al daño, pero -4 CA durante el resto del combate. No puede activarse ni desactivarse voluntariamente.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Wolverine no porta objetos mágicos ni equipo especial; su cuerpo es, en sí mismo, su única arma verdadera</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Durabilidad y letalidad de combate directo de primer nivel, sin peso político dentro de Genosha que lo empuje más arriba en la clasificación.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row75" onclick="toggleSheet('sheet75','row75')">
+    <div class="rn">75<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Rogue</div>
+      <div class="row-title">«La que Absorbe» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · círculo cercano de Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Absorción</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 650</span>
+      <span class="row-pg">PG 1.400</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet75" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #75 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Rogue</h2>
+    <div class="char-epithet">«La que Absorbe» · Genosha</div>
+    <div class="char-quote">"Tócame el tiempo suficiente y sabré pelear como tú. Una lástima que nunca sea agradable para ninguno de los dos."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Círculo cercano de Magneto</span><span class="ctag">PA: sin clasificar — Absorción</span>
+      <span class="ctag">Contacto piel a piel peligroso</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>El nivel equivalente de Rogue ya consta en los archivos administrativos del Piso 35, y este puesto del Buró simplemente lo traduce a la tabla general de la Torre. Su don —clasificado como «Atributo: sin clasificar» por el Kit, igual que el resto de mutantes de Genosha— le permite absorber memorias, habilidades e incluso PA temporal de cualquier criatura con la que entre en contacto piel a piel prolongado. El precio es que ese contacto es peligroso para ambas partes: cuanto más absorbe, más arriesga perder algo de sí misma en el intercambio.</p>
+      <p>Forma parte del círculo cercano de Magneto sin ocupar un cargo formal de gobierno —confía en él y él en ella, pero Rogue ha dejado claro más de una vez que su lealtad es personal, no ideológica. Viste guantes y ropa que cubre cada centímetro de piel casi permanentemente, un hábito que en Genosha nadie cuestiona ni comenta.</p>
+      <p class="hl">Su puesto la sitúa por delante de Coloso, reflejando un poder de absorción que, bien aplicado en combate prolongado, puede llegar a igualar temporalmente al de su propio objetivo.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.400</span><span><b>PA</b> 650</span>
+      <span><b>Mov.</b> 12 m / vuelo 18 m (absorbido)</span><span><b>Bonus golpear</b> +15</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">🖐️ Absorción de Contacto</div>
+      <div class="ab-meta">Acción · contacto prolongado (1 ronda completa de agarre)</div>
+      <div class="ab-desc">Si mantiene contacto piel a piel con un objetivo durante 1 ronda completa, copia temporalmente una habilidad o rasgo pasivo del objetivo durante 10 minutos, y el objetivo sufre <b>4d10 psíquico</b> y queda Debilitado durante ese tiempo.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">✈️ Vuelo Prestado</div>
+      <div class="ab-meta">Mientras dure una absorción de vuelo</div>
+      <div class="ab-desc">Si absorbió a una criatura voladora, puede volar a 18 m durante la misma duración.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧤 Contención Constante</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Debe cubrirse la piel casi por completo para evitar absorciones accidentales por contacto no deseado. Sin guantes o manga larga, cualquier contacto piel a piel —incluso accidental— activa Absorción de Contacto sin control.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">💪 Fuerza Prestada</div>
+      <div class="ab-meta">Mientras dure una absorción física</div>
+      <div class="ab-desc">Si absorbió a una criatura de FUE o CON superior a la suya, usa el valor más alto de ambas mientras dure el efecto.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Guantes Largos de Genosha (Raro)</b> — permiten contacto controlado sin riesgo de absorción accidental durante tareas cotidianas</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Nivel equivalente ya registrado en el Piso 35 (72, por encima del de Gambit); este puesto lo traduce a la clasificación general. Por delante de Coloso; el resto de nombres de Genosha, incluido Gambit, se ubicarán en tramos posteriores de este registro conforme a su propio nivel equivalente.</div>
+  </div>
+  </div>
+  <div class="rank-row" id="row70" onclick="toggleSheet('sheet70','row70')">
+    <div class="rn">70<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Gambit</div>
+      <div class="row-title">«El Ladrón de Cartas» · Genosha</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Genosha (Piso 35) · círculo cercano de Magneto</span>
+        <span class="rtag rtag-pa">PA: sin clasificar — Carga Cinética</span>
+        <span class="rtag rtag-tipo">Alto Ranker · X-Men</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 690</span>
+      <span class="row-pg">PG 1.350</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet70" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #70 · ALTO RANKER · GENOSHA</span>
+    <h2 class="char-name">Gambit</h2>
+    <div class="char-epithet">«El Ladrón de Cartas» · Genosha</div>
+    <div class="char-quote">"Cincuenta y dos cartas, cherí. Solo necesito que mires la que no es la que va a explotar."</div>
+    <div class="char-tags">
+      <span class="ctag">Genosha</span><span class="ctag">Círculo cercano de Magneto</span><span class="ctag">PA: sin clasificar — Carga Cinética</span>
+      <span class="ctag">Antiguo ladrón profesional</span><span class="ctag">X-Men</span>
+    </div>
+    <div class="lore">
+      <p>El nivel equivalente de Gambit ya consta en los archivos del Piso 35, por debajo del de Rogue —una diferencia de la que él mismo bromea sin ningún resentimiento, señalando que su don nunca fue "pegar más fuerte" sino "hacer que cualquier cosa pegue más fuerte". Puede cargar cualquier objeto pequeño con energía cinética potencial y detonarlo al contacto o a voluntad, y prefiere hacerlo con una baraja de naipes que lleva encima incluso cuando no espera pelear.</p>
+      <p>Antes de Genosha fue ladrón profesional en su mundo de origen, un pasado que nunca ha ocultado y que, según él, lo entrenó mejor para leer intenciones ajenas que cualquier entrenamiento formal de combate. Es, junto a Rogue y Coloso, de los pocos habitantes de Genosha que Magneto deja moverse libremente fuera del Piso 35 sin escolta ni supervisión.</p>
+      <p class="hl">Su puesto por delante de Coloso y Rogue confirma que, en la propia jerarquía informal de Genosha, su don resulta —bien aplicado— más versátil en combate abierto que la fuerza bruta o la absorción de contacto.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 25</span><span><b>PG</b> 1.350</span><span><b>PA</b> 690</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +16</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales (mutación adaptada)</div>
+    <div class="ability">
+      <div class="ab-name">💥 Carga Cinética</div>
+      <div class="ab-meta">PA: 20 · por objeto cargado</div>
+      <div class="ab-desc">Imbuye un objeto pequeño con energía potencial. Al lanzarlo o detonarlo a voluntad: <b>7d10 fuerza</b> en radio 4 m. Puede tener hasta 6 objetos cargados a la vez.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🃏 Baraja Explosiva</div>
+      <div class="ab-meta">PA: 40 · acción</div>
+      <div class="ab-desc">Lanza hasta 5 naipes cargados en un cono de 12 m. Cada uno: <b>4d10 fuerza</b>. SAL DES CD 25 para mitad por cada naipe.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎴 Bastón Cargado</div>
+      <div class="ab-meta">PA: 25</div>
+      <div class="ab-desc">Su bastón extensible, cargado al máximo: <b>6d10+DES contundente + 4d10 fuerza</b> en un único golpe.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕵️ Instinto de Ladrón</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja en pruebas de Sigilo, Juego de Manos y Percepción de intenciones hostiles. Puede desactivar trampas mecánicas simples sin herramientas.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Baraja de Gambit (Único)</b> — 52 naipes reforzados diseñados para retener carga cinética sin degradarse</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Bastón Extensible de Genosha (Raro)</b> — se extiende hasta 2 m; canaliza carga cinética sin gestos adicionales</div></div>
+    </div>
+    <div class="nota-orig"><b>// X-Men, adaptado al canon de la Torre.</b> Nivel equivalente ya registrado en el Piso 35 (68); este puesto lo traduce a la clasificación general, por delante tanto de Coloso como de Rogue.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline scanline-gold"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Compendio de NPCs — Genosha · 8 entradas imprescindibles · Sistema v4.7.1<br>
+  Fichas de Rankers copiadas tal cual de su bloque de ranking de origen. Documento vivo — se ampliará si aparecen nuevos NPCs de Olimpo en la trama.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

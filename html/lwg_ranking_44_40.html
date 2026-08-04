@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking de la Torre — Puestos 44 al 40</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:       #050C12;
+  --bg2:      #081018;
+  --card:     #0A1520;
+  --card2:    #0D1B28;
+  --border:   #0E2A3A;
+  --border2:  #163A50;
+
+  --cyan:     #00D4FF;
+  --cyan-dim: #006B80;
+  --cyan-soft:#00A8CC;
+
+  --gold:     #E8B84B;
+  --gold-dim: #7A5C1A;
+  --silver:   #9BB8C9;
+
+  --green:    #39E07A;
+  --green-dim:#0E3A20;
+  --purple:   #A855F7;
+  --purple-dim:#2E1065;
+
+  --inf:      #FF3B3B;
+  --inf-dim:  #5A1414;
+
+  --ink:      #D6EEF5;
+  --ink-soft: #7DAABB;
+  --ink-faint:#3D6070;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(ellipse 700px 400px at 50% -5%, rgba(0,212,255,.06), transparent 65%),
+    radial-gradient(ellipse 500px 300px at 90% 15%, rgba(168,85,247,.05), transparent 60%),
+    var(--bg);
+  font-family:'EB Garamond',Georgia,serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem 5rem}
+
+.scanline{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan-dim),var(--cyan),var(--cyan-dim),transparent);
+  margin:.5rem 0;opacity:.6;
+}
+
+.masthead{padding:3rem 0 1.2rem;text-align:center;position:relative}
+.eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.8rem;
+}
+.eyebrow::before{content:'[ ';color:var(--cyan-dim)}
+.eyebrow::after{content:' ]';color:var(--cyan-dim)}
+
+h1.title{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(26px,5.5vw,44px);
+  letter-spacing:.04em;color:var(--ink);
+  text-shadow:0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.12);
+  margin-bottom:.3rem;
+}
+.title .hi{color:var(--cyan)}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--ink-soft);letter-spacing:.08em;margin:.5rem auto;max-width:600px;
+}
+.badge-row{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.badge{
+  font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.1em;
+  color:var(--ink-faint);border:1px solid var(--border2);padding:3px 10px;border-radius:2px;
+  text-transform:uppercase;background:var(--card2);
+}
+.badge-inf{color:var(--inf);border-color:var(--inf-dim)}
+
+.disclaimer{
+  background:var(--card);border:1px solid var(--border2);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.3rem;margin:1.4rem 0;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.7;
+}
+.disclaimer b{color:var(--cyan-soft)}
+.disclaimer b.iv{color:var(--inf)}
+
+.rank-table{margin:1.4rem 0;display:flex;flex-direction:column;gap:3px}
+
+.rank-row{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:3px;
+  background:var(--card);
+  cursor:pointer;transition:border-color .2s, background .2s;
+  overflow:hidden;position:relative;
+}
+.rank-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--border2);transition:background .2s;
+}
+.rank-row:hover{border-color:var(--cyan-dim);background:var(--card2)}
+.rank-row:hover::before{background:var(--cyan)}
+.rank-row.active-row{border-color:var(--cyan);background:var(--card2)}
+.rank-row.active-row::before{background:var(--cyan)}
+
+.rank-row.inf-row{border-color:var(--inf-dim)}
+.rank-row.inf-row::before{background:var(--inf)}
+.rank-row.inf-row:hover, .rank-row.inf-row.active-row{border-color:var(--inf);background:var(--card2)}
+.rank-row.inf-row:hover::before, .rank-row.inf-row.active-row::before{background:var(--inf)}
+
+.rn{
+  font-family:'Cinzel',serif;font-weight:900;font-size:22px;
+  min-width:68px;text-align:center;padding:.7rem .5rem;
+  color:var(--ink-faint);line-height:1;flex-shrink:0;
+}
+.rn small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px;font-family:'Share Tech Mono',monospace}
+
+.row-center{flex:1;padding:.6rem .5rem}
+.row-name{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.row-title{font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.row-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.rtag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.rtag-guild{background:rgba(0,168,204,.08);color:var(--cyan-soft);border-color:var(--cyan-dim)}
+.rtag-pa{background:rgba(168,85,247,.08);color:#C084FC;border-color:var(--purple-dim)}
+.rtag-tipo{background:rgba(57,224,122,.08);color:var(--green);border-color:var(--green-dim)}
+.rtag-orig{background:rgba(232,184,75,.1);color:var(--gold);border-color:var(--gold-dim)}
+.rtag-inf{background:rgba(255,59,59,.1);color:var(--inf);border-color:var(--inf-dim)}
+
+.row-right{
+  padding:.6rem .9rem;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;
+}
+.row-pa{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-soft)}
+.row-pg{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--silver)}
+.chevron{font-size:10px;color:var(--ink-faint);margin-top:2px}
+
+.sheet-panel{display:none}
+.sheet-panel.open{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.sheet-wrap{
+  border:1px solid var(--border2);border-top:3px solid var(--cyan);border-radius:4px;
+  background:linear-gradient(180deg,var(--card2),var(--bg2));
+  padding:1.6rem;margin:1rem 0 2rem;
+  position:relative;overflow:hidden;
+}
+.sheet-wrap::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:220px;
+  background:radial-gradient(ellipse at 100% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events:none;
+}
+.sheet-wrap.inf-wrap{border-top:3px solid var(--inf)}
+.sheet-wrap.inf-wrap::after{background:radial-gradient(ellipse at 100% 0%, rgba(255,59,59,.08), transparent 70%)}
+
+.char-rank-badge{
+  display:inline-block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.14em;
+  color:var(--bg);background:var(--cyan);padding:2px 9px;border-radius:2px;margin-bottom:.5rem;
+}
+.char-rank-badge.iv{background:var(--inf)}
+h2.char-name{
+  font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--ink);
+  text-shadow:0 0 20px rgba(0,212,255,.2);line-height:1.2;
+}
+.char-epithet{font-family:'EB Garamond',serif;font-style:italic;font-size:13.5px;color:var(--gold);margin-top:.15rem}
+.char-quote{
+  font-family:'EB Garamond',serif;font-style:italic;font-size:12.5px;color:var(--ink-soft);
+  border-left:2px solid var(--cyan-dim);padding-left:.7rem;margin-top:.6rem;line-height:1.6;
+}
+.sheet-wrap.inf-wrap .char-quote{border-left-color:var(--inf-dim)}
+
+.char-tags{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0 1rem}
+.ctag{
+  font-family:'Share Tech Mono',monospace;font-size:7.5px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:2px;background:var(--card2);color:var(--ink-soft);
+  border:1px solid var(--border2);
+}
+.ctag.iv{color:var(--inf);border-color:var(--inf-dim)}
+
+.lore{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan-dim);
+  border-radius:3px;padding:1rem 1.2rem;margin:1rem 0 1.3rem;
+}
+.lore.iv{border-left-color:var(--inf-dim)}
+.lore p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:.55rem}
+.lore p:last-child{margin-bottom:0}
+.lore .hl{color:var(--ink);font-style:italic}
+
+.stats-core{
+  display:flex;flex-wrap:wrap;gap:.9rem;margin:.4rem 0 1rem;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+.stats-core b{color:var(--cyan-soft);font-size:12px}
+.stats-core b.iv{color:var(--inf)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:4px;margin:.6rem 0 1.2rem}
+.stc{
+  background:var(--card2);border:1px solid var(--border2);border-radius:3px;
+  padding:7px 4px;text-align:center;position:relative;overflow:hidden;
+}
+.stc::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cyan);opacity:.3;
+}
+.stc.iv::before{background:var(--inf);opacity:.5}
+.stl{display:block;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.stv{display:block;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--cyan);margin-top:3px}
+.stc.iv .stv{color:var(--inf)}
+
+.sec{
+  font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cyan-soft);
+  margin:1.4rem 0 .6rem;padding-bottom:4px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec::before{content:'▸';color:var(--cyan);font-size:10px}
+.sec.iv{color:var(--inf)}
+.sec.iv::before{content:'🜏';color:var(--inf)}
+
+.ability{margin-bottom:.9rem;padding-left:.9rem;border-left:2px solid var(--border2);position:relative}
+.ability::before{content:'';position:absolute;left:-1px;top:4px;width:2px;height:14px;background:var(--cyan-dim)}
+.ability.iv{border-left-color:var(--inf-dim)}
+.ability.iv::before{background:var(--inf-dim)}
+.ab-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--ink)}
+.ab-meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan-dim);margin-top:2px}
+.ability.iv .ab-meta{color:var(--inf-dim)}
+.ab-desc{font-size:12.5px;line-height:1.72;color:var(--ink-soft);margin-top:3px}
+.ab-desc b{color:var(--ink)}
+
+.item-list{margin:.4rem 0;display:flex;flex-direction:column;gap:.4rem}
+.item{display:flex;gap:.6rem;align-items:flex-start}
+.item-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--cyan-dim);margin-top:5px}
+.item.iv .item-dot{background:var(--inf-dim)}
+.item-text{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.item-text b{color:var(--gold)}
+
+.nota-orig{
+  background:rgba(232,184,75,.05);border:1px solid var(--gold-dim);border-radius:3px;
+  padding:.6rem .9rem;margin-top:.9rem;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--ink-faint);line-height:1.6;
+}
+.nota-orig b{color:var(--gold)}
+.nota-orig.iv{border-color:var(--inf-dim);background:rgba(255,59,59,.05)}
+.nota-orig.iv b{color:var(--inf)}
+
+.fn{
+  text-align:center;font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:var(--ink-faint);letter-spacing:.08em;margin-top:3rem;padding-top:1rem;
+  border-top:1px solid var(--border);line-height:1.8;
+}
+.fn b{color:var(--cyan-soft)}
+
+@media(max-width:580px){
+  .rn{min-width:52px;font-size:18px}
+  h2.char-name{font-size:19px}
+  .row-right{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="eyebrow">Leveling with the Gods · D&D 2024 · Buró de Clasificación</div>
+  <h1 class="title">Tabla de <span class="hi">Clasificación</span> Oficial</h1>
+  <div class="subtitle">// PUESTOS 44 → 40 · PRE-CAÍDA DE LA TORRE · ESTADO: ACTIVO //</div>
+  <div class="badge-row">
+    <span class="badge">Alto Ranker</span>
+    <span class="badge">Pre-regresión</span>
+    <span class="badge">Olimpo · Sin gremio · Veda</span>
+    <span class="badge badge-inf">Gremio de los Demonios</span>
+    <span class="badge">Sistema v4.7.1</span>
+  </div>
+</div>
+
+<div class="scanline"></div>
+
+<div class="disclaimer">
+  <b>// AVISO DEL BURÓ DE CLASIFICACIÓN //</b><br>
+  Este tramo presenta a los gemelos de Olimpo, Apolo y Artemisa; a Susanoo, dios de la tormenta ajeno a todo gremio de la Torre pero aliado ocasional de varios Rankers de alto nivel; a Brahma, aspecto creador de la trinidad de Veda; y a <b class="iv">Lilith</b>, primera entidad demoníaca conocida, anterior a la fundación misma del sistema de los Doce Reyes Demonio que hoy ostentan Diablo y Kaynus. Haz clic en cualquier entrada para acceder a la ficha completa.
+</div>
+
+<div class="scanline"></div>
+
+<div class="rank-table">
+
+  <!-- 44 — APOLO -->
+  <div class="rank-row" id="row44" onclick="toggleSheet('sheet44','row44')">
+    <div class="rn">44<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Apolo</div>
+      <div class="row-title">«El Señor de la Profecía» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Luz / Profecía / Música</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 850</span>
+      <span class="row-pg">PG 1.850</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet44" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #44 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Apolo</h2>
+    <div class="char-epithet">«El Señor de la Profecía» · Olimpo</div>
+    <div class="char-quote">"Ya sé cómo termina esta conversación. La estoy teniendo de todos modos porque, a veces, incluso yo prefiero llegar ahí a mi propio ritmo."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Señor de la Profecía, la Luz y la Música</span><span class="ctag">PA: Luz / Profecía</span>
+      <span class="ctag">Hermano gemelo de Artemisa</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Apolo gobierna la profecía dentro de Olimpo con una certeza que resulta, para casi todos los que lo rodean, profundamente incómoda: rara vez se sorprende, porque rara vez algo escapa a lo que ya sabía que iba a ocurrir. Esa misma certeza limita, paradójicamente, su interés en el combate directo —¿por qué esforzarse en algo cuyo resultado ya conoces?— y lo empuja hacia roles de consejero y guía antes que de comandante.</p>
+      <p>Su relación con Artemisa es de complicidad absoluta, dos mitades de una misma fuerza que rara vez actúan de forma completamente independiente cuando la otra está cerca. Zeus lo consulta en decisiones donde el futuro importa más que el presente, un terreno donde ni Atenea con su estrategia ni Hermes con su información logran igualarlo del todo.</p>
+      <p class="hl">Su puesto refleja poder de combate real, subordinado casi por completo a un desinterés genuino en usarlo salvo que la profecía misma se lo exija.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.850</span><span><b>PA</b> 850</span>
+      <span><b>Mov.</b> 12 m / vuelo 24 m</span><span><b>Bonus golpear</b> +19</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">42</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🏹 Flecha de la Plaga Certera</div>
+      <div class="ab-meta">Alcance 60 m · PA: 35</div>
+      <div class="ab-desc"><b>8d10 perforante + 4d10 radiante</b>. Nunca falla contra un objetivo cuya "sentencia" haya sido profetizada por Apolo (a discreción del DJ).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🔮 Palabra Profética</div>
+      <div class="ab-meta">PA: 45</div>
+      <div class="ab-desc">Revela un evento futuro probable relacionado con la pregunta formulada. La información es siempre veraz, pero rara vez tan clara como quien pregunta desearía.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🎵 Música que Cura o Enloquece</div>
+      <div class="ab-meta">Radio 12 m · PA: 30</div>
+      <div class="ab-desc">Elige: cura <b>6d10 PG</b> a hasta 4 aliados, o inflige <b>6d10 psíquico</b> a hasta 4 enemigos que fallen SAL SAB CD 27.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">☀️ Certeza del Oráculo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser sorprendido. Ventaja en salvaciones contra efectos de engaño o ilusión.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Arco de la Plaga Certera (Legendario)</b> — jamás falla contra el objetivo correcto</div></div>
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Lira Dorada (Legendario)</b> — potencia todos los efectos de Música que Cura o Enloquece</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 44:</b> Poder de combate real de primer nivel, subordinado casi por completo a un desinterés genuino en usarlo fuera de lo estrictamente necesario según la profecía.</div>
+  </div>
+  </div>
+
+  <!-- 43 — ARTEMISA -->
+  <div class="rank-row" id="row43" onclick="toggleSheet('sheet43','row43')">
+    <div class="rn">43<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Artemisa</div>
+      <div class="row-title">«La Señora de la Cacería» · Olimpo</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Olimpo</span>
+        <span class="rtag rtag-pa">PA: Caza / Luna</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 800</span>
+      <span class="row-pg">PG 1.750</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet43" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #43 · ALTO RANKER · OLIMPO</span>
+    <h2 class="char-name">Artemisa</h2>
+    <div class="char-epithet">«La Señora de la Cacería» · Olimpo</div>
+    <div class="char-quote">"Apolo ve el futuro completo. Yo solo necesito ver el próximo segundo, el que decide si mi flecha llega antes que tu excusa."</div>
+    <div class="char-tags">
+      <span class="ctag">Olimpo</span><span class="ctag">Señora de la Cacería y la Luna</span><span class="ctag">PA: Caza / Luna</span>
+      <span class="ctag">Hermana gemela de Apolo</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Donde Apolo prefiere saber antes de actuar, Artemisa prefiere actuar y confiar en su instinto de cazadora, afinado durante milenios persiguiendo presas que van desde bestias mundanas hasta criaturas que ningún otro Ranker de Olimpo se atrevería a rastrear a solas. Es, de los Doce, la más cómoda operando fuera de los límites cómodos del propio Olimpo, adentrándose en territorios de otros gremios cuando una cacería lo justifica.</p>
+      <p>Su relación con los Rankers mortales de la Torre es más cercana que la de la mayoría de los Olímpicos: ha guiado a más de un grupo de caza a través de zonas peligrosas sin pedir nada a cambio salvo respeto por la presa. Esa accesibilidad relativa, sin embargo, no se traduce en peso político dentro de Olimpo, donde su voz pesa menos que la de Atenea o Ares en decisiones de gremio.</p>
+      <p class="hl">Su puesto refleja un poder de caza y combate directo excepcional, con una influencia política dentro de Olimpo notablemente menor que la de su propio poder de combate.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.750</span><span><b>PA</b> 800</span>
+      <span><b>Mov.</b> 18 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">44</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">32</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">42</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">🏹 Lluvia de Flechas Plateadas</div>
+      <div class="ab-meta">Alcance 45 m · PA: 40</div>
+      <div class="ab-desc">Hasta 5 objetivos distintos. Cada flecha: <b>5d10+DES perforante</b>. Contra bestias y criaturas de origen no civilizado, el daño aumenta a <b>+3d10</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌙 Marca de la Luna Nueva</div>
+      <div class="ab-meta">PA: 30</div>
+      <div class="ab-desc">Marca a un objetivo en 24 m: no puede ocultarse ni escapar de su percepción durante 24 horas, sin importar la distancia.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🐺 Jauría de la Cacería</div>
+      <div class="ab-meta">PA: 35 · hasta 2/combate</div>
+      <div class="ab-desc">Invoca un Lobo de Plata (CA 20, PG 140, ataque +14, 3d10+7 cortante) que actúa en su turno.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌲 Rastreadora Perfecta</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Nunca pierde un rastro que haya comenzado a seguir. Ventaja automática en pruebas de Supervivencia y Sigilo en entornos naturales.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Arco de Plata Lunar (Legendario)</b> — potencia todas sus flechas con daño radiante adicional bajo la luna</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 43:</b> Poder de caza y combate directo excepcional, con una influencia política dentro de Olimpo notablemente menor que su capacidad real de combate.</div>
+  </div>
+  </div>
+
+  <!-- 42 — SUSANOO -->
+  <div class="rank-row" id="row42" onclick="toggleSheet('sheet42','row42')">
+    <div class="rn">42<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Susanoo</div>
+      <div class="row-title">«El Dios de la Tormenta» · Sin gremio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Sin gremio — foráneo</span>
+        <span class="rtag rtag-pa">PA: Tormenta / Filo</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 830</span>
+      <span class="row-pg">PG 1.900</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet42" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #42 · ALTO RANKER · SIN GREMIO</span>
+    <h2 class="char-name">Susanoo</h2>
+    <div class="char-epithet">«El Dios de la Tormenta» · Sin gremio</div>
+    <div class="char-quote">"No necesito un trono para pelear bien. Necesito una tormenta y algo que valga la pena cortar."</div>
+    <div class="char-tags">
+      <span class="ctag">Sin gremio — panteón foráneo</span><span class="ctag">Aliado ocasional de varios Rankers de alto nivel</span>
+      <span class="ctag">PA: Tormenta / Filo</span><span class="ctag">No reconoce autoridad de ningún gremio mayor</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Susanoo no pertenece a Olimpo, ni a Asgard, ni a ningún otro gremio con presencia territorial fija dentro de la Torre —su panteón de origen no tiene un bloque de pisos propio, y él mismo parece preferirlo así. Se mueve entre gremios como aliado ocasional, ofreciendo su fuerza a quien considere que merece una buena pelea, sin lealtad institucional a largo plazo hacia ninguno.</p>
+      <p>Su temperamento tormentoso —literal y figuradamente— lo ha puesto en conflicto más de una vez con figuras de Asgard y de Olimpo por igual, disputas que rara vez escalan más allá de un intercambio de golpes seguido de un respeto mutuo mal disimulado. Kim YuWon lo cuenta entre sus aliados ocasionales, un dato que varios gremios mayores observan con cierta cautela.</p>
+      <p class="hl">Su puesto refleja poder de combate de primer nivel, sin ningún anclaje institucional que el Buró pueda usar para justificar una posición más alta o más estable.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 27</span><span><b>PG</b> 1.900</span><span><b>PA</b> 830</span>
+      <span><b>Mov.</b> 15 m</span><span><b>Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">40</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">34</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">26</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">28</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">30</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">⚔️ Filo de la Tormenta</div>
+      <div class="ab-meta">PA: 35</div>
+      <div class="ab-desc"><b>9d10+FUE cortante + 4d10 eléctrico</b>. Contra grandes bestias o serpientes, el daño aumenta a <b>+4d10 adicional</b>.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌪️ Tormenta Personal</div>
+      <div class="ab-meta">Radio 15 m · PA: 45</div>
+      <div class="ab-desc"><b>8d10 eléctrico + 4d10 contundente</b> (viento y granizo). SAL CON CD 27 para mitad.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌊 Furia del Mar y el Cielo</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Gana +2 a golpear y +2 al daño por cada aliado caído en el combate actual (máximo +8).</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🤝 Alianza sin Ataduras</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">No puede ser obligado a jurar lealtad permanente a ningún gremio. Cualquier alianza que forme puede romperla sin penalización mecánica en cualquier momento.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Espada de la Tormenta Recogida (Legendario)</b> — hallada dentro de una gran serpiente derrotada; nunca ha revelado los detalles completos</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 42:</b> Poder de combate de primer nivel, sin ningún anclaje institucional a un gremio mayor que el Buró pueda usar para estabilizar o justificar una posición más alta.</div>
+  </div>
+  </div>
+
+  <!-- 41 — BRAHMA -->
+  <div class="rank-row" id="row41" onclick="toggleSheet('sheet41','row41')">
+    <div class="rn">41<small>Alto Ranker</small></div>
+    <div class="row-center">
+      <div class="row-name">Brahma</div>
+      <div class="row-title">«El Creador» · Veda</div>
+      <div class="row-tags">
+        <span class="rtag rtag-guild">Veda</span>
+        <span class="rtag rtag-pa">PA: Creación / Realidad</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa">PA 900</span>
+      <span class="row-pg">PG 1.800</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet41" class="sheet-panel">
+  <div class="sheet-wrap">
+    <span class="char-rank-badge">PUESTO #41 · ALTO RANKER · VEDA</span>
+    <h2 class="char-name">Brahma</h2>
+    <div class="char-epithet">«El Creador» · Veda</div>
+    <div class="char-quote">"Vishnu preserva lo que yo creo. Yama decide cuándo termina. Yo simplemente sigo dando forma a lo que viene después."</div>
+    <div class="char-tags">
+      <span class="ctag">Veda</span><span class="ctag">Aspecto Creador de la Trinidad</span><span class="ctag">PA: Creación / Realidad</span>
+      <span class="ctag">Rara vez interviene directamente</span><span class="ctag">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Brahma completa, junto a Vishnu y Yama, un triángulo conceptual que sostiene buena parte de la lógica interna de Veda: creación, preservación, y el orden final de la muerte. A diferencia de sus dos contrapartes, Brahma rara vez se involucra en asuntos cotidianos del gremio —su función es, casi por definición, anterior a cualquier conflicto que pueda surgir después.</p>
+      <p>Su poder de creación directa es, dentro de Veda, prácticamente sin parangón: puede dar forma temporal a materia y energía de formas que ni siquiera Hefesto, con toda su maestría artesanal, puede replicar sin herramientas físicas. Sin embargo, ese poder rara vez se traduce en combate convencional, lo que mantiene su puesto notablemente por debajo de lo que su capacidad real sugeriría.</p>
+      <p class="hl">Su puesto refleja poder creativo de un nivel casi sin comparación en este registro, con una actividad de combate tan infrecuente que el Buró apenas dispone de datos recientes que evaluar.</p>
+    </div>
+    <div class="stats-core">
+      <span><b>CA</b> 26</span><span><b>PG</b> 1.800</span><span><b>PA</b> 900</span>
+      <span><b>Mov.</b> 9 m / vuelo 18 m</span><span><b>Bonus golpear</b> +18</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc"><span class="stl">FUE</span><span class="stv">24</span></div>
+      <div class="stc"><span class="stl">DES</span><span class="stv">22</span></div>
+      <div class="stc"><span class="stl">CON</span><span class="stv">30</span></div>
+      <div class="stc"><span class="stl">INT</span><span class="stv">48</span></div>
+      <div class="stc"><span class="stl">SAB</span><span class="stv">46</span></div>
+      <div class="stc"><span class="stl">CAR</span><span class="stv">36</span></div>
+    </div>
+    <div class="sec">Habilidades Principales</div>
+    <div class="ability">
+      <div class="ab-name">✨ Creación Temporal</div>
+      <div class="ab-meta">PA: 50</div>
+      <div class="ab-desc">Crea un objeto o estructura no mágica de tamaño Grande o menor, que persiste hasta 1 hora antes de disolverse.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🌌 Palabra Primigenia</div>
+      <div class="ab-meta">Radio 12 m · PA: 55</div>
+      <div class="ab-desc"><b>9d10 fuerza</b>. SAL CON CD 29 para mitad. Reordena temporalmente la materia del área, imponiendo terreno difícil durante 1 minuto.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🧠 Sabiduría de los Cuatro Rostros</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Puede observar en cuatro direcciones simultáneamente; nunca puede ser flanqueado.</div>
+    </div>
+    <div class="ability">
+      <div class="ab-name">🕉️ Origen del Orden</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ventaja automática en cualquier prueba relacionada con el origen o la creación de un objeto, lugar o efecto mágico.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item"><div class="item-dot"></div><div class="item-text"><b>Vasija de la Creación (Mítico)</b> — contiene las aguas primigenias de las que, según el mito, surgió todo lo demás</div></div>
+    </div>
+    <div class="nota-orig"><b>// Razón del puesto 41:</b> Poder creativo casi sin comparación en este registro, con actividad de combate tan infrecuente que el Buró apenas dispone de datos recientes que evaluar.</div>
+  </div>
+  </div>
+
+  <!-- 40 — LILITH -->
+  <div class="rank-row inf-row" id="row40" onclick="toggleSheet('sheet40','row40')">
+    <div class="rn" style="color:var(--inf)">40<small style="color:var(--inf)">Sin título de Rey</small></div>
+    <div class="row-center">
+      <div class="row-name">Lilith</div>
+      <div class="row-title">«La Primera» · Anterior a los Doce Reyes Demonio</div>
+      <div class="row-tags">
+        <span class="rtag rtag-inf">Infierno — anterior al sistema de Reyes Demonio</span>
+        <span class="rtag rtag-pa">Energía Demoníaca: Primigenia</span>
+        <span class="rtag rtag-tipo">Alto Ranker · Canónico</span>
+      </div>
+    </div>
+    <div class="row-right">
+      <span class="row-pa" style="color:var(--inf)">ED 900</span>
+      <span class="row-pg">PG 2.000</span>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div id="sheet40" class="sheet-panel">
+  <div class="sheet-wrap inf-wrap">
+    <span class="char-rank-badge iv">PUESTO #40 · ALTO RANKER · GREMIO DE LOS DEMONIOS</span>
+    <h2 class="char-name">Lilith</h2>
+    <div class="char-epithet">«La Primera» · Anterior a los Doce Reyes Demonio</div>
+    <div class="char-quote">"Diablo gobierna doce tronos que yo vi construirse. No necesito uno propio para que eso siga siendo cierto."</div>
+    <div class="char-tags">
+      <span class="ctag iv">Gremio de los Demonios</span><span class="ctag iv">Anterior al sistema de los Doce Reyes</span>
+      <span class="ctag iv">Energía Demoníaca: Primigenia</span><span class="ctag iv">Sin título formal</span><span class="ctag iv">Canónico</span>
+    </div>
+    <div class="lore">
+      <p>Lilith no ostenta el título de Rey Demonio porque, según los propios registros más antiguos del Infierno, esa jerarquía se construyó después de que ella ya existiera. No es la duodécima, ni la primera, ni ningún número de esa lista —está, en el sentido más literal, fuera de ella. Diablo, el actual Líder Supremo, la trata con un respeto que no dedica a ningún otro nombre del gremio, incluido Kaynus.</p>
+      <p>Rara vez participa en la política interna del Infierno, y jamás ha mostrado interés en disputar el trono de Diablo ni ningún otro título formal. Su relación con el sistema de los Doce Reyes es, en el mejor de los casos, de observadora distante —algo que existe porque ella lo permitió, no porque la incluya.</p>
+      <p class="hl">Su puesto refleja poder primigenio dentro del Infierno, sin ningún título formal que el Buró pueda usar como referencia estándar de comparación con el resto de la jerarquía demoníaca.</p>
+    </div>
+    <div class="stats-core">
+      <span><b class="iv">CA</b> 28</span><span><b class="iv">PG</b> 2.000</span><span><b class="iv">Energía Demoníaca</b> 900</span>
+      <span><b class="iv">Mov.</b> 15 m / vuelo 24 m</span><span><b class="iv">Bonus golpear</b> +20</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stc iv"><span class="stl">FUE</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">DES</span><span class="stv">36</span></div>
+      <div class="stc iv"><span class="stl">CON</span><span class="stv">38</span></div>
+      <div class="stc iv"><span class="stl">INT</span><span class="stv">36</span></div>
+      <div class="stc iv"><span class="stl">SAB</span><span class="stv">34</span></div>
+      <div class="stc iv"><span class="stl">CAR</span><span class="stv">40</span></div>
+    </div>
+    <div class="sec iv">Habilidades Principales</div>
+    <div class="ability iv">
+      <div class="ab-name">🖤 Toque Primigenio</div>
+      <div class="ab-meta">Energía Demoníaca: 40</div>
+      <div class="ab-desc"><b>9d10 oscuridad + 4d10 verdadero</b>. Ignora resistencia a oscuridad de nivel Legendario o inferior.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🦇 Alas de la Primera Noche</div>
+      <div class="ab-meta">PA: 20</div>
+      <div class="ab-desc">Vuelo a 24 m. No provoca ataques de oportunidad mientras vuela.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">👑 Respeto sin Título</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">Ningún Demonio, incluidos los Doce Reyes, puede actuar con hostilidad directa contra ella sin razón grave, sin que eso implique una orden formal de Diablo.</div>
+    </div>
+    <div class="ability iv">
+      <div class="ab-name">🌑 Energía Demoníaca Estable</div>
+      <div class="ab-meta">Pasiva</div>
+      <div class="ab-desc">A diferencia de la mayoría de los Demonios, su Energía Demoníaca no sufre el riesgo de sobrecarga volátil descrito para otros Rankers del Infierno.</div>
+    </div>
+    <div class="sec">Objetos Relevantes</div>
+    <div class="item-list">
+      <div class="item iv"><div class="item-dot"></div><div class="item-text"><b>Ninguno registrado</b> — Lilith no porta objetos identificables por el Buró</div></div>
+    </div>
+    <div class="nota-orig iv"><b>// Razón del puesto 40:</b> Poder primigenio dentro del Infierno sin ningún título formal comparable al de Diablo o Kaynus, lo que dificulta al Buró situarla dentro de su propia escala de referencia interna.</div>
+  </div>
+  </div>
+
+</div><!-- /rank-table -->
+
+<div class="scanline"></div>
+
+<div class="fn">
+  <b>Buró de Clasificación de la Torre</b> · Leveling with the Gods · D&D 2024<br>
+  Puestos 44 al 40 · Pre-caída · Sin datos post-Divinidad · Sistema v4.7.1<br>
+  Treinta y nueve nombres restantes antes del Puesto 1.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+function toggleSheet(sheetId, rowId){
+  const sheet = document.getElementById(sheetId);
+  const row   = document.getElementById(rowId);
+  const isOpen = sheet.classList.contains('open');
+
+  document.querySelectorAll('.sheet-panel').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.rank-row').forEach(r => r.classList.remove('active-row'));
+
+  if(!isOpen){
+    sheet.classList.add('open');
+    row.classList.add('active-row');
+    setTimeout(()=>{
+      sheet.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>
