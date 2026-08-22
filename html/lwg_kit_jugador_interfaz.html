@@ -534,6 +534,7 @@ h2.char-name{font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:var
   <div class="fn">Buró de Clasificación de la Torre · Kit de Jugador v2.0 · Los personajes se guardan en el registro compartido de la mesa</div>
 </div>
 
+<script src="../js/db-config.js"></script>
 <script>
 // ================== DATOS DE GREMIOS DE NUESTRA TORRE ==================
 const GUILDS = {
@@ -2335,7 +2336,7 @@ async function doLogin(){
     return;
   }
   try{
-    const res = await window.storage.get('character:'+slug(name), true);
+    const res = await dbStorage.get('character:'+slug(name), true);
     if(res && res.value){
       const char = JSON.parse(res.value);
       loadHub(char);
@@ -2641,7 +2642,7 @@ async function finishRegistration(){
     createdAt: new Date().toISOString()
   };
   try{
-    const result = await window.storage.set('character:'+slug(draft.name), JSON.stringify(char), true);
+    const result = await dbStorage.set('character:'+slug(draft.name), JSON.stringify(char), true);
     if(!result){ console.error('No se pudo guardar el personaje'); }
   }catch(e){ console.error('Error de almacenamiento', e); }
   loadHub(char);
@@ -2676,7 +2677,7 @@ function loadHub(char){
 
 async function persistCurrentChar(){
   try{
-    await window.storage.set('character:'+slug(currentChar.name), JSON.stringify(currentChar), true);
+    await dbStorage.set('character:'+slug(currentChar.name), JSON.stringify(currentChar), true);
   }catch(e){ console.error('Error al guardar el personaje', e); }
 }
 
@@ -3035,13 +3036,13 @@ async function showRoster(){
   const content = document.getElementById('roster-content');
   content.innerHTML = '<p class="help-text">Cargando registro...</p>';
   try{
-    const res = await window.storage.list('character:', true);
+    const res = await dbStorage.list('character:', true);
     const keys = (res && res.keys) ? res.keys : [];
     if(keys.length===0){ content.innerHTML='<p class="help-text">Aún no hay personajes registrados.</p>'; return; }
     let html='';
     for(const k of keys){
       try{
-        const rec = await window.storage.get(k, true);
+        const rec = await dbStorage.get(k, true);
         if(rec && rec.value){
           const ch = JSON.parse(rec.value);
           const r = RACES[ch.race];
@@ -3063,13 +3064,13 @@ async function loadAdminPanel(){
   const content = document.getElementById('admin-roster-content');
   content.innerHTML = '<p class="help-text">Cargando registro...</p>';
   try{
-    const res = await window.storage.list('character:', true);
+    const res = await dbStorage.list('character:', true);
     const keys = (res && res.keys) ? res.keys : [];
     if(keys.length===0){ content.innerHTML='<p class="help-text">Aún no hay personajes registrados.</p>'; return; }
     let html='';
     for(const k of keys){
       try{
-        const rec = await window.storage.get(k, true);
+        const rec = await dbStorage.get(k, true);
         if(rec && rec.value){
           const ch = JSON.parse(rec.value);
           const r = RACES[ch.race];
@@ -3099,13 +3100,13 @@ async function loadAdminOverview(){
   const content = document.getElementById('admin-overview-content');
   content.innerHTML = '<p class="help-text">Cargando registro...</p>';
   try{
-    const res = await window.storage.list('character:', true);
+    const res = await dbStorage.list('character:', true);
     const keys = (res && res.keys) ? res.keys : [];
     if(keys.length===0){ content.innerHTML='<p class="help-text">Aún no hay personajes registrados.</p>'; return; }
     let html='';
     for(const k of keys){
       try{
-        const rec = await window.storage.get(k, true);
+        const rec = await dbStorage.get(k, true);
         if(!rec || !rec.value) continue;
         const ch = JSON.parse(rec.value);
         const r = RACES[ch.race];
@@ -3140,7 +3141,7 @@ async function loadAdminOverview(){
 
 async function adminSelectChar(slugName){
   try{
-    const res = await window.storage.get('character:'+slugName, true);
+    const res = await dbStorage.get('character:'+slugName, true);
     if(!res || !res.value) return;
     const ch = JSON.parse(res.value);
     if(ch.floor === undefined) ch.floor = 'tutorial';
@@ -3175,7 +3176,7 @@ function formatLogTs(ts){
 
 async function persistAdminChar(){
   try{
-    await window.storage.set('character:'+slug(adminChar.name), JSON.stringify(adminChar), true);
+    await dbStorage.set('character:'+slug(adminChar.name), JSON.stringify(adminChar), true);
   }catch(e){ console.error('Error al guardar cambios del administrador', e); }
 }
 
@@ -3784,7 +3785,7 @@ async function adminRemoveItem(idx){
 async function adminDeleteChar(){
   if(!confirm(`¿Seguro que quieres eliminar a "${adminChar.name}"? Esta acción no se puede deshacer.`)) return;
   try{
-    await window.storage.delete('character:'+slug(adminChar.name), true);
+    await dbStorage.delete('character:'+slug(adminChar.name), true);
   }catch(e){ console.error('Error al eliminar personaje', e); }
   adminChar = null;
   loadAdminPanel();
@@ -3795,7 +3796,7 @@ let currentEncounter = [];
 
 async function loadEncounterFromStorage(){
   try{
-    const res = await window.storage.get('dm:encounter', true);
+    const res = await dbStorage.get('dm:encounter', true);
     currentEncounter = (res && res.value) ? JSON.parse(res.value) : [];
   }catch(e){
     currentEncounter = [];
@@ -3803,7 +3804,7 @@ async function loadEncounterFromStorage(){
 }
 async function persistEncounter(){
   try{
-    await window.storage.set('dm:encounter', JSON.stringify(currentEncounter), true);
+    await dbStorage.set('dm:encounter', JSON.stringify(currentEncounter), true);
   }catch(e){ console.error('Error al guardar el encuentro', e); }
 }
 
@@ -3948,12 +3949,12 @@ async function addNpcToEncounter(puesto){
 // ================== JEFES DE PRUEBA (creados y guardados por el DM) ==================
 async function loadCustomBossesFromStorage(){
   try{
-    const res = await window.storage.get('dm:custom_bosses', true);
+    const res = await dbStorage.get('dm:custom_bosses', true);
     CUSTOM_BOSSES = (res && res.value) ? JSON.parse(res.value) : [];
   }catch(e){ CUSTOM_BOSSES = []; }
 }
 async function persistCustomBosses(){
-  try{ await window.storage.set('dm:custom_bosses', JSON.stringify(CUSTOM_BOSSES), true); }
+  try{ await dbStorage.set('dm:custom_bosses', JSON.stringify(CUSTOM_BOSSES), true); }
   catch(e){ console.error('Error al guardar los Jefes de Prueba', e); }
 }
 async function createCustomBoss(){
@@ -4073,12 +4074,12 @@ async function loadInitiativeTracker(){
 
 async function loadInitiativeFromStorage(){
   try{
-    const res = await window.storage.get('dm:initiative', true);
+    const res = await dbStorage.get('dm:initiative', true);
     initiativeState = (res && res.value) ? JSON.parse(res.value) : {round:1, turnIndex:0, combatants:[]};
   }catch(e){ initiativeState = {round:1, turnIndex:0, combatants:[]}; }
 }
 async function persistInitiative(){
-  try{ await window.storage.set('dm:initiative', JSON.stringify(initiativeState), true); }
+  try{ await dbStorage.set('dm:initiative', JSON.stringify(initiativeState), true); }
   catch(e){ console.error('Error al guardar el rastreador de iniciativa', e); }
 }
 
@@ -4086,11 +4087,11 @@ async function renderPlayerChecklist(){
   const content = document.getElementById('init-player-checklist');
   content.innerHTML = '<p class="help-text">Cargando...</p>';
   try{
-    const res = await window.storage.list('character:', true);
+    const res = await dbStorage.list('character:', true);
     const keys = (res && res.keys) ? res.keys : [];
     let html = '';
     for(const k of keys){
-      const rec = await window.storage.get(k, true);
+      const rec = await dbStorage.get(k, true);
       if(rec && rec.value){
         const ch = JSON.parse(rec.value);
         const slugName = k.replace('character:', '');
@@ -4107,7 +4108,7 @@ async function loadCombatantsIntoTracker(){
   const checked = Array.from(document.querySelectorAll('.init-player-check:checked')).map(cb => cb.value);
   for(const slugName of checked){
     try{
-      const res = await window.storage.get('character:' + slugName, true);
+      const res = await dbStorage.get('character:' + slugName, true);
       if(res && res.value){
         const ch = JSON.parse(res.value);
         if(!ch.hp) continue;
@@ -4170,12 +4171,12 @@ async function applyInitiativeDamage(id){
 
   if(c.type === 'player' && c.charSlug){
     try{
-      const res = await window.storage.get('character:' + c.charSlug, true);
+      const res = await dbStorage.get('character:' + c.charSlug, true);
       if(res && res.value){
         const ch = JSON.parse(res.value);
         ch.hp.current = c.hp.current;
         pushLog(ch, `Recibió ${raw} de daño (mitigado a ${final}) en combate — Rastreador de Iniciativa. PG: ${ch.hp.current}/${ch.hp.max}.`);
-        await window.storage.set('character:' + c.charSlug, JSON.stringify(ch), true);
+        await dbStorage.set('character:' + c.charSlug, JSON.stringify(ch), true);
       }
     }catch(e){}
   }

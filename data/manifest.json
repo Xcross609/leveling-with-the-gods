@@ -7,8 +7,11 @@
     "css/style.css": "Estilos globales del shell",
     "js/app.js": "Lógica de sesión, portada, login y panel del DM (carga por fetch)",
     "data/territorios.json": "Mapa oficial de la Torre + índice de documentos agrupados por territorio",
-    "html/": "Documentos originales del sourcebook (rankings, tiendas, NPCs, capítulos, kit de jugador, etc.), sin modificar",
-    "assets/": "Recursos estáticos (imágenes, iconos) — pendiente de contenido"
+    "html/": "Documentos originales del sourcebook (rankings, tiendas, NPCs, capítulos, kit de jugador, etc.)",
+    "assets/": "Recursos estáticos (imágenes, iconos) — pendiente de contenido",
+    "database/Code.gs": "Backend en Google Apps Script: expone una Google Sheet como API (get/set/delete/list)",
+    "database/README_BASE_DE_DATOS.md": "Guía paso a paso para configurar la base de datos en Google Sheets",
+    "js/db-config.js": "Puente 'dbStorage' que conecta el kit de jugador con la Google Sheet, en sustitución de window.storage"
   },
   "acceso": {
     "publico": "Solo el botón 'Entrar en la interfaz' es visible sin sesión.",
